@@ -1,0 +1,923 @@
+\chapter{Giới thiệu}
+
+Lập trình thi đấu là sự kết hợp của hai chủ đề chính: 
+(1) thiết kế thuật toán và (2) cài đặt thuật toán
+
+\key{Thiết kế thuật toán} bao gồm kỹ năng giải quyết vấn đề và tư duy toán học
+Các kĩ năng phân tích bài toán và giải quyết bài toán sáng tạo là đặc biệt cần thiết
+Một thuật toán dùng để giải quyết một bài toán có thể vừa đúng và hiệu quả, và điểm chính của vấn đề luôn là sáng tạo ra (phát minh ra) một thuật toán hiệu quả.
+
+Các kiến thức lí thuyết về thuật toán 
+đặc biệt quan trọng đối với lập trình viên thi đấu.
+Thông thường, một giải pháp cho một bài toán là 
+sự kết hợp giữa các kĩ thuật nổi tiếng và 
+các hiểu biết sâu sắc mới.
+
+Các kĩ thuật xuất hiện trong lập trình thi đấu 
+cũng tạo thành các nền tảng cho các nghiên cứu khoa học 
+về thuật toán.
+
+\key{Cài đặt thuật toán} đòi hỏi kĩ năng lập trình tốt
+Trong lập trình thi đấu, các cách giải được đánh giá bởi việc kiểm thử một cách cài đặt thuật toán đó
+sử dụng tập hợp các test cases (trường hợp kiểm thử)
+Do đó, ý tưởng thuật toán đúng là chưa đủ mà phải là cài đặt thuật toán đúng mới được.
+
+Một phong cách lập trình tốt trong các cuộc thi là trực tiếp và ngắn gọn.
+Chương trình cần được viết một cách nhanh chóng bởi vì không có nhiều thời gian trong cuộc thi.
+Không giống như kỹ nghệ phần mềm truyền thống, các chương trình ngắn (thường tối đa một chương trình khoảng vài trăm dòng lệnh) và chúng không cần phải bảo trì sau cuộc thi.
+
+\section{Ngôn ngữ lập trình}
+
+\index{ngôn ngữ lập trình}
+Ở thời điểm hiện tại, các ngôn ngữ lập trình phổ biến nhất được sử dụng trong các cuộc thi
+là C++, Python và Java.
+Ví dụ, ở Google Code Jam 2017,
+trong 3000 thí sinh tốt nhất,
+79 \% sử dụng C++,
+16 \% sử dụng Python và
+8 \% sử dụng Java \cite{goo17}
+Một số thí sinh cùng lúc sử dụng vài ngôn ngữ khác nhau.
+
+79 \% used C++,
+16 \% used Python and
+8 \% used Java \cite{goo17}.
+Some participants also used several languages.
+
+Nhiều người nghĩ rằng C++ là lựa chọn tốt nhất cho lập trình thi đấu, và C++
+thường xuyên là ngôn ngữ có sẵn trong các hệ thống thi.
+Lợi ích của C++ đó là
+nó là một ngôn ngữ cực kì hiệu quả và thư viện của C++ gồm số lượng lớn các Cấu trúc dữ liệu và thuật toán.
+
+Mặt khác, thành thạo một vài ngôn ngữ và hiểu rõ về điểm mạnh của mỗi ngôn ngữ cũng là điểm rất tốt.
+Ví dụ, nếu trong bài cần xử lí số nguyên lớn thì Python là một lựa chọn tốt,
+bởi vì nó cung cấp sẵn các phép toán hỗ trợ tính toán số nguyên lớn.
+Trong khi, hầu hết các bài tập trong cuộc thi đã được thiết lập, do vậy việc sử dụng một ngôn ngữ lập trình cụ thể
+không phải là một lợi thế không công bằng.
+
+Tất cả các ví dụ mẫu trong sách này đều được viết bằng C++,
+và các cấu trúc dữ liệu, thuật toán trong thư viện chuẩn thường được sử dụng.
+Các chương trình được viết theo chuẩn C++11
+đây là chuẩn được sử dụng thường xuyên trong các cuộc thi ngày nay.
+Nếu bạn chưa thể lập trình băng C++, bây giờ hãy bắt đầu ngay đi.
+
+\subsubsection{C++ code template}
+
+Một mẫu chương trình C++ dành cho lập trình thi đấu như thế này:
+
+
+\begin{lstlisting}
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+    // solution comes here
+}
+\end{lstlisting}
+
+Dòng \texttt{\#include} ở đầu tiên là một tính năng của trình biên dịch \texttt{g++}
+trình biên dịch \texttt{g++} cho phép sử dụng toàn bộ các thư viện chuẩn.
+Do đó, không cần phải khai báo các thư viện một cách rời rạc như là \texttt{iostream},
+\texttt{vector} và \texttt{algorithm}, mà nó tự động được khai báo rồi.
+
+Dòng \texttt{using} khai báo các lớp, hàm của thư viện chuẩn có thể được sử dụng một cách trực tiếp trong mã lệnh
+Nếu không dùng \texttt{using} thì chúng ta phải viết thế này  \texttt{std::cout}, trong khi nếu dùng ta chỉ cần viết thế này
+ \texttt{cout}
+ 
+Lệnh dưới đây sẽ cho phép dịch mã lệnh của chương trình:
+
+\begin{lstlisting}
+g++ -std=c++11 -O2 -Wall test.cpp -o test
+\end{lstlisting}
+
+Lệnh này sẽ sinh ra một tệp nhị phân \texttt{test}
+từ chương trình nguồn \texttt{test.cpp}.
+Chương trình dịch sẽ theo chuẩn C++11 (\texttt{-std=c++11}),
+tối ưu các lệnh (\texttt{-O2})
+và hiện các thông báo về các lỗi có thể có (\texttt{-Wall}).
+
+\section{Input and output}
+
+\index{input and output}
+
+Trong hầu hết các contest, sử dụng luồng vào, ra chuẩn để đọc và ghi dữ liệu.
+Trong C++, luồng vào ra dữ liệu là \texttt{cin} dành cho input và \texttt{cout} dành cho output.
+Thêm vào đó, các hàm C \texttt{scanf} và \texttt{printf} cũng có thể được sử dụng.
+
+Đầu vào (input) của các chương trình thường gồm dữ liệu số, xâu được phân cách bởi dấu cách hoặc dấu xuống dòng.
+Dữ liệu có thể được đọc vào bằng lệnh \texttt{cin} như sau:
+
+\begin{lstlisting}
+int a, b;
+string x;
+cin >> a >> b >> x;
+\end{lstlisting}
+
+Loại code này luôn hoạt động đúng, giả sử rằng có ít nhất một dấu cách hay dầu xuống dòng giữa mỗi
+phần tử trong input. 
+Ví dụ, lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đây:
+
+\begin{lstlisting}
+123 456 monkey
+\end{lstlisting}
+\begin{lstlisting}
+123    456
+monkey
+\end{lstlisting}
+
+Luồng ra \texttt{cout} được sử dụng dành cho output như sau:
+
+as follows:
+\begin{lstlisting}
+int a = 123, b = 456;
+string x = "monkey";
+cout << a << " " << b << " " << x << "\n";
+\end{lstlisting}
+
+Input và Output đôi khi là điểm thắt trong chương trình. Các dòng dưới đây bắt đầu chương trình sẽ
+giúp cho việc input, output hiệu quả hơn (nhanh hơn):
+
+\begin{lstlisting}
+ios::sync_with_stdio(0);
+cin.tie(0);
+\end{lstlisting}
+
+Lưu ý: lệnh xuống dòng \texttt{"\textbackslash n"}
+nhanh hơn \texttt{endl},
+bởi vì \texttt{endl} thường gây ra một phép toán flush.
+ 
+
+Hàm C \texttt{scanf}
+và \texttt{printf} tương tự như các luồng vào, ra chuẩn của C++.
+Thường thì chúng nhanh hơn một chút, nhưng chúng khó sử dụng hơn.
+Các lệnh dưới đây đọc vào 2 số nguyên từ input:
+
+\begin{lstlisting}
+int a, b;
+scanf("%d %d", &a, &b);
+\end{lstlisting}
+
+Đoạn code dưới đây in ra hai số nguyên:
+
+\begin{lstlisting}
+int a = 123, b = 456;
+printf("%d %d\n", a, b);
+\end{lstlisting}
+
+Đôi khi, chương trình yêu cầu đọc dữ liệu theo dòng, dữ liệu có thể chứa dấu cách.
+Trường hợp này ta dùng lệnh:
+
+\texttt{getline} function:
+
+\begin{lstlisting}
+string s;
+getline(cin, s);
+\end{lstlisting}
+
+Nếu dữ liệu không rõ số lượng, hãy dùng vòng lặp sau:
+
+\begin{lstlisting}
+while (cin >> x) {
+    // code
+}
+\end{lstlisting}
+
+Vòng lặp này đọc lần lượt từng phần tử cho tới khi không còn phần tử nào trong input.
+
+Một số hệ thống chấm yêu cầu nhập xuất bằng tệp.
+Sử dụng luồn nhập xuất file chuẩn như dưới đây:
+
+\begin{lstlisting}
+freopen("input.txt", "r", stdin);
+freopen("output.txt", "w", stdout);
+\end{lstlisting}
+
+Sau những dòng code này, chương trình cho phép đọc dữ liệu từ 
+tệp ''input.txt'' và ghi dữ liệu ra lên tệp ''output.txt''
+
+\section{Làm việc với số}
+
+\index{Số nguyên}
+
+\subsubsection{Số nguyên}
+
+Kiểu số nguyên thường được dùng trong lập trình thi đấu nhất là 
+\texttt{int}, đây là kiểu dữ liệu 32-bit với giá trị trong miền $-2^{31} \ldots 2^{31}-1$
+hoặc khoảng $-2 \cdot 10^9 \ldots 2 \cdot 10^9$.
+Nếu kiểu dữ liệu \texttt{int} không đủ để lưu trữ,
+có thể sử dụng kiểu số nguyên 64-bit \texttt{long long}.
+Loại này có miền giá trị trong $-2^{63} \ldots 2^{63}-1$
+hoặc khoảng $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
+
+Đoạn chương trình dưới đây định nghĩa một biến 
+\texttt{long long}:
+\begin{lstlisting}
+long long x = 123456789123456789LL;
+\end{lstlisting}
+
+\texttt{LL} nghĩa là kiểu của giá trị số là \texttt{long long}.
+
+Một lỗi thường gặp khi sử dụng kiểu \texttt{long long}
+đó là ở chỗ nào đó ta vẫn dùng kiểu \texttt{int}
+Ví dụ, đoạn code dưới đây bị một lỗi nhỏ:
+
+\begin{lstlisting}
+int a = 123456789;
+long long b = a*a;
+cout << b << "\n"; // -1757895751
+\end{lstlisting}
+
+Mặc dù biến \texttt{b} có kiểu \texttt{long long},
+cả hai số trong biểu thức \texttt{a*a}
+đều kiểu \texttt{int} và kết quả là kiểu \texttt{int}.
+Chính vì thế, biến \texttt{b} sẽ chứa kết quả sai
+Bài toán có thể sửa đúng bằng cách thay đổi kiểu của \texttt{a} thành \texttt{long long} hoặc
+bằng cách thay đổi biểu thức thành \texttt{(long long)a*a}.
+
+Thông thường, các bài toán trong cuộc thi thì để kiểu \texttt{long long} là đủ.
+Tuy nhiên, bạn nên biết rằng trình biên dịch
+\texttt{g++} còn cung cấp một kiểu dữ liệu 128-bit đó là 
+\texttt{\_\_int128\_t}
+với miền giá trị trong 
+$-2^{127} \ldots 2^{127}-1$ or about $-10^{38} \ldots 10^{38}$.
+Tuy nhiên, kiểu dữ liệu này không có sẵn trên mọi hệ thống
+chấm bài
+
+\subsubsection{Phép toán modulo}
+
+\index{Phần dư}
+\index{phép toán modulo}
+
+Ta kí hiệu $x \bmod m$ là phần dư
+khi $x$ chia cho $m$.
+Ví dụ, $17 \bmod 5 = 2$,
+vì $17 = 3 \cdot 5 + 2$.
+
+Đôi khi, kết quả của bài toán là một số nguyên rất lớn
+nhưng chỉ cần in ra ''modulo $m$'', i.e.,
+phần dư của phép chia kết quả cho $m$
+(ví dụ, ''modulo $10^9+7$'').
+Ý tưởng là kể cả kết quả là một 
+giá trị số rất lớn ta chỉ cần sử dụng kiểu 
+\texttt{int} and \texttt{long long}.
+
+Một thuộc tính quan trọng của số dư là
+trong phép cộng, trừ, nhân,
+phần dư có thể có được trước khi thực hiện phép toán:
+
+\[
+\begin{array}{rcr}
+(a+b) \bmod m & = & (a \bmod m + b \bmod m) \bmod m \\
+(a-b) \bmod m & = & (a \bmod m - b \bmod m) \bmod m \\
+(a \cdot b) \bmod m & = & (a \bmod m \cdot b \bmod m) \bmod m
+\end{array}
+\]
+
+Do đó, chúng ta có thể lấy giá trị số dư sau mỗi phép toán
+và do đó giá trị các số sẽ không bao giờ bị quá lớn.
+
+Ví dụ, đoạn chương trình sau tính $n!$,
+giai thừa của $n$, modulo $m$:
+\begin{lstlisting}
+long long x = 1;
+for (int i = 2; i <= n; i++) {
+    x = (x*i)%m;
+}
+cout << x%m << "\n";
+\end{lstlisting}
+
+Thường chúng ta muốn phần dư có giá trị giữa 
+$0\ldots m-1$.
+Tuy nhiên, trong C++ và các ngôn ngữ khác
+phần dư của số âm có thể là một số âm hoặc là 0
+Một cách đơn giản để đảm bảo rằng không có giá trị phần dư
+là số âm bằng cách: đầu tiên tính phần dư theo cách thông thường
+sau đó công thêm vào một lượng $m$ nếu như kết quả là số âm:
+
+\begin{lstlisting}
+x = x%m;
+if (x < 0) x += m;
+\end{lstlisting}
+Tuy nhiên, điều này chỉ cần thiết khi có các phép trừ
+trong chương trình và phần dư có thể là một số âm.
+
+\subsubsection{Số thực}
+
+\index{số thực}
+
+Kiểu số thực thông dụng trong lập trình thi đấu là 
+số thực 64-bit \texttt{double}
+và, một mở rộng của trình biên dịch \texttt{g++},
+là 80-bit \texttt{long double}.
+Trong đa số các trường hợp thì kiểu \texttt{double} là đủ,
+nhưng \texttt{long double} chính xác hơn.
+
+Trong yêu cầu đề bài thường đề cập tới độ chính xác của kết quả. 
+Một cách đơn giản để đưa ra kết quả là sử dụng 
+hàm \texttt{printf}
+và chỉ định rõ số lượng chữ số phần thập phân
+trong xâu định dạng.
+Ví dụ, đoạn mã dưới đây in ra 
+giá trị của $x$ với 9 số phần thập phân:
+
+\begin{lstlisting}
+printf("%.9f\n", x);
+\end{lstlisting}
+
+Một vấn đề khó khi sử dụng số thực chính là một 
+vài số không thể biểu diễn chính xác dạng số thực,
+và có lỗi trong khi làm tròn số.
+Ví dụ, kết quả của đoạn mã dưới đây rất bất ngờ:
+
+\begin{lstlisting}
+double x = 0.3*3+0.1;
+printf("%.20f\n", x); // 0.99999999999999988898
+\end{lstlisting}
+
+Do lỗi làm tròn,
+giá trị của \texttt{x} nhỏ hơn 1 một chút
+trong khi giá trị đúng phải là 1.
+
+Có một chút rủi ro khi thực hiện so sánh các số thực 
+sử dụng phép \texttt{==},
+vì có thể giá trị có thể bằng nhau thật nhưng do
+lỗi làm tròn.
+Một phương án so sánh số thực: hai số được xem là bằng nhau 
+nếu khác biệt giữa chúng nhỏ hơn $\varepsilon$,
+với $\varepsilon$ là một giá trị đủ nhỏ.
+
+Trong thực hành, các số có thể so sánh 
+sử dụng giá trị($\varepsilon=10^{-9}$):
+
+\begin{lstlisting}
+if (abs(a-b) < 1e-9) {
+    // a and b are equal
+}
+\end{lstlisting}
+
+Lưu ý rằng trong khi số thực thường không chính xác
+các số nguyên tới một giới hạn nào đó 
+vẫn được biểu diễn một cách chính xác.
+Ví dụ, sử dụng \texttt{double},
+có thể biểu diễn mọi số nguyên có giá trị
+tuyệt đối tối đa là $2^{53}$.
+
+\section{Làm ngắn gọn code}
+
+Code ngắn là một ý tưởng trong lập trình thi đấu,
+vì chương trình sẽ được hoàn thành nhanh nhất có thể.
+Ví điều này, các thí sinh lập trình thi đấu thường định nghĩa
+những tên ngắn hơn cho các kiểu dữ liệu và những phần khác của chương trình.
+
+\subsubsection{Tên kiểu}
+\index{tuppdef@\texttt{typedef}}
+Sử dụng lệnh \texttt{typedef}
+có thể định nghĩa tên mới ngắn hơn cho
+một kiểu dữ liệu.
+Ví dụ, tên \texttt{long long} là một tên dài,
+do đó ta có thể gắn tên ngắn hơn cho nó thành \texttt{ll}:
+\begin{lstlisting}
+typedef long long ll;
+\end{lstlisting}
+
+Sau đó, đoạn code này:
+\begin{lstlisting}
+long long a = 123456789;
+long long b = 987654321;
+cout << a*b << "\n";
+\end{lstlisting}
+Có thể viết theo cách ngắn hơn như này:
+\begin{lstlisting}
+ll a = 123456789;
+ll b = 987654321;
+cout << a*b << "\n";
+\end{lstlisting}
+
+Lệnh \texttt{typedef}
+có thể được dùng cho các kiểu dữ liệu phức tạp hơn.
+Ví dụ, đoạn code dưới đây đặt tên \texttt{vi} cho kiểu vector số nguyên
+và tên \texttt{pi} cho kiểu pair
+gồm hai số nguyên.
+\begin{lstlisting}
+typedef vector<int> vi;
+typedef pair<int,int> pi;
+\end{lstlisting}
+
+\subsubsection{Macros}
+\index{macro}
+Một cách khác để viết code ngắn hơn là định nghĩa các
+\key{macros}.
+Một macro hiểu là một xâu kí tự trong code sẽ được thay thế trước khi 
+biên dịch chương trình.
+Trong C++, macro được định nghĩa bằng từ khóa
+\texttt{\#define} keyword.
+
+Ví dụ, chúng ta có thể định nghĩa macro như ví dụ dưới đây:
+\begin{lstlisting}
+#define F first
+#define S second
+#define PB push_back
+#define MP make_pair
+\end{lstlisting}
+
+Sau đó, chương trình thế này:
+\begin{lstlisting}
+v.push_back(make_pair(y1,x1));
+v.push_back(make_pair(y2,x2));
+int d = v[i].first+v[i].second;
+\end{lstlisting}
+sẽ được viết theo cách ngắn gọn như sau:
+\begin{lstlisting}
+v.PB(MP(y1,x1));
+v.PB(MP(y2,x2));
+int d = v[i].F+v[i].S;
+\end{lstlisting}
+
+Một macro có thể chứa tham số
+các tham số có thể làm cho các đoạn chương trình lặp 
+hay cấu trúc dữ liệu trở nên ngắn gọn hơn
+Ví dụ, chúng ta có thể định nghĩa một macro như dưới đây:
+
+\begin{lstlisting}
+#define REP(i,a,b) for (int i = a; i <= b; i++)
+\end{lstlisting}
+Sau đoạn này, chương trình này
+\begin{lstlisting}
+for (int i = 1; i <= n; i++) {
+    search(i);
+}
+\end{lstlisting}
+Có thể được viết ngắn gọn như sau:
+\begin{lstlisting}
+REP(i,1,n) {
+    search(i);
+}
+\end{lstlisting}
+Đôi khi các macro có thể gây là lỗi, khi đó việc xác định lỗi trở nên khó khăn.
+Ví dụ, một macro sau tính căn bậc hai của một số:
+\begin{lstlisting}
+#define SQ(a) a*a
+\end{lstlisting}
+
+Macro này \emph{không} thường xuyên hoạt động như chúng ta mong đợi.
+Ví dụ, đoạn code sau
+\begin{lstlisting}
+cout << SQ(3+3) << "\n";
+\end{lstlisting}
+
+tương ứng với đoạn:
+\begin{lstlisting}
+cout << 3+3*3+3 << "\n"; // 15
+\end{lstlisting}
+Một cách viết khác của macro này như sau:
+\begin{lstlisting}
+#define SQ(a) (a)*(a)
+\end{lstlisting}
+
+Khi đó, chương trình sẽ thế này
+\begin{lstlisting}
+cout << SQ(3+3) << "\n";
+\end{lstlisting}
+tương ứng với đoạn code sau:
+\begin{lstlisting}
+cout << (3+3)*(3+3) << "\n"; // 36
+\end{lstlisting}
+
+
+\section{Mathematics}
+Toán học đóng một vai trò quan trọng trong lập trình thi đấu, 
+không thể trở thành một lập trình viên giỏi mà thiếu kĩ năng toán học. 
+Phần này bàn về một số nội dung toán học quan trọng
+và công thức cần thiết được dùng ở những phần sau của cuốn sách.
+
+\subsubsection{Công thức tổng}
+Mỗi tổng đều có dạng
+\[\sum_{x=1}^n x^k = 1^k+2^k+3^k+\ldots+n^k,\]
+với $k$ là một số nguyên dương
+có một công thức dạng đóng là một đa thức bậc $k+1$
+
+Ví dụ \footnote{\index{Công thức Faulhaber}}
+Một công thức chung cho tổng nổi tiếng được gọi là \key{công thức Faulhaber}
+nhưng công thức này rất phức tạp, khó thể hiện được ở đây, 
+\[\sum_{x=1}^n x = 1+2+3+\ldots+n = \frac{n(n+1)}{2}\]
+
+và
+\[\sum_{x=1}^n x^2 = 1^2+2^2+3^2+\ldots+n^2 = \frac{n(n+1)(2n+1)}{6}.\]
+
+\key{Cấp số cộng} là một dãy số 
+thỏa mãn điều kiện  chênh lệch giữa hai phần tử cạnh nhau
+là một hằng số.
+Ví dụ,
+\[3, 7, 11, 15\]
+là một cấp số cộng với hằng số 4 (công sai là 4)
+Tổng các phần tử trong cấp số cộng có thể được tính bằng công thức:
+\[\underbrace{a + \cdots + b}_{n \,\, \textrm{numbers}} = \frac{n(a+b)}{2}\]
+với $a$ là số đầu tiên của dãy
+$b$ là số cuối cùng của dãy
+$n$ là số lượng phần tử.
+Ví dụ:
+\[3+7+11+15=\frac{4 \cdot (3+15)}{2} = 36.\]
+Công thức được chứng minh: tổng gồm $n$ số và
+giá trị của mỗi số trung bình là $(a+b)/2$
+
+The formula is based on the fact
+that the sum consists of $n$ numbers and
+the value of each number is $(a+b)/2$ on average.
+
+\index{Cấp số nhân}
+Một \key{cấp số nhân} là dãy các số
+thỏa mãn điều kiện tỉ lệ giữa hai phần tử cạnh nhau luôn là một hằng số.
+Ví dụ,
+\[3,6,12,24\]
+là một cấp số nhân với hằng số là 2 (công bội là 2)
+Tổng các phần tử trong cấp số nhân có thể được tính bằng công thức sau:
+\[a + ak + ak^2 + \cdots + b = \frac{bk-a}{k-1}\]
+với $a$ là số đầu tiên của dãy
+$b$ là số cuối cùng của dãy
+$k$ là số tỉ lệ giữa hai phần tử cạnh nhau.
+Ví dụ,
+\[3+6+12+24=\frac{24 \cdot 2 - 3}{2-1} = 45.\]
+
+Công thức này có thể được chứng minh như sau. Gọi
+
+\[ S = a + ak + ak^2 + \cdots + b .\]
+Nhân hai vế với $k$, ta có:
+\[ kS = ak + ak^2 + ak^3 + \cdots + bk,\]
+và giải phương trình
+\[ kS-S = bk-a\]
+ta có được công thức ở trên.
+
+Một trường hợp đặc biệt của cấp số nhân là công thức:
+\[1+2+4+8+\ldots+2^{n-1}=2^n-1.\]
+
+\index{tổng điều hòa - harmonic sum}
+
+Một \key{tổng điều hòa - harmonic sum} là tổng có dạng
+\[ \sum_{x=1}^n \frac{1}{x} = 1+\frac{1}{2}+\frac{1}{3}+\ldots+\frac{1}{n}.\]
+Giới hạn trên của tổng điều hòa là $\log_2(n)+1$.
+Cụ thể là, chúng ta có thể thay đổi mỗi $1/k$ để $k$ trở thành
+một 2 mũ x sao cho không vượt quá $k$
+Ví dụ, khi $n=6$, chúng ta có thể ước lượng tổng như sau:
+\[ 1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}+\frac{1}{6} \le
+1+\frac{1}{2}+\frac{1}{2}+\frac{1}{4}+\frac{1}{4}+\frac{1}{4}.\]
+Giới hạn trên này gồm có $\log_2(n)+1$ phần
+($1$, $2 \cdot 1/2$, $4 \cdot 1/4$, etc.),
+và giá trị của mỗi phần tối đa là 1.
+
+\subsubsection{Lý thuyết tập hợp}
+
+\index{Lý thuyết tập hợp}
+\index{Tập hợp}
+\index{Giao hoán - intersection}
+\index{Kết hợp - union}
+\index{Khác biệt - difference}
+\index{Tập con - subset}
+\index{universal set}
+\index{Phần phụ}
+
+Một \key{tập hợp} là bộ các phần tử.
+Ví dụ, tập hợp
+\[X=\{2,4,7\}\]
+chứa các phần tử 2, 4 và 7.
+Biểu tượng $\emptyset$ biểu diễn tập rỗng, 
+và $|S|$ là kích thước của tập hợp $S$,
+chính là số phần tử của tập hợp đó.
+Ví dụ; tập hợp ở ví dụ trên có $|X|=3$
+
+Nếu một tập hợp $S$ gồm một phần tử $x$, 
+ta viết $x \in S$,
+ngược lại, viết $x \notin S$.
+Ví dụ, ở tập hợp phía trên 
+\[4 \in X \hspace{10px}\textrm{and}\hspace{10px} 5 \notin X.\]
+
+\begin{samepage}
+Các tập hợp mới có thể được tạo thành bằng cách sử dụng các phép toán trên tập hợp: 
+\begin{itemize}
+\item Phép Giao \key{giao} $A \cap B$ bao gồm các phần tử
+thuộc cả $A$ và $B$
+Ví dụ: Nếu $A=\{1,2,5\}$ và $B=\{2,4\}$,
+thì $A \cap B = \{2\}$.
+\item \key{Phép hợp} $A \cup B$ bao gồm các phần tử 
+thuộc $A$ hoặc thuộc $B$ hoặc thuộc cả hai.
+Ví dụ, nếu $A=\{3,7\}$ và $B=\{2,3,8\}$,
+thì $A \cup B = \{2,3,7,8\}$.
+\item \key{Phần bù} $\bar A$ gồm các phần tử
+không thuộc tập $A$
+Các thành phần của phần bù phụ thuộc vào tập universal
+gồm tất cả các phần tử có thể.
+Ví dụ, nếu $A=\{1,2,5,7\}$ và tập universal là
+$\{1,2,\ldots,10\}$, thì $\bar A = \{3,4,6,8,9,10\}$.
+\item \key{Phép trừ} $A \setminus B = A \cap \bar B$
+gồm các phần tử trong $A$ nhưng không có mặt trong $B$.
+Lưu ý rằng $B$B có thể chứa các phần tử không thuộc $A$.
+Ví dụ, nếu $A=\{2,3,7,8\}$ và $B=\{3,5,8\}$,
+thì $A \setminus B = \{2,7\}$.
+\end{itemize}
+\end{samepage}
+
+Nếu mỗi phần tử của $A$ đồng thời cũng thuộc $S$
+chúng ta gọi $A$ là một \key{tập con} của tập $S$,
+kí hiệu là $A \subset S$.
+Một tập $S$ luôn có $2^{|S|}$ tập con,
+gồm cả tập rỗng.
+Ví dụ, các tập con của tập $\{2,4,7\}$ là
+\begin{center}
+$\emptyset$,
+$\{2\}$, $\{4\}$, $\{7\}$, $\{2,4\}$, $\{2,7\}$, $\{4,7\}$ and $\{2,4,7\}$.
+\end{center}
+
+Một số tập thường được sử dụng:
+$\mathbb{N}$ (Các số tự nhiên),
+$\mathbb{Z}$ (các số nguyên),
+$\mathbb{Q}$ (các số hữu tỉ) và
+$\mathbb{R}$ (các số thực).
+Tập $\mathbb{N}$
+có thể định nghĩa theo 2 cách, tùy theo tình huống:
+$\mathbb{N}=\{0,1,2,\ldots\}$
+hoặc $\mathbb{N}=\{1,2,3,...\}$.
+
+Chúng ta có thể tạo thành một tập hợp sử dụng quy tắc:
+\[\{f(n) : n \in S\},\]
+với $f(n)$ là một hàm nào đó.
+Tập hợp này gồm tất cả các phần tử của $f(n)$,
+với $n$ là một phần tử trong $S$.
+Ví dụ, tập hợp
+\[X=\{2n : n \in \mathbb{Z}\}\]
+gồm tất cả các số nguyên chẵn.
+
+\subsubsection{Logic}
+
+\index{logic}
+\index{phủ định - negation}
+\index{hội - conjuction}
+\index{tuyển - disjunction}
+\index{suy ra - implication}
+\index{tương đương - equivalence}
+
+Giá trị của một biểu thức logic có thể là
+\key{true} (1) hoặc \key{false} (0).
+Các phép toán logic quan trọng nhất gồm
+$\lnot$ (\key{phủ định - negation}),
+$\land$ (\key{hợp - conjunction}),
+$\lor$ (\key{tuyển - disjunction}),
+$\Rightarrow$ (\key{suy ra - implication}) và
+$\Leftrightarrow$ (\key{tương đương - equivalence}).
+Bảng dưới đây thể hiện ý nghĩa của các phép toán trên:
+
+\begin{center}
+\begin{tabular}{rr|rrrrrrr}
+$A$ & $B$ & $\lnot A$ & $\lnot B$ & $A \land B$ & $A \lor B$ & $A \Rightarrow B$ & $A \Leftrightarrow B$ \\
+\hline
+0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+0 & 1 & 1 & 0 & 0 & 1 & 1 & 0 \\
+1 & 0 & 0 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & 0 & 0 & 1 & 1 & 1 & 1 \\
+\end{tabular}
+\end{center}
+
+Biểu thức $\lnot A$ có giá trị trái ngược với $A$.
+Biểu thức $A \land B$ là true nếu cả hai $A$ và $B$
+đều true,
+biểu thức $A \lor B$ là true nếu $A$ hoặc $B$ hoặc cả hai là true.
+Biểu thức $A \Rightarrow B$ có giá trị true
+nếu $A$ true, và cả $B$ true.
+Biểu thức $A \Leftrightarrow B$ true
+nếu $A$ và $B$ cùng true hoặc cùng false.
+
+\index{vị từ - predicate}
+
+Một \key{vị từ} là một biểu thức có giá trị true hoặc false 
+tùy thuộc vào giá trị của tham số.
+Vị từ thường được kí hiệu bằng chữ in hoa.
+Ví dụ, chúng ta có thể định nghĩa một vị từ $P(x)$
+có giá trị true nếu $x$ là số nguyên tố.
+Sử dụng định nghĩa này, $P(7)$ có giá trị true nhưng $P(8)$ có giá trị false.
+
+\index{lượng từ - quantifier}
+
+Một \key{lượng từ} kết nối một biểu thức logic
+với các phần tử của một tập hợp.
+Lượng từ quan trọng thường được sử dụng là
+$\forall$ (\key{for all}) và $\exists$ (\key{there is}).
+Ví dụ,
+\[\forall x (\exists y (y < x))\]
+nghĩa là với mỗi phần tử $x$ trong tập hợp,
+có một phần tử $y$ trong tập hợp
+thỏa mãn $y$ nhỏ hơn $x$.
+Điều này đúng khi trong tập các phần tử số nguyên nhưng sai trong tập hợp
+các phần tử số tự nhiên.
+
+Sử dụng kí hiệu ở trên
+chúng ta có thể biểu diễn nhiều loại mệnh đề logic khác nhau.
+Ví dụ:
+\[\forall x ((x>1 \land \lnot P(x)) \Rightarrow (\exists a (\exists b (a > 1 \land b > 1 \land x = ab))))\]
+nghĩa là nếu một số $x$ lớn hơn 1
+và không phải là số nguyên tố,
+thì tồn tại các số $a$ và $b$ lớn hơn $1$ có tích bằng $x$
+Điều này đúng với tập các số nguyên.
+
+\subsubsection{Hàm - Functions}
+Hàm $\lfloor x \rfloor$ làm tròn số $x$
+xuống một số nguyên, và hàm 
+$\lceil x \rceil$ làm tròn số $x$
+lên một số nguyên. Ví dụ,
+\[ \lfloor 3/2 \rfloor = 1 \hspace{10px} \textrm{and} \hspace{10px} \lceil 3/2 \rceil = 2.\]
+
+Hàm $\min(x_1,x_2,\ldots,x_n)$
+và hàm $\max(x_1,x_2,\ldots,x_n)$
+trả về giá trị nhỏ nhất, lớn nhất trong cá giá trị 
+$x_1,x_2,\ldots,x_n$.
+Ví dụ,
+\[ \min(1,2,3)=1 \hspace{10px} \textrm{and} \hspace{10px} \max(1,2,3)=3.\]
+
+\index{giai thừa - factorial}
+
+\key{giai thừa} $n!$ có thể được định nghĩa
+\[\prod_{x=1}^n x = 1 \cdot 2 \cdot 3 \cdot \ldots \cdot n\]
+hoặc định nghĩa một cách đệ quy:
+\[
+\begin{array}{lcl}
+0! & = & 1 \\
+n! & = & n \cdot (n-1)! \\
+\end{array}
+\]
+
+\index{Số Fibonacci}
+
+\key{Số Fibonacci}
+%\footnote{Fibonacci (c. 1175--1250) was an Italian mathematician.}
+xuất hiện ở nhiều tình huống.
+Có thể định nghĩa một cách đệ quy như sau:
+\[
+\begin{array}{lcl}
+f(0) & = & 0 \\
+f(1) & = & 1 \\
+f(n) & = & f(n-1)+f(n-2) \\
+\end{array}
+\]
+Một vài số Fibonacci đầu tiên
+\[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \ldots\]
+\index{Công thức Binet} tính các số Fibonacci:
+\[f(n)=\frac{(1 + \sqrt{5})^n - (1-\sqrt{5})^n}{2^n \sqrt{5}}.\]
+
+\subsubsection{Logarithms}
+
+\index{logarithm}
+
+
+\key{Logarithm} của một số $x$
+được kí hiệu là $\log_k(x)$, với $k$ là cơ số
+của logarithm.
+Theo định nghĩa, 
+$\log_k(x)=a$ khi $k^a=x$.
+
+Một thuộc tính hữu ích của logarithm là 
+$\log_k(x)$ bằng với số lần ta chia $x$ cho $k$ cho tới khi
+kết quả bằng 1. 
+
+Ví dụ,
+$\log_2(32)=5$
+vì $32$ chia cho $2$ $5$ lần để có kết quả là 1
+
+\[32 \rightarrow 16 \rightarrow 8 \rightarrow 4 \rightarrow 2 \rightarrow 1 \]
+
+Logarithm thường được sử dụng để phân tích thuật toán, 
+nhiều thuật toán hiệu quả giảm một nửa thứ gì đó ở mỗi bước.
+Do đó, ta có thể ước lượng độ hiệu quả của thuật toán sử dụng logarithm.
+
+Logarithm của một tích:
+\[\log_k(ab) = \log_k(a)+\log_k(b),\]
+và kết quả là,
+\[\log_k(x^n) = n \cdot \log_k(x).\]
+Thêm vào đó, logarithm của một thương:
+\[\log_k\Big(\frac{a}{b}\Big) = \log_k(a)-\log_k(b).\]
+Một công thức hữu ích:
+\[\log_u(x) = \frac{\log_k(x)}{\log_k(u)},\]
+
+và sử dụng công thức này bạn có thể tính được logarithm 
+ở cơ số bất kì nếu có cách tính một số logarithm ở một vài
+cơ số cố định.
+
+\index{logarithm tự nhiên}
+
+\key{logarithm tự nhiên} $\ln(x)$ của một số $x$
+là logarithms cơ số $e \approx 2.71828$.
+một tính chất khác của logarithms là
+số lượng chữ số của một số nguyên $x$ ở cơ số $b$ chính bằng
+$\lfloor \log_b(x)+1 \rfloor$.
+Ví dụ, biểu diễn số
+$123$ ở cơ số $2$ là 1111011 và do đó
+$\lfloor \log_2(123)+1 \rfloor = 7$.
+
+\section{Contests and resources}
+
+\subsubsection{IOI}
+
+The International Olympiad in Informatics (IOI)
+is an annual programming contest for
+secondary school students.
+Each country is allowed to send a team of
+four students to the contest.
+There are usually about 300 participants
+from 80 countries.
+
+The IOI consists of two five-hour long contests.
+In both contests, the participants are asked to
+solve three algorithm tasks of various difficulty.
+The tasks are divided into subtasks,
+each of which has an assigned score.
+Even if the contestants are divided into teams,
+they compete as individuals.
+
+The IOI syllabus \cite{iois} regulates the topics
+that may appear in IOI tasks.
+Almost all the topics in the IOI syllabus
+are covered by this book.
+
+Participants for the IOI are selected through
+national contests.
+Before the IOI, many regional contests are organized,
+such as the Baltic Olympiad in Informatics (BOI),
+the Central European Olympiad in Informatics (CEOI)
+and the Asia-Pacific Informatics Olympiad (APIO).
+
+Some countries organize online practice contests
+for future IOI participants,
+such as the Croatian Open Competition in Informatics \cite{coci}
+and the USA Computing Olympiad \cite{usaco}.
+In addition, a large collection of problems from Polish contests
+is available online \cite{main}.
+
+\subsubsection{ICPC}
+
+The International Collegiate Programming Contest (ICPC)
+is an annual programming contest for university students.
+Each team in the contest consists of three students,
+and unlike in the IOI, the students work together;
+there is only one computer available for each team.
+
+The ICPC consists of several stages, and finally the
+best teams are invited to the World Finals.
+While there are tens of thousands of participants
+in the contest, there are only a small number\footnote{The exact number of final
+slots varies from year to year; in 2017, there were 133 final slots.} of final slots available,
+so even advancing to the finals
+is a great achievement in some regions.
+
+In each ICPC contest, the teams have five hours of time to
+solve about ten algorithm problems.
+A solution to a problem is accepted only if it solves
+all test cases efficiently.
+During the contest, competitors may view the results of other teams,
+but for the last hour the scoreboard is frozen and it
+is not possible to see the results of the last submissions.
+
+The topics that may appear at the ICPC are not so well
+specified as those at the IOI.
+In any case, it is clear that more knowledge is needed
+at the ICPC, especially more mathematical skills.
+
+\subsubsection{Online contests}
+
+There are also many online contests that are open for everybody.
+At the moment, the most active contest site is Codeforces,
+which organizes contests about weekly.
+In Codeforces, participants are divided into two divisions:
+beginners compete in Div2 and more experienced programmers in Div1.
+Other contest sites include AtCoder, CS Academy, HackerRank and Topcoder.
+
+Some companies organize online contests with onsite finals.
+Examples of such contests are Facebook Hacker Cup,
+Google Code Jam and Yandex.Algorithm.
+Of course, companies also use those contests for recruiting:
+performing well in a contest is a good way to prove one's skills.
+
+\subsubsection{Books}
+
+There are already some books (besides this book) that
+focus on competitive programming and algorithmic problem solving:
+
+\begin{itemize}
+\item S. S. Skiena and M. A. Revilla:
+\emph{Programming Challenges: The Programming Contest Training Manual} \cite{ski03}
+\item S. Halim and F. Halim:
+\emph{Competitive Programming 3: The New Lower Bound of Programming Contests} \cite{hal13}
+\item K. Diks et al.: \emph{Looking for a Challenge? The Ultimate Problem Set from
+the University of Warsaw Programming Competitions} \cite{dik12}
+\end{itemize}
+
+The first two books are intended for beginners,
+whereas the last book contains advanced material.
+
+Of course, general algorithm books are also suitable for
+competitive programmers.
+Some popular books are:
+
+\begin{itemize}
+\item T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein:
+\emph{Introduction to Algorithms} \cite{cor09}
+\item J. Kleinberg and É. Tardos:
+\emph{Algorithm Design} \cite{kle05}
+\item S. S. Skiena:
+\emph{The Algorithm Design Manual} \cite{ski08}
+\end{itemize}

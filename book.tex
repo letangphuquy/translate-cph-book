@@ -1,9 +1,9 @@
-\documentclass[twoside,12pt,a4paper,english]{book}
+\documentclass[twoside,12pt,a4paper,vietnam]{book}
 
 %\includeonly{chapter04,list}
 
-\usepackage[english]{babel}
-\usepackage[utf8]{inputenc}
+%\usepackage[vietnam]{babel}
+\usepackage[utf8]{vietnam}
 \usepackage{listings}
 \usepackage[table]{xcolor}
 \usepackage{tikz}
@@ -13,7 +13,8 @@
 \usepackage{microtype}
 
 \usepackage{fouriernc}
-\usepackage[T1]{fontenc}
+\usepackage[T5]{fontenc} % restore the Vietnamese encoding
+%\usepackage[T1]{fontenc}
 
 \usepackage{graphicx}
 \usepackage{framed}
@@ -87,7 +88,7 @@
 \newcommand{\key}[1] {\textbf{#1}}
 
 \part{Basic techniques}
-\include{chapter01}
+\include{chapter01_vn}
 \include{chapter02}
 \include{chapter03}
 \include{chapter04}
