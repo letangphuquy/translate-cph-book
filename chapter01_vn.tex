@@ -1,30 +1,27 @@
 \chapter{Giới thiệu}
 
-Lập trình thi đấu là sự kết hợp của hai chủ đề chính: 
+Lập trình thi đấu (CP) là sự kết hợp của hai chủ đề chính: 
 (1) thiết kế thuật toán và (2) cài đặt thuật toán
 
-\key{Thiết kế thuật toán} bao gồm kỹ năng giải quyết vấn đề và tư duy toán học
-Các kĩ năng phân tích bài toán và giải quyết bài toán sáng tạo là đặc biệt cần thiết
-Một thuật toán dùng để giải quyết một bài toán có thể vừa đúng và hiệu quả, và điểm chính của vấn đề luôn là sáng tạo ra (phát minh ra) một thuật toán hiệu quả.
+\key{Thiết kế thuật toán} bao gồm kỹ năng giải quyết vấn đề và tư duy toán học.
+Các kĩ năng phân tích bài toán và giải quyết bài toán sáng tạo là đặc biệt 
+cần thiết trong lập trình thi đấu.
+Một thuật toán dùng để giải quyết một bài toán phải vừa đúng vừa hiệu quả.
+Trong lập trình thi đấu, quan trọng là tìm một thuật toán hiệu quả.
 
-Các kiến thức lí thuyết về thuật toán 
-đặc biệt quan trọng đối với lập trình viên thi đấu.
-Thông thường, một giải pháp cho một bài toán là 
-sự kết hợp giữa các kĩ thuật nổi tiếng và 
-các hiểu biết sâu sắc mới.
+Trong lập trình thi đấu, bạn cần nắm rõ 
+các kiến thức về thuật toán.
+Thông thường, các bạn cần kết hợp các hiểu biết về thuật toán nổi tiếng và các kiến thức 
+khác để có được một thuật toán cần thiết để giải quyết bài toán.
 
-Các kĩ thuật xuất hiện trong lập trình thi đấu 
-cũng tạo thành các nền tảng cho các nghiên cứu khoa học 
-về thuật toán.
+\key{Cài đặt thuật toán} đòi hỏi kĩ năng lập trình tốt.
+Trong lập trình thi đấu, thuật toán được được đánh giá thông qua bộ test.
+Do đó, ý tưởng thuật toán đúng là chưa đủ, bạn phải cài đặt chính xác mới được.
 
-\key{Cài đặt thuật toán} đòi hỏi kĩ năng lập trình tốt
-Trong lập trình thi đấu, các cách giải được đánh giá bởi việc kiểm thử một cách cài đặt thuật toán đó
-sử dụng tập hợp các test cases (trường hợp kiểm thử)
-Do đó, ý tưởng thuật toán đúng là chưa đủ mà phải là cài đặt thuật toán đúng mới được.
-
-Một phong cách lập trình tốt trong các cuộc thi là trực tiếp và ngắn gọn.
-Chương trình cần được viết một cách nhanh chóng bởi vì không có nhiều thời gian trong cuộc thi.
-Không giống như kỹ nghệ phần mềm truyền thống, các chương trình ngắn (thường tối đa một chương trình khoảng vài trăm dòng lệnh) và chúng không cần phải bảo trì sau cuộc thi.
+Phong cách lập trình được khuyến nghị là ngắn gọn và trực tiếp.
+Với thời lượng giới hạn trong cuộc thi đòi hỏi bạn phải viết chương trình nhanh nhất có thể.
+Không giống như lập trình làm dự án thực tế, thông thường mỗi bài tối đa chỉ vài trăm dòng lệnh
+và không cần phải bảo trì code.
 
 \section{Ngôn ngữ lập trình}
 
@@ -36,24 +33,23 @@ trong 3000 thí sinh tốt nhất,
 79 \% sử dụng C++,
 16 \% sử dụng Python và
 8 \% sử dụng Java\cite{goo17}
-Một số thí sinh cùng lúc sử dụng vài ngôn ngữ khác nhau.
+Một số thí sinh sử dụng vài ngôn ngữ khác nhau cùng lúc.
 
 Nhiều người nghĩ rằng C++ là lựa chọn tốt nhất cho lập trình thi đấu, và C++
 thường xuyên là ngôn ngữ có sẵn trong các hệ thống thi.
-Lợi ích của C++ đó là
-nó là một ngôn ngữ cực kì hiệu quả và thư viện của C++ gồm số lượng lớn các Cấu trúc dữ liệu và thuật toán.
+Lợi ích của C++ đó là:
+là một ngôn ngữ cực kì hiệu quả và thư viện của C++ cung cấp sẵn nhiều cấu trúc dữ liệu và thuật toán.
 
-Mặt khác, thành thạo một vài ngôn ngữ và hiểu rõ về điểm mạnh của mỗi ngôn ngữ cũng là điểm rất tốt.
-Ví dụ, nếu trong bài cần xử lí số nguyên lớn thì Python là một lựa chọn tốt,
-bởi vì nó cung cấp sẵn các phép toán hỗ trợ tính toán số nguyên lớn.
-Trong khi, hầu hết các bài tập trong cuộc thi đã được thiết lập, do vậy việc sử dụng một ngôn ngữ lập trình cụ thể
-không phải là một lợi thế không công bằng.
+Bạn cũng nên thành thạo một vài ngôn ngữ lập trình và hiểu rõ về điểm mạnh 
+của mỗi ngôn ngữ để có những lựa chọn phù hợp trong nhiều tình huống.
+Ví dụ, nếu cần xử lí số nguyên lớn thì NNLT Python là một lựa chọn tốt,
+bởi vì Python cung cấp sẵn các phép toán hỗ trợ tính toán số nguyên lớn.
 
 Tất cả các ví dụ mẫu trong sách này đều được viết bằng C++,
-và các cấu trúc dữ liệu, thuật toán trong thư viện chuẩn thường được sử dụng.
-Các chương trình được viết theo chuẩn C++11
-đây là chuẩn được sử dụng thường xuyên trong các cuộc thi ngày nay.
-Nếu bạn chưa thể lập trình băng C++, bây giờ hãy bắt đầu ngay đi.
+và sử dụng các cấu trúc dữ liệu, thuật toán trong thư viện chuẩn STLC++.
+Các chương trình được viết theo chuẩn C++11,
+đây là chuẩn được sử dụng thường xuyên trong các cuộc thi.
+Nếu bạn chưa thể lập trình băng C++, hãy bắt đầu học ngay đi nào.
 
 \subsubsection{C++ code template}
 
@@ -70,16 +66,16 @@ int main() {
 }
 \end{lstlisting}
 
-Dòng \texttt{\#include} ở đầu tiên là một tính năng của trình biên dịch \texttt{g++}
+Dòng \texttt{\#include} ở đầu chương trình là một tính năng của trình biên dịch \texttt{g++},
 trình biên dịch \texttt{g++} cho phép sử dụng toàn bộ các thư viện chuẩn.
 Do đó, không cần phải khai báo các thư viện một cách rời rạc như là \texttt{iostream},
-\texttt{vector} và \texttt{algorithm}, mà nó tự động được khai báo rồi.
+\texttt{vector} và \texttt{algorithm}, mà đã tự động được khai báo đầy đủ thông qua câu lệnh trên.
 
 Dòng \texttt{using} khai báo các lớp, hàm của thư viện chuẩn có thể được sử dụng một cách trực tiếp trong mã lệnh
 Nếu không dùng \texttt{using} thì chúng ta phải viết thế này  \texttt{std::cout}, trong khi nếu dùng ta chỉ cần viết thế này
- \texttt{cout}
+\texttt{cout}
  
-Lệnh dưới đây sẽ cho phép dịch mã lệnh của chương trình:
+Lệnh dưới đây sẽ cho phép dịch chương trình thành mã nhị phân:
 
 \begin{lstlisting}
 g++ -std=c++11 -O2 -Wall test.cpp -o test
@@ -99,8 +95,8 @@ Trong hầu hết các contest, sử dụng luồng vào, ra chuẩn để đọ
 Trong C++, luồng vào ra dữ liệu là \texttt{cin} dành cho input và \texttt{cout} dành cho output.
 Thêm vào đó, các hàm C \texttt{scanf} và \texttt{printf} cũng có thể được sử dụng.
 
-Đầu vào (input) của các chương trình thường gồm dữ liệu số, xâu được phân cách bởi dấu cách hoặc dấu xuống dòng.
-Dữ liệu có thể được đọc vào bằng lệnh \texttt{cin} như sau:
+Input thường gồm dữ liệu số, xâu được phân cách bởi dấu cách hoặc dấu xuống dòng.
+Dữ liệu được đọc vào bằng lệnh \texttt{cin} như sau:
 
 \begin{lstlisting}
 int a, b;
@@ -108,9 +104,9 @@ string x;
 cin >> a >> b >> x;
 \end{lstlisting}
 
-Loại code này luôn hoạt động đúng, giả sử rằng có ít nhất một dấu cách hay dầu xuống dòng giữa mỗi
+Code này luôn hoạt động đúng khi có ít nhất một dấu cách hay dầu xuống dòng giữa mỗi
 phần tử trong input. 
-Ví dụ, lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đây:
+Lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đây:
 
 \begin{lstlisting}
 123 456 monkey
@@ -129,7 +125,7 @@ string x = "monkey";
 cout << a << " " << b << " " << x << "\n";
 \end{lstlisting}
 
-Input và Output đôi khi là điểm thắt trong chương trình. Các dòng dưới đây bắt đầu chương trình sẽ
+Các dòng dưới đây bắt đầu chương trình sẽ
 giúp cho việc input, output hiệu quả hơn (nhanh hơn):
 
 \begin{lstlisting}
@@ -138,13 +134,11 @@ cin.tie(0);
 \end{lstlisting}
 
 Lưu ý: lệnh xuống dòng \texttt{"\textbackslash n"}
-nhanh hơn \texttt{endl},
-bởi vì \texttt{endl} thường gây ra một phép toán flush.
- 
+nhanh hơn \texttt{endl}, 
 
 Hàm C \texttt{scanf}
-và \texttt{printf} tương tự như các luồng vào, ra chuẩn của C++.
-Thường thì chúng nhanh hơn một chút, nhưng chúng khó sử dụng hơn.
+và \texttt{printf} tương tự như \texttt{cin, cout} chuẩn của C++.
+Thường những lệnh này nhanh hơn một chút \texttt{cin, cout}, nhưng chúng khó sử dụng hơn.
 Các lệnh dưới đây đọc vào 2 số nguyên từ input:
 
 \begin{lstlisting}
@@ -160,16 +154,14 @@ printf("%d %d\n", a, b);
 \end{lstlisting}
 
 Đôi khi, chương trình yêu cầu đọc dữ liệu theo dòng, dữ liệu có thể chứa dấu cách.
-Trường hợp này ta dùng lệnh:
-
-\texttt{getline} function:
+Trường hợp này ta dùng hàm \texttt{getline}:
 
 \begin{lstlisting}
 string s;
 getline(cin, s);
 \end{lstlisting}
 
-Nếu dữ liệu không rõ số lượng, hãy dùng vòng lặp sau:
+Nếu dữ liệu không rõ số lượng phần tử, hãy dùng vòng lặp dạng sau:
 
 \begin{lstlisting}
 while (cin >> x) {
@@ -180,7 +172,7 @@ while (cin >> x) {
 Vòng lặp này đọc lần lượt từng phần tử cho tới khi không còn phần tử nào trong input.
 
 Một số hệ thống chấm yêu cầu nhập xuất bằng tệp.
-Sử dụng luồn nhập xuất file chuẩn như dưới đây:
+Sử dụng luồng nhập xuất file chuẩn như dưới đây:
 
 \begin{lstlisting}
 freopen("input.txt", "r", stdin);
@@ -204,8 +196,7 @@ có thể sử dụng kiểu số nguyên 64-bit \texttt{long long}.
 Loại này có miền giá trị trong $-2^{63} \ldots 2^{63}-1$
 hoặc khoảng $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
 
-Đoạn chương trình dưới đây định nghĩa một biến 
-\texttt{long long}:
+Đoạn chương trình dưới đây định nghĩa một biến \texttt{long long}:
 \begin{lstlisting}
 long long x = 123456789123456789LL;
 \end{lstlisting}
@@ -214,7 +205,7 @@ long long x = 123456789123456789LL;
 
 Một lỗi thường gặp khi sử dụng kiểu \texttt{long long}
 đó là ở chỗ nào đó ta vẫn dùng kiểu \texttt{int}
-Ví dụ, đoạn code dưới đây bị một lỗi nhỏ:
+và nó gây ra một số lỗi như ví dụ dưới đây:
 
 \begin{lstlisting}
 int a = 123456789;
@@ -224,7 +215,7 @@ cout << b << "\n"; // -1757895751
 
 Mặc dù biến \texttt{b} có kiểu \texttt{long long},
 cả hai số trong biểu thức \texttt{a*a}
-đều kiểu \texttt{int} và kết quả là kiểu \texttt{int}.
+đều kiểu \texttt{int} và kết quả của \texttt{a*a} là kiểu \texttt{int}.
 Chính vì thế, biến \texttt{b} sẽ chứa kết quả sai
 Bài toán có thể sửa đúng bằng cách thay đổi kiểu của \texttt{a} thành \texttt{long long} hoặc
 bằng cách thay đổi biểu thức thành \texttt{(long long)a*a}.
@@ -248,17 +239,17 @@ khi $x$ chia cho $m$.
 Ví dụ, $17 \bmod 5 = 2$,
 vì $17 = 3 \cdot 5 + 2$.
 
-Đôi khi, kết quả của bài toán là một số nguyên rất lớn
+Đôi khi kết quả của bài toán là một số nguyên rất lớn
 nhưng chỉ cần in ra ''modulo $m$'', i.e.,
 phần dư của phép chia kết quả cho $m$
 (ví dụ, ''modulo $10^9+7$'').
-Ý tưởng là kể cả kết quả là một 
-giá trị số rất lớn ta chỉ cần sử dụng kiểu 
-\texttt{int} and \texttt{long long}.
+Ý tưởng là, kể cả kết quả là một 
+giá trị số rất lớn ta cũng chỉ cần sử dụng kiểu 
+\texttt{int} và \texttt{long long} là đủ.
 
 Một thuộc tính quan trọng của số dư là
 trong phép cộng, trừ, nhân,
-phần dư có thể có được trước khi thực hiện phép toán:
+phép mod có thể có được trước khi thực hiện phép toán chính:
 
 \[
 \begin{array}{rcr}
@@ -269,7 +260,7 @@ phần dư có thể có được trước khi thực hiện phép toán:
 \]
 
 Do đó, chúng ta có thể lấy giá trị số dư sau mỗi phép toán
-và do đó giá trị các số sẽ không bao giờ bị quá lớn.
+và khi đó giá trị các số sẽ không bao giờ bị quá lớn.
 
 Ví dụ, đoạn chương trình sau tính $n!$,
 giai thừa của $n$, modulo $m$:
@@ -284,17 +275,17 @@ cout << x%m << "\n";
 Thường chúng ta muốn phần dư có giá trị giữa 
 $0\ldots m-1$.
 Tuy nhiên, trong C++ và các ngôn ngữ khác
-phần dư của số âm có thể là một số âm hoặc là 0
-Một cách đơn giản để đảm bảo rằng không có giá trị phần dư
-là số âm bằng cách: đầu tiên tính phần dư theo cách thông thường
+phần dư của một số mod số âm có thể là một số âm hoặc là 0
+Để không có giá trị phần dư
+là số âm ta làm như sau: đầu tiên tính phần dư theo cách thông thường
 sau đó công thêm vào một lượng $m$ nếu như kết quả là số âm:
 
 \begin{lstlisting}
 x = x%m;
 if (x < 0) x += m;
 \end{lstlisting}
-Tuy nhiên, điều này chỉ cần thiết khi có các phép trừ
-trong chương trình và phần dư có thể là một số âm.
+
+Tuy nhiên, điều này chỉ cần thiết khi chương trình có thể tính phần dư là một số âm.
 
 \subsubsection{Số thực}
 
@@ -302,13 +293,13 @@ trong chương trình và phần dư có thể là một số âm.
 
 Kiểu số thực thông dụng trong lập trình thi đấu là 
 số thực 64-bit \texttt{double}
-và, một mở rộng của trình biên dịch \texttt{g++},
+và, một kiểu mở rộng của trình biên dịch \texttt{g++},
 là 80-bit \texttt{long double}.
 Trong đa số các trường hợp thì kiểu \texttt{double} là đủ,
-nhưng \texttt{long double} chính xác hơn.
+nhưng \texttt{long double} có độ chính xác cao hơn.
 
-Trong yêu cầu đề bài thường đề cập tới độ chính xác của kết quả. 
-Một cách đơn giản để đưa ra kết quả là sử dụng 
+Trong yêu cầu thường đề cập tới độ chính xác của kết quả. 
+Một cách đơn giản để đưa ra kết quả số thực là sử dụng 
 hàm \texttt{printf}
 và chỉ định rõ số lượng chữ số phần thập phân
 trong xâu định dạng.
@@ -319,10 +310,9 @@ giá trị của $x$ với 9 số phần thập phân:
 printf("%.9f\n", x);
 \end{lstlisting}
 
-Một vấn đề khó khi sử dụng số thực chính là một 
-vài số không thể biểu diễn chính xác dạng số thực,
-và có lỗi trong khi làm tròn số.
-Ví dụ, kết quả của đoạn mã dưới đây rất bất ngờ:
+Một vấn đề thường gặp khi dùng số thực là không biểu diễn chính xác giá trị của nó.
+và có lỗi trong quá trình làm tròn số.
+Ví dụ, kết quả của đoạn code dưới đây rất bất ngờ:
 
 \begin{lstlisting}
 double x = 0.3*3+0.1;
@@ -333,15 +323,15 @@ Do lỗi làm tròn,
 giá trị của \texttt{x} nhỏ hơn 1 một chút
 trong khi giá trị đúng phải là 1.
 
-Có một chút rủi ro khi thực hiện so sánh các số thực 
-sử dụng phép \texttt{==},
+Khi thực hiện việc so sánh các số thực bằng phép \texttt{==},
+có thể gặp chút khó khăn 
 vì có thể giá trị có thể bằng nhau thật nhưng do
-lỗi làm tròn.
+lỗi làm tròn mà gây kết quả so sánh bị sai.
 Một phương án so sánh số thực: hai số được xem là bằng nhau 
 nếu khác biệt giữa chúng nhỏ hơn $\varepsilon$,
 với $\varepsilon$ là một giá trị đủ nhỏ.
 
-Trong thực hành, các số có thể so sánh 
+Trong thực tế, khi so sánh các số có thể 
 sử dụng giá trị($\varepsilon=10^{-9}$):
 
 \begin{lstlisting}
@@ -350,18 +340,18 @@ if (abs(a-b) < 1e-9) {
 }
 \end{lstlisting}
 
-Lưu ý rằng trong khi số thực thường không chính xác
-các số nguyên tới một giới hạn nào đó 
+Lưu ý rằng, trong khi số thực thường không chính xác
+nhưng các số nguyên có giá trị lớn  
 vẫn được biểu diễn một cách chính xác.
-Ví dụ, sử dụng \texttt{double},
+Ví dụ, sử dụng kiểu \texttt{double},
 có thể biểu diễn mọi số nguyên có giá trị
-tuyệt đối tối đa là $2^{53}$.
+tuyệt đối tới là $2^{53}$.
 
 \section{Làm ngắn gọn code}
 
-Code ngắn là một ý tưởng trong lập trình thi đấu,
-vì chương trình sẽ được hoàn thành nhanh nhất có thể.
-Ví điều này, các thí sinh lập trình thi đấu thường định nghĩa
+Code ngắn là một khuyến nghị trong lập trình thi đấu,
+vì trong thời gian cho phép, chương trình phải được hoàn thành theo cách nhanh nhất có thể.
+Vì điều này, các thí sinh lập trình thi đấu thường định nghĩa
 những tên ngắn hơn cho các kiểu dữ liệu và những phần khác của chương trình.
 
 \subsubsection{Tên kiểu}
@@ -369,8 +359,9 @@ những tên ngắn hơn cho các kiểu dữ liệu và những phần khác c�
 Sử dụng lệnh \texttt{typedef}
 có thể định nghĩa tên mới ngắn hơn cho
 một kiểu dữ liệu.
+
 Ví dụ, tên \texttt{long long} là một tên dài,
-do đó ta có thể gắn tên ngắn hơn cho nó thành \texttt{ll}:
+do đó ta có thể gắn tên ngắn hơn cho nó thành \texttt{ll} bằng:
 \begin{lstlisting}
 typedef long long ll;
 \end{lstlisting}
@@ -381,6 +372,7 @@ long long a = 123456789;
 long long b = 987654321;
 cout << a*b << "\n";
 \end{lstlisting}
+
 Có thể viết theo cách ngắn hơn như này:
 \begin{lstlisting}
 ll a = 123456789;
@@ -391,8 +383,7 @@ cout << a*b << "\n";
 Lệnh \texttt{typedef}
 có thể được dùng cho các kiểu dữ liệu phức tạp hơn.
 Ví dụ, đoạn code dưới đây đặt tên \texttt{vi} cho kiểu vector số nguyên
-và tên \texttt{pi} cho kiểu pair
-gồm hai số nguyên.
+và tên \texttt{pi} cho kiểu pair gồm hai số nguyên.
 \begin{lstlisting}
 typedef vector<int> vi;
 typedef pair<int,int> pi;
@@ -448,7 +439,7 @@ REP(i,1,n) {
     search(i);
 }
 \end{lstlisting}
-Đôi khi các macro có thể gây là lỗi, khi đó việc xác định lỗi trở nên khó khăn.
+Đôi khi các macro có thể gây ra lỗi, khi đó việc xác định lỗi trở nên khó khăn.
 Ví dụ, một macro sau tính căn bậc hai của một số:
 \begin{lstlisting}
 #define SQ(a) a*a
@@ -481,19 +472,18 @@ cout << (3+3)*(3+3) << "\n"; // 36
 
 \section{Mathematics}
 Toán học đóng một vai trò quan trọng trong lập trình thi đấu, 
-không thể trở thành một lập trình viên giỏi mà thiếu kĩ năng toán học. 
+bạn không thể trở thành một lập trình viên giỏi mà thiếu kĩ năng toán học. 
 Phần này bàn về một số nội dung toán học quan trọng
-và công thức cần thiết được dùng ở những phần sau của cuốn sách.
+và một số công thức cần thiết được dùng ở phần sau của cuốn sách.
 
 \subsubsection{Công thức tổng}
 Mỗi tổng đều có dạng
 \[\sum_{x=1}^n x^k = 1^k+2^k+3^k+\ldots+n^k,\]
-với $k$ là một số nguyên dương
-có một công thức dạng đóng là một đa thức bậc $k+1$
+với $k$ là một số nguyên dương. Có một công thức dạng đóng là một đa thức bậc $k+1$
 
 Ví dụ \footnote{\index{Công thức Faulhaber}}
-Một công thức chung cho tổng nổi tiếng được gọi là \key{công thức Faulhaber}
-nhưng công thức này rất phức tạp, khó thể hiện được ở đây, 
+Một công thức tổng nổi tiếng được gọi là \key{công thức Faulhaber}.
+Công thức này rất phức tạp, khó thể hiện được ở đây, 
 \[\sum_{x=1}^n x = 1+2+3+\ldots+n = \frac{n(n+1)}{2}\]
 
 và
@@ -514,10 +504,6 @@ Ví dụ:
 \[3+7+11+15=\frac{4 \cdot (3+15)}{2} = 36.\]
 Công thức được chứng minh: tổng gồm $n$ số và
 giá trị của mỗi số trung bình là $(a+b)/2$
-
-The formula is based on the fact
-that the sum consists of $n$ numbers and
-the value of each number is $(a+b)/2$ on average.
 
 \index{Cấp số nhân}
 Một \key{cấp số nhân} là dãy các số
@@ -693,7 +679,7 @@ Sử dụng định nghĩa này, $P(7)$ có giá trị true nhưng $P(8)$ có gi
 Một \key{lượng từ} kết nối một biểu thức logic
 với các phần tử của một tập hợp.
 Lượng từ quan trọng thường được sử dụng là
-$\forall$ (\key{for all}) và $\exists$ (\key{there is}).
+$\forall$ (\key{với mọi}) và $\exists$ (\key{tồn tại}).
 Ví dụ,
 \[\forall x (\exists y (y < x))\]
 nghĩa là với mỗi phần tử $x$ trong tập hợp,
@@ -776,8 +762,8 @@ vì $32$ chia cho $2$ $5$ lần để có kết quả là 1
 
 \[32 \rightarrow 16 \rightarrow 8 \rightarrow 4 \rightarrow 2 \rightarrow 1 \]
 
-Logarithm thường được sử dụng để phân tích thuật toán, 
-nhiều thuật toán hiệu quả giảm một nửa thứ gì đó ở mỗi bước.
+Logarithm thường được sử dụng để đánh giá
+các thuật toán ở mỗi bước thực hiện, kích thước dữ liệu giảm một nửa.
 Do đó, ta có thể ước lượng độ hiệu quả của thuật toán sử dụng logarithm.
 
 Logarithm của một tích:
@@ -810,7 +796,7 @@ $\lfloor \log_2(123)+1 \rfloor = 7$.
 The International Olympiad in Informatics (IOI)
 là kì thi lập trình hàng năm dành cho học sinh trung học.
 Mỗi quốc gia được gửi một đội gồm 4 thành viên tham gia.
-Thường có khoảng 300 đội từ 80 quốc gia khác nhau.
+Thường có khoảng 300 thi sinh tham gia từ 80 quốc gia khác nhau.
 
 Kì thi IOI gồm 2 contest, mỗi contest kéo dài 5 tiếng.
 Ở cả hai bài thi, thí sinh được yêu cầu giải 3 bài toán với độ khó khác nhau.
