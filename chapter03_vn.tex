@@ -48,7 +48,6 @@ Ví dụ, mảng
 \node at (7.5,0.5) {$6$};
 \end{tikzpicture}
 \end{center}
-will be as follows after sorting:
 sẽ trở thành mảng sau đây sau khi sắp xếp
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -64,25 +63,24 @@ sẽ trở thành mảng sau đây sau khi sắp xếp
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{$O(n^2)$ algorithms}
+\subsubsection{Thuật toán $O(n^2)$}
 
-\index{bubble sort}
+\index{Sắp xếp nổi bọt}
 
-Simple algorithms for sorting an array
-work in $O(n^2)$ time.
-Such algorithms are short and usually
-consist of two nested loops.
-A famous $O(n^2)$ time sorting algorithm
-is \key{bubble sort} where the elements
-''bubble'' in the array according to their values.
+Những thuật toán sắp xếp đơn giản đều
+chạy với độ phức tạp thời gian $O(n^2)$.
+Những thuật toán này đều ngắn và thường gồm hai
+vòng lặp lồng nhau.
+Một thuật toán sắp xếp $O(n^2)$ nổi tiếng
+là \key{sắp xếp nổi bọt}. Các phần tử sẽ
+''nổi bọt'' tùy theo giá trị của chúng.
 
-Bubble sort consists of $n$ rounds.
-On each round, the algorithm iterates through
-the elements of the array.
-Whenever two consecutive elements are found
-that are not in correct order,
-the algorithm swaps them.
-The algorithm can be implemented as follows:
+Sắp xếp nổi bọt bao gồm $n$ lượt.
+Vào mỗi lượt, thuật toán sẽ duyệt qua
+các phần tử của mảng.
+Mỗi khi tìm thấy hai phần tử liên tiếp không đúng trật tự,
+thuật toán sẽ hoán đổi vị trí của chúng.
+Thuật toán được cài đặt như sau:
 \begin{lstlisting}
 for (int i = 0; i < n; i++) {
     for (int j = 0; j < n-1; j++) {
@@ -93,14 +91,12 @@ for (int i = 0; i < n; i++) {
 }
 \end{lstlisting}
 
-After the first round of the algorithm,
-the largest element will be in the correct position,
-and in general, after $k$ rounds, the $k$ largest
-elements will be in the correct positions.
-Thus, after $n$ rounds, the whole array
-will be sorted.
+Sau lượt đầu tiên, phần tử lớn nhất sẽ được
+di chuyển tới vị trí đúng,
+và một cách tổng quát, sau $k$ lượt, phần tử lớn thứ $k$
+sẽ được di chuyển tới đúng vị trí.
 
-For example, in the array
+Ví dụ, trong mảng
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -118,8 +114,8 @@ For example, in the array
 \end{center}
 
 \noindent
-the first round of bubble sort swaps elements
-as follows:
+lượt đầu tiên của sắp xếp nổi bọt sẽ hoán đổi
+các phần tử như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
