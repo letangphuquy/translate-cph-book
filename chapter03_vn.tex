@@ -65,12 +65,12 @@ sẽ trở thành mảng sau đây sau khi sắp xếp
 
 \subsubsection{Thuật toán $O(n^2)$}
 
-\index{Sắp xếp nổi bọt}
+\index{sắp xếp nổi bọt}
 
 Những thuật toán sắp xếp đơn giản đều
 chạy với độ phức tạp thời gian $O(n^2)$.
-Những thuật toán này đều ngắn và thường gồm hai
-vòng lặp lồng nhau.
+Những thuật toán này đều ngắn gọn 
+và thường gồm hai vòng lặp lồng nhau.
 Một thuật toán sắp xếp $O(n^2)$ nổi tiếng
 là \key{sắp xếp nổi bọt}. Các phần tử sẽ
 ''nổi bọt'' tùy theo giá trị của chúng.
@@ -92,8 +92,8 @@ for (int i = 0; i < n; i++) {
 \end{lstlisting}
 
 Sau lượt đầu tiên, phần tử lớn nhất sẽ được
-di chuyển tới vị trí đúng,
-và một cách tổng quát, sau $k$ lượt, phần tử lớn thứ $k$
+di chuyển tới vị trí đúng.
+Một cách tổng quát, sau $k$ lượt, phần tử lớn thứ $k$
 sẽ được di chuyển tới đúng vị trí.
 
 Ví dụ, trong mảng
@@ -181,17 +181,17 @@ các phần tử như sau:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Inversions}
+\subsubsection{Nghịch thế}
 
-\index{inversion}
+\index{nghịch thế}
 
-Bubble sort is an example of a sorting
-algorithm that always swaps \emph{consecutive}
-elements in the array.
-It turns out that the time complexity
-of such an algorithm is \emph{always}
-at least $O(n^2)$, because in the worst case,
-$O(n^2)$ swaps are required for sorting the array.
+Sắp xếp nổi bọt là một ví dụ của một
+thuật toán sắp xếp luôn hoán đổi vị trí
+các phần tử trong mảng.
+Cần lưu ý rằng, độ phức tạp thời gian
+của thuật toán trên \emph{luôn luôn}
+ít nhất là $O(n^2)$, vì trong trường hợp xấu nhất,
+ta sẽ cần tới $O(n^2)$ lần hoán đổi để sắp xếp lại mảng.
 
 A useful concept when analyzing sorting
 algorithms is an \key{inversion}:
