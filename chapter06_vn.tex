@@ -248,21 +248,20 @@ với khi ta chọn sự kiện kết thúc sớm nhất trước.
 Do đó, việc chọn một sự kiện kết thúc trễ hơn không bao giờ cho 
 ra phương án tốt hơn, vì thế thuật tham đúng.
 
-\section{Tasks and deadlines}
+\section{Công việc và thời hạn}
 
-Let us now consider a problem where
-we are given $n$ tasks with durations and deadlines
-and our task is to choose an order to perform the tasks.
-For each task, we earn $d-x$ points
-where $d$ is the task's deadline
-and $x$ is the moment when we finish the task.
-What is the largest possible total score
-we can obtain?
+Chúng ta cùng xét bài toán sau: 
+Cho $n$ công việc cùng với thời lượng, và hạn chót.
+Nhiệm vụ của chúng ta là chọn một thứ tự để thực hiện các công việc.
+Với mỗi việc, ta sẽ nhận được $d-x$ điểm với
+$d$ là hạn chót của việc đó
+và $x$ là thời điểm ta hoàn thành nó.
+Tổng số điểm lớn nhất mà ta có thể nhận được là bao nhiêu?
 
-For example, suppose that the tasks are as follows:
+Ví dụ, giả sử có các công việc như sau:
 \begin{center}
 \begin{tabular}{lll}
-task & duration & deadline \\
+việc & thời gian & hạn chót \\
 \hline
 $A$ & 4 & 2 \\
 $B$ & 3 & 5 \\
@@ -270,8 +269,8 @@ $C$ & 2 & 7 \\
 $D$ & 4 & 5 \\
 \end{tabular}
 \end{center}
-In this case, an optimal schedule for the tasks
-is as follows:
+
+Trong trường hợp này, một lịch trình thực hiện công việc tối ưu trông như sau:
 \begin{center}
 \begin{tikzpicture}[scale=.4]
   \begin{scope}
@@ -297,21 +296,19 @@ is as follows:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-In this solution, $C$ yields 5 points,
-$B$ yields 0 points, $A$ yields $-7$ points
-and $D$ yields $-8$ points,
-so the total score is $-10$.
 
-Surprisingly, the optimal solution to the problem
-does not depend on the deadlines at all,
-but a correct greedy strategy is to simply
-perform the tasks \emph{sorted by their durations}
-in increasing order.
-The reason for this is that if we ever perform
-two tasks one after another such that the first task
-takes longer than the second task,
-we can obtain a better solution if we swap the tasks.
-For example, consider the following schedule:
+Ở phương án trên, $C$ cho ra 5 điểm,
+$B$ cho 0 điểm, $A$ cho $-7$ điểm và $D$ cho $-8$ điểm,
+do đó tổng điểm là $-10$.
+
+Ngạc nhiên thay, lời giải tối ưu cho bài toán 
+không hề phụ thuộc vào hạn chót. Một chiến thuật tham
+đúng đắn chỉ đơn giản là thực hiện các công việc theo thứ tự
+\emph{tăng dần về thời lượng}
+Lý do cho việc này là nếu có lúc nào mà ta thực hiện hai việc 
+liên tiếp nhau, mà việc thứ nhất tốn nhiều thời gian hơn việc thứ hai,
+ta có thể có được phương án tốt hơn nếu đổi chỗ hai việc này.
+Ví dụ, xem lịch trình sau:
 \begin{center}
 \begin{tikzpicture}[scale=.4]
   \begin{scope}
@@ -330,7 +327,9 @@ For example, consider the following schedule:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-Here $a>b$, so we should swap the tasks:
+
+Ở đây $a>b$, ta đổi chỗ hai việc:
+
 \begin{center}
 \begin{tikzpicture}[scale=.4]
   \begin{scope}
@@ -349,14 +348,12 @@ Here $a>b$, so we should swap the tasks:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-Now $X$ gives $b$ points less and $Y$ gives $a$ points more,
-so the total score increases by $a-b > 0$.
-In an optimal solution,
-for any two consecutive tasks,
-it must hold that the shorter task comes
-before the longer task.
-Thus, the tasks must be performed
-sorted by their durations.
+
+Lúc này $X$ cho ít đi $b$ điểm, và $Y$ cho thêm $a$ điểm,
+vì thế tổng điểm tăng một lượng $a-b > 0$.
+Trong phương án tối ưu, với hai việc liên tiếp bất kì,
+việc ngắn hơn phải làm trước việc lâu hơn.
+Do đó, các công việc phải được thực hiện theo thời lượng tăng dần.
 
 \section{Minimizing sums}
 
