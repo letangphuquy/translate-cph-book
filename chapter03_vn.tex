@@ -1,42 +1,40 @@
-\chapter{Sorting}
+\chapter{Sắp xếp}
 
-\index{sorting}
+\index{sắp xếp}
 
-\key{Sorting}
-is a fundamental algorithm design problem.
-Many efficient algorithms
-use sorting as a subroutine,
-because it is often easier to process
-data if the elements are in a sorted order.
+\key{Sắp xếp}
+là một thuật toán cơ bản và được áp dụng rất rộng rãi.
+Rất nhiều thuật toán áp dụng thuật toán sắp xếp
+bởi dữ liệu sau khi được sắp xếp theo một trật tự
+cụ thể thì có thể được xử lý một cách dễ dàng hơn.
 
-For example, the problem ''does an array contain
-two equal elements?'' is easy to solve using sorting.
-If the array contains two equal elements,
-they will be next to each other after sorting,
-so it is easy to find them.
-Also, the problem ''what is the most frequent element
-in an array?'' can be solved similarly.
+Ví dụ, bài toán ''kiểm tra mảng có chứa hai phần tử
+trùng nhau không?'' có thể dễ dàng giải được nhờ thuật toán sắp xếp.
+Nếu mảng có chứa hai phần tử trùng nhau,
+chúng chắc chắn sẽ nằm liền kề nhau sau khi sắp xếp,
+từ đó có thể dễ dàng được tìm ra.
+Tương tự, bài toán ''tìm phần tử xuất hiện nhiều lần nhất
+trong một mảng?'' cũng có thể giải bằng cách trên.
 
-There are many algorithms for sorting, and they are
-also good examples of how to apply
-different algorithm design techniques.
-The efficient general sorting algorithms
-work in $O(n \log n)$ time,
-and many algorithms that use sorting
-as a subroutine also
-have this time complexity.
+Có rất nhiều thuật toán sắp xếp, và tất cả đều là
+những các ví dụ về cách áp dụng nhiều kỹ thuật thiết kế
+thuật toán khác nhau.
+Thuật toán sắp xếp tổng quát có độ phức tạp thời gian
+là $O(n \log n)$,
+và có nhiều thuật toán áp dụng thuật toán sắp xếp cũng
+có độ phức tạp thời gian tương tự.
 
-\section{Sorting theory}
+\section{Lý thuyết sắp xếp}
 
-The basic problem in sorting is as follows:
+Bài toán cơ bản trong sắp xếp được phát biểu như sau:
 \begin{framed}
 \noindent
-Given an array that contains $n$ elements,
-your task is to sort the elements
-in increasing order.
+Cho một mảng chứa $n$ phần tử,
+nhiệm vụ của bạn là sắp xếp các phần tử
+theo thứ tự tăng dần.
 \end{framed}
 \noindent
-For example, the array
+Ví dụ, mảng
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -51,6 +49,7 @@ For example, the array
 \end{tikzpicture}
 \end{center}
 will be as follows after sorting:
+sẽ trở thành mảng sau đây sau khi sắp xếp
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
