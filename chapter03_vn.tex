@@ -2,7 +2,7 @@
 
 \index{sắp xếp}
 
-\key{Sắp xếp}
+\key{sắp xếp}
 là một thuật toán cơ bản và được áp dụng rất rộng rãi.
 Rất nhiều thuật toán áp dụng thuật toán sắp xếp
 bởi dữ liệu sau khi được sắp xếp theo một trật tự
@@ -73,7 +73,7 @@ Những thuật toán này đều ngắn gọn
 và thường gồm hai vòng lặp lồng nhau.
 Một thuật toán sắp xếp $O(n^2)$ nổi tiếng
 là \key{sắp xếp nổi bọt}. Các phần tử sẽ
-''nổi bọt'' tùy theo giá trị của chúng.
+''nổi bọt'' dựa vào giá trị của chúng.
 
 Sắp xếp nổi bọt bao gồm $n$ lượt.
 Vào mỗi lượt, thuật toán sẽ duyệt qua
@@ -334,16 +334,10 @@ Câu trả lời là \emph{không} nếu ta chỉ xét các
 thuật toán sắp xếp dựa vào việc so sánh các phần tử
 của mảng.
 
-The lower bound for the time complexity
-can be proved by considering sorting
-as a process where each comparison of two elements
-gives more information about the contents of the array.
-The process creates the following tree:
-
 Ta có thể chứng minh cận dưới của độ phức tạp thời gian
 bằng cách xem việc sắp xếp là một quá trình mà mỗi lần
 so sánh hai phần tử nào đấy sẽ chho ta biết thêm thông tin
-về mảng. Quá trình này sẽ tạo ra cây như sau:
+về mảng. Quá trình này sẽ tạo ra một cây như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -383,45 +377,43 @@ về mảng. Quá trình này sẽ tạo ra cây như sau:
 \end{tikzpicture}
 \end{center}
 
-Here ''$x<y?$'' means that some elements
-$x$ and $y$ are compared.
-If $x<y$, the process continues to the left,
-and otherwise to the right.
-The results of the process are the possible
-ways to sort the array, a total of $n!$ ways.
-For this reason, the height of the tree
-must be at least
+''$x<y?$'' nghĩa là phần tử $x$ và $y$
+đã được so sánh.
+Nếu $x<y$, ta sẽ đi về phía bên trái, ngược
+lại ta đi về bên phải.
+Các kết quả của quá trình trên là tất cả các cách
+sắp xếp mảng khác nhau, và có tổng cộng $n!$ cách.
+Vì vậy, chiều cao của cây sẽ đạt ít nhất
 \[ \log_2(n!) = \log_2(1)+\log_2(2)+\cdots+\log_2(n).\]
-We get a lower bound for this sum
-by choosing the last $n/2$ elements and
-changing the value of each element to $\log_2(n/2)$.
-This yields an estimate
+Ta tìm cận dưới của tổng trên
+bằng cách chọn $n/2$ số hạng cuối và
+thay đổi giá trị của các số hạng thành $\log_2(n/2)$.
+Từ đó, ta có thể tính xấp xỉ tổng trên là
 \[ \log_2(n!) \ge (n/2) \cdot \log_2(n/2),\]
-so the height of the tree and the minimum
-possible number of steps in a sorting
-algorithm in the worst case
-is at least $n \log n$.
+vì vậy chiều cao của cây và số bước tối thiểu
+của một thuật toán sắp xếp trong trường hợp
+xấu nhất sẽ không nhỏ hơn $n \log n$.
 
-\subsubsection{Counting sort}
+\subsubsection{Sắp xếp đếm phân phối}
 
-\index{counting sort}
+\index{sắp xếp đếm phân phối}
 
-The lower bound $n \log n$ does not apply to
-algorithms that do not compare array elements
-but use some other information.
-An example of such an algorithm is
-\key{counting sort} that sorts an array in
-$O(n)$ time assuming that every element in the array
-is an integer between $0 \ldots c$ and $c=O(n)$.
+Cận dưới $n \log n$ sẽ không được áp dụng với
+các thuật toán sắp xếp không phụ thuộc vào
+so sánh các phần tử của mảng mà sử dụng những
+thông tin khác.
+Một ví dụ chính là thuật toán \key{sắp xếp đếm phân phối}.
+Thuật toán này sẽ sắp xếp mảng trong thời gian $O(n)$ nếu
+tất cả phần tử trong mảng là số nguyên từ $0 \ldots c$ and $c=O(n)$.
 
-The algorithm creates a \emph{bookkeeping} array,
-whose indices are elements of the original array.
-The algorithm iterates through the original array
-and calculates how many times each element
-appears in the array.
+Thuật toán sẽ tạo một một \emph{mảng nhớ},
+trong đó thứ tự các phần tử chính là giá trị của
+các phần tử của mảng gốc.
+Thuật toán sẽ duyệt qua mảng gốc và đếm xem
+mỗi giá trị sẽ xuất hiện bao nhiêu lần.
 \newpage
 
-For example, the array
+Ví dụ, mảng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -435,7 +427,7 @@ For example, the array
 \node at (7.5,0.5) {$9$};
 \end{tikzpicture}
 \end{center}
-corresponds to the following bookkeeping array:
+sẽ có mảng nhớ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (9,1);
@@ -463,74 +455,68 @@ corresponds to the following bookkeeping array:
 \end{tikzpicture}
 \end{center}
 
-For example, the value at position 3
-in the bookkeeping array is 2,
-because the element 3 appears 2 times
-in the original array.
+Ví dụ, giá trị ở vị trí 3 trong mảng nhớ là 2,
+vì giá trị 3 đã xuất hiện 2 lần trong mảng gốc.
 
-Construction of the bookkeeping array
-takes $O(n)$ time. After this, the sorted array
-can be created in $O(n)$ time because
-the number of occurrences of each element can be retrieved
-from the bookkeeping array.
-Thus, the total time complexity of counting
-sort is $O(n)$.
+Việc xây dựng mảng nhớ được thực hiện trong thời gian $O(n)$.
+Sau đó, mảng đã được sắp xếp có thể được tạo trong thời gian $O(n)$
+bởi số lần xuất hiện của các giá trị có thể được lấy từ mảng nhớ.
+Vì vậy, tổng độ phức tạp thời gian của sắp xếp đếm phân phối
+là $O(n)$.
 
-Counting sort is a very efficient algorithm
-but it can only be used when the constant $c$
-is small enough, so that the array elements can
-be used as indices in the bookkeeping array.
+Sắp xếp đếm phân phối là một thuật toán rất hiệu quả
+nhưng nó chỉ có thể được sử dụng khi hằng số $c$ đủ bé,
+khi đó giá trị của các phần tử trong mảng có thể
+làm thứ tự trong mảng nhớ.
 
-\section{Sorting in C++}
+\section{Sắp xếp trong C++}
 
-\index{sort@\texttt{sort}}
+\index{sắp xếp@\texttt{sắp xếp}}
 
-It is almost never a good idea to use
-a home-made sorting algorithm
-in a contest, because there are good
-implementations available in programming languages.
-For example, the C++ standard library contains
-the function \texttt{sort} that can be easily used for
-sorting arrays and other data structures.
+Chúng ta không nên tự cài đặt một thuật toán
+sắp xếp trong một contest, vì sẽ có rất nhiều
+cách cài đặt tốt có sẵn trong các ngôn ngữ lập trình.
+Ví dụ, thư viện chuẩn của C++ có hàm \texttt{sort}
+có thể sắp xếp mảng và các cấu trúc dữ liệu khác
+rất thuận tiện.
 
-There are many benefits in using a library function.
-First, it saves time because there is no need to
-implement the function.
-Second, the library implementation is
-certainly correct and efficient: it is not probable
-that a home-made sorting function would be better.
+Sử dụng thư viện hàm có thể đem lại rất nhiều lợi ích.
+Đầu tiên, ta có thể tiết kiệm rất nhiều thời gian
+vì không cần phải tự cài đặt lại hàm.
+Thứ hai, cách cài đặt của thư viện chắn chắn
+là cách cài đặt đúng và hiệu quả hơn so với
+khi ta tự cài đặt.
 
-In this section we will see how to use the
-C++ \texttt{sort} function.
-The following code sorts
-a vector in increasing order:
+Trong phần này chúng ta sẽ xem làm cách nào để sử dụng
+hàm \texttt{sort} của C++.
+Code sau sẽ sắp xếp một vector tăng dần:
 \begin{lstlisting}
 vector<int> v = {4,2,5,3,5,8,3};
 sort(v.begin(),v.end());
 \end{lstlisting}
-After the sorting, the contents of the
-vector will be
+Sau khi sắp xếp, vector của chúng ta sẽ
+trông như sau:
 $[2,3,3,4,5,5,8]$.
-The default sorting order is increasing,
-but a reverse order is possible as follows:
+Thứ tự mặc định khi sắp xếp là tăng dần,
+nhưng ta cũng có thể sắp xếp giảm dần như sau:
 \begin{lstlisting}
 sort(v.rbegin(),v.rend());
 \end{lstlisting}
-An ordinary array can be sorted as follows:
+Một mảng thông thường có thể được sắp xếp như sau:
 \begin{lstlisting}
-int n = 7; // array size
+int n = 7; // kích thước mảng
 int a[] = {4,2,5,3,5,8,3};
 sort(a,a+n);
 \end{lstlisting}
 \newpage
-The following code sorts the string \texttt{s}:
+Code sau sẽ sắp xếp xâu ký tự \texttt{s}:
 \begin{lstlisting}
 string s = "monkey";
 sort(s.begin(), s.end());
 \end{lstlisting}
-Sorting a string means that the characters
-of the string are sorted.
-For example, the string ''monkey'' becomes ''ekmnoy''.
+Sắp xếp một xâu ký tự tức là các ký tự của xâu
+sẽ được sắp xếp.
+Ví dụ, xâu ''monkey'' sẽ được sắp xếp thành ''ekmnoy''.
 
 \subsubsection{Comparison operators}
 
