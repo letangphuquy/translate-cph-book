@@ -190,16 +190,16 @@ thuật toán sắp xếp luôn hoán đổi vị trí
 các phần tử trong mảng.
 Cần lưu ý rằng, độ phức tạp thời gian
 của thuật toán trên \emph{luôn luôn}
-ít nhất là $O(n^2)$, vì trong trường hợp xấu nhất,
+tối thiểu là $O(n^2)$, vì trong trường hợp xấu nhất,
 ta sẽ cần tới $O(n^2)$ lần hoán đổi để sắp xếp lại mảng.
 
-A useful concept when analyzing sorting
-algorithms is an \key{inversion}:
-a pair of array elements
-$(\texttt{array}[a],\texttt{array}[b])$ such that
+Một khái niệm hữu ích liên quan tới
+các thuật toán sắp xếp là \key{cặp nghịch thế}:
+một cặp phần tử trong mảng
+$(\texttt{array}[a],\texttt{array}[b])$ mà
 $a<b$ and $\texttt{array}[a]>\texttt{array}[b]$,
-i.e., the elements are in the wrong order.
-For example, the array
+hay nói cách khác là những cặp phần tử đứng sai vị trí.
+Ví dụ, mảng
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -213,55 +213,52 @@ For example, the array
 \node at (7.5,0.5) {$8$};
 \end{tikzpicture}
 \end{center}
-has three inversions: $(6,3)$, $(6,5)$ and $(9,8)$.
-The number of inversions indicates
-how much work is needed to sort the array.
-An array is completely sorted when
-there are no inversions.
-On the other hand, if the array elements
-are in the reverse order,
-the number of inversions is the largest possible:
+có ba cặp nghịch thế: $(6,3)$, $(6,5)$ and $(9,8)$.
+Mảng có càng nhiều cặp nghịch thế thì càng
+cần nhiều phép biến đổi để sắp xếp lại mảng hơn.
+Một mảng được sắp xếp tăng dần khi nó
+không còn một cặp nghịch thế nào.
+Ngược lại, số cặp nghịch thế sẽ là lớn nhất
+khi mảng được sắp xếp giảm dần.
 \[1+2+\cdots+(n-1)=\frac{n(n-1)}{2} = O(n^2)\]
 
-Swapping a pair of consecutive elements that are
-in the wrong order removes exactly one inversion
-from the array.
-Hence, if a sorting algorithm can only
-swap consecutive elements, each swap removes
-at most one inversion, and the time complexity
-of the algorithm is at least $O(n^2)$.
+Đổi chỗ một cặp hai phần tử liên tiếp đang sai
+thứ tự sẽ làm số cặp nghịch thế của mảng giảm đi 1.
+Vì vậy, nếu một thuật toán sắp xếp chỉ đổi chỗ 
+hai phần tử liên tiếp và mỗi lần đổi chỗ xóa đi
+nhiều nhất là một cặp nghịch thế, do đó độ phức tạp
+thời gian của thuật toán sẽ ít nhất là $O(n^2)$.
 
-\subsubsection{$O(n \log n)$ algorithms}
+\subsubsection{Các thuật toán $O(n \log n)$}
 
-\index{merge sort}
+\index{Sắp xếp trộn}
 
-It is possible to sort an array efficiently
-in $O(n \log n)$ time using algorithms
-that are not limited to swapping consecutive elements.
-One such algorithm is \key{merge sort}\footnote{According to \cite{knu983},
-merge sort was invented by J. von Neumann in 1945.},
-which is based on recursion.
-
-Merge sort sorts a subarray \texttt{array}$[a \ldots b]$ as follows:
+Ta có thể sắp xếp một mảng một cách hiệu quả với
+độ phức tạp thời gian là $O(n \log n)$ bằng cách sử dụng
+những thuật toán không chỉ đơn thuần đổi chỗ hai phần tử liên tiếp.
+Một trong các thuật toán đó là \key{sắp xếp trộn}\footnote{Theo \cite{knu983},
+sắp xếp trộn được đưa ra lần đầu bởi J. von Neumann vào năm 1945.},
+một thuật toán áp dụng phép đệ quy.
+Sắp xếp trộn sắp xếp một mảng con \texttt{array}$[a \ldots b]$ như sau:
 
 \begin{enumerate}
-\item If $a=b$, do not do anything, because the subarray is already sorted.
-\item Calculate the position of the middle element: $k=\lfloor (a+b)/2 \rfloor$.
-\item Recursively sort the subarray \texttt{array}$[a \ldots k]$.
-\item Recursively sort the subarray \texttt{array}$[k+1 \ldots b]$.
-\item \emph{Merge} the sorted subarrays \texttt{array}$[a \ldots k]$ and
+\item Nếu $a=b$, không làm gì cả, vì mảng con đã được sắp xếp.
+\item Tìm vị trí của phần tử ở giữa: $k=\lfloor (a+b)/2 \rfloor$.
+\item Gọi đệ quy để sắp xếp \texttt{array}$[a \ldots k]$.
+\item Gọi đệ quy để sắp xếp \texttt{array}$[k+1 \ldots b]$.
+\item \emph{Trộn} hai mảng con \texttt{array}$[a \ldots k]$ và
 \texttt{array}$[k+1 \ldots b]$
-into a sorted subarray \texttt{array}$[a \ldots b]$.
+thành một mảng con \texttt{array}$[a \ldots b]$.
 \end{enumerate}
 
-Merge sort is an efficient algorithm, because it
-halves the size of the subarray at each step.
-The recursion consists of $O(\log n)$ levels,
-and processing each level takes $O(n)$ time.
-Merging the subarrays \texttt{array}$[a \ldots k]$ and \texttt{array}$[k+1 \ldots b]$
-is possible in linear time, because they are already sorted.
+Sắp xếp trộn là một thuật toán hiệu quả, bởi
+nó chia đôi mảng con ở từng bước.
+Phép đệ quy sẽ gồm $O(\log n)$ tầng,
+và xử lý mỗi tầng trong $O(n)$.
+Ta có thể trộn mảng con \texttt{array}$[a \ldots k]$ và \texttt{array}$[k+1 \ldots b]$
+trong thời gian tuyến tính, vì chúng đã được sắp xếp.
 
-For example, consider sorting the following array:
+Ví dụ, ta sắp xếp mảng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -276,8 +273,7 @@ For example, consider sorting the following array:
 \end{tikzpicture}
 \end{center}
 
-The array will be divided into two subarrays
-as follows:
+Mảng sẽ được chia thành hai mảng con như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (4,1);
@@ -295,8 +291,8 @@ as follows:
 \end{tikzpicture}
 \end{center}
 
-Then, the subarrays will be sorted recursively
-as follows:
+Sau đó, sau khi gọi đệ quy, các mảng con sẽ
+được sắp xếp như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (4,1);
@@ -314,8 +310,8 @@ as follows:
 \end{tikzpicture}
 \end{center}
 
-Finally, the algorithm merges the sorted
-subarrays and creates the final sorted array:
+Cuối cùng, thuật toán sẽ trộn hai mảng con với nhau,
+tạo thành mảng được sắp xếp hoàn chỉnh:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -330,19 +326,24 @@ subarrays and creates the final sorted array:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Sorting lower bound}
+\subsubsection{Cận dưới của sắp xếp}
 
-Is it possible to sort an array faster
-than in $O(n \log n)$ time?
-It turns out that this is \emph{not} possible
-when we restrict ourselves to sorting algorithms
-that are based on comparing array elements.
+Liệu ta có thể sắp xếp mảng trong thời gian
+ngắn hơn $O(n \log n)$ không?
+Câu trả lời là \emph{không} nếu ta chỉ xét các
+thuật toán sắp xếp dựa vào việc so sánh các phần tử
+của mảng.
 
 The lower bound for the time complexity
 can be proved by considering sorting
 as a process where each comparison of two elements
 gives more information about the contents of the array.
 The process creates the following tree:
+
+Ta có thể chứng minh cận dưới của độ phức tạp thời gian
+bằng cách xem việc sắp xếp là một quá trình mà mỗi lần
+so sánh hai phần tử nào đấy sẽ chho ta biết thêm thông tin
+về mảng. Quá trình này sẽ tạo ra cây như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
