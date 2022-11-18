@@ -518,27 +518,28 @@ Sắp xếp một xâu ký tự tức là các ký tự của xâu
 sẽ được sắp xếp.
 Ví dụ, xâu ''monkey'' sẽ được sắp xếp thành ''ekmnoy''.
 
-\subsubsection{Comparison operators}
+\subsubsection{Toán tử so sánh}
 
-\index{comparison operator}
+\index{toán tử so sánh}
 
-The function \texttt{sort} requires that
-a \key{comparison operator} is defined for the data type
-of the elements to be sorted.
-When sorting, this operator will be used
-whenever it is necessary to find out the order of two elements.
+Để sử dụng hàm \texttt{sort}, ta cần định nghĩa một
+\key{toán tử so sánh} cho kiểu dữ liệu của các phần tử
+được sắp xếp.
+Khi sắp xếp, toán tử này sẽ được sử dụng khi cần so sánh
+hai phần tử nào đấy.
 
-Most C++ data types have a built-in comparison operator,
-and elements of those types can be sorted automatically.
-For example, numbers are sorted according to their values
-and strings are sorted in alphabetical order.
+Phần lớn kiểu dữ liệu của C++ đều có toán tử so sánh
+được xây dựng sẵn, và các phần tử của những kiểu dữ liệu này
+có thể được sắp xếp một cách tự động.
+Ví dụ, kiểu số sẽ được sắp xếp dựa trên giá trị của chúng
+và các xâu được sắp xếp theo thứ tự từ điển.
 
 \index{pair@\texttt{pair}}
 
-Pairs (\texttt{pair}) are sorted primarily according to their
-first elements (\texttt{first}).
-However, if the first elements of two pairs are equal,
-they are sorted according to their second elements (\texttt{second}):
+Kiểu dữ liệu (\texttt{pair}) khi được so sánh sẽ ưu tiên giá trị 
+(\texttt{first}) trước.
+Tuy nhiên, nếu (\texttt{first}) của hai (\texttt{pair}) là bằng nhau,
+chúng sẽ được so sánh dựa vào giá trị (\texttt{second}).
 \begin{lstlisting}
 vector<pair<int,int>> v;
 v.push_back({1,5});
@@ -546,16 +547,16 @@ v.push_back({2,3});
 v.push_back({1,2});
 sort(v.begin(), v.end());
 \end{lstlisting}
-After this, the order of the pairs is
+Thứ tự của các (\texttt{pair}) sau khi sắp xếp là
 $(1,2)$, $(1,5)$ and $(2,3)$.
 
 \index{tuple@\texttt{tuple}}
 
-In a similar way, tuples (\texttt{tuple})
-are sorted primarily by the first element,
-secondarily by the second element, etc.\footnote{Note that in some older compilers,
-the function \texttt{make\_tuple} has to be used to create a tuple instead of
-braces (for example, \texttt{make\_tuple(2,1,4)} instead of \texttt{\{2,1,4\}}).}:
+Tương tự, các (\texttt{tuple}) được sắp xếp ưu tiên
+giá trị thứ nhất, sau đó xét giá trị thứ hai,...
+\footnote{Lưu ý rằng ở một số trình biên dịch cũ,
+hàm \texttt{make\_tuple} phải dùng để tạo một (\texttt{tuple}) thay vì 
+dấu ngoặc nhọn  (ví dụ, \texttt{make\_tuple(2,1,4)} thay vì \texttt{\{2,1,4\}}).}
 \begin{lstlisting}
 vector<tuple<int,int,int>> v;
 v.push_back({2,1,4});
@@ -563,26 +564,29 @@ v.push_back({1,5,3});
 v.push_back({2,1,3});
 sort(v.begin(), v.end());
 \end{lstlisting}
-After this, the order of the tuples is
+Sau khi sắp xếp, thứ tự các (\texttt{tuple}) sẽ là
 $(1,5,3)$, $(2,1,3)$ and $(2,1,4)$.
 
-\subsubsection{User-defined structs}
+\subsubsection{Kiểu dữ liệu do người dùng định nghĩa}
 
-User-defined structs do not have a comparison
-operator automatically.
-The operator should be defined inside
-the struct as a function
+Các kiểu dữ liệu do người dùng định nghĩa
+không có sẵn toán tử so sánh mà cần được 
+định nghĩa bên trong kiểu dữ liệu bằng một hàm
 \texttt{operator<},
-whose parameter is another element of the same type.
-The operator should return \texttt{true}
-if the element is smaller than the parameter,
-and \texttt{false} otherwise.
+có tham số là một phần tử khác cùng kiểu dữ liệu.
+Toán tử này cần trả \texttt{true} nếu phần tử
+nhỏ hơn phần tử tham số và \texttt{false} nếu ngược lại.
 
 For example, the following struct \texttt{P}
 contains the x and y coordinates of a point.
 The comparison operator is defined so that
 the points are sorted primarily by the x coordinate
 and secondarily by the y coordinate.
+Ví dụ, kiểu dữ liệu \texttt{P} sau
+chứa tọa độ x và y của một điểm.
+Toán tử so sánh được định nghĩa sao cho
+các điểm được sắp xếp ưu tiên theo tọa độ x trước
+sau đó tới tọa độ y.
 
 \begin{lstlisting}
 struct P {
@@ -594,16 +598,14 @@ struct P {
 };
 \end{lstlisting}
 
-\subsubsection{Comparison functions}
+\subsubsection{Hàm so sánh}
 
-\index{comparison function}
+\index{hàm so sánh}
 
-It is also possible to give an external
-\key{comparison function} to the \texttt{sort} function
-as a callback function.
-For example, the following comparison function \texttt{comp}
-sorts strings primarily by length and secondarily
-by alphabetical order:
+Ta còn có thể sử dụng \key{hàm so sánh} bên ngoài trong
+hàm \texttt{sort}.
+Ví dụ, hàm so sánh \texttt{comp} sau đấy sắp xếp các xâu
+ưu tiên theo độ dài trước, sau đó tới thứ tự từ điển:
 
 \begin{lstlisting}
 bool comp(string a, string b) {
@@ -611,20 +613,20 @@ bool comp(string a, string b) {
     return a < b;
 }
 \end{lstlisting}
-Now a vector of strings can be sorted as follows:
+Bây giờ vector chứa các xâu có thể được sắp xếp như sau:
 \begin{lstlisting}
 sort(v.begin(), v.end(), comp);
 \end{lstlisting}
 
-\section{Binary search}
+\section{Tìm kiếm nhị phân}
 
-\index{binary search}
+\index{tìm kiếm nhị phân}
 
-A general method for searching for an element
-in an array is to use a \texttt{for} loop
-that iterates through the elements of the array.
-For example, the following code searches for
-an element $x$ in an array:
+Phương pháp tổng quát để tìm một phần tử trong
+một mảng là dùng một vòng \texttt{for} 
+duyệt qua tất cả các phần tử của mảng.
+VÍ dụ, đoạn code sau sẽ tìm vị trí của giá trị
+$x$ trong một mảng:
 
 \begin{lstlisting}
 for (int i = 0; i < n; i++) {
@@ -634,65 +636,63 @@ for (int i = 0; i < n; i++) {
 }
 \end{lstlisting}
 
-The time complexity of this approach is $O(n)$,
-because in the worst case, it is necessary to check
-all elements of the array.
-If the order of the elements is arbitrary,
-this is also the best possible approach, because
-there is no additional information available where
-in the array we should search for the element $x$.
+Độ phức tạp thời gian của cách này là $O(n)$,
+vì trong trường hợp xấu nhất, cần phải duyệt qua tất
+cả phần tử của mảng.
+Nếu các phần tử không được sắp xếp theo thứ tự cụ thể nào,
+đây chính là cách làm tốt nhất, vì không có bất kỳ thông tin
+nào cho ta biết giá trị $x$ sẽ ở chỗ nào trong mảng.
 
-However, if the array is \emph{sorted},
-the situation is different.
-In this case it is possible to perform the
-search much faster, because the order of the
-elements in the array guides the search.
-The following \key{binary search} algorithm
-efficiently searches for an element in a sorted array
-in $O(\log n)$ time.
+Tuy nhiên, nếu mảng được \emph{sắp xếp} thì
+câu chuyện sẽ hoàn toàn khác.
+Trong trường hợp này, ta có thể tìm kiếm nhanh hơn
+rất nhiều, vì thứ tự của các phần tử trong mảng
+có thể giúp tăng tốc độ tìm kiếm.
+Thuật toán \key{tìm kiếm nhị phân} sau đây
+có thể tìm ra vị trí của một giá trị trong một mảng đã
+sắp xếp trong thời gian $O(\log n)$.
 
-\subsubsection{Method 1}
+\subsubsection{Cách 1}
 
-The usual way to implement binary search
-resembles looking for a word in a dictionary.
-The search maintains an active region in the array,
-which initially contains all array elements.
-Then, a number of steps is performed,
-each of which halves the size of the region.
+Cách cài đặt thông thường của tìm kiếm nhị phân
+mô phỏng lại cách tìm một từ trong từ điển.
+Thuật toán sẽ duy trì một "phạm vi" trong mảng.
+Phạm vi này ban đầu chứa tất cả các phần tử của mảng.
+Sau đó, ta sẽ thu nhỏ phạm vi này vài lần,
+mỗi lần nhỏ đi một nửa.
 
-At each step, the search checks the middle element
-of the active region.
-If the middle element is the target element,
-the search terminates.
-Otherwise, the search recursively continues
-to the left or right half of the region,
-depending on the value of the middle element.
+Ở mỗi bước, thuật toán sẽ xét phần tử ở giữa của
+phạm vi đang xét.
+Nếu phần tử ở giữa là giá trị cần tìm, ta kết thúc
+thuật toán.
+Ngược lại, thuật toán sẽ tiếp tục xét ở nửa trái
+hoặc nửa phải của phạm vi, tùy theo giá trị của
+phần tử ở giữa.
 
-The above idea can be implemented as follows:
+Cài đặt của thuật toán trên là như sau:
 \begin{lstlisting}
 int a = 0, b = n-1;
 while (a <= b) {
     int k = (a+b)/2;
     if (array[k] == x) {
-        // x found at index k
+        // tìm thấy x ở vị trí k
     }
     if (array[k] > x) b = k-1;
     else a = k+1;
 }
 \end{lstlisting}
 
-In this implementation, the active region is $a \ldots b$,
-and initially the region is $0 \ldots n-1$.
-The algorithm halves the size of the region at each step,
-so the time complexity is $O(\log n)$.
+Trong cách cài đặt này, phạm vi đang xét là $a \ldots b$,
+và ban đầu phạm vi là $0 \ldots n-1$.
+Thuật toán sẽ thu nhỏ phạm vi đi một nửa ở từng bước,
+nên độ phức tạp thời gian là $O(\log n)$.
 
-\subsubsection{Method 2}
+\subsubsection{Cách 2}
 
-An alternative method to implement binary search
-is based on an efficient way to iterate through
-the elements of the array.
-The idea is to make jumps and slow the speed
-when we get closer to the target element.
+Một cách cài đặt khác của tìm kiếm nhị phân
+là duyệt qua các phần tử của mảng một cách hiệu quả.
+Ý tưởng ở đây là ta sẽ nhảy từ từ và giảm dần
+tốc độ khi ta tiến tới gần vị trí cần tìm.
 
 The search goes through the array from left to
 right, and the initial jump length is $n/2$.
@@ -701,52 +701,57 @@ first $n/4$, then $n/8$, $n/16$, etc., until
 finally the length is 1.
 After the jumps, either the target element has
 been found or we know that it does not appear in the array.
+Thuật toán sẽ duyệt qua mảng từ trái sang phải,
+với bước nhảy ban đầu là $n/2$.
+Ở mỗi bước, bước nhảy sẽ được giảm đi một nửa:
+đầu tiên là $n/4$, sau đó $n/8$, $n/16$, vv.
+Thuật toán sẽ dừng khi bước nhảy trở về 1.
 
-The following code implements the above idea:
+Cài đặt thuật toán trên như sau:
 \begin{lstlisting}
 int k = 0;
 for (int b = n/2; b >= 1; b /= 2) {
     while (k+b < n && array[k+b] <= x) k += b;
 }
 if (array[k] == x) {
-    // x found at index k
+    // tìm thấy x ở vị trí k
 }
 \end{lstlisting}
 
-During the search, the variable $b$
-contains the current jump length.
-The time complexity of the algorithm is $O(\log n)$,
-because the code in the \texttt{while} loop
-is performed at most twice for each jump length.
+Khi thuật toán hoạt động, biến $b$
+sẽ lưu độ lớn của bước nhảy hiện tại.
+Độ phức tạp thời gian của thuật toán là $O(\log n)$,
+vì phần code trong vòng \texttt{while} được thực hiện
+tối đa hai lần với mỗi độ dài bước nhảy khác nhau.
 
-\subsubsection{C++ functions}
+\subsubsection{Các hàm trong C++}
 
-The C++ standard library contains the following functions
-that are based on binary search and work in logarithmic time:
+Thư viện chuẩn của C++ chứa nhiều hàm hoạt động dựa trên 
+tìm kiếm nhị phân và cũng có độ phức tạp thời gian $O(\log n)$.
 
 \begin{itemize}
-\item \texttt{lower\_bound} returns a pointer to the
-first array element whose value is at least $x$.
-\item \texttt{upper\_bound} returns a pointer to the
-first array element whose value is larger than $x$.
-\item \texttt{equal\_range} returns both above pointers.
+\item \texttt{lower\_bound} trả về một con trỏ đến
+phần tử đầu tiên của mảng có giá trị không nhỏ hơn $x$.
+\item \texttt{upper\_bound} trả về một con trỏ đến
+phần tử đầu tiên của mảng có giá trị lớn hơn $x$.
+\item \texttt{equal\_range} trả về cả hai con trỏ nêu trên.
 \end{itemize}
 
-The functions assume that the array is sorted.
-If there is no such element, the pointer points to
-the element after the last array element.
-For example, the following code finds out whether
-an array contains an element with value $x$:
+Các hàm này sẽ giả sử rằng mảng đã được sắp xếp.
+Nếu như không tồn tại phần tử nào thỏa mãn, con trỏ
+sẽ trỏ đến phần tử ngay sau phần tử cuối cùng.
+Ví dụ, đoạn code sau sẽ kiểm tra xem mảng có tồn tại 
+phần tử giá trị $x$ không.
 
 \begin{lstlisting}
 auto k = lower_bound(array,array+n,x)-array;
 if (k < n && array[k] == x) {
-    // x found at index k
+    // tìm thấy x ở vị trí k
 }
 \end{lstlisting}
 
-Then, the following code counts the number of elements
-whose value is $x$:
+Đoạn code sau đây sẽ đếm số lượng phần tử có giá trị làm
+$x$:
 
 \begin{lstlisting}
 auto a = lower_bound(array, array+n, x);
@@ -754,25 +759,24 @@ auto b = upper_bound(array, array+n, x);
 cout << b-a << "\n";
 \end{lstlisting}
 
-Using \texttt{equal\_range}, the code becomes shorter:
+Áp dụng \texttt{equal\_range}, đoạn code sẽ trở nên ngắn hơn:
 
 \begin{lstlisting}
 auto r = equal_range(array, array+n, x);
 cout << r.second-r.first << "\n";
 \end{lstlisting}
 
-\subsubsection{Finding the smallest solution}
+\subsubsection{Tìm đáp án nhỏ nhất}
 
-An important use for binary search is
-to find the position where the value of a \emph{function} changes.
-Suppose that we wish to find the smallest value $k$
-that is a valid solution for a problem.
-We are given a function $\texttt{ok}(x)$
-that returns \texttt{true} if $x$ is a valid solution
-and \texttt{false} otherwise.
-In addition, we know that $\texttt{ok}(x)$ is \texttt{false}
-when $x<k$ and \texttt{true} when $x \ge k$.
-The situation looks as follows:
+Một ứng dụng quan trọng của tìm kiếm nhị phân là
+tìm vị trí mà một \emph{hàm} thay đổi giá trị.
+Giả sử ta cần tìm giá trị $k$ nhỏ nhất
+là một đáp án hợp lệ cho một bài toán.
+Ta có hàm $\texttt{ok}(x)$
+sẽ trả về \texttt{true} nếu $x$ là đáp án hợp lệ 
+và ngược lại trả về \texttt{false}.
+Ngoài ra, ta biết rằng $\texttt{ok}(x)$ là \texttt{false}
+khi $x<k$ và \texttt{true} khi $x \ge k$.
 
 \begin{center}
 \begin{tabular}{r|rrrrrrrr}
@@ -784,7 +788,7 @@ $\texttt{ok}(x)$ & \texttt{false} & \texttt{false}
 \end{center}
 
 \noindent
-Now, the value of $k$ can be found using binary search:
+Ta có thể tìm sử dụng tìm kiếm nhị phân để tìm ra $k$ như sau:
 
 \begin{lstlisting}
 int x = -1;
@@ -794,14 +798,14 @@ for (int b = z; b >= 1; b /= 2) {
 int k = x+1;
 \end{lstlisting}
 
-The search finds the largest value of $x$ for which
-$\texttt{ok}(x)$ is \texttt{false}.
-Thus, the next value $k=x+1$
-is the smallest possible value for which
-$\texttt{ok}(k)$ is \texttt{true}.
-The initial jump length $z$ has to be
-large enough, for example some value
-for which we know beforehand that $\texttt{ok}(z)$ is \texttt{true}.
+Thuật toán sẽ tìm giá trị $x$ lớn nhất mà
+$\texttt{ok}(x)$ là \texttt{false}.
+Khi đó, giá trị tiếp theo $k=x+1$
+sẽ là giá trị nhỏ nhất mà
+$\texttt{ok}(k)$ là \texttt{true}.
+Bước nhảy đầu tiên độ dài $z$ cần phải
+đủ lớn, lấy ví dụ như một giá trị nào đấy
+mà ta biết chắc $\texttt{ok}(z)$ là \texttt{true}.
 
 The algorithm calls the function \texttt{ok}
 $O(\log z)$ times, so the total time complexity
@@ -809,26 +813,35 @@ depends on the function \texttt{ok}.
 For example, if the function works in $O(n)$ time,
 the total time complexity is $O(n \log z)$.
 
-\subsubsection{Finding the maximum value}
+Thuật toán sẽ gọi hàm \texttt{ok}
+$O(\log z)$ lần, nên tổng độ phức tạp thời gian
+sẽ phụ thuộc vào hàm \texttt{ok}.
+Ví dụ, nếu hàm chạy trong $O(n)$, tổng độ phức tạp
+thời gian sẽ là $O(n \log z)$.
+
+\subsubsection{Tìm giá trị lớn nhất}
 
 Binary search can also be used to find
 the maximum value for a function that is
 first increasing and then decreasing.
 Our task is to find a position $k$ such that
+Ta cũng có thể sử dụng tìm kiếm nhị phân để tìm
+giá trị lớn nhất của một hàm mà tăng dần ban đầu
+và sau đó giảm dần.
 
 \begin{itemize}
 \item
-$f(x)<f(x+1)$ when $x<k$, and
+$f(x)<f(x+1)$ khi $x<k$, và
 \item
-$f(x)>f(x+1)$ when $x \ge k$.
+$f(x)>f(x+1)$ khi $x \ge k$.
 \end{itemize}
 
-The idea is to use binary search
-for finding the largest value of $x$
-for which $f(x)<f(x+1)$.
-This implies that $k=x+1$
-because $f(x+1)>f(x+2)$.
 The following code implements the search: 
+Ta sẽ áp dụng tìm kiếm nhị phân
+để tìm giá trị $x$ lớn nhất mà
+$f(x)<f(x+1)$..
+Từ đây ta sẽ tìm được $k=x+1$
+vì $f(x+1)>f(x+2)$.
 
 \begin{lstlisting}
 int x = -1;
@@ -838,8 +851,7 @@ for (int b = z; b >= 1; b /= 2) {
 int k = x+1;
 \end{lstlisting}
 
-Note that unlike in the ordinary binary search,
-here it is not allowed that consecutive values
-of the function are equal.
-In this case it would not be possible to know
-how to continue the search.
+Lưu ý rằng không giống như tìm kiếm nhị phân thông thường,
+thuật toán trên sẽ không thể hoạt động nếu các giá trị 
+liên tiếp nhau của hàm bằng nhau. Vì trong trường hợp đó
+ta không thể biết phạm vị tìm kiếm của ta sẽ nằm ở đâu.
