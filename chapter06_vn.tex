@@ -355,70 +355,61 @@ Trong phương án tối ưu, với hai việc liên tiếp bất kì,
 việc ngắn hơn phải làm trước việc lâu hơn.
 Do đó, các công việc phải được thực hiện theo thời lượng tăng dần.
 
-\section{Minimizing sums}
+\section{Tối ưu tổng}
 
-We next consider a problem where
-we are given $n$ numbers $a_1,a_2,\ldots,a_n$
-and our task is to find a value $x$
-that minimizes the sum
-\[|a_1-x|^c+|a_2-x|^c+\cdots+|a_n-x|^c.\]
-We focus on the cases $c=1$ and $c=2$.
+Tiếp theo, chúng ta xét bài toán:
+Cho $n$ số $a_1,a_2,\ldots,a_n$
+nhiệm vụ của ta là tìm một giá trị $x$
+để tổng \[|a_1-x|^c+|a_2-x|^c+\cdots+|a_n-x|^c.\]
+đạt cực tiểu. 
+Chúng ta tập trung vào hai trường hợp $c = 1$ và $c = 2$
 
-\subsubsection{Case $c=1$}
+\subsubsection{Trường hợp $c=1$}
 
-In this case, we should minimize the sum
+Trong trường hợp này, cần tối thiểu hóa tổng
 \[|a_1-x|+|a_2-x|+\cdots+|a_n-x|.\]
-For example, if the numbers are $[1,2,9,2,6]$,
-the best solution is to select $x=2$
-which produces the sum
+Ví dụ, nếu các số là $[1,2,9,2,6]$,
+phương án tốt nhất là chọn $x = 2$, cho ra tổng
 \[
 |1-2|+|2-2|+|9-2|+|2-2|+|6-2|=12.
 \]
-In the general case, the best choice for $x$
-is the \textit{median} of the numbers,
-i.e., the middle number after sorting.
-For example, the list $[1,2,9,2,6]$
-becomes $[1,2,2,6,9]$ after sorting,
-so the median is 2.
+Tổng quát, lựa chọn tốt nhất cho $x$ chính là 
+\textit{trung vị} của các số, là số chính giữa sau khi sắp xếp.
+Ví dụ, dãy số $[1,2,9,2,6]$ sau khi sắp xếp sẽ thành $[1,2,2,6,9]$,
+do đó trung vị là 2.
 
-The median is an optimal choice,
-because if $x$ is smaller than the median,
-the sum becomes smaller by increasing $x$,
-and if $x$ is larger then the median,
-the sum becomes smaller by decreasing $x$.
-Hence, the optimal solution is that $x$
-is the median.
-If $n$ is even and there are two medians,
-both medians and all values between them
-are optimal choices.
+Trung vị là lựa chọn tối ưu, bởi nếu
+$x$ bé hơn trung vị, có thể làm tổng nhỏ hơn bằng cách tăng $x$,
+và nếu $x$ lớn hơn trung vị,
+tổng có thể trở nên nhỏ hơn bằng cách giảm $x$.
+Vì thế, phương án tối ưu là chọn $x$ bằng với trung vị.
+Nếu $n$ chẵn và có hai trung vị, thì cả hai số đó 
+và mọi giá trị nằm giữa chúng đều là lựa chọn tối ưu.
 
-\subsubsection{Case $c=2$}
+\subsubsection{Trường hợp $c=2$}
 
-In this case, we should minimize the sum
+Trong trường hợp này, cần tối thiểu hóa tổng 
 \[(a_1-x)^2+(a_2-x)^2+\cdots+(a_n-x)^2.\]
-For example, if the numbers are $[1,2,9,2,6]$,
-the best solution is to select $x=4$
-which produces the sum
+Ví dụ, nếu các số là $[1,2,9,2,6]$,
+phương án tối ưu là chọn $x=4$, cho ra tổng
 \[
 (1-4)^2+(2-4)^2+(9-4)^2+(2-4)^2+(6-4)^2=46.
 \]
-In the general case, the best choice for $x$
-is the \emph{average} of the numbers.
-In the example the average is $(1+2+9+2+6)/5=4$.
-This result can be derived by presenting
-the sum as follows:
+Tổng quát, lựa chọn tốt nhất cho $x$ chính là
+\emph{trung bình cộng} của dãy.
+Trong ví dụ trên, trung bình cộng là $(1+2+9+2+6)/5=4$.
+Kết quả này có thể rút ra được bằng cách viết lại tổng như sau:
 \[
 nx^2 - 2x(a_1+a_2+\cdots+a_n) + (a_1^2+a_2^2+\cdots+a_n^2)
 \]
-The last part does not depend on $x$,
-so we can ignore it.
-The remaining parts form a function
-$nx^2-2xs$ where $s=a_1+a_2+\cdots+a_n$.
-This is a parabola opening upwards
-with roots $x=0$ and $x=2s/n$,
-and the minimum value is the average
-of the roots $x=s/n$, i.e.,
-the average of the numbers $a_1,a_2,\ldots,a_n$.
+Phần cuối không phụ thuộc vào $x$, do đó ta có thể phớt lờ nó.
+Phần còn lại tạo thành hàm $nx^2-2xs$ 
+trong đó $s=a_1+a_2+\cdots+a_n$.
+Đây là một đường cong parabol hướng lên, 
+với nghiệm $x=0$ và $x=2s/n$,
+và giá trị tối thiểu chính là trung bình cộng
+của các nghiệm $x=s/n$, tức là,
+trung bình cộng của các số $a_1,a_2,\ldots,a_n$.
 
 \section{Data compression}
 
