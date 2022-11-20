@@ -411,23 +411,21 @@ và giá trị tối thiểu chính là trung bình cộng
 của các nghiệm $x=s/n$, tức là,
 trung bình cộng của các số $a_1,a_2,\ldots,a_n$.
 
-\section{Data compression}
+\section{Nén dữ liệu}
 
-\index{data compression}
-\index{binary code}
-\index{codeword}
+\index{Nén dữ liệu}
+\index{Mã hóa nhị phân}
+\index{Từ khóa}
 
-A \key{binary code} assigns for each character
-of a string a \key{codeword} that consists of bits.
-We can \emph{compress} the string using the binary code
-by replacing each character by the
-corresponding codeword.
-For example, the following binary code
-assigns codewords for characters
+Trong \key{Mã hóa nhị phân} (Binary code), ta gán cho mỗi 
+kí tự trong xâu một \key{từ khóa} (codeword) bao gồm các bit.
+Chúng ta có thể \emph{nén} xâu theo mã hóa nhị phân
+bằng cách thay thế mỗi kí tự bởi từ khóa tương ứng.
+Ví dụ, mã hóa nhị phân này gán các từ khóa cho các kí tự như sau
 \texttt{A}–\texttt{D}:
 \begin{center}
 \begin{tabular}{rr}
-character & codeword \\
+kí tự & từ khóa \\
 \hline
 \texttt{A} & 00 \\
 \texttt{B} & 01 \\
@@ -435,26 +433,23 @@ character & codeword \\
 \texttt{D} & 11 \\
 \end{tabular}
 \end{center}
-This is a \key{constant-length} code
-which means that the length of each
-codeword is the same.
-For example, we can compress the string
-\texttt{AABACDACA} as follows:
+Đây là mã hóa với \key{độ dài hằng}, 
+nghĩa là độ dài của mỗi từ khóa là như nhau.
+Ví dụ, chúng ta có thể nén xâu
+\texttt{AABACDACA} như sau:
 \[00\,00\,01\,00\,10\,11\,00\,10\,00\]
-Using this code, the length of the compressed
-string is 18 bits.
-However, we can compress the string better
-if we use a \key{variable-length} code
-where codewords may have different lengths.
-Then we can give short codewords for
-characters that appear often
-and long codewords for characters
-that appear rarely.
-It turns out that an \key{optimal} code
-for the above string is as follows:
+Dùng cách này, độ dài của xâu nén là 18 bit.
+Tuy nhiên, chúng ta có thể nén xâu hiệu quả hơn
+nếu sử dụng mã hóa \key{độ dài biến thiên},
+trong đó, các từ khóa có thể có độ dài khác nhau.
+Do đó, ta có thể gán những từ khóa ngắn cho
+những kí tự xuất hiện thường xuyên và
+từ khóa dài cho những kí tự ít xuất hiện.
+Hóa ra, một cách mã hóa \key{tối ưu} cho xâu trên
+trông như sau:
 \begin{center}
 \begin{tabular}{rr}
-character & codeword \\
+kí tự & từ khóa \\
 \hline
 \texttt{A} & 0 \\
 \texttt{B} & 110 \\
@@ -462,14 +457,12 @@ character & codeword \\
 \texttt{D} & 111 \\
 \end{tabular}
 \end{center}
-An optimal code produces a compressed string
-that is as short as possible.
-In this case, the compressed string using
-the optimal code is
+Một cách mã hóa tối ưu sẽ cho ra xâu nén ngắn nhất có thể.
+Trong trường hợp này, xâu được nén theo cách trên là
 \[0\,0\,110\,0\,10\,111\,0\,10\,0,\]
-so only 15 bits are needed instead of 18 bits.
-Thus, thanks to a better code it was possible to
-save 3 bits in the compressed string.
+chỉ có 15 bit cần dùng thay vì 18 bit.
+Nhờ vào, cách mã hóa tốt hơn, ta có thể tiết kiệm 
+được 3 bit trong xâu nén.
 
 We require that no codeword
 is a prefix of another codeword.
