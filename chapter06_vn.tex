@@ -484,38 +484,29 @@ kí tự & từ khóa \\
 Sử dụng mã hóa này, ta không thể biết được xâu nén 1011
 tương ứng với xâu \texttt{AB} hay xâu \texttt{C}.
 
-\index{Huffman coding}
+\index{Mã hóa Huffman}
 
-\subsubsection{Huffman coding}
+\subsubsection{Mã hóa Huffman}
 
-\key{Huffman coding}\footnote{D. A. Huffman discovered this method
-when solving a university course assignment
-and published the algorithm in 1952 \cite{huf52}.} is a greedy algorithm
-that constructs an optimal code for
-compressing a given string.
-The algorithm builds a binary tree
-based on the frequencies of the characters
-in the string,
-and each character's codeword can be read
-by following a path from the root to
-the corresponding node.
-A move to the left corresponds to bit 0,
-and a move to the right corresponds to bit 1.
+\key{Mã hóa Huffman}\footnote{D. A. Huffman phát hiện phương pháp này
+khi giải một bài tập trong giáo trình đại học
+và công bố thuật toán vào năm 1952 \cite{huf52}.} là một thuật toán tham lam
+, dựng nên một cách mã hóa tối ưu để nén một xâu cho trước.
+Thuật toán xây dựng một cây nhị phân dựa trên
+tần suất của các kí tự trong xâu,
+và từ khóa của mỗi kí tự có thể đọc được bằng cách
+lần theo đường đi từ gốc tới nút tương ứng.
+Đi sang trái tương ứng với bit 0, đi sang phải tương ứng với bit 1
 
-Initially, each character of the string is
-represented by a node whose weight is the
-number of times the character occurs in the string.
-Then at each step two nodes with minimum weights
-are combined by creating
-a new node whose weight is the sum of the weights
-of the original nodes.
-The process continues until all nodes have been combined.
+Ban đầu, mỗi kí tự trong xâu được biểu diễn bởi một nút
+mà trọng số của nó chính là số lần xuất hiện của kí tự đó trong xâu.
+Sau đó, tại mỗi bước, hai nút với trọng số nhỏ nhất được gộp lại 
+bằng cách tạo ra một nút mới có trọng số bằng tổng trọng số của hai nút ban đầu.
+Quá trình tiếp diễn cho tới khi toàn bộ đỉnh đã được kết hợp.
 
-Next we will see how Huffman coding creates
-the optimal code for the string
-\texttt{AABACDACA}.
-Initially, there are four nodes that correspond
-to the characters of the string:
+Tiếp đến, ta sẽ xem thử mã hóa Huffman tạo ra 
+cách mã hóa tối ưu cho xâu \texttt{AABACDACA} như thế nào.
+Ban đầu, có bốn nút tương ứng với các kí tự của xâu:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -532,16 +523,13 @@ to the characters of the string:
 %\path[draw,thick,-] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-The node that represents character \texttt{A}
-has weight 5 because character \texttt{A}
-appears 5 times in the string.
-The other weights have been calculated
-in the same way.
-
-The first step is to combine the nodes that
-correspond to characters \texttt{B} and \texttt{D},
-both with weight 1.
-The result is:
+Nút tượng trưng cho kí tự \texttt{A}
+có trọng số 5 bởi kí tự \texttt{A}
+xuất hiện 5 lần trong xâu. Những trọng số khác
+được tính tương tự.
+Bước đầu tiên là gộp hai nút ứng với các kí tự
+\texttt{B} và \texttt{D}, đều có trọng số 1.
+Kết quả:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$5$};
@@ -562,7 +550,7 @@ The result is:
 \path[draw,thick,-] (4) -- (5);
 \end{tikzpicture}
 \end{center}
-After this, the nodes with weight 2 are combined:
+Sau đó, các nút với trọng số 2 được gộp lại:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,0) {$5$};
@@ -588,7 +576,7 @@ After this, the nodes with weight 2 are combined:
 \path[draw,thick,-] (5) -- (6);
 \end{tikzpicture}
 \end{center}
-Finally, the two remaining nodes are combined:
+Cuối cùng, hai nút còn lại được gộp:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (2,2) {$5$};
@@ -620,11 +608,12 @@ Finally, the two remaining nodes are combined:
 \end{tikzpicture}
 \end{center}
 
-Now all nodes are in the tree, so the code is ready.
-The following codewords can be read from the tree:
+Bây giờ mọi nút đều ở trong cây, bảng mã đã hoàn tất.
+Ta có thể đọc được những từ khóa sau từ cây đã dựng:
+
 \begin{center}
 \begin{tabular}{rr}
-character & codeword \\
+kí tự & từ khóa \\
 \hline
 \texttt{A} & 0 \\
 \texttt{B} & 110 \\
