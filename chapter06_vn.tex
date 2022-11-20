@@ -421,7 +421,7 @@ Trong \key{Mã hóa nhị phân} (Binary code), ta gán cho mỗi
 kí tự trong xâu một \key{từ khóa} (codeword) bao gồm các bit.
 Chúng ta có thể \emph{nén} xâu theo mã hóa nhị phân
 bằng cách thay thế mỗi kí tự bởi từ khóa tương ứng.
-Ví dụ, mã hóa nhị phân này gán các từ khóa cho các kí tự như sau
+Ví dụ, bảng mã nhị phân này gán các từ khóa cho các kí tự như sau
 \texttt{A}–\texttt{D}:
 \begin{center}
 \begin{tabular}{rr}
@@ -433,19 +433,19 @@ kí tự & từ khóa \\
 \texttt{D} & 11 \\
 \end{tabular}
 \end{center}
-Đây là mã hóa với \key{độ dài hằng}, 
+Đây là bảng mã với \key{độ dài hằng}, 
 nghĩa là độ dài của mỗi từ khóa là như nhau.
 Ví dụ, chúng ta có thể nén xâu
 \texttt{AABACDACA} như sau:
 \[00\,00\,01\,00\,10\,11\,00\,10\,00\]
 Dùng cách này, độ dài của xâu nén là 18 bit.
 Tuy nhiên, chúng ta có thể nén xâu hiệu quả hơn
-nếu sử dụng mã hóa \key{độ dài biến thiên},
+nếu sử dụng bảng mã \key{độ dài biến thiên},
 trong đó, các từ khóa có thể có độ dài khác nhau.
 Do đó, ta có thể gán những từ khóa ngắn cho
 những kí tự xuất hiện thường xuyên và
 từ khóa dài cho những kí tự ít xuất hiện.
-Hóa ra, một cách mã hóa \key{tối ưu} cho xâu trên
+Hóa ra, một bảng mã \key{tối ưu} cho xâu trên
 trông như sau:
 \begin{center}
 \begin{tabular}{rr}
@@ -457,20 +457,20 @@ kí tự & từ khóa \\
 \texttt{D} & 111 \\
 \end{tabular}
 \end{center}
-Một cách mã hóa tối ưu sẽ cho ra xâu nén ngắn nhất có thể.
+Một bảng mã tối ưu sẽ cho ra xâu nén ngắn nhất có thể.
 Trong trường hợp này, xâu được nén theo cách trên là
 \[0\,0\,110\,0\,10\,111\,0\,10\,0,\]
 chỉ có 15 bit cần dùng thay vì 18 bit.
-Nhờ vào cách mã hóa tốt hơn, ta có thể tiết kiệm 
+Nhờ vào bảng mã tốt hơn, ta có thể tiết kiệm 
 được 3 bit trong xâu nén.
 Yêu cầu: không có từ khóa nào là tiền tố của từ khóa khác.
-Ví dụ, một mã hóa không được phép 
+Ví dụ, một bảng mã không được phép 
 chứa đồng thời các từ khóa 10 và 1011.
 Lí do là ta muốn đảm bảo sinh được
 xâu gốc từ xâu nén.
 Nếu có một từ khóa là tiền tố của từ khóa khác,
 việc này không phải lúc nào cũng khả thi.
-Ví dụ, mã hóa sau là \emph{không} hợp lệ:
+Ví dụ, bảng mã sau là \emph{không} hợp lệ:
 \begin{center}
 \begin{tabular}{rr}
 kí tự & từ khóa \\
@@ -481,7 +481,7 @@ kí tự & từ khóa \\
 \texttt{D} & 111 \\
 \end{tabular}
 \end{center}
-Sử dụng mã hóa này, ta không thể biết được xâu nén 1011
+Sử dụng bảng mã này, ta không thể biết được xâu nén 1011
 tương ứng với xâu \texttt{AB} hay xâu \texttt{C}.
 
 \index{Mã hóa Huffman}
@@ -505,7 +505,7 @@ bằng cách tạo ra một nút mới có trọng số bằng tổng trọng s�
 Quá trình tiếp diễn cho tới khi toàn bộ đỉnh đã được kết hợp.
 
 Tiếp đến, ta sẽ xem thử mã hóa Huffman tạo ra 
-cách mã hóa tối ưu cho xâu \texttt{AABACDACA} như thế nào.
+bảng mã tối ưu cho xâu \texttt{AABACDACA} như thế nào.
 Ban đầu, có bốn nút tương ứng với các kí tự của xâu:
 
 \begin{center}
