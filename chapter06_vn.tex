@@ -461,23 +461,19 @@ Một cách mã hóa tối ưu sẽ cho ra xâu nén ngắn nhất có thể.
 Trong trường hợp này, xâu được nén theo cách trên là
 \[0\,0\,110\,0\,10\,111\,0\,10\,0,\]
 chỉ có 15 bit cần dùng thay vì 18 bit.
-Nhờ vào, cách mã hóa tốt hơn, ta có thể tiết kiệm 
+Nhờ vào cách mã hóa tốt hơn, ta có thể tiết kiệm 
 được 3 bit trong xâu nén.
-
-We require that no codeword
-is a prefix of another codeword.
-For example, it is not allowed that a code
-would contain both codewords 10
-and 1011.
-The reason for this is that we want
-to be able to generate the original string
-from the compressed string.
-If a codeword could be a prefix of another codeword,
-this would not always be possible.
-For example, the following code is \emph{not} valid:
+Yêu cầu: không có từ khóa nào là tiền tố của từ khóa khác.
+Ví dụ, một mã hóa không được phép 
+chứa đồng thời các từ khóa 10 và 1011.
+Lí do là ta muốn đảm bảo sinh được
+xâu gốc từ xâu nén.
+Nếu có một từ khóa là tiền tố của từ khóa khác,
+việc này không phải lúc nào cũng khả thi.
+Ví dụ, mã hóa sau là \emph{không} hợp lệ:
 \begin{center}
 \begin{tabular}{rr}
-character & codeword \\
+kí tự & từ khóa \\
 \hline
 \texttt{A} & 10 \\
 \texttt{B} & 11 \\
@@ -485,9 +481,8 @@ character & codeword \\
 \texttt{D} & 111 \\
 \end{tabular}
 \end{center}
-Using this code, it would not be possible to know
-if the compressed string 1011 corresponds to
-the string \texttt{AB} or the string \texttt{C}.
+Sử dụng mã hóa này, ta không thể biết được xâu nén 1011
+tương ứng với xâu \texttt{AB} hay xâu \texttt{C}.
 
 \index{Huffman coding}
 
