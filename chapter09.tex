@@ -1,23 +1,23 @@
-\chapter{Range queries}
+\chapter{Truy vấn trên đoạn}
 
 \index{range query}
 \index{sum query}
 \index{minimum query}
 \index{maximum query}
 
-In this chapter, we discuss data structures
-that allow us to efficiently process range queries.
-In a \key{range query},
-our task is to calculate a value
-based on a subarray of an array.
-Typical range queries are:
+Trong chương này, chúng ta sẽ nói về các cấu trúc dữ liệu 
+cho phép xử lý các truy vấn trên đoạn.
+Trong một \key{truy vấn trên đoạn},
+nhiệm vụ của chúng ta là tính toán một giá trị
+dựa vào một mảng con của một mảng.
+Các truy vấn trên đoạn điển hình là:
 \begin{itemize}
-\item $\texttt{sum}_q(a,b)$: calculate the sum of values in range $[a,b]$
-\item $\texttt{min}_q(a,b)$: find the minimum value in range $[a,b]$
-\item $\texttt{max}_q(a,b)$: find the maximum value in range $[a,b]$
+\item $\texttt{sum}_q(a,b)$: tính tổng các giá trị trong đoạn $[a,b]$
+\item $\texttt{min}_q(a,b)$: tìm giá trị nhỏ nhất trong đoạn $[a,b]$
+\item $\texttt{max}_q(a,b)$: tìm giá trị lớn nhất trong đoạn $[a,b]$
 \end{itemize}
 
-For example, consider the range $[3,6]$ in the following array:
+Ví dụ, xét đoạn $[3,6]$ trong dãy sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (3,0) rectangle (7,1);
@@ -43,13 +43,12 @@ For example, consider the range $[3,6]$ in the following array:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-In this case, $\texttt{sum}_q(3,6)=14$,
-$\texttt{min}_q(3,6)=1$ and $\texttt{max}_q(3,6)=6$.
+Trong trường hợp này, $\texttt{sum}_q(3,6)=14$,
+$\texttt{min}_q(3,6)=1$ và $\texttt{max}_q(3,6)=6$.
 
-A simple way to process range queries is to use
-a loop that goes through all array values in the range.
-For example, the following function can be
-used to process sum queries on an array:
+Một cách đơn giản để xử lý các truy vấn trên đoạn là sử dụng vòng lặp duyệt hết tất cả các giá trị của mảng trong một đoạn.
+Ví dụ, hàm dưới đây có thể
+được sử dụng để xử lý các truy vấn tổng trên một đoạn:
 
 \begin{lstlisting}
 int sum(int a, int b) {
@@ -61,36 +60,35 @@ int sum(int a, int b) {
 }
 \end{lstlisting}
 
-This function works in $O(n)$ time,
-where $n$ is the size of the array.
-Thus, we can process $q$ queries in $O(nq)$
-time using the function.
-However, if both $n$ and $q$ are large, this approach
-is slow. Fortunately, it turns out that there are
-ways to process range queries much more efficiently.
+Hàm này xử lý trong độ phức tạp $O(n)$,
+với $n$ là kích thước của mảng.
+Vì vậy, chúng ta có thể xử lý $q$ truy vấn trong độ phức tạp $O(nq)$
+bằng cách sử dụng hàm này.
+Tuy nhiên, nếu cả $n$ và $q$ đều lớn, cách tiếp cận này
+sẽ bị chậm. Nhưng may mắn là có những cách xử lý các truy vấn trên đoạn hiệu quả hơn rất nhiều.
 
-\section{Static array queries}
+\section{Truy vấn mảng tĩnh}
 
-We first focus on a situation where
-the array is \emph{static}, i.e.,
-the array values are never updated between the queries.
-In this case, it suffices to construct
-a static data structure that tells us
-the answer for any possible query.
+Chúng ta đầu tiên tập trung vào một tình huống khi mà
+mảng là \emph{tĩnh}, tức là
+các giá trị của mảng không bao giờ được cập nhật ở các truy vấn.
+Trong trường hợp này, một cách đủ tốt đó là xây dựng
+một cấu trúc mảng tĩnh có thể cho chúng ta biết
+kết quả của các truy vấn có thể.
 
-\subsubsection{Sum queries}
+\subsubsection{Truy vấn tổng}
 
-\index{prefix sum array}
+\index{mảng tổng tiền tố}
 
-We can easily process
-sum queries on a static array
-by constructing a \key{prefix sum array}.
-Each value in the prefix sum array equals
-the sum of values in the original array up to that position,
-i.e., the value at position $k$ is $\texttt{sum}_q(0,k)$.
-The prefix sum array can be constructed in $O(n)$ time.
+Chúng ta có thể dễ dàng xử lý các truy vấn tổng trên một mảng tĩnh
+bằng cách xây dựng một \key{mảng tổng tiền tố}.
+Mỗi giá trị của mảng tổng tiền tố bằng
+tổng các giá trị trong mảng ban đầu cho đến vị trí đó,
+tức là, giá trị ở vị trí $k$ là $\texttt{sum}_q(0,k)$.
+Mảng tổng tiền tố có thể được xây dựng trong độ phức tạp $O(n)$.
 
-For example, consider the following array:
+Ví dụ, xét mảng sau:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 %\fill[color=lightgray] (3,0) rectangle (7,1);
@@ -116,7 +114,7 @@ For example, consider the following array:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-The corresponding prefix sum array is as follows:
+Mảng tổng tiền tố tương ứng như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 %\fill[color=lightgray] (3,0) rectangle (7,1);
@@ -143,15 +141,15 @@ The corresponding prefix sum array is as follows:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-Since the prefix sum array contains all values
-of $\texttt{sum}_q(0,k)$,
-we can calculate any value of
-$\texttt{sum}_q(a,b)$ in $O(1)$ time as follows:
+Bởi vì mảng tổng tiền tố chứa tất cả các giá trị
+của $\texttt{sum}_q(0,k)$,
+chúng ta có thể tính toán bất kỳ giá trị nào của
+$\texttt{sum}_q(a,b)$ trong độ phức tạp $O(1)$ như sau:
 \[ \texttt{sum}_q(a,b) = \texttt{sum}_q(0,b) - \texttt{sum}_q(0,a-1)\]
-By defining $\texttt{sum}_q(0,-1)=0$,
-the above formula also holds when $a=0$.
+Bằng việc định nghĩa $\texttt{sum}_q(0,-1)=0$,
+công thức trên vẫn đúng khi $a=0$.
 
-For example, consider the range $[3,6]$:
+Ví dụ, xét đoạn $[3,6]$:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (3,0) rectangle (7,1);
@@ -177,9 +175,9 @@ For example, consider the range $[3,6]$:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-In this case $\texttt{sum}_q(3,6)=8+6+1+4=19$.
-This sum can be calculated from
-two values of the prefix sum array:
+Trong trường hợp này $\texttt{sum}_q(3,6)=8+6+1+4=19$.
+Tổng này có thể được tính từ
+hai giá trị của mảng tổng tiền tố:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (2,0) rectangle (3,1);
@@ -206,19 +204,18 @@ two values of the prefix sum array:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-Thus, $\texttt{sum}_q(3,6)=\texttt{sum}_q(0,6)-\texttt{sum}_q(0,2)=27-8=19$.
+Vì vậy, $\texttt{sum}_q(3,6)=\texttt{sum}_q(0,6)-\texttt{sum}_q(0,2)=27-8=19$.
 
-It is also possible to generalize this idea
-to higher dimensions.
-For example, we can construct a two-dimensional
-prefix sum array that can be used to calculate
-the sum of any rectangular subarray in $O(1)$ time.
-Each sum in such an array corresponds to
-a subarray
-that begins at the upper-left corner of the array.
+Việc tổng quát hoá ý tưởng này lên chiều cao hơn 
+là hoàn toàn khả thi.
+Ví dụ, chúng ta có thể xây dựng một mảng tổng tiền tố 
+hai chiều và nó có thể được sử dụng để tính 
+tổng của bất kỳ hình chữ nhật con nào trong độ phức tạp $O(1)$.
+Mỗi tổng trong một mảng tương ứng với một đoạn con
+bắt đầu từ góc trái trên của mảng.
 
 \begin{samepage}
-The following picture illustrates the idea:
+Hình ảnh dưới đây mô tả ý tưởng:
 \begin{center}
 \begin{tikzpicture}[scale=0.54]
 \draw[fill=lightgray] (3,2) rectangle (7,5);
@@ -231,37 +228,36 @@ The following picture illustrates the idea:
 \end{center}
 \end{samepage}
 
-The sum of the gray subarray can be calculated
-using the formula
+Tổng của mảng con màu xám được tính 
+bằng công thức
 \[S(A) - S(B) - S(C) + S(D),\]
-where $S(X)$ denotes the sum of values
-in a rectangular
-subarray from the upper-left corner
-to the position of $X$.
+với $S(X)$ là tổng các giá trị
+trong một mảng con hình chữ nhật
+bắt đầu từ góc trái trên
+đến vị trí của $X$.
 
-\subsubsection{Minimum queries}
+\subsubsection{Truy vấn giá trị nhỏ nhất}
 
-\index{sparse table}
+\index{bảng thưa}
 
-Minimum queries are more difficult to process
-than sum queries.
-Still, there is a quite simple 
-$O(n \log n)$ time preprocessing
-method after which we can answer any minimum
-query in $O(1)$ time\footnote{This technique
-was introduced in \cite{ben00} and sometimes
-called the \key{sparse table} method.
-There are also more sophisticated techniques \cite{fis06} where
-the preprocessing time is only $O(n)$, but such algorithms
-are not needed in competitive programming.}.
-Note that since minimum and maximum queries can
-be processed similarly,
-we can focus on minimum queries.
+Các truy vấn giá trị nhỏ nhất khó xử lý 
+hơn các truy vấn tổng.
+Mặc dù vậy, có một phương pháp tiền xử lý
+trong độ phức tạp $O(n \log n)$ khá đơn giản
+và sau đó chúng ta có thể trả lời bất kỳ
+truy vấn giá trị nhỏ nhất nào trong đô phức tạp $O(1)$\footnote{
+Kỹ thuật này đã được giới thiệu trong \cite{ben00} và đôi khi
+được gọi là phương pháp \key{bảng thưa}.
+Ngoài ra còn có các kỹ thuật tinh vi hơn \cite{fis06} với
+độ phức tạp tiền xử lý chỉ là $O(n)$, nhưng những thuật toán
+như vậy không cần thiết trong lập trình thi đấu.}.
+Lưu ý rằng bởi vì truy vấn giá trị nhỏ nhất và lớn nhất có thể
+được xử lý như nhau,
+chúng ta sẽ tập trung vào truy vấn giá trị nhỏ nhất.
 
-The idea is to precalculate all values of
-$\textrm{min}_q(a,b)$ where
-$b-a+1$ (the length of the range) is a power of two.
-For example, for the array
+Ý tưởng đó là tiền xử lý tất cả các giá trị của
+$\textrm{min}_q(a,b)$ với $b-a+1$ (độ dài của đoạn) là một luỹ thừa của hai.
+Ví dụ, với mảng
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -287,7 +283,7 @@ For example, for the array
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-the following values are calculated:
+các giá trị được tính như sau:
 
 \begin{center}
 \begin{tabular}{ccc}
@@ -338,24 +334,24 @@ $a$ & $b$ & $\texttt{min}_q(a,b)$ \\
 \end{tabular}
 \end{center}
 
-The number of precalculated values is $O(n \log n)$,
-because there are $O(\log n)$ range lengths
-that are powers of two.
-The values can be calculated efficiently
-using the recursive formula
+Số lượng các giá trị được tiền xử lý là $O(n \log n)$,
+bởi vì có $O(\log n)$ độ dài đoạn 
+là các luỹ thừa của hai.
+Các giá trị được tính toán hiệu quả
+bằng công thức truy hồi
 \[\texttt{min}_q(a,b) = \min(\texttt{min}_q(a,a+w-1),\texttt{min}_q(a+w,b)),\]
-where $b-a+1$ is a power of two and $w=(b-a+1)/2$.
-Calculating all those values takes $O(n \log n)$ time.
+void $b-a+1$ là một luỹ thừa của hai và $w=(b-a+1)/2$.
+Tính hết tất cả các giá trị với độ phức tạp $O(n \log n)$.
 
-After this, any value of $\texttt{min}_q(a,b)$ can be calculated
-in $O(1)$ time as a minimum of two precalculated values.
-Let $k$ be the largest power of two that does not exceed $b-a+1$.
-We can calculate the value of $\texttt{min}_q(a,b)$ using the formula
+Sau đó, bất kỳ giá trị $\texttt{min}_q(a,b)$ nào đều có thể được tính
+trong độ phức tạp $O(1)$ bằng giá trị nhỏ nhất của hai giá trị tiền xử lý.
+Gọi $k$ là luỹ thừa của hai lớn nhất không vượt quá $b-a+1$.
+Chúng ta có thể tính giá trị của $\texttt{min}_q(a,b)$ bằng công thức
 \[\texttt{min}_q(a,b) = \min(\texttt{min}_q(a,a+k-1),\texttt{min}_q(b-k+1,b)).\]
-In the above formula, the range $[a,b]$ is represented
-as the union of the ranges $[a,a+k-1]$ and $[b-k+1,b]$, both of length $k$.
+Trong công thức trên, đoạn $[a,b]$ được xem là hợp bởi
+đoạn $[a,a+k-1]$ và $[b-k+1,b]$, cả hai đoạn đều có độ dài $k$.
 
-As an example, consider the range $[1,6]$:
+Ví dụ, xét đoạn $[1,6]$:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (7,1);
@@ -381,11 +377,11 @@ As an example, consider the range $[1,6]$:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-The length of the range is 6,
-and the largest power of two that does
-not exceed 6 is 4.
-Thus the range $[1,6]$ is
-the union of the ranges $[1,4]$ and $[3,6]$:
+Độ dài của đoạn là 6,
+và luỹ thừa của hai lớn nhất mà
+không vượt quá 6 là 4.
+Vì vậy đoạn $[1,6]$ là 
+hợp bởi hai đoạn $[1,4]$ và $[3,6]$:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (5,1);
@@ -437,46 +433,45 @@ the union of the ranges $[1,4]$ and $[3,6]$:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-Since $\texttt{min}_q(1,4)=3$ and $\texttt{min}_q(3,6)=1$,
-we conclude that $\texttt{min}_q(1,6)=1$.
+Vì $\texttt{min}_q(1,4)=3$ và $\texttt{min}_q(3,6)=1$,
+ta kết luận rằng $\texttt{min}_q(1,6)=1$.
 
-\section{Binary indexed tree}
+\section{Cây chỉ số nhị phân}
 
-\index{binary indexed tree}
+\index{cây chỉ số nhị phân}
 \index{Fenwick tree}
 
-A \key{binary indexed tree} or a \key{Fenwick tree}\footnote{The
-binary indexed tree structure was presented by P. M. Fenwick in 1994 \cite{fen94}.}
-can be seen as a dynamic variant of a prefix sum array.
-It supports two $O(\log n)$ time operations on an array:
-processing a range sum query and updating a value.
+Một \key{cây chỉ số nhị phân} hoặc \key{Fenwick tree}\footnote{Cấu trúc cây chỉ số nhị phân được trình bày bởi P. M. Fenwick vào năm 1994\cite{fen94}.}
+có thể thấy một biến thể động của một mảng tổng tiền tố.
+Nó hỗ trợ hai thao tác độ phức tạp $O(\log n)$ trên một mảng:
+xử lý truy vấn tổng trên một đoạn và cập nhật một giá trị.
 
-The advantage of a binary indexed tree is
-that it allows us to efficiently update
-array values between sum queries.
-This would not be possible using a prefix sum array,
-because after each update, it would be necessary to build the
-whole prefix sum array again in $O(n)$ time.
+Lợi ích của một cây chỉ số nhị phân đó
+là nó cho phép chúng ta cập nhật hiệu quả
+các giá trị của mảng giữa các truy vấn tính tổng.
+Điều này là không khả thi khi dùng mảng tổng tiền tố,
+bởi vì sau mỗi lần cập nhật, mảng tổng tiền tố cần phải
+được xây dựng lại toàn bộ trong độ phức tạp $O(n)$.
 
-\subsubsection{Structure}
+\subsubsection{Cấu trúc}
 
-Even if the name of the structure is a binary indexed \emph{tree},
-it is usually represented as an array.
-In this section we assume that all arrays are one-indexed,
-because it makes the implementation easier.
+Mặc dù tên của cấu trúc là \emph{cây} chỉ số nhị phân,
+nó thường được biểu diễn bằng một mảng.
+Trong phần này ta giả định rằng tất cả các mảng đều được
+đánh chỉ số từ một, bởi vì nó giúp cho việc cài đặt dễ dàng hơn.
 
-Let $p(k)$ denote the largest power of two that
-divides $k$.
-We store a binary indexed tree as an array \texttt{tree}
-such that
+Gọi $p(k)$ là luỹ thừa của hai lớn nhất 
+là ước của $k$.
+Ta lưu một cây chỉ số nhị phân như một mảng \texttt{tree} 
+sao cho
 \[ \texttt{tree}[k] = \texttt{sum}_q(k-p(k)+1,k),\]
-i.e., each position $k$ contains the sum of values
-in a range of the original array whose length is $p(k)$
-and that ends at position $k$.
-For example, since $p(6)=2$, $\texttt{tree}[6]$
-contains the value of $\texttt{sum}_q(5,6)$.
+Tức là, mỗi vị trí $k$ chứa tổng của các giá trị
+trong một đoạn của mảng ban đầu có độ đài là $p(k)$
+và kết thúc tại vị trí $k$.
+Ví dụ, vì $p(6)=2$, $\texttt{tree}[6]$
+chứa giá trị của $\texttt{sum}_q(5,6)$.
 
-For example, consider the following array:
+Ví dụ, xét mảng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -502,7 +497,7 @@ For example, consider the following array:
 \end{tikzpicture}
 \end{center}
 
-The corresponding binary indexed tree is as follows:
+Cây chỉ số nhị phân tương ứng như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -528,9 +523,9 @@ The corresponding binary indexed tree is as follows:
 \end{tikzpicture}
 \end{center}
 
-The following picture shows more clearly
-how each value in the binary indexed tree
-corresponds to a range in the original array:
+Hình sau cho thấy rõ hơn
+cách mỗi giá trị trong một cây chỉ số nhị phân
+tương ứng với một đoạn trong mảng ban đầu:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -575,14 +570,13 @@ corresponds to a range in the original array:
 \end{tikzpicture}
 \end{center}
 
-Using a binary indexed tree,
-any value of $\texttt{sum}_q(1,k)$
-can be calculated in $O(\log n)$ time,
-because a range $[1,k]$ can always be divided into
-$O(\log n)$ ranges whose sums are stored in the tree.
+Sử dụng cây chỉ số nhị phân,
+bất kỳ giá trị của $\texttt{sum}_q(1,k)$
+có thể được tính trong độ phức tạp $O(\log n)$,
+bởi vì một đoạn $[1,k]$ luôn có thể được chia thành
+$O(\log n)$ đoạn với các tổng được lưu trong cây.
 
-For example, the range $[1,7]$ consists of
-the following ranges:
+Ví dụ, đoạn $[1,7]$ chứa các đoạn sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -625,21 +619,21 @@ the following ranges:
 \draw (0,-4) -- (8,-4) -- (8,-4.5) -- (0,-4.5) -- (0,-4);
 \end{tikzpicture}
 \end{center}
-Thus, we can calculate the corresponding sum as follows:
+Vì vây, ta có thể tính giá trị tổng tương ứng như sau:
 \[\texttt{sum}_q(1,7)=\texttt{sum}_q(1,4)+\texttt{sum}_q(5,6)+\texttt{sum}_q(7,7)=16+7+4=27\]
 
-To calculate the value of $\texttt{sum}_q(a,b)$ where $a>1$,
-we can use the same trick that we used with prefix sum arrays:
+để tính giá trị $\texttt{sum}_q(a,b)$ với $a>1$,
+ta có thể sử dụng kĩ thuật đã dùng trong mảng tổng tiền tố:
 \[ \texttt{sum}_q(a,b) = \texttt{sum}_q(1,b) - \texttt{sum}_q(1,a-1).\]
-Since we can calculate both $\texttt{sum}_q(1,b)$
-and $\texttt{sum}_q(1,a-1)$ in $O(\log n)$ time,
-the total time complexity is $O(\log n)$.
+Vì ta có thể tính cả $\texttt{sum}_q(1,b)$
+và $\texttt{sum}_q(1,a-1)$ trong độ phức tạp $O(\log n)$,
+tổng độ phức tạp là $O(\log n)$.
 
-Then, after updating a value in the original array,
-several values in the binary indexed tree
-should be updated.
-For example, if the value at position 3 changes,
-the sums of the following ranges change:
+Sau đó, sau khi cập nhật một giá trị của mảng ban đầu,
+một vài giá trị trong cây chỉ số nhị phân
+sẽ được cập nhật.
+Ví dụ, nếu giá trị tại vị trí 3 thay đổi,
+giá trị tổng của các đoạn sau sẽ thay đổi:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -683,19 +677,19 @@ the sums of the following ranges change:
 \end{tikzpicture}
 \end{center}
 
-Since each array element belongs to $O(\log n)$
-ranges in the binary indexed tree,
-it suffices to update $O(\log n)$ values in the tree.
+Bởi vì mỗi phần tử của mảng thuộc $O(\log n)$
+đoạn trong cây chỉ số nhị phân,
+các giá trị trong cây được cập nhật trong độ phức tạp $O(\log n)$.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-The operations of a binary indexed tree can be
-efficiently implemented using bit operations.
-The key fact needed is that we can
-calculate any value of $p(k)$ using the formula
+Các phép tính trong một cây chỉ số nhị phân có thể
+được cài đặt hiệu quả bằng các phép tính bit.
+Điểm mấu chốt đó là chúng ta có thể
+tính bất kỳ giá trị $p(k)$ bằng công thức
 \[p(k) = k \& -k.\]
 
-The following function calculates the value of $\texttt{sum}_q(1,k)$:
+Hàm sau đây tính giá trị của $\texttt{sum}_q(1,k)$:
 \begin{lstlisting}
 int sum(int k) {
     int s = 0;
@@ -707,9 +701,9 @@ int sum(int k) {
 }
 \end{lstlisting}
 
-The following function increases the
-array value at position $k$ by $x$
-($x$ can be positive or negative):
+Hàm sau đây tăng giá trị 
+của mảng tại vị trí $k$ lên $x$
+($x$ có thể dương hoặc âm):
 \begin{lstlisting}
 void add(int k, int x) {
     while (k <= n) {
@@ -719,53 +713,53 @@ void add(int k, int x) {
 }
 \end{lstlisting}
 
-The time complexity of both the functions is
-$O(\log n)$, because the functions access $O(\log n)$
-values in the binary indexed tree, and each move
-to the next position takes $O(1)$ time.
+Độ phức tạp tính toán của cả hai hàm là
+$O(\log n))$, bởi vì các hàm truy cập đến $O(\log n)$
+giá trị của cây chỉ số nhị phân, và mỗi bước
+chuyển đến vị trí tiếp theo tốn độ phức tạp $O(1)$.
 
-\section{Segment tree}
+\section{Cây phân đoạn}
 
-\index{segment tree}
+\index{cây phân đoạn}
 
-A \key{segment tree}\footnote{The bottom-up-implementation in this chapter corresponds to
-that in \cite{sta06}. Similar structures were used
-in late 1970's to solve geometric problems \cite{ben80}.} is a data structure
-that supports two operations:
-processing a range query and
-updating an array value.
-Segment trees can support
-sum queries, minimum and maximum queries and many other
-queries so that both operations work in $O(\log n)$ time.
+Một \key{cây phân đoạn}\footnote{Cách cài đặt bottom-up trong
+chương này được đề cập trong \cite{sta06}. Giống với các cấu trúc 
+được sử dụng vào cuối những năm 1970 để giải quyết các vấn đề hình học \cite{ben08}.} là một cấu trúc dữ liệu
+hỗ trợ hai thao tác:
+xử lý một truy vấn đoạn và
+cập nhật một giá trị của mảng.
+Cây phân đoạn có thể hỗ trợ
+các truy vấn tính tổng, truy vấn giá trị nhỏ nhất và lớn nhất và nhiều
+truy vấn khác mà cả hai thao tác đều làm việc trong độ phức tạp $(O(\log n)$.
 
-Compared to a binary indexed tree,
-the advantage of a segment tree is that it is
-a more general data structure.
-While binary indexed trees only support
-sum queries\footnote{In fact, using \emph{two} binary
-indexed trees it is possible to support minimum queries \cite{dim15},
-but this is more complicated than to use a segment tree.},
-segment trees also support other queries.
-On the other hand, a segment tree requires more
-memory and is a bit more difficult to implement.
+So sánh với một cây chỉ số nhị phân,
+lợi ích của một cây phân đoạn đó là nó 
+là một cấu trúc dữ liệu tổng quát hơn.
+Trong khi những cây chỉ số nhị phân chỉ có thể hỗ trợ
+các truy vấn tính tổng\footnote{Thực ra, sử dụng \emph{hai} cây chỉ số
+nhị phân có thể hỗ trợ các truy vấn giá trị nhỏ nhất \cite{dim15},
+nhưng nó phức tạp hơn việc sử dụng một cây phân đoạn.},
+các cây phân đoạn còn hỗ trợ các truy vấn khác.
+Mặt khác, một cây phân đoạn yêu cầu nhiều bộ nhớ hơn và khó hơn
+một chút trong việc cài đặt.
 
-\subsubsection{Structure}
+\subsubsection{Cấu trúc}
 
-A segment tree is a binary tree
-such that the nodes on the bottom level of the tree
-correspond to the array elements,
-and the other nodes
-contain information needed for processing range queries.
+Một cây phân đoạn là một cây nhị phân
+mà các nút ở bậc thấp nhất của cây
+ứng với các phần tử của mảng,
+và các nút khác
+chứa thông tin cần thiết cho việc xử lý các truy vấn trên đoạn.
 
-In this section, we assume that the size
-of the array is a power of two and zero-based
-indexing is used, because it is convenient to build
-a segment tree for such an array.
-If the size of the array is not a power of two,
-we can always append extra elements to it.
+Trong phần này, chúng ta giả định rằng kích thước
+của mảng là một luỹ thừa của hai và được đánh chỉ số từ 0,
+bởi vì điều này sẽ tiện hơn trong việc xây dựng 
+một cây phân đoạn cho mảng đó.
+Nếu kích thước của mảng không phải là một luỹ thừa của hai,
+ta luôn có thể thêm các phần tử phụ vào cuối nó.
 
-We will first discuss segment trees that support sum queries.
-As an example, consider the following array:
+Ta sẽ đầu tiên nói về những cây phân đoạn hỗ trợ các truy vấn tổng.
+Ví dụ, xét mảng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -790,7 +784,7 @@ As an example, consider the following array:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-The corresponding segment tree is as follows:
+Cây phân đoạn tương ứng như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -830,18 +824,18 @@ The corresponding segment tree is as follows:
 \end{tikzpicture}
 \end{center}
 
-Each internal tree node
-corresponds to an array range
-whose size is a power of two.
-In the above tree, the value of each internal
-node is the sum of the corresponding array values,
-and it can be calculated as the sum of
-the values of its left and right child node.
+Mỗi nút bên trong cây
+tương ứng với một đoạn của mảng
+có kích thước là một luỹ thừa của hai.
+Trong cây ở trên, giá trị của mỗi nút bên trong
+là một tổng của các giá trị tương ứng của mảng,
+và nó có thể được tính bằng tổng của
+giá trị của nút con trái và phải của nó.
 
-It turns out that any range $[a,b]$
-can be divided into $O(\log n)$ ranges
-whose values are stored in tree nodes.
-For example, consider the range [2,7]:
+Nhận thấy rằng bất kỳ đoạn $[a,b]$ nào
+có thể được chia thành $O(\log n)$ đoạn
+có các giá trị được lưu vào các nút của cây.
+Ví dụ, xét đoạn [2,7]:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=gray!50] (2,0) rectangle (8,1);
@@ -867,9 +861,9 @@ For example, consider the range [2,7]:
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-Here $\texttt{sum}_q(2,7)=6+3+2+7+2+6=26$.
-In this case, the following two tree nodes
-correspond to the range:
+Ở đây $\texttt{sum}_q(2,7)=6+3+2+7+2+6=26$.
+Trong trường hợp này, hai nút sau của cây 
+tương ứng với đoạn:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -908,24 +902,24 @@ correspond to the range:
 \path[draw,thick,-] (m) -- (j);
 \end{tikzpicture}
 \end{center}
-Thus, another way to calculate the sum is $9+17=26$.
+Vì vậy, một cách khác để tính tổng là $9+17=26$.
 
-When the sum is calculated using nodes
-located as high as possible in the tree,
-at most two nodes on each level
-of the tree are needed.
-Hence, the total number of nodes
-is $O(\log n)$.
+Khi tổng được tính bằng các nút 
+ở vị trí cao nhất có thể ở trong cây,
+có tối đa hai nút trên mỗi bậc
+của cây là được cần tới.
+Vì vậy, tổng số nút
+là $O(\log n)$
 
-After an array update,
-we should update all nodes
-whose value depends on the updated value.
-This can be done by traversing the path
-from the updated array element to the top node
-and updating the nodes along the path.
+Sau một lần cập nhật mảng,
+ta cần cập nhật hết các nút
+có giá trị phụ thuộc vào giá trị được cập nhật.
+Điều này có thể làm được bằng cách duyệt trên đường đi
+từ phần tử được cập nhật của mảng đến nút trên cùng
+và cập nhật các nút trên đường đi.
 
-The following picture shows which tree nodes
-change if the array value 7 changes:
+Hình ảnh sau đây cho thấy những nút nào của cây 
+thay đổi nếu giá trị 7 của mảng thay đổi:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -967,25 +961,25 @@ change if the array value 7 changes:
 \end{tikzpicture}
 \end{center}
 
-The path from bottom to top
-always consists of $O(\log n)$ nodes,
-so each update changes $O(\log n)$ nodes in the tree.
+Đường đi từ vị trí thấp nhất và cao nhất
+luôn chứa $O(\log n)$ nút,
+vì vậy mỗi lần cập nhật thay đổi $O(\log n)$ nút trong cây.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-We store a segment tree as an array
-of $2n$ elements where $n$ is the size of
-the original array and a power of two.
-The tree nodes are stored from top to bottom:
-$\texttt{tree}[1]$ is the top node,
-$\texttt{tree}[2]$ and $\texttt{tree}[3]$
-are its children, and so on.
-Finally, the values from $\texttt{tree}[n]$
-to $\texttt{tree}[2n-1]$ correspond to
-the values of the original array
-on the bottom level of the tree.
+Ta lưu một cây phân đoạn như một mảng
+gồm $2n$ phần tử với $n$ là kích thước của
+mảng ban đầu và là một luỹ thừa của hai.
+Các nút của cây được lưu từ đầu đến cuối:
+$\texttt{tree}[1]$ là nút trên cùng,
+$\texttt{tree}[2]$ và $\texttt{tree}[3]$
+là các con của nó, và cứ như thế.
+Cuối cùng, các giá trị từ $\texttt{tree}[n]$
+đến $\texttt{tree}[2n-1]$ tương ứng với 
+các giá trị của mảng ban đầu
+ở bậc thấp nhất của cây.
 
-For example, the segment tree
+Ví dụ, cây phân đoạn
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -1024,7 +1018,7 @@ For example, the segment tree
 \path[draw,thick,-] (m) -- (j);
 \end{tikzpicture}
 \end{center}
-is stored as follows:
+được lưu như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (15,1);
@@ -1063,16 +1057,16 @@ is stored as follows:
 \node at (14.5,1.4) {$15$};
 \end{tikzpicture}
 \end{center}
-Using this representation,
-the parent of $\texttt{tree}[k]$
-is $\texttt{tree}[\lfloor k/2 \rfloor]$,
-and its children are $\texttt{tree}[2k]$
-and $\texttt{tree}[2k+1]$.
-Note that this implies that the position of a node
-is even if it is a left child and odd if it is a right child.
+Sử dụng các biểu diễn này,
+cha của $\texttt{tree}[k]$
+là $\texttt{tree}[\lfloor k/2 \rfloor]$,
+và các con của nó là $\texttt{tree}[2k]$ 
+và $\texttt{tree}[2k+1]$.
+Lưu ý rằng điều này suy ra rằng vị trí của một nút
+là chẵn nếu nó là con trái và lẻ nếu nó là con phải.
 
-The following function
-calculates the value of $\texttt{sum}_q(a,b)$:
+Hàm sau đây 
+tính giá trị của $\texttt{sum}_q(a,b)$:
 \begin{lstlisting}
 int sum(int a, int b) {
     a += n; b += n;
@@ -1085,15 +1079,15 @@ int sum(int a, int b) {
     return s;
 }
 \end{lstlisting}
-The function maintains a range
-that is initially $[a+n,b+n]$.
-Then, at each step, the range is moved
-one level higher in the tree,
-and before that, the values of the nodes that do not
-belong to the higher range are added to the sum.
+Hàm duy trì một đoạn
+ban đầu là $[a+n,b+n]$.
+Sau đó, ở mỗi bước, đoạn được dịch chuyển
+đến bậc cao hơn trong cây,
+và trước đó, các giá trị của các nút không
+thuộc về đoạn cao hơn và cộng vào tổng.
 
-The following function increases the array value
-at position $k$ by $x$:
+Hàm sau đây tăng giá trị của mảng
+tại vị trí $k$ lên $x$:
 \begin{lstlisting}
 void add(int k, int x) {
     k += n;
@@ -1103,30 +1097,30 @@ void add(int k, int x) {
     }
 }
 \end{lstlisting}
-First the function updates the value
-at the bottom level of the tree.
-After this, the function updates the values of all
-internal tree nodes, until it reaches
-the top node of the tree.
+Đầu tiên hàm cập nhật giá trị
+ở bậc thấp nhất của cây.
+Sau đó, hàm cập nhật các giá trị của tất cả
+các nút bên trong cây, cho đến khi nó đến
+được nút trên cùng của cây.
 
-Both the above functions work
-in $O(\log n)$ time, because a segment tree
-of $n$ elements consists of $O(\log n)$ levels,
-and the functions move one level higher
-in the tree at each step.
+Cả hai hàm trên làm việc
+trong độ phức tạp $O(\log n)$, bởi vì một cây phân đoạn
+gồm $n$ nút chứa $O(\log n)$ bậc,
+và các hàm dịch lên một bậc cao hơn 
+ở trong cây tại mỗi bước.
 
-\subsubsection{Other queries}
+\subsubsection{Các truy vấn khác}
 
-Segment trees can support all range queries
-where it is possible to divide a range into two parts,
-calculate the answer separately for both parts
-and then efficiently combine the answers.
-Examples of such queries are
-minimum and maximum, greatest common divisor,
-and bit operations and, or and xor.
+Cây phân đoạn có thể hỗ trợ tất cả các truy vấn trên đoạn
+mà nó có thể được chia từ một đoạn thành hai thành phần,
+tính kết quả độc lập cho cả hai phần
+và sau đó kết hợp một cách hiệu quả các kết quả.
+Ví dụ của những truy vấn đó là
+giá trị nhỏ nhất, lớn nhất, ước chung lớn nhất,
+và các phép tính trên bit and, or và xor.
 
-For example, the following segment tree
-supports minimum queries:
+Ví dụ, cây phân đoạn sau đây 
+hỗ trợ các truy vấn giá trị nhỏ nhất:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1167,23 +1161,22 @@ supports minimum queries:
 \end{tikzpicture}
 \end{center}
 
-In this case, every tree node contains
-the smallest value in the corresponding
-array range.
-The top node of the tree contains the smallest
-value in the whole array.
-The operations can be implemented like previously,
-but instead of sums, minima are calculated.
+Trong trường hợp này, tất cả các nút của cây chúa
+giá trị nhỏ nhất trong đoạn tương ứng của mảng.
+Nút trên cùng của cây chứa giá trị nhỏ nhất
+của toàn bộ mảng.
+Các thao tác có thể được cài đặt như trước đó,
+nhưng thay vì tổng, giá trị nhỏ nhất được tính.
 
-The structure of a segment tree also allows us
-to use binary search for locating array elements.
-For example, if the tree supports minimum queries,
-we can find the position of an element
-with the smallest value in $O(\log n)$ time.
+Cấu trúc của một cây phân đoạn còn cho phép ta
+sử dụng chặt nhị phân cho các phần tử ở mảng.
+Ví dụ, nếu cây hỗ trợ các truy vấn giá trị nhỏ nhất,
+ta có thể tìm vị trí của một phần tử
+có giá trị nhỏ nhất trong độ phức tạp $O(\log n)$.
 
-For example, in the above tree, an
-element with the smallest value 1 can be found
-by traversing a path downwards from the top node:
+Ví dụ, trong cây ở trên, một
+phần tử có giá trị nhỏ nhất 1 có thể được tìm thấy
+bằng cách duyệt đường đi hướng xuống từ nút trên cùng:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1228,39 +1221,39 @@ by traversing a path downwards from the top node:
 \end{tikzpicture}
 \end{center}
 
-\section{Additional techniques}
+\section{Các kỹ thuật bổ sung}
 
-\subsubsection{Index compression}
+\subsubsection{Nén chỉ số}
 
-A limitation in data structures that
-are built upon an array is that
-the elements are indexed using
-consecutive integers.
-Difficulties arise when large indices
-are needed.
-For example, if we wish to use the index $10^9$,
-the array should contain $10^9$
-elements which would require too much memory.
+Một giới hạn trong các cấu trúc dữ liệu được
+xây dựng dựa trên một mảng đó là
+các phần tử được đánh chỉ số bằng
+các số nguyên liên tiếp.
+Khó khăn xảy ra khi các chỉ số lớn 
+được cần đến.
+Ví dụ, nếu ta muốn sử dụng chỉ số $10^9$,
+mảng cần chứa $10^9$
+phần tử yêu cầu một lượng lớn bộ nhớ.
 
-\index{index compression}
+\index{nén chỉ số}
 
-However, we can often bypass this limitation
-by using \key{index compression},
-where the original indices are replaced
-with indices $1,2,3,$ etc.
-This can be done if we know all the indices
-needed during the algorithm beforehand.
+Tuy nhiên, ta thường có thể vượt qua giới hạn này
+bằng cách \key{nén chỉ số},
+với các chỉ số ban đầu được thay thế
+bằng các chỉ số $1,2,3,$ v.v.
+Điều này có thể làm được nếu ta biết trước hết tất cả các chỉ số
+cần dùng trong thuật toán.
 
-The idea is to replace each original index $x$
-with $c(x)$ where $c$ is a function that
-compresses the indices.
-We require that the order of the indices
-does not change, so if $a<b$, then $c(a)<c(b)$.
-This allows us to conveniently perform queries
-even if the indices are compressed.
+Ý tưởng đó là thay thế mỗi chỉ số ban đầu $x$
+bằng $c(x)$ với $c$ là một hàm 
+nén các chỉ số.
+Ta cần thứ tự của các chỉ số
+không thay đổi, nên nếu $a<b$, thì $c(a)<c(b)$.
+Điều này cho phép ta thực hiện các truy vấn một các thuận tiện
+ngay cả khi các chỉ số được nén.
 
-For example, if the original indices are
-$555$, $10^9$ and $8$, the new indices are:
+Ví dụ, nếu các chỉ số ban đầu là
+$555$, $10^9$ và $8$, các chỉ số mới là:
 
 \[
 \begin{array}{lcl}
@@ -1270,29 +1263,29 @@ c(10^9) & = & 3 \\
 \end{array}
 \]
 
-\subsubsection{Range updates}
+\subsubsection{Cập nhật đoạn}
 
-So far, we have implemented data structures
-that support range queries and updates
-of single values.
-Let us now consider an opposite situation,
-where we should update ranges and
-retrieve single values.
-We focus on an operation that increases all
-elements in a range $[a,b]$ by $x$.
+Cho đến nay, ta đã cài đặt các cấu trúc dữ liệu
+hỗ trợ các truy vấn trên đoạn và cập nhật
+các giá trị riêng lẻ.
+Bây giờ ta xét một tình huống ngược lại,
+khi mà ta cần cập nhật các đoạn và
+lấy các giá trị riêng lẻ.
+Ta tập trung vào một thao tác tăng tất cả
+các phần tử trong một đoạn $[a,b]$ lên $x$.
 
-\index{difference array}
+\index{dãy chênh lệch}
 
-Surprisingly, we can use the data structures
-presented in this chapter also in this situation.
-To do this, we build a \key{difference array}
-whose values indicate
-the differences between consecutive values
-in the original array.
-Thus, the original array is the
-prefix sum array of the
-difference array.
-For example, consider the following array:
+Thật ngạc nhiên, ta có thể sử dụng các cấu trúc dữ liệu
+được trình bày trong chương này cho tình huống này.
+Để làm được điều này, ta xây dựng một \key{mảng chênh lệch}
+có các giá trị chỉ ra
+độ chênh lệch giữa hai giá trị liên tiếp
+trong mảng ban đầu.
+Vì vậy, mảng ban đầu là 
+mảng tổng tiền tố của
+dãy chênh lệch.
+Ví dụ, xét mảng sau đây:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1320,7 +1313,7 @@ For example, consider the following array:
 \end{tikzpicture}
 \end{center}
 
-The difference array for the above array is as follows:
+Mảng chênh lệch của mảng trên là như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -1347,20 +1340,19 @@ The difference array for the above array is as follows:
 \end{tikzpicture}
 \end{center}
 
-For example, the value 2 at position 6 in the original array
-corresponds to the sum $3-2+4-3=2$ in the difference array.
+Ví dụ, giá trị 2 tại vị trí 6 trong mảng ban đầu
+tương ứng với tổng $3-2+4-3=2$ trong mảng chêch lệch.
 
-The advantage of the difference array is
-that we can update a range
-in the original array by changing just
-two elements in the difference array.
-For example, if we want to 
-increase the original array 
-values between positions 1 and 4 by 5,
-it suffices to increase the
-difference array value at position 1 by 5
-and decrease the value at position 5 by 5.
-The result is as follows:
+Lợi ích của mảng chênh lệch đó
+là ta có thể cập nhật một đoạn
+trong mảng ban đầu bằng cách thay đổi
+chỉ hai phần tử trong mảng chênh lệch.
+Ví dụ, nếu ta muốn tăng các giá trị
+ở giữa vị trí 1 và 4 của mảng ban đầu lên 5,
+nó là đủ để tăng 
+giá trị của mảng chênh lệch ở vị trí 1 lên 5
+và giảm giá trị ở vị trí 5 xuống 5.
+Kết quả là như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1387,17 +1379,16 @@ The result is as follows:
 \end{tikzpicture}
 \end{center}
 
-More generally, to increase the values
-in range $[a,b]$ by $x$,
-we increase the value at position $a$ by $x$
-and decrease the value at position $b+1$ by $x$.
-Thus, it is only needed to update single values
-and process sum queries,
-so we can use a binary indexed tree or a segment tree.
+Tổng quát hơn, để tăng các giá trị
+trong đoạn $[a,b]$ lên $x$,
+ta tăng giá trị tại vị trí $a$ lên $x$
+và giảm giá trị tại vị trí $b+1$ xuống $x$.
+Vì vậy, ta chỉ cần cập nhật các giá trị riêng lẻ
+và xử lý các truy vấn tính tổng,
+vậy nên ta có thể sử dựng một cây chỉ số nhị phân hoặc một cây phân đoạn.
 
-A more difficult problem is to support both
-range queries and range updates.
-In Chapter 28 we will see that even this is possible.
-
+Một vấn đề khó hơn đó là hỗ trợ cho cả
+các truy vấn trên đoạn và cập nhật đoạn.
+Ở chương 28 ta sẽ thấy điều này hoàn toàn khả thi.
 
 
