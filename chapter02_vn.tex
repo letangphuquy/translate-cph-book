@@ -185,89 +185,86 @@ Danh sách sau đây gồm các độ phức tạp thời gian phổ biển củ
 
 \begin{description}
 \item[$O(1)$]
-\index{constant-time algorithm}
-The running time of a \key{constant-time} algorithm
-does not depend on the input size.
-A typical constant-time algorithm is a direct
-formula that calculates the answer.
+\index{độ phức tạp hằng số}
+Thời gian chạy của một thuật toán có độ phức tạp \key{hằng số}
+không phụ thuộc vào kích thước dữ liệu đầu vào.
+Một ví dụ điển hình cho thuật toán có độ phức tạp hằng số là 
+một công thức tính toán. 
 
 \item[$O(\log n)$]
-\index{logarithmic algorithm}
-A \key{logarithmic} algorithm often halves
-the input size at each step.
-The running time of such an algorithm
-is logarithmic, because
-$\log_2 n$ equals the number of times
-$n$ must be divided by 2 to get 1.
+\index{độ phức tạp logarit}
+Một thuật toán có độ phức tạp \key{logarit} 
+thường gồm nhiều bước, trong đó kích thước dữ liệu đầu vào 
+được chia đôi sau mỗi bước.
+Thời gian chạy của một thuật toán như trên có dạng logarit, 
+vì $\log_2 n$ tương ứng với số lần $n$ phải chia 2 để đạt đến 1.
 
 \item[$O(\sqrt n)$]
-A \key{square root algorithm} is slower than
-$O(\log n)$ but faster than $O(n)$.
-A special property of square roots is that
-$\sqrt n = n/\sqrt n$, so the square root $\sqrt n$ lies,
-in some sense, in the middle of the input.
+Một thuật toán có độ phức tạp \key{căn bậc hai} 
+chạy chậm hơn $O(\log n)$, nhưng chạy nhanh hơn $O(n)$.
+Một tính chất đặc biệt của căn bậc hai đó chính là 
+$\sqrt n = n/\sqrt n$, nên ta có thể tưởng tượng rằng
+$sqrt n$ nằm ở giữa kích thước của dữ liệu vào.
 
 \item[$O(n)$]
-\index{linear algorithm}
-A \key{linear} algorithm goes through the input
-a constant number of times.
-This is often the best possible time complexity,
-because it is usually necessary to access each
-input element at least once before
-reporting the answer.
+\index{độ phức tạp tuyến tính}
+Một thuật toán có độ phức tạp \key{tuyến tính} duyệt qua 
+toàn bộ phần tử của dữ liệu vào.
+Đây thường là độ phức tạp khả thi tốt nhất, bởi vì 
+thông thường ta đều cần đọc qua tất cả các phần tử của dữ liệu vào 
+trước khi đưa ra đáp án.
 
 \item[$O(n \log n)$]
-This time complexity often indicates that the
-algorithm sorts the input,
-because the time complexity of efficient
-sorting algorithms is $O(n \log n)$.
-Another possibility is that the algorithm
-uses a data structure where each operation
-takes $O(\log n)$ time.
+Độ phức tạp này thường gợi ý thuật toán 
+có thao tác sắp xếp dữ liệu đầu vào,
+vì độ phức tạp của các thuật toán sắp xếp 
+hiệu quả là $O(n \log n)$.
+Ngoài ra, thuật toán cũng có thể dùng một cấu trúc dữ liệu 
+nào đó với các thao mất độ phức tạp $O(\log n)$.
 
 \item[$O(n^2)$]
-\index{quadratic algorithm}
-A \key{quadratic} algorithm often contains
-two nested loops.
-It is possible to go through all pairs of
-the input elements in $O(n^2)$ time.
+\index{độ phức tạp bình phương}
+Một thuật toán có độ phức tạp \key{bình phương}
+thường chứa hai vòng lặp lồng nhau.
+Một trong số các khả năng là thuật toán duyệt qua 
+tất cả cặp phần tử trong dữ liệu vào trong thời gian $O(n^2)$.
 
 \item[$O(n^3)$]
-\index{cubic algorithm}
-A \key{cubic} algorithm often contains
-three nested loops.
-It is possible to go through all triplets of
-the input elements in $O(n^3)$ time.
+\index{độ phức tạp lập phương}
+Tương tự như độ phức tạp bình phương, một thuật toán
+có độ phức tạp lập phương thường chứa ba vòng lặp lồng nhau.
+Một trong số các khả năng là thuật toán duyệt qua 
+tất cả bộ ba phần tử trong dữ liệu vào trong thời gian $O(n^3)$.
 
 \item[$O(2^n)$]
-This time complexity often indicates that
-the algorithm iterates through all
-subsets of the input elements.
-For example, the subsets of $\{1,2,3\}$ are
+Độ phức tạp này thường gợi ý rằng thuật toán 
+sẽ duyệt qua tất cả các tập con của tập phần tử
+trong bộ dữ liệu vào.
+Ví dụ, các tập con của $\{1,2,3\}$ là
 $\emptyset$, $\{1\}$, $\{2\}$, $\{3\}$, $\{1,2\}$,
-$\{1,3\}$, $\{2,3\}$ and $\{1,2,3\}$.
+$\{1,3\}$, $\{2,3\}$ và $\{1,2,3\}$.
 
 \item[$O(n!)$]
-This time complexity often indicates that
-the algorithm iterates through all
-permutations of the input elements.
-For example, the permutations of $\{1,2,3\}$ are
+\item[] Độ phức tạp này thường gợi ý rằng thuật toán 
+sẽ duyệt qua tất cả các hoán vị của tập phần tử
+trong bộ dữ liệu vào.
+Ví dụ, các hoán vị của tập $\{1,2,3\}$ là 
 $(1,2,3)$, $(1,3,2)$, $(2,1,3)$, $(2,3,1)$,
-$(3,1,2)$ and $(3,2,1)$.
+$(3,1,2)$ và $(3,2,1)$.
 
 \end{description}
 
-\index{polynomial algorithm}
-An algorithm is \key{polynomial}
-if its time complexity is at most $O(n^k)$
-where $k$ is a constant.
-All the above time complexities except
-$O(2^n)$ and $O(n!)$ are polynomial.
-In practice, the constant $k$ is usually small,
-and therefore a polynomial time complexity
-roughly means that the algorithm is \emph{efficient}.
+\index{độ phức tạp đa thức}
+Một thuật toán có độ phức tạp đa thức 
+nếu độ phức tạp thời gian của nó tối đa là $O(n^k)$
+với $k$ là hằng số.
+Tất cả các loại độ phức tạp nêu trên trừ 
+$O(2^n)$ và $O(n!)$ thì đều là đa thức.
+Trong thực tế, hằng số $k$ thường nhỏ, vì vậy 
+các thuật toán có độ phức tạp đa thức thường 
+được xem là \emph{hiệu quả}.
 
-\index{NP-hard problem}
+\index{bài toán NP-khó}
 
 Most algorithms in this book are polynomial.
 Still, there are many important problems for which
