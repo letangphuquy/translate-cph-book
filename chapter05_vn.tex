@@ -230,25 +230,43 @@ for (int b = 0; b < (1<<n); b++) {
 
 \index{hoán vị}
 
-Next we consider the problem of generating
-all permutations of a set of $n$ elements.
-For example, the permutations of $\{0,1,2\}$ are
+Tiếp theo chúng ta xét bài toán sinh toàn bộ
+hoán vị của một tập hợp gồm $n$ phần tử.
+Ví dụ, các hoán vị của $\{0,1,2\}$ là
 $(0,1,2)$, $(0,2,1)$, $(1,0,2)$, $(1,2,0)$,
-$(2,0,1)$ and $(2,1,0)$.
-Again, there are two approaches:
-we can either use recursion or go through the
-permutations iteratively.
+$(2,0,1)$ và $(2,1,0)$.
+Có hai cách tiếp cận: 
+chúng ta có thể sử dụng đệ quy hoặc 
+lặp qua từng hoán vị 
 
-\subsubsection{Method 1}
+% Next we consider the problem of generating
+% all permutations of a set of $n$ elements.
+% For example, the permutations of $\{0,1,2\}$ are
+% $(0,1,2)$, $(0,2,1)$, $(1,0,2)$, $(1,2,0)$,
+% $(2,0,1)$ and $(2,1,0)$.
+% Again, there are two approaches:
+% we can either use recursion or go through the
+% permutations iteratively.
 
-Like subsets, permutations can be generated
-using recursion.
-The following function \texttt{search} goes
-through the permutations of the set $\{0,1,\ldots,n-1\}$.
-The function builds a vector \texttt{permutation}
-that contains the permutation,
-and the search begins when the function is
-called without parameters.
+\subsubsection{Phương pháp 1}
+
+Giống như tập hợp con, hoán vị có thể được sinh 
+sử dụng đệ quy.
+Hàm \texttt{search} dưới đây duyệt qua các hoán vị của 
+tập hợp $\{0,1,\ldots,n-1\}$.
+Hàm xây dựng một vector \texttt{permutation} 
+chứa các hoán vị, 
+và bắt đầu duyệt khi hàm được gọi 
+không cần tham số 
+
+% Like subsets, permutations can be generated
+% using recursion.
+% The following function \texttt{search} goes
+% through the permutations of the set $\{0,1,\ldots,n-1\}$.
+% The function builds a vector \texttt{permutation}
+% that contains the permutation,
+% and the search begins when the function is
+% called without parameters.
 
 \begin{lstlisting}
 void search() {
@@ -267,24 +285,39 @@ void search() {
 }
 \end{lstlisting}
 
-Each function call adds a new element to
-\texttt{permutation}.
-The array \texttt{chosen} indicates which
-elements are already included in the permutation.
-If the size of \texttt{permutation} equals the size of the set,
-a permutation has been generated.
+Mỗi lần gọi hàm thêm một phần tử mới vào 
+trong \texttt{permutation}.
+Mảng \texttt{chosen} cho ta biết các phần tử nào
+đã được thêm vào trong hoán vị.
+Nếu như kích thước của \texttt{permutation} bằng với kích thước của tập hợp,
+một hoán vị đã được sinh ra.
 
-\subsubsection{Method 2}
+% Each function call adds a new element to
+% \texttt{permutation}.
+% The array \texttt{chosen} indicates which
+% elements are already included in the permutation.
+% If the size of \texttt{permutation} equals the size of the set,
+% a permutation has been generated.
+
+\subsubsection{Phương pháp 2}
 
 \index{next\_permutation@\texttt{next\_permutation}}
 
-Another method for generating permutations
-is to begin with the permutation
-$\{0,1,\ldots,n-1\}$ and repeatedly
-use a function that constructs the next permutation
-in increasing order.
-The C++ standard library contains the function
-\texttt{next\_permutation} that can be used for this:
+Một phương pháp khác để sinh hoán vị 
+chính là bắt đầu với hoán vị
+$\{0,1,\ldots,n-1\}$ và lặp đi lặp lại
+sử dụng một hàm xây dựng hoán vị tiếp theo 
+theo thứ tự tăng dần.
+Thư viện chuẩn C++ có hàm \texttt{next\_permutation}
+có thể sử dụng cho việc này:
+
+% Another method for generating permutations
+% is to begin with the permutation
+% $\{0,1,\ldots,n-1\}$ and repeatedly
+% use a function that constructs the next permutation
+% in increasing order.
+% The C++ standard library contains the function
+% \texttt{next\_permutation} that can be used for this:
 
 \begin{lstlisting}
 vector<int> permutation;
@@ -296,26 +329,38 @@ do {
 } while (next_permutation(permutation.begin(),permutation.end()));
 \end{lstlisting}
 
-\section{Backtracking}
+\section{Đệ quy}
 
-\index{backtracking}
+\index{đệ quy}
 
-A \key{backtracking} algorithm
-begins with an empty solution
-and extends the solution step by step.
-The search recursively
-goes through all different ways how
-a solution can be constructed.
+Một thuật toán đệ quy bắt đầu với một 
+đáp án rỗng và mở rộng đáp án theo từng bước.
+Việc tìm kiếm bằng đệ quy để duyệt qua
+tất cả các cách khác nhau mà đáp án có thể
+được xây dựng.
 
-\index{queen problem}
+% A \key{backtracking} algorithm
+% begins with an empty solution
+% and extends the solution step by step.
+% The search recursively
+% goes through all different ways how
+% a solution can be constructed.
 
-As an example, consider the problem of
-calculating the number
-of ways $n$ queens can be placed on
-an $n \times n$ chessboard so that
-no two queens attack each other.
-For example, when $n=4$,
-there are two possible solutions:
+\index{bài toán con hậu}
+
+Ví dụ, xét bài toán đếm số lượng 
+cách xếp $n$ quân hậu trên một
+bàn cờ $n \times n$ để không có
+hai quân hậu nào có thể ăn nhau.
+Khi $n=4$, có hai cách xếp khác nhau:
+
+% As an example, consider the problem of
+% calculating the number
+% of ways $n$ queens can be placed on
+% an $n \times n$ chessboard so that
+% no two queens attack each other.
+% For example, when $n=4$,
+% there are two possible solutions:
 
 \begin{center}
 \begin{tikzpicture}[scale=.65]
@@ -336,17 +381,29 @@ there are two possible solutions:
 \end{tikzpicture}
 \end{center}
 
-The problem can be solved using backtracking
-by placing queens to the board row by row.
-More precisely, exactly one queen will
-be placed on each row so that no queen attacks
-any of the queens placed before.
-A solution has been found when all
-$n$ queens have been placed on the board.
+Bài toán có thể được giải sử dụng đệ quy bằng cách 
+đặt quân hậu lên bàn cờ theo từng hàng.
+Cụ thể hơn, mỗi một quân hậu sẽ
+được đặt lên mỗi hàng sao cho không quân hậu nào
+có thể ăn các quân hậu đã được đặt trước đó.
+Một cách xếp được tìm khi toàn bộ
+$n$ quân hậu đã được đặt lên bàn cờ.
 
-For example, when $n=4$,
-some partial solutions generated by
-the backtracking algorithm are as follows:
+% The problem can be solved using backtracking
+% by placing queens to the board row by row.
+% More precisely, exactly one queen will
+% be placed on each row so that no queen attacks
+% any of the queens placed before.
+% A solution has been found when all
+% $n$ queens have been placed on the board.
+
+Ví dụ, khi $n=4$, 
+một phần cách xếp được sinh ra bằng 
+thuật toán đệ quy như sau:
+
+% For example, when $n=4$,
+% some partial solutions generated by
+% the backtracking algorithm are as follows:
 
 \begin{center}
 \begin{tikzpicture}[scale=.55]
@@ -396,12 +453,19 @@ the backtracking algorithm are as follows:
 \end{tikzpicture}
 \end{center}
 
-At the bottom level, the three first configurations
-are illegal, because the queens attack each other.
-However, the fourth configuration is valid
-and it can be extended to a complete solution by
-placing two more queens to the board.
-There is only one way to place the two remaining queens.
+Ở hàng dưới cùng, ba cách đặt đầu tiên là phạm luật,
+bởi vì các quân hậu có thể ăn nhau
+Tuy nhiên, cách đặt thứ tư thì thoả mãn và nó 
+có thể được mở rộng thành một cách xếp hoàn chỉnh 
+bằng cách đặt thêm hai quân hậu nữa lên bàn cờ.
+Chỉ có duy nhất một cách để đặt hai quân hậu còn lại.
+
+% At the bottom level, the three first configurations
+% are illegal, because the queens attack each other.
+% However, the fourth configuration is valid
+% and it can be extended to a complete solution by
+% placing two more queens to the board.
+% There is only one way to place the two remaining queens.
 
 \begin{samepage}
 The algorithm can be implemented as follows:
@@ -420,19 +484,32 @@ void search(int y) {
 }
 \end{lstlisting}
 \end{samepage}
-The search begins by calling \texttt{search(0)}.
-The size of the board is $n \times n$,
-and the code calculates the number of solutions
-to \texttt{count}.
 
-The code assumes that the rows and columns
-of the board are numbered from 0 to $n-1$.
-When the function \texttt{search} is
-called with parameter $y$,
-it places a queen on row $y$
-and then calls itself with parameter $y+1$.
-Then, if $y=n$, a solution has been found
-and the variable \texttt{count} is increased by one.
+Việc tìm kiếm bắt đầu bằng việc gọi \texttt{search(0)}.
+Kích thước của bàn cờ là $n \times n$,
+và biến \texttt{count} chứa số lượng cách xếp.
+
+% The search begins by calling \texttt{search(0)}.
+% The size of the board is $n \times n$,
+% and the code calculates the number of solutions
+% to \texttt{count}.
+
+Trong phần code, hàng và cột trên bàn cờ được 
+đánh số từ 0 đến $n-1$.
+Khi hàm \texttt{search} được gọi với tham số $y$,
+nó đặt một quân hậu lên hàng $y$ 
+và rồi tự gọi chính mình với tham số $y+1$.
+Và rồi, khi $y=n$, một cách xếp đã được tìm 
+và biến \texttt{count} được tăng thêm một.
+
+% The code assumes that the rows and columns
+% of the board are numbered from 0 to $n-1$.
+% When the function \texttt{search} is
+% called with parameter $y$,
+% it places a queen on row $y$
+% and then calls itself with parameter $y+1$.
+% Then, if $y=n$, a solution has been found
+% and the variable \texttt{count} is increased by one.
 
 The array \texttt{column} keeps track of columns
 that contain a queen,
