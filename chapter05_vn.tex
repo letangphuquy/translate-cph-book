@@ -329,11 +329,11 @@ do {
 } while (next_permutation(permutation.begin(),permutation.end()));
 \end{lstlisting}
 
-\section{Đệ quy}
+\section{Quay lui}
 
-\index{đệ quy}
+\index{quay lui}
 
-Một thuật toán đệ quy bắt đầu với một 
+Một thuật toán \key{quay lui} bắt đầu với một 
 đáp án rỗng và mở rộng đáp án theo từng bước.
 Việc tìm kiếm bằng đệ quy để duyệt qua
 tất cả các cách khác nhau mà đáp án có thể
@@ -381,7 +381,7 @@ Khi $n=4$, có hai cách xếp khác nhau:
 \end{tikzpicture}
 \end{center}
 
-Bài toán có thể được giải sử dụng đệ quy bằng cách 
+Bài toán có thể được giải sử dụng quay lui bằng cách 
 đặt quân hậu lên bàn cờ theo từng hàng.
 Cụ thể hơn, mỗi một quân hậu sẽ
 được đặt lên mỗi hàng sao cho không quân hậu nào
@@ -585,38 +585,65 @@ the $4 \times 4$ board are numbered as follows:
 \end{tikzpicture}
 \end{center}
 
-Let $q(n)$ denote the number of ways
-to place $n$ queens on an $n \times n$ chessboard.
-The above backtracking
-algorithm tells us that, for example, $q(8)=92$.
-When $n$ increases, the search quickly becomes slow,
-because the number of solutions increases
-exponentially.
-For example, calculating $q(16)=14772512$
-using the above algorithm already takes about a minute
-on a modern computer\footnote{There is no known way to efficiently
-calculate larger values of $q(n)$. The current record is
-$q(27)=234907967154122528$, calculated in 2016 \cite{q27}.}.
+Cho $q(n)n$ là số cách để đặt đặt $n$ quân hậu trên một
+bàn cờ cờ $n n\times n$. 
+Thuật toán đệ quy trên cho chúng ta biết, ví dụ, 
+$q(8) = 92$. Khi $n$ tăng, hàm tìm kiếm nhanh chóng trở 
+nên chậm hơn, vì số lượng đáp án tăng theo cấp số nhân.
+Ví dụ, để tính toán $q(16)=14772512$ bằng việc sử
+dụng thuật toán trên tốn khoảng một phút trên 
+máy tính bây giờ \footnote{Chưa ai tìm ra cách để tính toán 
+hiệu quả các giá trị lớn hơn của $q(n)$. Kỉ lục hiện giờ 
+là $q(27)=234907967154122528$, được tính vào năm 2016 \cite{q27}.}.
 
-\section{Pruning the search}
+% Let $q(n)$ denote the number of ways
+% to place $n$ queens on an $n \times n$ chessboard.
+% The above backtracking
+% algorithm tells us that, for example, $q(8)=92$.
+% When $n$ increases, the search quickly becomes slow,
+% because the number of solutions increases
+% exponentially.
+% For example, calculating $q(16)=14772512$
+% using the above algorithm already takes about a minute
+% on a modern computer\footnote{There is no known way to efficiently
+% calculate larger values of $q(n)$. The current record is
+% $q(27)=234907967154122528$, calculated in 2016 \cite{q27}.}.
 
-We can often optimize backtracking
-by pruning the search tree.
-The idea is to add ''intelligence'' to the algorithm
-so that it will notice as soon as possible
-if a partial solution cannot be extended
-to a complete solution.
-Such optimizations can have a tremendous
-effect on the efficiency of the search.
+\section{Duyệt cận}
 
-Let us consider the problem
-of calculating the number of paths
-in an $n \times n$ grid from the upper-left corner
-to the lower-right corner such that the
-path visits each square exactly once.
-For example, in a $7 \times 7$ grid,
-there are 111712 such paths.
-One of the paths is as follows:
+Chúng ta thường có thể tối ưu đệ quy
+bằng cách cắt bớt cây tìm kiếm.
+Ý tưởng là sẽ thêm ''trí tuệ'' vào trong thuật 
+toán để nó phát hiện ngay nếu một phần đáp
+án đang được xây dựng không thể trở thành một 
+đáp án hoàn chỉnh.
+Các tối ưu như vậy có thể có một tác động
+lớn đến hiệu quả của việc tìm kiếm.
+
+% We can often optimize backtracking
+% by pruning the search tree.
+% The idea is to add ''intelligence'' to the algorithm
+% so that it will notice as soon as possible
+% if a partial solution cannot be extended
+% to a complete solution.
+% Such optimizations can have a tremendous
+% effect on the efficiency of the search.
+
+Xét bài toán đếm số đường đi trên một bảng $n \times n$ 
+xuất phát từ ô trái trên đến ô phải dưới sao cho
+đường đi thăm các ô chính xác một lần.
+Ví dụ, trên một bảng $7 \times 7$, 
+có tất cả 111712 đường đi thoả mãn.
+Một trong số các đường đi như sau: 
+
+% Let us consider the problem
+% of calculating the number of paths
+% in an $n \times n$ grid from the upper-left corner
+% to the lower-right corner such that the
+% path visits each square exactly once.
+% For example, in a $7 \times 7$ grid,
+% there are 111712 such paths.
+% One of the paths is as follows:
 
 \begin{center}
 \begin{tikzpicture}[scale=.55]
@@ -634,39 +661,61 @@ One of the paths is as follows:
 \end{tikzpicture}
 \end{center}
 
-We focus on the $7 \times 7$ case,
-because its level of difficulty is appropriate to our needs.
-We begin with a straightforward backtracking algorithm,
-and then optimize it step by step using observations
-of how the search can be pruned.
-After each optimization, we measure the running time
-of the algorithm and the number of recursive calls,
-so that we clearly see the effect of each
-optimization on the efficiency of the search.
+Ta tập trung vào trường hợp $7 \times 7$,
+bởi vì độ khó phù hợp với chúng ta.
+Ta bắt đầu bằng một thuật toán duyệt tường minh, sau 
+đố tối ưu dần sử dụng các nhận xét để duyệt cận.
+Sau mỗi phép tối ưu, chúng ta đo đạc thời gian chạy của
+thuật toán và số lần gọi đệ quy để chúng ta có thể 
+nhìn thấy rõ ràng tác dụng của mỗi phép tối ưu lên việc 
+tìm kiếm.
 
-\subsubsection{Basic algorithm}
+% We focus on the $7 \times 7$ case,
+% because its level of difficulty is appropriate to our needs.
+% We begin with a straightforward backtracking algorithm,
+% and then optimize it step by step using observations
+% of how the search can be pruned.
+% After each optimization, we measure the running time
+% of the algorithm and the number of recursive calls,
+% so that we clearly see the effect of each
+% optimization on the efficiency of the search.
 
-The first version of the algorithm does not contain
-any optimizations. We simply use backtracking to generate
-all possible paths from the upper-left corner to
-the lower-right corner and count the number of such paths.
+\subsubsection{Thuật toán cơ bản}
+
+Phiên bản đầu tiên của thuật toán không bao gồm
+bất khi tối ưu nào. Ta đơn giản sử dụng quay lui để 
+sinh ra bất kì đường đi từ góc trái trên đến góc phải dưới và
+đếm số lượng đường đi đó.
+
+% The first version of the algorithm does not contain
+% any optimizations. We simply use backtracking to generate
+% all possible paths from the upper-left corner to
+% the lower-right corner and count the number of such paths.
 
 \begin{itemize}
 \item
-running time: 483 seconds
+thời gian chạy: 483 seconds
+% running time: 483 seconds
 \item
-number of recursive calls: 76 billion
+số lần gọi đệ quy: 76 tỉ
+% number of recursive calls: 76 billion
 \end{itemize}
 
-\subsubsection{Optimization 1}
+\subsubsection{Tối ưu 1}
 
-In any solution, we first move one step
-down or right.
-There are always two paths that 
-are symmetric
-about the diagonal of the grid
-after the first step.
-For example, the following paths are symmetric:
+Trong mọi đáp án, chúng ta luôn bắt đầu
+một đi xuống hoặc đi phải.
+Luôn luôn có hai đường đi đối xứng với
+nhau theo đường chéo của bảng sau bước đầu tiên.
+Ví dụ, các đường đi sau đối xứng:
+
+% In any solution, we first move one step
+% down or right.
+% There are always two paths that 
+% are symmetric
+% about the diagonal of the grid
+% after the first step.
+% For example, the following paths are symmetric:
 
 \begin{center}
 \begin{tabular}{ccc}
@@ -701,18 +750,24 @@ For example, the following paths are symmetric:
 \end{tabular}
 \end{center}
 
-Hence, we can decide that we always first
-move one step down (or right),
-and finally multiply the number of solutions by two.
+Vậy nên, chúng ta quyết định rằng luôn bắt đầu đi
+một bước xuống (hoặc phải), sau đó nhân số lượng 
+đáp án cho hai.
+
+% Hence, we can decide that we always first
+% move one step down (or right),
+% and finally multiply the number of solutions by two.
 
 \begin{itemize}
 \item
-running time: 244 seconds
+thời gian chạy: 244 giây
+% running time: 244 seconds
 \item
-number of recursive calls: 38 billion
+số lần gọi đệ quy: 38 tỉ 
+% number of recursive calls: 38 billion
 \end{itemize}
 
-\subsubsection{Optimization 2}
+\subsubsection{Tối ưu 2}
 
 If the path reaches the lower-right square
 before it has visited all other squares of the grid,
