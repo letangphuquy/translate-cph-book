@@ -769,11 +769,17 @@ số lần gọi đệ quy: 38 tỉ
 
 \subsubsection{Tối ưu 2}
 
-If the path reaches the lower-right square
-before it has visited all other squares of the grid,
-it is clear that
-it will not be possible to complete the solution.
-An example of this is the following path:
+Nếu đường đi đến ô phải dưới trước
+khi nó thăm tất cả các ô khác trên bảng, 
+rõ ràng rằng đây không thể nào là đáp
+án hoàn chỉnh.
+Ví dụ cho trường hợp này chính là đường đi sau
+
+% If the path reaches the lower-right square
+% before it has visited all other squares of the grid,
+% it is clear that
+% it will not be possible to complete the solution.
+% An example of this is the following path:
 
 \begin{center}
 \begin{tikzpicture}[scale=.55]
@@ -787,23 +793,35 @@ An example of this is the following path:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-Using this observation, we can terminate the search
-immediately if we reach the lower-right square too early.
+
+Sử dụng nhận xét này, chúng ta có thể dừng việc
+tìm kiếm ngay lập tức khi chúng ta đến ô phải dưới
+quá sớm
+% Using this observation, we can terminate the search
+% immediately if we reach the lower-right square too early.
 \begin{itemize}
 \item
-running time: 119 seconds
+thời gian chạy: 119 giây
+% running time: 119 seconds
 \item
-number of recursive calls: 20 billion
+số lần gọi đệ quy: 20 tỉ
+% number of recursive calls: 20 billion
 \end{itemize}
 
-\subsubsection{Optimization 3}
+\subsubsection{Tối ưu 3}
 
-If the path touches a wall
-and can turn either left or right,
-the grid splits into two parts
-that contain unvisited squares.
-For example, in the following situation,
-the path can turn either left or right:
+Nếu như đường đi chạm vào biên
+và có thể trái hoặc phải, bảng được tách ra làm hai phần
+chứ những ô chưa đi qua.
+Ví dụ, trong trường hợp sau, 
+chúng ta có thể rẽ trái hoặc phải:
+
+% If the path touches a wall
+% and can turn either left or right,
+% the grid splits into two parts
+% that contain unvisited squares.
+% For example, in the following situation,
+% the path can turn either left or right:
 
 \begin{center}
 \begin{tikzpicture}[scale=.55]
@@ -817,26 +835,37 @@ the path can turn either left or right:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-In this case, we cannot visit all squares anymore,
-so we can terminate the search.
-This optimization is very useful:
+
+Trong trường hợp này, chúng ta không thể thăm tất cả các ô
+nữa, nên chúng ta có thể dừng việc tìm kiếm.
+Tối ưu này rất hữu dụng: 
+% In this case, we cannot visit all squares anymore,
+% so we can terminate the search.
+% This optimization is very useful:
 
 \begin{itemize}
 \item
-running time: 1.8 seconds
+thời gian chạy: 1.8 giây
+% running time: 1.8 seconds
 \item
-number of recursive calls: 221 million
+số lần gọi đệ quy: 221 triệu
+% number of recursive calls: 221 million
 \end{itemize}
 
-\subsubsection{Optimization 4}
+\subsubsection{Tối ưu 4}
 
-The idea of Optimization 3
-can be generalized:
-if the path cannot continue forward
-but can turn either left or right,
-the grid splits into two parts
-that both contain unvisited squares.
-For example, consider the following path:
+Ý tưởng của tối ưu 3 có thể được tổng quát:
+nếu như đường đi không thể đi tiếp nhưng có thể rẽ trái hoặc phải,
+bảng được chia làm hai phần chứa các ô 
+chưa được thăm. Ví dụ, xét đường đi sau:
+
+% The idea of Optimization 3
+% can be generalized:
+% if the path cannot continue forward
+% but can turn either left or right,
+% the grid splits into two parts
+% that both contain unvisited squares.
+% For example, consider the following path:
 
 \begin{center}
 \begin{tikzpicture}[scale=.55]
@@ -850,99 +879,192 @@ For example, consider the following path:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-It is clear that we cannot visit all squares anymore,
-so we can terminate the search.
-After this optimization, the search is
-very efficient:
+
+Rõ ràng rằng chúng ta không thể thăm tất cả các ô nữa,
+nên chúng ta có thể dừng việc tìm kiếm.
+Sau tối ưu này, hàm tìm kiếm trở nên rất nhanh.
+
+% It is clear that we cannot visit all squares anymore,
+% so we can terminate the search.
+% After this optimization, the search is
+% very efficient:
 
 \begin{itemize}
 \item
-running time: 0.6 seconds
+thời gian chạy: 0.6 giây
+% running time: 0.6 seconds
 \item
-number of recursive calls: 69 million
+số lần gọi đệ quy: 69 triệu
+% number of recursive calls: 69 million
 \end{itemize}
 
 ~\\
-Now is a good moment to stop optimizing
-the algorithm and see what we have achieved.
-The running time of the original algorithm
-was 483 seconds,
-and now after the optimizations,
-the running time is only 0.6 seconds.
-Thus, the algorithm became nearly 1000 times
-faster after the optimizations.
+Bây giờ là lúc chúng ta dừng lại và xem 
+những gì đã đạt được. Thời gian chạy 
+của thuật toán ban đầu là 483 giây, 
+và sau các tối ưu, thời gian chạy bây 
+giờ là 0.6 giây.
+Vậy, thuật toán đã trở nên nhanh hơn gần
+1000 lần sau khi tối ưu.
 
-This is a usual phenomenon in backtracking,
-because the search tree is usually large
-and even simple observations can effectively
-prune the search.
-Especially useful are optimizations that
-occur during the first steps of the algorithm,
-i.e., at the top of the search tree.
+% Now is a good moment to stop optimizing
+% the algorithm and see what we have achieved.
+% The running time of the original algorithm
+% was 483 seconds,
+% and now after the optimizations,
+% the running time is only 0.6 seconds.
+% Thus, the algorithm became nearly 1000 times
+% faster after the optimizations.
 
-\section{Meet in the middle}
+Đây là một việc thường thấy trong quay lui, 
+vì cây tìm kiếm thường rất lớn và kể cả 
+các nhận xét cơ bản cũng có thể
+rút ngắn việc tìm kiếm một cách hiệu quả.
+Những bước tối ưu ở những bước đầu tiên của 
+thuật toán thường hiệu quả hơn (ở trên đỉnh 
+của cây tìm kiếm)
 
-\index{meet in the middle}
+% This is a usual phenomenon in backtracking,
+% because the search tree is usually large
+% and even simple observations can effectively
+% prune the search.
+% Especially useful are optimizations that
+% occur during the first steps of the algorithm,
+% i.e., at the top of the search tree.
 
-\key{Meet in the middle} is a technique
-where the search space is divided into
-two parts of about equal size.
-A separate search is performed
-for both of the parts,
-and finally the results of the searches are combined.
+\section{Duyệt phân tập}
 
-The technique can be used
-if there is an efficient way to combine the
-results of the searches.
-In such a situation, the two searches may require less
-time than one large search.
-Typically, we can turn a factor of $2^n$
-into a factor of $2^{n/2}$ using the meet in the
-middle technique.
+\index{duyệt phân tập}
 
-As an example, consider a problem where
-we are given a list of $n$ numbers and
-a number $x$,
-and we want to find out if it is possible
-to choose some numbers from the list so that
-their sum is $x$.
-For example, given the list $[2,4,5,9]$ and $x=15$,
-we can choose the numbers $[2,4,9]$ to get $2+4+9=15$.
-However, if $x=10$ for the same list,
-it is not possible to form the sum.
+\key{Duyệt phân tập} là một kĩ thuật
+khi không gian tìm kiếm được chia thành 
+hai phần tương đối bằng nhau.
+Thực hiện tìm kiếm riêng biệt cả hai phần,
+và cuối cùng kết quả của các lần tìm kiếm
+được kết hợp lại cùng nhau.
 
-A simple algorithm to the problem is to
-go through all subsets of the elements and
-check if the sum of any of the subsets is $x$.
-The running time of such an algorithm is $O(2^n)$,
-because there are $2^n$ subsets.
-However, using the meet in the middle technique,
-we can achieve a more efficient $O(2^{n/2})$ time algorithm\footnote{This
-idea was introduced in 1974 by E. Horowitz and S. Sahni \cite{hor74}.}.
-Note that $O(2^n)$ and $O(2^{n/2})$ are different
-complexities because $2^{n/2}$ equals $\sqrt{2^n}$.
+% \key{Meet in the middle} is a technique
+% where the search space is divided into
+% two parts of about equal size.
+% A separate search is performed
+% for both of the parts,
+% and finally the results of the searches are combined.
 
-The idea is to divide the list into
-two lists $A$ and $B$ such that both
-lists contain about half of the numbers.
-The first search generates all subsets
-of $A$ and stores their sums to a list $S_A$.
-Correspondingly, the second search creates
-a list $S_B$ from $B$.
-After this, it suffices to check if it is possible
-to choose one element from $S_A$ and another
-element from $S_B$ such that their sum is $x$.
-This is possible exactly when there is a way to
-form the sum $x$ using the numbers of the original list.
+Kĩ thuật này có thể được sử dụng 
+nếu có một cách hiệu quả để kết hợp các
+đáp án của hai cách tìm kiếm.
+Trong trường hợp như thế, hai lần tìm kiếm có thể
+cần ít thời gian hơn một lần tìm kiếm toàn bộ.
+Thông thường, chúng ta từ $2^n$ sang $2^{n/2}$ sử dụng 
+kĩ thuật duyệt phân tập.
 
-For example, suppose that the list is $[2,4,5,9]$ and $x=15$.
-First, we divide the list into $A=[2,4]$ and $B=[5,9]$.
-After this, we create lists
-$S_A=[0,2,4,6]$ and $S_B=[0,5,9,14]$.
-In this case, the sum $x=15$ is possible to form,
-because $S_A$ contains the sum $6$,
-$S_B$ contains the sum $9$, and $6+9=15$.
-This corresponds to the solution $[2,4,9]$.
+% The technique can be used
+% if there is an efficient way to combine the
+% results of the searches.
+% In such a situation, the two searches may require less
+% time than one large search.
+% Typically, we can turn a factor of $2^n$
+% into a factor of $2^{n/2}$ using the meet in the
+% middle technique.
+
+Như một ví dụ, xét bài toán cho một danh sách
+gồm $n$ số và một số $x$,
+và chúng ta muốn tìm ra xem có thể chọn
+một vài số trong danh sách sao cho tổng của
+chúng bằng $x$.
+Ví dụ, xét danh sách $[2,4,5,9]$ và $x=15$,
+chúng ta có thể chọn các số $[2,4,9]$ để đạt
+được $2+4+9=15$.
+Tuy nhiên, nếu $x=10$ và danh sách vẫn giữ nguyên,
+không thể tạo thành tổng bằng $x$.
+
+% As an example, consider a problem where
+% we are given a list of $n$ numbers and
+% a number $x$,
+% and we want to find out if it is possible
+% to choose some numbers from the list so that
+% their sum is $x$.
+% For example, given the list $[2,4,5,9]$ and $x=15$,
+% we can choose the numbers $[2,4,9]$ to get $2+4+9=15$.
+% However, if $x=10$ for the same list,
+% it is not possible to form the sum.
+
+Một thuật toán đơn giản cho bài toán này
+là duyệt qua toàn bộ tập hợp con và kiểm tra
+xem tổng của bất kì tập hợp con nào bằng $x$.
+Độ phức tạp của thuật toán là $O(2^n)$,
+bởi vì có tất cả $2^n$ tập hợp con.
+Tuy nhiên, sử dụng kĩ thuật duyệt phân tập, chúng ta có thể 
+đạt được một độ phức tạp tốt hơn $O(2^{n/2})$ \footnote{Ý tưởng
+này được giới thiệu vào năm 1974 bởi E. Horowitz và S. Sahni \cite{hor74}.}.
+Lưu ý là $O(2^n)$ và $O(2^(n/2))$ là độ phức tạp khác nhau
+vì $2^{n/2}$ bằng $\sqrt{2^n}$.
+
+% A simple algorithm to the problem is to
+% go through all subsets of the elements and
+% check if the sum of any of the subsets is $x$.
+% The running time of such an algorithm is $O(2^n)$,
+% because there are $2^n$ subsets.
+% However, using the meet in the middle technique,
+% we can achieve a more efficient $O(2^{n/2})$ time algorithm\footnote{This
+% idea was introduced in 1974 by E. Horowitz and S. Sahni \cite{hor74}.}.
+% Note that $O(2^n)$ and $O(2^{n/2})$ are different
+% complexities because $2^{n/2}$ equals $\sqrt{2^n}$.
+
+Ý tưởng là chia danh sách ra làm hai danh sách $A$ và $B$ 
+sao cho cả hai danh sách chứa khoảng một nửa các số.
+Lần tìm kiếm đầu tiên tạo ra tất cả các tập
+hợp con của $A$ và lưu tổng của chúng trong 
+danh sách $S_A$.
+Tương tự như thế, lần tìm kiếm thứ hai tạo một
+danh sách $S_B$ từ $B$.
+Sau đó, chỉ cần kiểm tra xem có thể chọn một phần tử 
+trong tập $S_A$ và một phần tử khác trong tập $S_B$ sao 
+cho tổng của chúng là $x$.
+Chúng ta chỉ có thể chọn chỉ khi tồn tại một
+cách để tạo tổng $x$ khi sử dụng các số trên danh 
+sách gốc.
+
+% The idea is to divide the list into
+% two lists $A$ and $B$ such that both
+% lists contain about half of the numbers.
+% The first search generates all subsets
+% of $A$ and stores their sums to a list $S_A$.
+% Correspondingly, the second search creates
+% a list $S_B$ from $B$.
+% After this, it suffices to check if it is possible
+% to choose one element from $S_A$ and another
+% element from $S_B$ such that their sum is $x$.
+% This is possible exactly when there is a way to
+% form the sum $x$ using the numbers of the original list.
+
+
+Ví dụ, giả sử như danh sách là $[2,4,5,9]$ và $x=15$.
+Đầu tiên, ta chia danh sách ra thành $A=[2,4]$ và $B=[5,9]$.
+Sau đó, ta tạo ra cách danh sách
+$S_A=[0,2,4,6]$ và $S_B=[0,5,9,14]$.
+Trong trường hợp này, tổng $x=15$ có thể được tạo thành, 
+bởi vì $S_A$ chứa tổng $6$, 
+$S_B$ chứa tổng $9$ và $6+9=15$
+tương ứng với đáp án $[2,4,9]$.
+
+% For example, suppose that the list is $[2,4,5,9]$ and $x=15$.
+% First, we divide the list into $A=[2,4]$ and $B=[5,9]$.
+% After this, we create lists
+% $S_A=[0,2,4,6]$ and $S_B=[0,5,9,14]$.
+% In this case, the sum $x=15$ is possible to form,
+% because $S_A$ contains the sum $6$,
+% $S_B$ contains the sum $9$, and $6+9=15$.
+% This corresponds to the solution $[2,4,9]$.
+
+Chúng ta có thể cài đặt thuật toán 
+với độ phức tạp là $O(2^{n/2})$.
+Đầu tiên, chúng ta tạo ra hai danh sách \emph{đã được sắp xếp}  
+$S_A$ và $S_B$ trong $O(2^{n/2})$ sử dụng kĩ thuật
+gộp.
+Sau đó, khi danh sách đã được sắp xếp, 
+chúng ta có thể kiểm tra trong $O(2^{n/2})$ nếu
+như tổng $x$ có thể được tạo từ $S_A$ và $S_B$ hay không.
 
 We can implement the algorithm so that
 its time complexity is $O(2^{n/2})$.
