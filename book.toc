@@ -1,4 +1,4 @@
-\contentsline {chapter}{Preface}{v}{chapter*.2}%
+\contentsline {chapter}{Preface}{ix}{chapter*.2}%
 \contentsline {part}{I\hspace {1em}Basic techniques}{1}{part.1}%
 \contentsline {chapter}{\numberline {1}Giới thiệu}{3}{chapter.1}%
 \contentsline {section}{\numberline {1.1}Ngôn ngữ lập trình}{3}{section.1.1}%
@@ -24,6 +24,7 @@
 \contentsline {subsubsection}{Books}{17}{section.1.6}%
 \contentsline {chapter}{\numberline {2}Độ phức tạp thời gian}{19}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Quy tắc tính độ phức tạp}{19}{section.2.1}%
+\contentsline {subsubsection}{Thuật toán chứa vòng lặp}{19}{section.2.1}%
 \contentsline {section}{\numberline {2.2}Các loại độ phức tạp}{22}{section.2.2}%
 \contentsline {section}{\numberline {2.3}Estimating efficiency}{23}{section.2.3}%
 \contentsline {section}{\numberline {2.4}Maximum subarray sum}{24}{section.2.4}%
@@ -93,12 +94,12 @@
 \contentsline {subsubsection}{Trường hợp $c=2$}{68}{section.6.4}%
 \contentsline {section}{\numberline {6.5}Nén dữ liệu}{68}{section.6.5}%
 \contentsline {subsubsection}{Mã hóa Huffman}{69}{section.6.5}%
-\contentsline {chapter}{\numberline {7}Dynamic programming}{71}{chapter.7}%
-\contentsline {section}{\numberline {7.1}Coin problem}{71}{section.7.1}%
-\contentsline {subsubsection}{Recursive formulation}{72}{section.7.1}%
-\contentsline {subsubsection}{Using memoization}{73}{lstnumber.-116.9}%
-\contentsline {subsubsection}{Constructing a solution}{74}{lstnumber.-119.9}%
-\contentsline {subsubsection}{Counting the number of solutions}{75}{lstnumber.-122.4}%
+\contentsline {chapter}{\numberline {7}Quy hoạch động}{71}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Bài toán đồng xu}{71}{section.7.1}%
+\contentsline {subsubsection}{Hệ thức truy hồi}{72}{section.7.1}%
+\contentsline {subsubsection}{Dùng bảng nhớ}{73}{lstnumber.-116.9}%
+\contentsline {subsubsection}{Dựng ra một phương án}{74}{lstnumber.-119.9}%
+\contentsline {subsubsection}{Đếm số nghiệm}{75}{lstnumber.-122.4}%
 \contentsline {section}{\numberline {7.2}Longest increasing subsequence}{76}{section.7.2}%
 \contentsline {section}{\numberline {7.3}Paths in a grid}{77}{section.7.3}%
 \contentsline {section}{\numberline {7.4}Knapsack problems}{79}{section.7.4}%
@@ -371,3 +372,4 @@
 \contentsline {section}{\numberline {30.2}Closest pair problem}{297}{section.30.2}%
 \contentsline {section}{\numberline {30.3}Convex hull problem}{298}{section.30.3}%
 \contentsline {chapter}{Bibliography}{301}{section*.3}%
+\contentsline {chapter}{Ch\h {i} m\d {u}c}{307}{chapter*.5}%
