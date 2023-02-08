@@ -266,94 +266,88 @@ các thuật toán có độ phức tạp đa thức thường
 
 \index{bài toán NP-khó}
 
-Most algorithms in this book are polynomial.
-Still, there are many important problems for which
-no polynomial algorithm is known, i.e.,
-nobody knows how to solve them efficiently.
-\key{NP-hard} problems are an important set
-of problems, for which no polynomial algorithm
-is known\footnote{A classic book on the topic is
-M. R. Garey's and D. S. Johnson's
+Đa số các thuật toán trong quyển sách này đều có độ phức tạp đa thức.
+Tuy nhiên, vẫn còn rất nhiều bài toán quan trọng nhưng chưa tìm được 
+lời giải có độ phức tạp đa thức, nghĩa là chưa có ai nghĩ ra cách giải nào 
+hiệu quả cho chúng.
+Các bài \key{NP-khó} là gồm một tập các bài toán quan trọng,
+nhưng chúng chưa có lời giải đa thức nào được tìm ra
+\footnote{Một quyển sách về chủ đề này từ M. R. Garey and D. S. Johnson
 \emph{Computers and Intractability: A Guide to the Theory
 of NP-Completeness} \cite{gar79}.}.
 
-\section{Estimating efficiency}
+\section{Ước lượng tính hiệu quả}
 
-By calculating the time complexity of an algorithm,
-it is possible to check, before
-implementing the algorithm, that it is
-efficient enough for the problem.
-The starting point for estimations is the fact that
-a modern computer can perform some hundreds of
-millions of operations in a second.
+Khi tính được độ phức tạp của thuật toán, 
+ta có thể biết được thuật toán đó có đủ hiệu quả
+để giải quyết vấn đề không.
+Trên thực tế, một chiếc máy vi tính ngày nay có thể
+thực hiện hàng trăm triệu phép xử lí trong một giây.
 
-For example, assume that the time limit for
-a problem is one second and the input size is $n=10^5$.
-If the time complexity is $O(n^2)$,
-the algorithm will perform about $(10^5)^2=10^{10}$ operations.
-This should take at least some tens of seconds,
-so the algorithm seems to be too slow for solving the problem.
+Ví dụ, giả sử giới hạn thời gian của bài toán nào đó 
+là một giây và kích thước dữ liệu vào là $n=10^5$.
+Nếu độ phức tạp thời gian là $O(n^2)$, 
+thuật toán sẽ cần thực hiện khoảng $(10^5)^2=10^{10}$ phép xử lí.
+Như vậy chương trình sẽ mất ít nhất vài chục giây để chạy xong, 
+do đó thuật toán trên quá chậm để giải quyết bài toán.
 
-On the other hand, given the input size,
-we can try to \emph{guess}
-the required time complexity of the algorithm
-that solves the problem.
-The following table contains some useful estimates
-assuming a time limit of one second.
+Mặt khác, khi được cho kích thước dữ liệu vào,
+ta có thể thử \emph{đoán} độ phức tạp thời gian 
+mà đề bài yêu cầu.
+Bảng sau đây nêu một số độ phức tạp phổ biển tương 
+ứng với từng kích thước dữ liệu vào, 
+giả sử giới hạn thời gian là một giây. 
 
 \begin{center}
 \begin{tabular}{ll}
-input size & required time complexity \\
+dữ liệu vào & độ phức tạp \\
 \hline
 $n \le 10$ & $O(n!)$ \\
 $n \le 20$ & $O(2^n)$ \\
 $n \le 500$ & $O(n^3)$ \\
 $n \le 5000$ & $O(n^2)$ \\
-$n \le 10^6$ & $O(n \log n)$ or $O(n)$ \\
-$n$ is large & $O(1)$ or $O(\log n)$ \\
+$n \le 10^6$ & $O(n \log n)$ hoặc $O(n)$ \\
+$n$ rất lớn & $O(1)$ hoặc $O(\log n)$ \\
 \end{tabular}
 \end{center}
 
-For example, if the input size is $n=10^5$,
-it is probably expected that the time
-complexity of the algorithm is $O(n)$ or $O(n \log n)$.
-This information makes it easier to design the algorithm,
-because it rules out approaches that would yield
-an algorithm with a worse time complexity.
+Ví dụ, nếu kích thước dữ liệu vào là $n=10^5$,
+ta có thể dự đoán độ phức tạp thời gian của thuật toán là 
+$O(n)$ hoặc $O(n \log n)$. Thông tin này giúp ta dễ dàng 
+tìm lời giải hơn bởi vì ta có thể loại trừ các cách tiếp cận 
+dẫn đến độ phức tạp lớn hơn.
 
-\index{constant factor}
+\index{Hằng số}
 
-Still, it is important to remember that a
-time complexity is only an estimate of efficiency,
-because it hides the \emph{constant factors}.
-For example, an algorithm that runs in $O(n)$ time
-may perform $n/2$ or $5n$ operations.
-This has an important effect on the actual
-running time of the algorithm.
+Tuy nhiên, ta cần lưu ý rằng, độ phức tạp thời gian 
+chỉ là một cách ước lượng độ hiệu quả, bởi vì nó bỏ 
+qua \emph{hằng số}. Ví dụ, một thuật toán có độ phức tạp
+thời gian $O(n)$ có thể thực hiện $n/2$ hoặc $5n$ phép xử lí.
+Đây là một yếu tố quan trọng quyết định đến thời gian chạy
+thực tế của thuật toán.
 
-\section{Maximum subarray sum}
+\section{Đoạn con có tổng lớn nhất}
 
-\index{maximum subarray sum}
+\index{đoạn con có tổng lớn nhất}
 
-There are often several possible algorithms
-for solving a problem such that their
-time complexities are different.
-This section discusses a classic problem that
-has a straightforward $O(n^3)$ solution.
-However, by designing a better algorithm, it
-is possible to solve the problem in $O(n^2)$
-time and even in $O(n)$ time.
+Thông thường, với một bài toán, 
+có rất nhiều lời giải khác nhau với 
+độ phức tạp thời gian khác nhau.
+Trong phần này, ta sẽ tìm hiểu một bài toán
+kinh điển có lời giải dễ nhìn ra nhất là $O(n^3)$.
+Tuy nhiên, sau khi tìm kiếm một thuật toán tốt hơn,
+ta có thể giải bài toán với độ phức tạp $O(n^2)$
+hay thậm chí $O(n)$.
 
-Given an array of $n$ numbers,
-our task is to calculate the
-\key{maximum subarray sum}, i.e.,
-the largest possible sum of 
-a sequence of consecutive values
-in the array\footnote{J. Bentley's
-book \emph{Programming Pearls} \cite{ben86} made the problem popular.}.
-The problem is interesting when there may be
-negative values in the array.
-For example, in the array
+Cho một dãy $n$ số, nhiệm vụ của ta là 
+tìm \key{đoạn con có tổng lớn nhất}, nghĩa 
+là tìm tổng lớn nhất có thể của một đoạn 
+các phần tử liên tiếp trong dãy\footnote{Sách của J. Bentley
+\emph{Programming Pearls} \cite{ben86} đã làm bài toán trở nên nổi tiếng.}.
+Bài toán thú vị ở chỗ, phần tử trong dãy có thể 
+là một số âm.
+
+Ví dụ, trong dãy
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -369,7 +363,7 @@ For example, in the array
 \end{tikzpicture}
 \end{center}
 \begin{samepage}
-the following subarray produces the maximum sum $10$:
+đoạn con sau có tổng lớn nhất, giá trị là $10$:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (6,1);
@@ -387,16 +381,16 @@ the following subarray produces the maximum sum $10$:
 \end{center}
 \end{samepage}
 
-We assume that an empty subarray is allowed,
-so the maximum subarray sum is always at least $0$.
+Giả sử đoạn con rỗng là hợp lệ, khi đó
+tổng lớn nhất của một đoạn con luôn ít nhất là $0$.
 
-\subsubsection{Algorithm 1}
+\subsubsection{Thuật toán 1}
 
-A straightforward way to solve the problem
-is to go through all possible subarrays,
-calculate the sum of values in each subarray and maintain
-the maximum sum.
-The following code implements this algorithm:
+Lời giải ta có thể nhìn ra ngay cho bài toán này, 
+đó là duyệt qua tất cả các đoạn con trong dãy, 
+tính tổng giá trị các đoạn con trong dãy và lưu lại
+tổng lớn nhất.
+Đoạn code dưới đây mô tả cách cài đặt thuật toán:
 
 \begin{lstlisting}
 int best = 0;
@@ -412,22 +406,22 @@ for (int a = 0; a < n; a++) {
 cout << best << "\n";
 \end{lstlisting}
 
-The variables \texttt{a} and \texttt{b} fix the first and
-last index of the subarray,
-and the sum of values is calculated to the variable \texttt{sum}.
-The variable \texttt{best} contains the maximum sum found during the search.
+Các biến \texttt{a} và \texttt{b} cố định vị trí đầu và 
+cuối của đoạn con, và tổng của các phần tử được lưu bằng 
+biến \texttt{sum}. Biến \texttt{best} duy trì tổng lớn nhất tìm được 
+trong lúc duyệt.
 
-The time complexity of the algorithm is $O(n^3)$,
-because it consists of three nested loops 
-that go through the input.
+Độ phức tạp thời gian của thuật toán là $O(n^3)$,
+bởi vì nó bao gồm ba vòng lặp lồng nhau, mỗi vòng 
+duyệt qua toàn bộ dữ liệu vào.
 
-\subsubsection{Algorithm 2}
+\subsubsection{Thuật toán 2}
 
-It is easy to make Algorithm 1 more efficient
-by removing one loop from it.
-This is possible by calculating the sum at the same
-time when the right end of the subarray moves.
-The result is the following code:
+Ta có thể dễ dàng cải tiến thuật toán 1 bằng cách
+giảm bớt một vòng lặp từ thuật toán. 
+Ta có thể tính tổng cùng lúc với vòng lặp duyệt 
+vị trí cuối của đoạn con.
+Đoạn code sau mô tả cách làm:
 
 \begin{lstlisting}
 int best = 0;
@@ -440,19 +434,18 @@ for (int a = 0; a < n; a++) {
 }
 cout << best << "\n";
 \end{lstlisting}
-After this change, the time complexity is $O(n^2)$.
+Như vậy, độ phức tạp thời gian chỉ còn $O(n^2)$.
 
-\subsubsection{Algorithm 3}
+\subsubsection{Thuật toán 3}
 
-Surprisingly, it is possible to solve the problem
-in $O(n)$ time\footnote{In \cite{ben86}, this linear-time algorithm
-is attributed to J. B. Kadane, and the algorithm is sometimes
-called \index{Kadane's algorithm} \key{Kadane's algorithm}.}, which means
-that just one loop is enough.
-The idea is to calculate, for each array position,
-the maximum sum of a subarray that ends at that position.
-After this, the answer for the problem is the
-maximum of those sums.
+Ta cũng có thể giải bài toán trên với độ phức tạp
+$O(n)$\footnote{Trong \cite{ben86}, thuật toán tuyến tính này
+được tìm ra bởi J. B. Kadane, và thuật toán cũng đôi khi được gọi là
+\index{Thuật toán Kadane} \key{Thuật toán Kadane}.}, nghĩa là chỉ
+cần một vòng lặp là đủ.
+Ý tưởng chính là với từng vị trí trong dãy, ta đi tìm 
+tổng lớn nhất của một đoạn con kết thúc tại vị trí đó.
+Sau đó, đáp án của bài toán sẽ là tổng lớn nhất trong số chúng.
 
 Consider the subproblem of finding the maximum-sum subarray
 that ends at position $k$.
