@@ -447,24 +447,22 @@ cần một vòng lặp là đủ.
 tổng lớn nhất của một đoạn con kết thúc tại vị trí đó.
 Sau đó, đáp án của bài toán sẽ là tổng lớn nhất trong số chúng.
 
-Consider the subproblem of finding the maximum-sum subarray
-that ends at position $k$.
-There are two possibilities:
+Xét bài toán con tìm tổng lớn nhất của một đoạn con kết thúc
+tại vị trí $k$. Có hai trường hợp xảy ra:
 \begin{enumerate}
-\item The subarray only contains the element at position $k$.
-\item The subarray consists of a subarray that ends
-at position $k-1$, followed by the element at position $k$.
+\item Đoạn con chỉ gồm phần tử tại vị trí $k$.
+\item Đoạn con gồm một đoạn con kết thúc tại vị trí
+$k-1$, và phần tử tại vị trí $k$.
 \end{enumerate}
 
-In the latter case, since we want to
-find a subarray with maximum sum,
-the subarray that ends at position $k-1$
-should also have the maximum sum.
-Thus, we can solve the problem efficiently
-by calculating the maximum subarray sum
-for each ending position from left to right.
+Trong trường hợp thứ hai, do ta cần tìm 
+đoạn con có tổng lớn nhất, đoạn con kết thúc tại 
+vị triis $k-1$ cũng cần có tổng lớn nhất.
+Do đó, ta có thể giải quyết bài toán một cách
+tối ưu bằng cách tính tổng lớn nhất của các đoạn con 
+kết thúc tại từng vị trí từ trái sang phải.
 
-The following code implements the algorithm:
+Đoạn code dưới đây mô tả cách cài đặt thuật toán:
 \begin{lstlisting}
 int best = 0, sum = 0;
 for (int k = 0; k < n; k++) {
@@ -474,28 +472,25 @@ for (int k = 0; k < n; k++) {
 cout << best << "\n";
 \end{lstlisting}
 
-The algorithm only contains one loop
-that goes through the input,
-so the time complexity is $O(n)$.
-This is also the best possible time complexity,
-because any algorithm for the problem
-has to examine all array elements at least once.
+Thuật toán chỉ cần một lần duyệt qua 
+dữ liệu vào, do đó độ phức tạp thời gian là $O(n)$.
+Đây cũng là độ phức tạp tốt nhất có thể đạt được,
+vì bất kì thuật toán nào dùng để giải bài toán
+đều cần duyệt qua mỗi phần tử trong dãy ít nhất một lần.
 
-\subsubsection{Efficiency comparison}
+\subsubsection{So sánh độ hiệu quả}
 
-It is interesting to study how efficient 
-algorithms are in practice.
-The following table shows the running times
-of the above algorithms for different
-values of $n$ on a modern computer.
+Bây giờ ta kiểm tra thời gian chạy trên thực tế của 
+các thuật toán. Bảng sau thể hiện thời gian chạy
+của các thuật toán trên với các giá trị khác nhau của 
+$n$ trên một máy tính hiện đại.
 
-In each test, the input was generated randomly.
-The time needed for reading the input was not
-measured.
+Trong mỗi test, dữ liệu vào được sinh ngẫu nhiên.
+Và thời gian đọc dữ liệu vào của chương trình được bỏ qua.
 
 \begin{center}
 \begin{tabular}{rrrr}
-array size $n$ & Algorithm 1 & Algorithm 2 & Algorithm 3 \\
+độ lớn của $n$ & Thuật toán 1 & Thuật toán 2 & Thuận toán 3 \\
 \hline
 $10^2$ & $0.0$ s & $0.0$ s & $0.0$ s \\
 $10^3$ & $0.1$ s & $0.0$ s & $0.0$ s \\
@@ -506,12 +501,9 @@ $10^7$ & > $10.0$ s & > $10.0$ s & $0.0$ s \\
 \end{tabular}
 \end{center}
 
-The comparison shows that all algorithms
-are efficient when the input size is small,
-but larger inputs bring out remarkable
-differences in the running times of the algorithms.
-Algorithm 1 becomes slow
-when $n=10^4$, and Algorithm 2
-becomes slow when $n=10^5$.
-Only Algorithm 3 is able to process
-even the largest inputs instantly.
+Bảng trên cho thấy mọi chương trình đều hiệu quả khi kích thước
+đầu vào nhỏ, nhưng những bộ đầu vào lớn hơn cho thấy sự khác biệt
+đáng kể trong thời gian chạy giữa các thuật toán.
+Thuật toán 1 trở nên chậm khi $n=10^4$, và thuật toán 2 
+cũng trở nên chậm khi $n=10^5$. Chỉ có thuật toán 3 có thể
+xử lí được bộ test lớn nhất một cách nhanh chóng.
