@@ -358,19 +358,16 @@ ta sẽ đi qua một tập các bài toán
 để thấy thêm các ví dụ về
 những khả năng của Quy hoạch động.
 
-\section{Longest increasing subsequence}
+\section{Dãy con tăng dài nhất}
 
-\index{longest increasing subsequence}
+\index{dãy con tăng dài nhất}
 
-Our first problem is to find the
-\key{longest increasing subsequence}
-in an array of $n$ elements.
-This is a maximum-length
-sequence of array elements
-that goes from left to right,
-and each element in the sequence is larger
-than the previous element.
-For example, in the array
+Bài toán đầu tiên là tìm \key{dãy con tăng dài nhất}
+trong một mảng gồm $n$ phần tử.
+Đây là một dãy các phần tử của mảng, mà có độ dài lớn nhất. 
+Nếu xét từ trái sang phải, mỗi phần tử trong dãy con
+lớn hơn phần tử trước đó.
+Ví dụ, trong mảng
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -395,8 +392,7 @@ For example, in the array
 \node at (7.5,1.4) {$7$};
 \end{tikzpicture}
 \end{center}
-the longest increasing subsequence
-contains 4 elements:
+dãy con tăng dài nhất chứa 4 phần tử:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (2,1);
@@ -429,16 +425,11 @@ contains 4 elements:
 \end{tikzpicture}
 \end{center}
 
-Let $\texttt{length}(k)$ denote
-the length of the
-longest increasing subsequence
-that ends at position $k$.
-Thus, if we calculate all values of
-$\texttt{length}(k)$ where $0 \le k \le n-1$,
-we will find out the length of the
-longest increasing subsequence.
-For example, the values of the function
-for the above array are as follows:
+Đặt $\texttt{length}(k)$ là độ dài của dãy con tăng dài nhất
+kết thúc tại vị trí $k$.
+Nếu ta tính được mọi giá trị của $\texttt{length}(k)$ mà $0 \le k \le n-1$,
+ta sẽ tìm được độ dài của dãy con tăng dài nhất.
+Ví dụ, các giá trị của hàm trên cho mảng trên là:
 \[
 \begin{array}{lcl}
 \texttt{length}(0) & = & 1 \\
@@ -452,28 +443,26 @@ for the above array are as follows:
 \end{array}
 \]
 
-For example, $\texttt{length}(6)=4$,
-because the longest increasing subsequence
-that ends at position 6 consists of 4 elements.
+Ví dụ, $\texttt{length}(6)=4$,
+bởi vì dãy con tăng dài nhất kết thúc tại vị trí 6
+chứa 4 phần tử.
 
-To calculate a value of $\texttt{length}(k)$,
-we should find a position $i<k$
-for which $\texttt{array}[i]<\texttt{array}[k]$
-and $\texttt{length}(i)$ is as large as possible.
-Then we know that
+Để tính $\texttt{length}(k)$,
+ta cần tìm một vị trí $i<k$
+thỏa mãn $\texttt{array}[i]<\texttt{array}[k]$
+và $\texttt{length}(i)$ lớn nhất có thể.
+Ta biết rằng
 $\texttt{length}(k)=\texttt{length}(i)+1$,
-because this is an optimal way to add
-$\texttt{array}[k]$ to a subsequence.
-However, if there is no such position $i$,
-then $\texttt{length}(k)=1$,
-which means that the subsequence only contains
-$\texttt{array}[k]$.
+vì đây là cách tối ưu để thêm
+$\texttt{array}[k]$ vào một dãy con.
+Tuy nhiên, nếu không có vị trí $i$ nào thỏa mãn,
+thì $\texttt{length}(k)=1$,
+nghĩa là dãy con chỉ chứa $\texttt{array}[k]$.
 
-Since all values of the function can be calculated
-from its smaller values,
-we can use Quy hoạch động.
-In the following code, the values
-of the function will be stored in an array
+Bởi mọi giá trị của hàm đều có thể được tính 
+từ các giá trị nhỏ hơn của nó,
+ta có thể sử dụng Quy hoạch động.
+Trong đoạn mã sau, các giá trị của hàm sẽ được lưu trong một mảng
 $\texttt{length}$.
 
 \begin{lstlisting}
@@ -487,27 +476,23 @@ for (int k = 0; k < n; k++) {
 }
 \end{lstlisting}
 
-This code works in $O(n^2)$ time,
-because it consists of two nested loops.
-However, it is also possible to implement
-the Quy hoạch động calculation
-more efficiently in $O(n \log n)$ time.
-Can you find a way to do this?
+Đoạn code trên chạy trong độ phức tạp $O(n^2)$,
+bởi vì nó bao gồm hai vòng lặp lồng nhau.
+Tuy nhiên, ta cũng có thể tính quy hoạch động
+một cách hiệu quả hơn trong độ phức tạp $O(n \log n)$.
+Bạn có thể tìm ra cách làm không?
 
-\section{Paths in a grid}
+\section{Đường đi trên lưới}
 
-Our next problem is to find a path
-from the upper-left corner to
-the lower-right corner
-of an $n \times n$ grid, such that
-we only move down and right.
-Each square contains a positive integer,
-and the path should be constructed so
-that the sum of the values along
-the path is as large as possible.
+Bài toán tiếp theo là tìm một đường đi
+từ góc trên bên trái đến góc dưới bên phải
+của một lưới $n \times n$, sao cho
+ta chỉ đi xuống và sang phải.
+Mỗi ô chứa một số nguyên dương,
+và đường đi phải được xây dựng sao cho
+tổng các giá trị trên đường đi là lớn nhất có thể.
 
-The following picture shows an optimal
-path in a grid:
+Ảnh sau cho thấy một đường đi tối ưu trên lưới:
 \begin{center}
 \begin{tikzpicture}[scale=.65]
   \begin{scope}
@@ -549,34 +534,24 @@ path in a grid:
   \end{scope}
 \end{tikzpicture}
 \end{center}
-The sum of the values on the path is 67,
-and this is the largest possible sum on a path
-from the
-upper-left corner to the lower-right corner.
+Tổng các giá trị trên đường đi là 67,
+và đây là tổng lớn nhất có thể trên một đường đi
+từ góc trái trên đến góc phải dưới.
 
-Assume that the rows and columns of the
-grid are numbered from 1 to $n$,
-and $\texttt{value}[y][x]$ equals the value
-of square $(y,x)$.
-Let $\texttt{sum}(y,x)$ denote the maximum
-sum on a path from the upper-left corner
-to square $(y,x)$.
-Now $\texttt{sum}(n,n)$ tells us
-the maximum sum
-from the upper-left corner to
-the lower-right corner.
-For example, in the above grid,
-$\texttt{sum}(5,5)=67$.
+Giả sử rằng các hàng và cột của lưới được đánh số từ 1 đến $n$,
+và $\texttt{value}[y][x]$ là giá trị của ô $(y,x)$.
+Ta định nghĩa $\texttt{sum}(y,x)$ là tổng lớn nhất
+trên đường đi từ góc trên bên trái đến ô $(y,x)$.
+Giờ $\texttt{sum}(n,n)$ cho ta biết
+tổng lớn nhất từ góc trái trên đến góc phải dưới.
+Ví dụ, trong hình trên, $\texttt{sum}(5,5)=67$.
 
-We can recursively calculate the sums
-as follows:
+Ta có thể tính các tổng bằng hàm đệ quy sau:
 \[ \texttt{sum}(y,x) = \max(\texttt{sum}(y,x-1),\texttt{sum}(y-1,x))+\texttt{value}[y][x]\]
 
-
-The recursive formula is based on the observation
-that a path that ends at square $(y,x)$
-can come either from square $(y,x-1)$
-or square $(y-1,x)$:
+Hệ thức truy hồi này dựa trên quan sát rằng một đường đi
+kết thúc tại ô $(y,x)$ có thể đến từ ô $(y,x-1)$
+hoặc ô $(y-1,x)$:
 \begin{center}
 \begin{tikzpicture}[scale=.65]
   \begin{scope}
@@ -590,19 +565,18 @@ or square $(y-1,x)$:
 \end{tikzpicture}
 \end{center}
 
-Thus, we select the direction that maximizes
-the sum.
-We assume that $\texttt{sum}(y,x)=0$
-if $y=0$ or $x=0$ (because no such paths exist),
-so the recursive formula also works when $y=1$ or $x=1$.
+Do đó, ta có thể lựa chọn phương hướng làm tổng đạt tối đa.
+Ta giả sử rằng $\texttt{sum}(y,x)=0$
+nếu $y=0$ hoặc $x=0$ (vì không tồn tại đường đi nào như vậy),
+vì thế hệ thức truy hồi cũng đúng khi $y=1$ hoặc $x=1$.
 
-Since the function \texttt{sum} has two parameters,
-the Quy hoạch động array also has two dimensions.
-For example, we can use an array
+Bởi hàm \texttt{sum} có hai tham số,
+mảng quy hoạch động cũng có hai chiều.
+Ví dụ, ta có thể sử dụng mảng
 \begin{lstlisting}
 int sum[N][N];
 \end{lstlisting}
-and calculate the sums as follows:
+và tính tổng như sau:
 \begin{lstlisting}
 for (int y = 1; y <= n; y++) {
     for (int x = 1; x <= n; x++) {
@@ -610,7 +584,7 @@ for (int y = 1; y <= n; y++) {
     }
 }
 \end{lstlisting}
-The time complexity of the algorithm is $O(n^2)$.
+Độ phức tạp của thuật toán là $O(n^2)$.
 
 \section{Knapsack problems}
 
