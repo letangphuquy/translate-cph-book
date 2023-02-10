@@ -53,7 +53,6 @@
   \item component graph, \hyperpage{169}
   \item conditional probability, \hyperpage{244}
   \item connected graph, \hyperpage{118}, \hyperpage{129}
-  \item constant factor, \hyperpage{24}
   \item coprime, \hyperpage{215}
   \item cross product, \hyperpage{286}
   \item cut, \hyperpage{196}
@@ -147,6 +146,7 @@
   \item heuristic, \hyperpage{194}
   \item Hierholzer's algorithm, \hyperpage{189}
   \item hàm so sánh, \hyperpage{34}
+  \item Hằng số, \hyperpage{24}
   \item hội - conjuction, \hyperpage{13}
 
   \indexspace
@@ -164,7 +164,6 @@
 
   \indexspace
 
-  \item Kadane's algorithm, \hyperpage{25}
   \item Khác biệt - difference, \hyperpage{12}
   \item Kirchhoff's theorem, \hyperpage{239}
   \item knapsack, \hyperpage{79}
@@ -212,7 +211,6 @@
   \item maximum matching, \hyperpage{202}
   \item maximum query, \hyperpage{91}
   \item maximum spanning tree, \hyperpage{152}
-  \item maximum subarray sum, \hyperpage{24}
   \item meet in the middle, \hyperpage{61}
   \item mex function, \hyperpage{255}
   \item minimum cut, \hyperpage{196}, \hyperpage{199}
@@ -348,6 +346,7 @@
 
   \indexspace
 
+  \item Thuật toán Kadane, \hyperpage{25}
   \item topological sorting, \hyperpage{161}
   \item toán tử so sánh, \hyperpage{33}
   \item transpose, \hyperpage{233}
@@ -398,6 +397,7 @@
 
   \indexspace
 
+  \item đoạn con có tổng lớn nhất, \hyperpage{24}
   \item độ phức tạp bình phương, \hyperpage{22}
   \item độ phức tạp hằng số, \hyperpage{22}
   \item độ phức tạp logarit, \hyperpage{22}
