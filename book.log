@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.10) (preloaded format=pdflatex 2022.12.21)  10 FEB 2023 23:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.10) (preloaded format=pdflatex 2022.12.21)  11 FEB 2023 11:26
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -23,13 +23,35 @@ File: bk12.clo 2021/10/04 v1.4n Standard LaTeX file (size option)
 \abovecaptionskip=\skip47
 \belowcaptionskip=\skip48
 \bibindent=\dimen138
-) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/vntex\vietnam.sty
-Package: vietnam 2009/07/12 v1.3 support for Vietnamese
- (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
-Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
-) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
-Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
- (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.def
+) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+Package: babel 2022/10/04 3.81 The Babel package
+\babel@savecnt=\count194
+\U@D=\dimen139
+\l@unhyphenated=\language79
+ (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count195
+
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg
+File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of babel
+) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/babel-vietnamese\vietnamese.ldf
+Language: vietnamese 
+
+
+Package babel Warning: No hyphenation patterns were preloaded for
+(babel)                the language 'Vietnamese' into the format.
+(babel)                Please, configure your TeX system to add them and
+(babel)                rebuild the format. Now I will use the patterns
+(babel)                preloaded for \language=0 instead on input line 36.
+
+Package babel Info: Hyphen rules for 'vietnamese' set to \l@english
+(babel)             (\language0). Reported on input line 37.
+Package babel Info: Hyphen rules for 'vietnam' set to \l@english
+(babel)             (\language0). Reported on input line 38.
+Loading definitions for the Vietnamese font encoding (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.def
 File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
 Now handling font encoding T5 ...
 ... processing UTF-8 mapping file for font encoding T5
@@ -187,35 +209,33 @@ File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
    defining Unicode char U+203A (decimal 8250)
    defining Unicode char U+2423 (decimal 9251)
 ))
-LaTeX Font Info:    Trying to load font information for T5+cmr on input line 112.
- (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
-File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
-)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
-Package: inputenc 2021/02/14 v1.3d Input encoding file
-\inpenc@prehook=\toks16
-\inpenc@posthook=\toks17
-) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/vntex\vncaps.tex
-File: vncaps.tex 2006/06/07 v1.1 Captions in Vietnamese
-)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+
+Package babel Warning: No input encoding specified for Vietnamese on input line 146.
+
+Package babel Info: Making " an active character on input line 147.
+)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/vi\babel-vietnamese.tex
+Package babel Info: Importing font and identification data for vietnamese
+(babel)             from babel-vi.ini. Reported on input line 11.
+) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
 Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
-\KV@toks@=\toks18
+\KV@toks@=\toks16
 )
-\lst@mode=\count194
+\lst@mode=\count196
 \lst@gtempboxa=\box51
-\lst@token=\toks19
-\lst@length=\count195
-\lst@currlwidth=\dimen139
-\lst@column=\count196
-\lst@pos=\count197
-\lst@lostspace=\dimen140
-\lst@width=\dimen141
-\lst@newlines=\count198
-\lst@lineno=\count199
-\lst@maxwidth=\dimen142
+\lst@token=\toks17
+\lst@length=\count197
+\lst@currlwidth=\dimen140
+\lst@column=\count198
+\lst@pos=\count199
+\lst@lostspace=\dimen141
+\lst@width=\dimen142
+\lst@newlines=\count266
+\lst@lineno=\count267
+\lst@maxwidth=\dimen143
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2020/03/24 1.8d (Carsten Heinz)
-\c@lstnumber=\count266
-\lst@skipnumbers=\count267
+\c@lstnumber=\count268
+\lst@skipnumbers=\count269
 \lst@framebox=\box52
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
 File: listings.cfg 2020/03/24 1.8d listings configuration
@@ -229,23 +249,23 @@ File: color.cfg 2016/01/02 v1.6 sample color configuration
 Package xcolor Info: Driver file: pdftex.def on input line 227.
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
 File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
-\stockwidth=\dimen143
-\stockheight=\dimen144
+\stockwidth=\dimen144
+\stockheight=\dimen145
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
 Package: colortbl 2022/06/20 v1.0f Color table columns (DPC)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
 Package: array 2022/03/10 v2.5f Tabular extension package (FMi)
-\col@sep=\dimen145
+\col@sep=\dimen146
 \ar@mcellbox=\box53
-\extrarowheight=\dimen146
-\NC@list=\toks20
+\extrarowheight=\dimen147
+\NC@list=\toks18
 \extratabsurround=\skip49
 \backup@length=\skip50
 \ar@cellbox=\box54
 )
-\everycr=\toks21
+\everycr=\toks19
 \minrowclearance=\skip51
-\rownum=\count268
+\rownum=\count270
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1353.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1357.
@@ -257,9 +277,9 @@ Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1374.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1375.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1376.
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
-\pgfutil@everybye=\toks22
-\pgfutil@tempdima=\dimen147
-\pgfutil@tempdimb=\dimen148
+\pgfutil@everybye=\toks20
+\pgfutil@tempdima=\dimen148
+\pgfutil@tempdimb=\dimen149
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common-lists.tex)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
 \pgfutil@abb=\box55
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
@@ -277,36 +297,36 @@ File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 107.
 )
-\Gin@req@height=\dimen149
-\Gin@req@width=\dimen150
+\Gin@req@height=\dimen150
+\Gin@req@width=\dimen151
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
 Package: pgfsys 2021/05/15 v3.1.9a (3.1.9a)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
-\pgfkeys@pathtoks=\toks23
-\pgfkeys@temptoks=\toks24
+\pgfkeys@pathtoks=\toks21
+\pgfkeys@temptoks=\toks22
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeysfiltered.code.tex
-\pgfkeys@tmptoks=\toks25
+\pgfkeys@tmptoks=\toks23
 ))
-\pgf@x=\dimen151
-\pgf@y=\dimen152
-\pgf@xa=\dimen153
-\pgf@ya=\dimen154
-\pgf@xb=\dimen155
-\pgf@yb=\dimen156
-\pgf@xc=\dimen157
-\pgf@yc=\dimen158
-\pgf@xd=\dimen159
-\pgf@yd=\dimen160
+\pgf@x=\dimen152
+\pgf@y=\dimen153
+\pgf@xa=\dimen154
+\pgf@ya=\dimen155
+\pgf@xb=\dimen156
+\pgf@yb=\dimen157
+\pgf@xc=\dimen158
+\pgf@yc=\dimen159
+\pgf@xd=\dimen160
+\pgf@yd=\dimen161
 \w@pgf@writea=\write3
-\r@pgf@reada=\read2
-\c@pgf@counta=\count269
-\c@pgf@countb=\count270
-\c@pgf@countc=\count271
-\c@pgf@countd=\count272
-\t@pgf@toka=\toks26
-\t@pgf@tokb=\toks27
-\t@pgf@tokc=\toks28
-\pgf@sys@id@count=\count273
+\r@pgf@reada=\read3
+\c@pgf@counta=\count271
+\c@pgf@countb=\count272
+\c@pgf@countc=\count273
+\c@pgf@countd=\count274
+\t@pgf@toka=\toks24
+\t@pgf@tokb=\toks25
+\t@pgf@tokc=\toks26
+\pgf@sys@id@count=\count275
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
 File: pgf.cfg 2021/05/15 v3.1.9a (3.1.9a)
 )
@@ -317,59 +337,59 @@ File: pgfsys-pdftex.def 2021/05/15 v3.1.9a (3.1.9a)
 File: pgfsys-common-pdf.def 2021/05/15 v3.1.9a (3.1.9a)
 ))) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
 File: pgfsyssoftpath.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgfsyssoftpath@smallbuffer@items=\count274
-\pgfsyssoftpath@bigbuffer@items=\count275
+\pgfsyssoftpath@smallbuffer@items=\count276
+\pgfsyssoftpath@bigbuffer@items=\count277
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
 File: pgfsysprotocol.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 )) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
 Package: pgfcore 2021/05/15 v3.1.9a (3.1.9a)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
-\pgfmath@dimen=\dimen161
-\pgfmath@count=\count276
+\pgfmath@dimen=\dimen162
+\pgfmath@count=\count278
 \pgfmath@box=\box56
-\pgfmath@toks=\toks29
-\pgfmath@stack@operand=\toks30
-\pgfmath@stack@operation=\toks31
+\pgfmath@toks=\toks27
+\pgfmath@stack@operand=\toks28
+\pgfmath@stack@operation=\toks29
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex))) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count277
+\c@pgfmathroundto@lastzeros=\count279
 )) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
 File: pgfcorepoints.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@picminx=\dimen162
-\pgf@picmaxx=\dimen163
-\pgf@picminy=\dimen164
-\pgf@picmaxy=\dimen165
-\pgf@pathminx=\dimen166
-\pgf@pathmaxx=\dimen167
-\pgf@pathminy=\dimen168
-\pgf@pathmaxy=\dimen169
-\pgf@xx=\dimen170
-\pgf@xy=\dimen171
-\pgf@yx=\dimen172
-\pgf@yy=\dimen173
-\pgf@zx=\dimen174
-\pgf@zy=\dimen175
+\pgf@picminx=\dimen163
+\pgf@picmaxx=\dimen164
+\pgf@picminy=\dimen165
+\pgf@picmaxy=\dimen166
+\pgf@pathminx=\dimen167
+\pgf@pathmaxx=\dimen168
+\pgf@pathminy=\dimen169
+\pgf@pathmaxy=\dimen170
+\pgf@xx=\dimen171
+\pgf@xy=\dimen172
+\pgf@yx=\dimen173
+\pgf@yy=\dimen174
+\pgf@zx=\dimen175
+\pgf@zy=\dimen176
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
 File: pgfcorepathconstruct.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@path@lastx=\dimen176
-\pgf@path@lasty=\dimen177
+\pgf@path@lastx=\dimen177
+\pgf@path@lasty=\dimen178
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
 File: pgfcorepathusage.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@shorten@end@additional=\dimen178
-\pgf@shorten@start@additional=\dimen179
+\pgf@shorten@end@additional=\dimen179
+\pgf@shorten@start@additional=\dimen180
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
 File: pgfcorescopes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 \pgfpic=\box57
 \pgf@hbox=\box58
 \pgf@layerbox@main=\box59
-\pgf@picture@serial@count=\count278
+\pgf@picture@serial@count=\count280
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
 File: pgfcoregraphicstate.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgflinewidth=\dimen180
+\pgflinewidth=\dimen181
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
 File: pgfcoretransformations.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@pt@x=\dimen181
-\pgf@pt@y=\dimen182
-\pgf@pt@temp=\dimen183
+\pgf@pt@x=\dimen182
+\pgf@pt@y=\dimen183
+\pgf@pt@temp=\dimen184
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
 File: pgfcorequick.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
@@ -378,12 +398,12 @@ File: pgfcoreobjects.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 File: pgfcorepathprocessing.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
 File: pgfcorearrows.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgfarrowsep=\dimen184
+\pgfarrowsep=\dimen185
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
 File: pgfcoreshade.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@max=\dimen185
-\pgf@sys@shading@range@num=\count279
-\pgf@shadingcount=\count280
+\pgf@max=\dimen186
+\pgf@sys@shading@range@num=\count281
+\pgf@shadingcount=\count282
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
 File: pgfcoreimage.code.tex 2021/05/15 v3.1.9a (3.1.9a)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
@@ -404,68 +424,68 @@ File: pgfmoduleshapes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 File: pgfmoduleplot.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
 Package: pgfcomp-version-0-65 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@nodesepstart=\dimen186
-\pgf@nodesepend=\dimen187
+\pgf@nodesepstart=\dimen187
+\pgf@nodesepend=\dimen188
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
 Package: pgfcomp-version-1-18 2021/05/15 v3.1.9a (3.1.9a)
 )) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
 Package: pgffor 2021/05/15 v3.1.9a (3.1.9a)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)
-\pgffor@iter=\dimen188
-\pgffor@skip=\dimen189
-\pgffor@stack=\toks32
-\pgffor@toks=\toks33
+\pgffor@iter=\dimen189
+\pgffor@skip=\dimen190
+\pgffor@stack=\toks30
+\pgffor@toks=\toks31
 )) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
 Package: tikz 2021/05/15 v3.1.9a (3.1.9a)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
 File: pgflibraryplothandlers.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgf@plot@mark@count=\count281
-\pgfplotmarksize=\dimen190
+\pgf@plot@mark@count=\count283
+\pgfplotmarksize=\dimen191
 )
-\tikz@lastx=\dimen191
-\tikz@lasty=\dimen192
-\tikz@lastxsaved=\dimen193
-\tikz@lastysaved=\dimen194
-\tikz@lastmovetox=\dimen195
-\tikz@lastmovetoy=\dimen196
-\tikzleveldistance=\dimen197
-\tikzsiblingdistance=\dimen198
+\tikz@lastx=\dimen192
+\tikz@lasty=\dimen193
+\tikz@lastxsaved=\dimen194
+\tikz@lastysaved=\dimen195
+\tikz@lastmovetox=\dimen196
+\tikz@lastmovetoy=\dimen197
+\tikzleveldistance=\dimen198
+\tikzsiblingdistance=\dimen199
 \tikz@figbox=\box62
 \tikz@figbox@bg=\box63
 \tikz@tempbox=\box64
 \tikz@tempbox@bg=\box65
-\tikztreelevel=\count282
-\tikznumberofchildren=\count283
-\tikznumberofcurrentchild=\count284
-\tikz@fig@count=\count285
+\tikztreelevel=\count284
+\tikznumberofchildren=\count285
+\tikznumberofcurrentchild=\count286
+\tikz@fig@count=\count287
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
 File: pgfmodulematrix.code.tex 2021/05/15 v3.1.9a (3.1.9a)
-\pgfmatrixcurrentrow=\count286
-\pgfmatrixcurrentcolumn=\count287
-\pgf@matrix@numberofcolumns=\count288
+\pgfmatrixcurrentrow=\count288
+\pgfmatrixcurrentcolumn=\count289
+\pgf@matrix@numberofcolumns=\count290
 )
-\tikz@expandcount=\count289
+\tikz@expandcount=\count291
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
 File: tikzlibrarytopaths.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 ))) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
 Package: multicol 2021/11/30 v1.9d multicolumn formatting (FMi)
-\c@tracingmulticols=\count290
+\c@tracingmulticols=\count292
 \mult@box=\box66
-\multicol@leftmargin=\dimen199
-\c@unbalance=\count291
-\c@collectmore=\count292
-\doublecol@number=\count293
-\multicoltolerance=\count294
-\multicolpretolerance=\count295
-\full@width=\dimen256
-\page@free=\dimen257
-\premulticols=\dimen258
-\postmulticols=\dimen259
+\multicol@leftmargin=\dimen256
+\c@unbalance=\count293
+\c@collectmore=\count294
+\doublecol@number=\count295
+\multicoltolerance=\count296
+\multicolpretolerance=\count297
+\full@width=\dimen257
+\page@free=\dimen258
+\premulticols=\dimen259
+\postmulticols=\dimen260
 \multicolsep=\skip52
 \multicolbaselineskip=\skip53
 \partial@page=\box67
 \last@line=\box68
-\maxbalancingoverflow=\dimen260
+\maxbalancingoverflow=\dimen261
 \mult@rightbox=\box69
 \mult@grightbox=\box70
 \mult@firstbox=\box71
@@ -506,15 +526,15 @@ Package: multicol 2021/11/30 v1.9d multicolumn formatting (FMi)
 \@tempa=\box106
 \@tempa=\box107
 \@tempa=\box108
-\c@minrows=\count296
-\c@columnbadness=\count297
-\c@finalcolumnbadness=\count298
-\last@try=\dimen261
-\multicolovershoot=\dimen262
-\multicolundershoot=\dimen263
+\c@minrows=\count298
+\c@columnbadness=\count299
+\c@finalcolumnbadness=\count300
+\last@try=\dimen262
+\multicolovershoot=\dimen263
+\multicolundershoot=\dimen264
 \mult@nat@firstbox=\box109
 \colbreak@box=\box110
-\mc@col@check@num=\count299
+\mc@col@check@num=\count301
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
 Package: hyperref 2022-09-22 v7.00t Hypertext links for LaTeX
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
@@ -550,11 +570,11 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count300
+\c@section@level=\count302
 )
-\@linkdim=\dimen264
-\Hy@linkcounter=\count301
-\Hy@pagecounter=\count302
+\@linkdim=\dimen265
+\Hy@linkcounter=\count303
+\Hy@pagecounter=\count304
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
 File: pd1enc.def 2022-09-22 v7.00t Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
@@ -564,7 +584,7 @@ Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.sty
 Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
 )
-\Hy@SavedSpaceFactor=\count303
+\Hy@SavedSpaceFactor=\count305
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
 File: puenc.def 2022-09-22 v7.00t Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
@@ -577,21 +597,21 @@ Package hyperref Info: Plain pages OFF on input line 4177.
 Package hyperref Info: Backreferencing OFF on input line 4182.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4410.
-\c@Hy@tempcnt=\count304
+\c@Hy@tempcnt=\count306
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
 \Urlmuskip=\muskip16
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4748.
-\XeTeXLinkMargin=\dimen265
+\XeTeXLinkMargin=\dimen266
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
-\Fld@menulength=\count305
-\Field@Width=\dimen266
-\Fld@charsize=\dimen267
+\Fld@menulength=\count307
+\Field@Width=\dimen267
+\Fld@charsize=\dimen268
 Package hyperref Info: Hyper figures OFF on input line 6027.
 Package hyperref Info: Link nesting OFF on input line 6032.
 Package hyperref Info: Hyper index ON on input line 6035.
@@ -603,23 +623,22 @@ Package hyperref Info: PDF/A mode OFF on input line 6057.
 Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
 package with kernel methods
 )
-\Hy@abspage=\count306
-\c@Item=\count307
-\c@Hfootnote=\count308
+\Hy@abspage=\count308
+\c@Item=\count309
+\c@Hfootnote=\count310
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puvnenc.def
 File: puvnenc.def 2022-09-22 v7.00t Hyperref: Additions to puenc.def for VnTeX
 LaTeX Info: Composite with undeclared \h in encoding PU on input line 53.
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
-
-(C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+ (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
 File: hpdftex.def 2022-09-22 v7.00t Hyperref driver for pdfTeX
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\atveryend-ltx.sty
 Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend package
 with kernel methods
 )
-\Fld@listcount=\count309
-\c@bookmark@seq@number=\count310
+\Fld@listcount=\count311
+\c@bookmark@seq@number=\count312
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
 Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
@@ -632,19 +651,20 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 28
 Package: microtype 2022/06/23 v3.0f Micro-typographical refinements (RS)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
 Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count311
+\etb@tempcnta=\count313
 )
-\MT@toks=\toks34
+\MT@toks=\toks32
 \MT@tempbox=\box111
-\MT@count=\count312
+\MT@count=\count314
 LaTeX Info: Redefining \noprotrusionifhmode on input line 1045.
 LaTeX Info: Redefining \leftprotrusion on input line 1046.
 LaTeX Info: Redefining \rightprotrusion on input line 1056.
 LaTeX Info: Redefining \textls on input line 1234.
-\MT@outer@kern=\dimen268
+\MT@outer@kern=\dimen269
 LaTeX Info: Redefining \textmicrotypecontext on input line 1858.
-\MT@listname@count=\count313
- (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdftex.def
+\MT@listname@count=\count315
+
+(C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdftex.def
 File: microtype-pdftex.def 2022/06/23 v3.0f Definitions specific to pdftex (RS)
 LaTeX Info: Redefining \lsstyle on input line 900.
 LaTeX Info: Redefining \lslig on input line 900.
@@ -828,15 +848,15 @@ LaTeX Font Info:    Font shape `T5/fnc/m/n' in size <12> not available
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/framed\framed.sty
 Package: framed 2011/10/22 v 0.96: framed or shaded text with page breaks
 \OuterFrameSep=\skip56
-\fb@frw=\dimen269
-\fb@frh=\dimen270
-\FrameRule=\dimen271
-\FrameSep=\dimen272
+\fb@frw=\dimen270
+\fb@frh=\dimen271
+\FrameRule=\dimen272
+\FrameSep=\dimen273
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
-\@emptytoks=\toks35
+\@emptytoks=\toks33
 \symAMSa=\mathgroup6
 \symAMSb=\mathgroup7
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
@@ -874,22 +894,22 @@ For additional information on amsmath, use the `?' option.
 Package: amstext 2021/08/26 v2.01 AMS text
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks36
-\ex@=\dimen273
+\@emptytoks=\toks34
+\ex@=\dimen274
 )) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen274
+\pmbraise@=\dimen275
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count314
+\inf@bad=\count316
 LaTeX Info: Redefining \frac on input line 234.
-\uproot@=\count315
-\leftroot@=\count316
+\uproot@=\count317
+\leftroot@=\count318
 LaTeX Info: Redefining \overline on input line 399.
 LaTeX Info: Redefining \colon on input line 410.
-\classnum@=\count317
-\DOTSCASE@=\count318
+\classnum@=\count319
+\DOTSCASE@=\count320
 LaTeX Info: Redefining \ldots on input line 496.
 LaTeX Info: Redefining \dots on input line 499.
 LaTeX Info: Redefining \cdots on input line 620.
@@ -899,34 +919,34 @@ LaTeX Info: Redefining \big on input line 722.
 LaTeX Info: Redefining \Big on input line 723.
 LaTeX Info: Redefining \bigg on input line 724.
 LaTeX Info: Redefining \Bigg on input line 725.
-\big@size=\dimen275
+\big@size=\dimen276
 LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
-\macc@depth=\count319
+\macc@depth=\count321
 LaTeX Info: Redefining \bmod on input line 905.
 LaTeX Info: Redefining \pmod on input line 910.
 LaTeX Info: Redefining \smash on input line 940.
 LaTeX Info: Redefining \relbar on input line 970.
 LaTeX Info: Redefining \Relbar on input line 971.
-\c@MaxMatrixCols=\count320
+\c@MaxMatrixCols=\count322
 \dotsspace@=\muskip17
-\c@parentequation=\count321
-\dspbrk@lvl=\count322
-\tag@help=\toks37
-\row@=\count323
-\column@=\count324
-\maxfields@=\count325
-\andhelp@=\toks38
-\eqnshift@=\dimen276
-\alignsep@=\dimen277
-\tagshift@=\dimen278
-\tagwidth@=\dimen279
-\totwidth@=\dimen280
-\lineht@=\dimen281
-\@envbody=\toks39
+\c@parentequation=\count323
+\dspbrk@lvl=\count324
+\tag@help=\toks35
+\row@=\count325
+\column@=\count326
+\maxfields@=\count327
+\andhelp@=\toks36
+\eqnshift@=\dimen277
+\alignsep@=\dimen278
+\tagshift@=\dimen279
+\tagwidth@=\dimen280
+\totwidth@=\dimen281
+\lineht@=\dimen282
+\@envbody=\toks37
 \multlinegap=\skip58
 \multlinetaggap=\skip59
-\mathdisplay@stack=\toks40
+\mathdisplay@stack=\toks38
 LaTeX Info: Redefining \[ on input line 2953.
 LaTeX Info: Redefining \] on input line 2954.
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\pifont.sty
@@ -938,27 +958,29 @@ File: upzd.fd 2001/06/04 font definitions for U/pzd.
 LaTeX Font Info:    Trying to load font information for U+psy on input line 64.
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\upsy.fd
 File: upsy.fd 2001/06/04 font definitions for U/psy.
-)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\makeidx.sty
+)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/base\makeidx.sty
 Package: makeidx 2021/10/04 v1.0m Standard LaTeX package
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
 Package: enumitem 2019/06/20 v3.9 Customized lists
 \labelindent=\skip60
-\enit@outerparindent=\dimen282
-\enit@toks=\toks41
+\enit@outerparindent=\dimen283
+\enit@toks=\toks39
 \enit@inbox=\box114
-\enit@count@id=\count326
-\enitdp@description=\count327
+\enit@count@id=\count328
+\enitdp@description=\count329
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
 Package: titlesec 2021/07/05 v2.14 Sectioning titles
 \ttl@box=\box115
 \beforetitleunit=\skip61
 \aftertitleunit=\skip62
-\ttl@plus=\dimen283
-\ttl@minus=\dimen284
-\ttl@toksa=\toks42
-\titlewidth=\dimen285
-\titlewidthlast=\dimen286
-\titlewidthfirst=\dimen287
+\ttl@plus=\dimen284
+\ttl@minus=\dimen285
+\ttl@toksa=\toks40
+\titlewidth=\dimen286
+\titlewidthlast=\dimen287
+\titlewidthfirst=\dimen288
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/skak\skak.sty
 Package: skak 2018/01/08 v1.5.3 Chess typesetting
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/chessfss\chessfss.sty
@@ -966,10 +988,10 @@ Package: chessfss 2006/06/14 v1.2a chess font selection scheme
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
 Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
-\XKV@toks=\toks43
-\XKV@tempa@toks=\toks44
+\XKV@toks=\toks41
+\XKV@tempa@toks=\toks42
 )
-\XKV@depth=\count328
+\XKV@depth=\count330
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
 )) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/chessfss\lsbenc.def
 File: lsbenc.def 2006/06/09 v1.2 Standard LaTeX file
@@ -989,30 +1011,30 @@ Now handling font encoding LSI ...
 \len@cfss@squaredepth=\skip65
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/lambda-lists\lambda.sty) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
 Package: calc 2017/05/25 v4.3 Infix arithmetic (KKT,FJ)
-\calc@Acount=\count329
-\calc@Bcount=\count330
-\calc@Adimen=\dimen288
-\calc@Bdimen=\dimen289
+\calc@Acount=\count331
+\calc@Bcount=\count332
+\calc@Adimen=\dimen289
+\calc@Bdimen=\dimen290
 \calc@Askip=\skip66
 \calc@Bskip=\skip67
 LaTeX Info: Redefining \setlength on input line 80.
 LaTeX Info: Redefining \addtolength on input line 81.
-\calc@Ccount=\count331
+\calc@Ccount=\count333
 \calc@Cskip=\skip68
 )
-\c@fileFrom=\count332
-\c@rankFrom=\count333
-\c@fileTo=\count334
-\c@rankTo=\count335
-\c@ps@inverse=\count336
-\c@ps@knightangle=\count337
-\c@halfmove=\count338
-\c@move=\count339
-\c@helpgobble=\count340
-\c@helpnumber=\count341
-\c@helpnumberMove=\count342
+\c@fileFrom=\count334
+\c@rankFrom=\count335
+\c@fileTo=\count336
+\c@rankTo=\count337
+\c@ps@inverse=\count338
+\c@ps@knightangle=\count339
+\c@halfmove=\count340
+\c@move=\count341
+\c@helpgobble=\count342
+\c@helpnumber=\count343
+\c@helpnumberMove=\count344
 \squarelength=\skip69
-\square@multiplier=\count343
+\square@multiplier=\count345
 \ranklift=\skip70
 LaTeX Font Info:    Trying to load font information for LSB+skaknew on input line 1774.
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/chessfss\lsbskaknew.fd
@@ -1026,11 +1048,11 @@ File: t5cmss.fd 1999/05/25 v2.5h Standard LaTeX font definitions
 LaTeX Font Warning: Font shape `T5/cmss/m/up' undefined
 (Font)              using `T5/cmss/m/n' instead on input line 1774.
 
-\store@toks=\toks45
+\store@toks=\toks43
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/inconsolata\inconsolata.sty
 Package: inconsolata 2019/05/17 v1.12
  `inconsolata-zi4' v1.12, 2019/05/17 Text macros for Inconsolata (msharpe)
-\zifour@ocount=\count344
+\zifour@ocount=\count346
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypatterns.code.tex
 File: tikzlibrarypatterns.code.tex 2021/05/15 v3.1.9a (3.1.9a)
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrarypatterns.code.tex
@@ -1042,14 +1064,14 @@ File: tikzlibrarysnakes.code.tex 2021/05/15 v3.1.9a (3.1.9a)
 Package pgf Warning: Snakes have been superseded by decorations. Please use the decoration libraries instead of the snakes library on input line 14.
 
 (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduledecorations.code.tex
-\pgfdecoratedcompleteddistance=\dimen290
-\pgfdecoratedremainingdistance=\dimen291
-\pgfdecoratedinputsegmentcompleteddistance=\dimen292
-\pgfdecoratedinputsegmentremainingdistance=\dimen293
-\pgf@decorate@distancetomove=\dimen294
-\pgf@decorate@repeatstate=\count345
-\pgfdecorationsegmentamplitude=\dimen295
-\pgfdecorationsegmentlength=\dimen296
+\pgfdecoratedcompleteddistance=\dimen291
+\pgfdecoratedremainingdistance=\dimen292
+\pgfdecoratedinputsegmentcompleteddistance=\dimen293
+\pgfdecoratedinputsegmentremainingdistance=\dimen294
+\pgf@decorate@distancetomove=\dimen295
+\pgf@decorate@repeatstate=\count347
+\pgfdecorationsegmentamplitude=\dimen296
+\pgfdecorationsegmentlength=\dimen297
 )
 \tikz@lib@dec@box=\box116
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathmorphing.code.tex)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.pathreplacing.code.tex)) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarydecorations.shapes.code.tex (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorations\pgflibrarydecorations.shapes.code.tex))) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
@@ -1063,18 +1085,18 @@ Package: geometry 2020/01/02 v5.9 Page Geometry
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 )
-\Gm@cnth=\count346
-\Gm@cntv=\count347
-\c@Gm@tempcnt=\count348
-\Gm@bindingoffset=\dimen297
-\Gm@wd@mp=\dimen298
-\Gm@odd@mp=\dimen299
-\Gm@even@mp=\dimen300
-\Gm@layoutwidth=\dimen301
-\Gm@layoutheight=\dimen302
-\Gm@layouthoffset=\dimen303
-\Gm@layoutvoffset=\dimen304
-\Gm@dimlist=\toks46
+\Gm@cnth=\count348
+\Gm@cntv=\count349
+\c@Gm@tempcnt=\count350
+\Gm@bindingoffset=\dimen298
+\Gm@wd@mp=\dimen299
+\Gm@odd@mp=\dimen300
+\Gm@even@mp=\dimen301
+\Gm@layoutwidth=\dimen302
+\Gm@layoutheight=\dimen303
+\Gm@layouthoffset=\dimen304
+\Gm@layoutvoffset=\dimen305
+\Gm@dimlist=\toks44
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
 \@indexfile=\write4
 \openout4 = `book.idx'.
@@ -1083,7 +1105,7 @@ Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
 Writing index file book.idx
 (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/idxlayout\idxlayout.sty
 Package: idxlayout 2012/03/30 v0.4d Configurable index layout
-\c@idxcols=\count349
+\c@idxcols=\count351
 \indexcolsep=\skip71
 \indexrule=\skip72
 \ila@indentunit=\skip73
@@ -1106,7 +1128,7 @@ Package: ragged2e 2021/12/15 v3.1 ragged2e Package
 \JustifyingParindent=\skip88
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-09-28 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count350
+\l__color_backend_stack_int=\count352
 \l__pdf_internal_box=\box117
 ) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04.aux) (chapter05.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10.aux) (chapter11.aux) (chapter12.aux) (chapter13.aux) (chapter14.aux) (chapter15.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
 \openout1 = `book.aux'.
@@ -1126,6 +1148,10 @@ LaTeX Font Info:    ... okay on input line 70.
 LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 70.
 LaTeX Font Info:    ... okay on input line 70.
 LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 70.
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 70.
+ (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
 LaTeX Font Info:    ... okay on input line 70.
 LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 70.
 LaTeX Font Info:    ... okay on input line 70.
@@ -1163,20 +1189,20 @@ LaTeX Font Info:    Trying to load font information for LSI+skaknew on input lin
 File: lsiskaknew.fd 2006/03/31 v1.0 Chess font definitions
 )
 LaTeX Font Info:    ... okay on input line 70.
-\c@lstlisting=\count351
+\c@lstlisting=\count353
  (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count352
-\scratchdimen=\dimen305
+\scratchcounter=\count354
+\scratchdimen=\dimen306
 \scratchbox=\box118
-\nofMPsegments=\count353
-\nofMParguments=\count354
-\everyMPshowfont=\toks47
-\MPscratchCnt=\count355
-\MPscratchDim=\dimen306
-\MPnumerator=\count356
-\makeMPintoPDFobject=\count357
-\everyMPtoPDFconversion=\toks48
+\nofMPsegments=\count355
+\nofMParguments=\count356
+\everyMPshowfont=\toks45
+\MPscratchCnt=\count357
+\MPscratchDim=\dimen307
+\MPnumerator=\count358
+\makeMPintoPDFobject=\count359
+\everyMPtoPDFconversion=\toks46
 ) (C:\Users\letan\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
@@ -1335,77 +1361,77 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                protrusion for this font on input line 80.
 
 (book.toc
+LaTeX Font Info:    Font shape `T1/fnc/m/n' will be
+(Font)              scaled to size 11.15991pt on input line 1.
 LaTeX Font Info:    Font shape `T5/fnc/b/n' in size <12> not available
-(Font)              Font shape `T5/unc/b/n' tried instead on input line 1.
+(Font)              Font shape `T5/unc/b/n' tried instead on input line 2.
 
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/unc/b/n/12'. Switching off
-(microtype)                protrusion for this font on input line 1.
+(microtype)                protrusion for this font on input line 2.
 
 LaTeX Font Info:    Font shape `T5/fnc/b/n' in size <14.4> not available
-(Font)              Font shape `T5/unc/b/n' tried instead on input line 2.
+(Font)              Font shape `T5/unc/b/n' tried instead on input line 3.
 
 Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/unc/b/n/14.4'. Switching off
-(microtype)                protrusion for this font on input line 2.
+(microtype)                protrusion for this font on input line 3.
 
 LaTeX Font Info:    Font shape `T1/fnc/m/n' will be
-(Font)              scaled to size 11.15991pt on input line 4.
+(Font)              scaled to size 8.36993pt on input line 5.
 LaTeX Font Info:    Font shape `T1/fnc/m/n' will be
-(Font)              scaled to size 8.36993pt on input line 4.
-LaTeX Font Info:    Font shape `T1/fnc/m/n' will be
-(Font)              scaled to size 6.50995pt on input line 4.
+(Font)              scaled to size 6.50995pt on input line 5.
 LaTeX Font Info:    Font shape `FMX/futm/m/n' will be
-(Font)              scaled to size 11.03998pt on input line 4.
+(Font)              scaled to size 11.03998pt on input line 5.
 LaTeX Font Info:    Font shape `FMX/futm/m/n' will be
-(Font)              scaled to size 8.27998pt on input line 4.
+(Font)              scaled to size 8.27998pt on input line 5.
 LaTeX Font Info:    Font shape `FMX/futm/m/n' will be
-(Font)              scaled to size 6.43999pt on input line 4.
+(Font)              scaled to size 6.43999pt on input line 5.
 LaTeX Font Info:    Font shape `U/futm/m/n' will be
-(Font)              scaled to size 11.03998pt on input line 4.
+(Font)              scaled to size 11.03998pt on input line 5.
 LaTeX Font Info:    Font shape `U/futm/m/n' will be
-(Font)              scaled to size 8.27998pt on input line 4.
+(Font)              scaled to size 8.27998pt on input line 5.
 LaTeX Font Info:    Font shape `U/futm/m/n' will be
-(Font)              scaled to size 6.43999pt on input line 4.
+(Font)              scaled to size 6.43999pt on input line 5.
 [3]
-Overfull \hbox (1.41595pt too wide) detected at line 129
+Overfull \hbox (1.41595pt too wide) detected at line 126
  []\T5/unc/m/n/12 101
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 130
- []\T5/unc/m/n/12 102
+ []\T5/unc/m/n/12 103
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 137
+Overfull \hbox (1.41595pt too wide) detected at line 131
  []\T5/unc/m/n/12 104
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 141
+Overfull \hbox (1.41595pt too wide) detected at line 138
  []\T5/unc/m/n/12 106
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 144
+Overfull \hbox (1.41595pt too wide) detected at line 142
  []\T5/unc/m/n/12 108
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 150
- []\T5/unc/m/n/12 115
+Overfull \hbox (1.41595pt too wide) detected at line 145
+ []\T5/unc/m/n/12 110
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 157
- []\T5/unc/m/n/12 119
+Overfull \hbox (1.41595pt too wide) detected at line 151
+ []\T5/unc/m/n/12 117
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 162
- []\T5/unc/m/n/12 123
+Overfull \hbox (1.41595pt too wide) detected at line 158
+ []\T5/unc/m/n/12 121
  []
 
 
@@ -1419,32 +1445,32 @@ Overfull \hbox (1.41595pt too wide) detected at line 164
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 169
- []\T5/unc/m/n/12 131
+Overfull \hbox (1.41595pt too wide) detected at line 165
+ []\T5/unc/m/n/12 129
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 170
+ []\T5/unc/m/n/12 133
  []
 
 [4]
-Overfull \hbox (1.41595pt too wide) detected at line 174
- []\T5/unc/m/n/12 134
+Overfull \hbox (1.41595pt too wide) detected at line 175
+ []\T5/unc/m/n/12 136
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 178
- []\T5/unc/m/n/12 137
+Overfull \hbox (1.41595pt too wide) detected at line 179
+ []\T5/unc/m/n/12 139
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 182
- []\T5/unc/m/n/12 142
+Overfull \hbox (1.41595pt too wide) detected at line 183
+ []\T5/unc/m/n/12 144
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 184
- []\T5/unc/m/n/12 143
- []
-
-
-Overfull \hbox (1.41595pt too wide) detected at line 187
+Overfull \hbox (1.41595pt too wide) detected at line 185
  []\T5/unc/m/n/12 145
  []
 
@@ -1454,298 +1480,303 @@ Overfull \hbox (1.41595pt too wide) detected at line 188
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 190
- []\T5/unc/m/n/12 150
+Overfull \hbox (1.41595pt too wide) detected at line 189
+ []\T5/unc/m/n/12 149
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 194
- []\T5/unc/m/n/12 153
+Overfull \hbox (1.41595pt too wide) detected at line 191
+ []\T5/unc/m/n/12 152
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 197
+Overfull \hbox (1.41595pt too wide) detected at line 195
  []\T5/unc/m/n/12 155
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 201
- []\T5/unc/m/n/12 159
+Overfull \hbox (1.41595pt too wide) detected at line 198
+ []\T5/unc/m/n/12 157
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 205
+Overfull \hbox (1.41595pt too wide) detected at line 202
  []\T5/unc/m/n/12 161
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 209
- []\T5/unc/m/n/12 164
+Overfull \hbox (1.41595pt too wide) detected at line 206
+ []\T5/unc/m/n/12 163
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 210
- []\T5/unc/m/n/12 165
+ []\T5/unc/m/n/12 166
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 213
- []\T5/unc/m/n/12 168
+Overfull \hbox (1.41595pt too wide) detected at line 211
+ []\T5/unc/m/n/12 167
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 216
+Overfull \hbox (1.41595pt too wide) detected at line 214
  []\T5/unc/m/n/12 170
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 218
- []\T5/unc/m/n/12 173
+Overfull \hbox (1.41595pt too wide) detected at line 217
+ []\T5/unc/m/n/12 172
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 219
- []\T5/unc/m/n/12 174
+ []\T5/unc/m/n/12 175
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 222
- []\T5/unc/m/n/12 177
+Overfull \hbox (1.41595pt too wide) detected at line 220
+ []\T5/unc/m/n/12 176
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 226
- []\T5/unc/m/n/12 180
+Overfull \hbox (1.41595pt too wide) detected at line 223
+ []\T5/unc/m/n/12 179
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 230
- []\T5/unc/m/n/12 185
+Overfull \hbox (1.41595pt too wide) detected at line 227
+ []\T5/unc/m/n/12 182
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 234
- []\T5/unc/m/n/12 189
+Overfull \hbox (1.41595pt too wide) detected at line 231
+ []\T5/unc/m/n/12 187
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 237
- []\T5/unc/m/n/12 190
- []
-
-
-Overfull \hbox (1.41595pt too wide) detected at line 238
+Overfull \hbox (1.41595pt too wide) detected at line 235
  []\T5/unc/m/n/12 191
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 243
- []\T5/unc/m/n/12 194
+Overfull \hbox (1.41595pt too wide) detected at line 238
+ []\T5/unc/m/n/12 192
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 247
- []\T5/unc/m/n/12 198
+Overfull \hbox (1.41595pt too wide) detected at line 239
+ []\T5/unc/m/n/12 193
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 250
+Overfull \hbox (1.41595pt too wide) detected at line 244
+ []\T5/unc/m/n/12 196
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 248
  []\T5/unc/m/n/12 200
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 254
- []\T5/unc/m/n/12 203
+Overfull \hbox (1.41595pt too wide) detected at line 251
+ []\T5/unc/m/n/12 202
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 260
- []\T5/unc/m/n/12 209
+Overfull \hbox (1.41595pt too wide) detected at line 255
+ []\T5/unc/m/n/12 205
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 261
+ []\T5/unc/m/n/12 211
  []
 
 [5]
-Overfull \hbox (1.41595pt too wide) detected at line 268
- []\T5/unc/m/n/12 213
+Overfull \hbox (1.41595pt too wide) detected at line 269
+ []\T5/unc/m/n/12 215
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 273
- []\T5/unc/m/n/12 216
+Overfull \hbox (1.41595pt too wide) detected at line 274
+ []\T5/unc/m/n/12 218
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 275
- []\T5/unc/m/n/12 217
+Overfull \hbox (1.41595pt too wide) detected at line 276
+ []\T5/unc/m/n/12 219
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 281
- []\T5/unc/m/n/12 220
+Overfull \hbox (1.41595pt too wide) detected at line 282
+ []\T5/unc/m/n/12 222
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 287
- []\T5/unc/m/n/12 223
- []
-
-
-Overfull \hbox (1.41595pt too wide) detected at line 292
+Overfull \hbox (1.41595pt too wide) detected at line 288
  []\T5/unc/m/n/12 225
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 294
+Overfull \hbox (1.41595pt too wide) detected at line 293
  []\T5/unc/m/n/12 227
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 295
- []\T5/unc/m/n/12 228
+ []\T5/unc/m/n/12 229
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 298
- []\T5/unc/m/n/12 231
+Overfull \hbox (1.41595pt too wide) detected at line 296
+ []\T5/unc/m/n/12 230
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 302
- []\T5/unc/m/n/12 234
+Overfull \hbox (1.41595pt too wide) detected at line 299
+ []\T5/unc/m/n/12 233
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 305
+Overfull \hbox (1.41595pt too wide) detected at line 303
  []\T5/unc/m/n/12 236
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 310
- []\T5/unc/m/n/12 239
+Overfull \hbox (1.41595pt too wide) detected at line 306
+ []\T5/unc/m/n/12 238
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 311
- []\T5/unc/m/n/12 240
+ []\T5/unc/m/n/12 241
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 316
- []\T5/unc/m/n/12 243
+Overfull \hbox (1.41595pt too wide) detected at line 312
+ []\T5/unc/m/n/12 242
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 319
+Overfull \hbox (1.41595pt too wide) detected at line 317
  []\T5/unc/m/n/12 245
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 320
- []\T5/unc/m/n/12 246
+ []\T5/unc/m/n/12 247
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 325
- []\T5/unc/m/n/12 249
+Overfull \hbox (1.41595pt too wide) detected at line 321
+ []\T5/unc/m/n/12 248
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 328
+Overfull \hbox (1.41595pt too wide) detected at line 326
  []\T5/unc/m/n/12 251
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 331
- []\T5/unc/m/n/12 252
+Overfull \hbox (1.41595pt too wide) detected at line 329
+ []\T5/unc/m/n/12 253
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 336
- []\T5/unc/m/n/12 257
+Overfull \hbox (1.41595pt too wide) detected at line 332
+ []\T5/unc/m/n/12 254
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 337
- []\T5/unc/m/n/12 258
- []
-
-
-Overfull \hbox (1.41595pt too wide) detected at line 338
  []\T5/unc/m/n/12 259
  []
 
 
+Overfull \hbox (1.41595pt too wide) detected at line 338
+ []\T5/unc/m/n/12 260
+ []
+
+
 Overfull \hbox (1.41595pt too wide) detected at line 339
- []\T5/unc/m/n/12 262
+ []\T5/unc/m/n/12 261
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 343
- []\T5/unc/m/n/12 266
+Overfull \hbox (1.41595pt too wide) detected at line 340
+ []\T5/unc/m/n/12 264
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 346
+Overfull \hbox (1.41595pt too wide) detected at line 344
  []\T5/unc/m/n/12 268
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 349
- []\T5/unc/m/n/12 269
+Overfull \hbox (1.41595pt too wide) detected at line 347
+ []\T5/unc/m/n/12 270
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 351
- []\T5/unc/m/n/12 272
+Overfull \hbox (1.41595pt too wide) detected at line 350
+ []\T5/unc/m/n/12 271
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 354
- []\T5/unc/m/n/12 275
+Overfull \hbox (1.41595pt too wide) detected at line 352
+ []\T5/unc/m/n/12 274
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 357
+Overfull \hbox (1.41595pt too wide) detected at line 355
  []\T5/unc/m/n/12 277
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 358
- []\T5/unc/m/n/12 278
+ []\T5/unc/m/n/12 279
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 359
+ []\T5/unc/m/n/12 280
  []
 
 [6]
-Overfull \hbox (1.41595pt too wide) detected at line 360
- []\T5/unc/m/n/12 282
- []
-
-
 Overfull \hbox (1.41595pt too wide) detected at line 361
  []\T5/unc/m/n/12 284
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 366
- []\T5/unc/m/n/12 287
+Overfull \hbox (1.41595pt too wide) detected at line 362
+ []\T5/unc/m/n/12 286
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 368
+Overfull \hbox (1.41595pt too wide) detected at line 367
  []\T5/unc/m/n/12 289
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 371
- []\T5/unc/m/n/12 294
+Overfull \hbox (1.41595pt too wide) detected at line 369
+ []\T5/unc/m/n/12 291
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 372
- []\T5/unc/m/n/12 295
+ []\T5/unc/m/n/12 296
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 373
- []\T5/unc/m/n/12 296
+ []\T5/unc/m/n/12 297
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 374
+ []\T5/unc/m/n/12 298
  []
 
 )
@@ -2001,76 +2032,66 @@ Ch\uhorn \ohorn ng 7.
 ] [72] [73] [74] [75] [76]
 Underfull \vbox (badness 2635) has occurred while \output is active []
 
- [77] [78]
-Overfull \hbox (3.01079pt too wide) in paragraph at lines 600--607
-\T1/fnc/m/n/12 (-20) [\FML/fncmi/m/it/12 w[]; w[]; [] ; w[]\T1/fnc/m/n/12 (-20) ]$\T5/unc/m/n/12 (-20) , de-ter-mine all sums that can be con-structed us-ing the weights.
- []
-
-
-Overfull \hbox (6.38095pt too wide) in paragraph at lines 682--687
-[]\T5/unc/m/n/12 (-20) However, here is a bet-ter im-ple-men-ta-tion that only uses a one-dimensional
- []
-
-[79] [80] [81]) [82]
+ [77] [78] [79] [80] [81]) [82] [83]
 \openout2 = `chapter08_vn.aux'.
 
- (chapter08_vn.tex
+ (chapter08_vn.tex [84
+
+
+
+
+]
 Ch\uhorn \ohorn ng 8.
-[83
-
-
-
-
-] [84] [85] [86] [87]) [88]
+[85] [86] [87] [88] [89]) [90]
 \openout2 = `chapter09_vn.aux'.
 
  (chapter09_vn.tex
 Ch\uhorn \ohorn ng 9.
-[89
+[91
 
 
 
 
-] [90] [91] [92] [93] [94]
+] [92] [93] [94] [95] [96]
 
-LaTeX Warning: Citation `ben08' on page 95 undefined on input line 727.
+LaTeX Warning: Citation `ben08' on page 97 undefined on input line 727.
 
-[95] [96] [97] [98] [99]) [100]
+[97] [98] [99] [100] [101]) [102]
 \openout2 = `chapter10.aux'.
 
  (chapter10.tex
 Ch\uhorn \ohorn ng 10.
-[101
+[103
 
 
 
 
-] [102] [103] [104] [105] [106] [107] [108] [109] [110] [111]) [112] [113
+] [104] [105] [106] [107] [108] [109] [110] [111] [112] [113]) [114] [115
 
 
 
-] [114]
+] [116]
 \openout2 = `chapter11.aux'.
 
  (chapter11.tex
 Ch\uhorn \ohorn ng 11.
-[115
+[117
 
 
-] [116] [117] [118] [119] [120] [121]) [122]
+] [118] [119] [120] [121] [122] [123]) [124]
 \openout2 = `chapter12.aux'.
 
  (chapter12.tex
 Ch\uhorn \ohorn ng 12.
-[123
+[125
 
 
 
 
-] [124] [125] [126] [127] [128]) [129]
+] [126] [127] [128] [129] [130]) [131]
 \openout2 = `chapter13.aux'.
 
- (chapter13.tex [130
+ (chapter13.tex [132
 
 
 
@@ -2080,61 +2101,61 @@ Ch\uhorn \ohorn ng 13.
 
 Underfull \vbox (badness 2735) has occurred while \output is active []
 
- [131] [132]
+ [133] [134]
 Underfull \vbox (badness 4634) has occurred while \output is active []
 
- [133] [134] [135] [136]
-Overfull \hbox (1.05122pt too wide) in paragraph at lines 558--565
+ [135] [136] [137] [138]
+Overfull \hbox (1.05203pt too wide) in paragraph at lines 558--565
 \T5/unc/m/n/12 (-20) con-tains the dis-tance to each node, and the ar-ray $[]$ in-di-cates whether
  []
 
-[137] [138] [139]) [140]
+[139] [140] [141]) [142]
 \openout2 = `chapter14.aux'.
 
  (chapter14.tex
 Ch\uhorn \ohorn ng 14.
-[141
+[143
 
 
 
 
-] [142] [143] [144] [145] [146] [147]) [148]
+] [144] [145] [146] [147] [148] [149]) [150]
 \openout2 = `chapter15.aux'.
 
  (chapter15.tex
 Ch\uhorn \ohorn ng 15.
-[149
+[151
 
 
 
 
-] [150] [151] [152] [153] [154]
+] [152] [153] [154] [155] [156]
 Underfull \vbox (badness 6016) has occurred while \output is active []
 
- [155]) [156] [157]
+ [157]) [158] [159]
 \openout2 = `chapter16.aux'.
 
- (chapter16.tex [158
+ (chapter16.tex [160
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 16.
-[159] [160] [161] [162] [163] [164] [165]) [166]
+[161] [162] [163] [164] [165] [166] [167]) [168]
 \openout2 = `chapter17.aux'.
 
  (chapter17.tex
 Ch\uhorn \ohorn ng 17.
-[167
+[169
 
 
 
 
-] [168]
+] [170]
 Underfull \vbox (badness 2591) has occurred while \output is active []
 
- [169] [170]
+ [171] [172]
 Underfull \hbox (badness 10000) in paragraph at lines 432--434
 
  []
@@ -2144,38 +2165,38 @@ Underfull \hbox (badness 10000) in paragraph at lines 457--459
 
  []
 
-[171]) [172]
+[173]) [174]
 \openout2 = `chapter18.aux'.
 
  (chapter18.tex
 Ch\uhorn \ohorn ng 18.
-[173
+[175
 
 
 
 
-] [174] [175] [176] [177] [178] [179]
+] [176] [177] [178] [179] [180] [181]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [180] [181]
+ [182] [183]
 Underfull \vbox (badness 1406) has occurred while \output is active []
 
- [182]) [183]
+ [184]) [185]
 \openout2 = `chapter19.aux'.
 
- (chapter19.tex [184
+ (chapter19.tex [186
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 19.
-[185] [186] [187] [188] [189] [190] [191]) [192]
+[187] [188] [189] [190] [191] [192] [193]) [194]
 \openout2 = `chapter20.aux'.
 
  (chapter20.tex
 Ch\uhorn \ohorn ng 20.
-[193
+[195
 
 
 
@@ -2185,7 +2206,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 133--150
 
  []
 
-[194] [195] [196] [197] [198] [199] [200] [201]
+[196] [197] [198] [199] [200] [201] [202] [203]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
@@ -2205,24 +2226,24 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `fnc' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-[202] [203] [204]) [205] [206
+[204] [205] [206]) [207] [208
 
 
 
-] [207] [208]
+] [209] [210]
 \openout2 = `chapter21.aux'.
 
  (chapter21.tex
 Ch\uhorn \ohorn ng 21.
-[209
+[211
 
 
-] [210] [211] [212] [213] [214] [215] [216] [217]) [218]
+] [212] [213] [214] [215] [216] [217] [218] [219]) [220]
 \openout2 = `chapter22.aux'.
 
  (chapter22.tex
 Ch\uhorn \ohorn ng 22.
-[219
+[221
 
 
 
@@ -2233,11 +2254,11 @@ Package amsmath Warning: Foreign command \atopwithdelims;
 (amsmath)                \frac or \genfrac should be used instead
 (amsmath)                 on input line 77.
 
-[220]
+[222]
 Missing character: There is no 0 in font nullfont!
 Missing character: There is no . in font nullfont!
 Missing character: There is no 9 in font nullfont!
-[221] [222] [223] [224]
+[223] [224] [225] [226]
 LaTeX Font Info:    Font shape `T5/fnc/m/n' in size <8> not available
 (Font)              Font shape `T5/unc/m/n' tried instead on input line 592.
 
@@ -2246,113 +2267,113 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/unc/m/n/8'. Switching off
 (microtype)                protrusion for this font on input line 592.
 
-[225] [226] [227] [228]) [229]
+[227] [228] [229] [230]) [231]
 \openout2 = `chapter23.aux'.
 
- (chapter23.tex [230
+ (chapter23.tex [232
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 23.
-[231] [232] [233]
+[233] [234] [235]
 Overfull \hbox (26.64886pt too wide) in paragraph at lines 426--432
 \T5/unc/m/n/12 (-20) A \T5/unc/b/n/12 lin-ear re-cur-rence \T5/unc/m/n/12 (-20) is a func-tion $\FML/fncmi/m/it/12 f\T1/fnc/m/n/12 (-20) (\FML/fncmi/m/it/12 n\T1/fnc/m/n/12 (-20) )$ \T5/unc/m/n/12 (-20) whose ini-tial val-ues are $\FML/fncmi/m/it/12 f\T1/fnc/m/n/12 (-20) (0)\FML/fncmi/m/it/12 ; f\T1/fnc/m/n/12 (-20) (1)\FML/fncmi/m/it/12 ; [] ; f\T1/fnc/m/n/12 (-20) (\FML/fncmi/m/it/12 k \FMS/fncm/m/n/12 ^^@
  []
 
-[234] [235] [236] [237]) [238]
+[236] [237] [238] [239]) [240]
 \openout2 = `chapter24.aux'.
 
  (chapter24.tex
 Ch\uhorn \ohorn ng 24.
-[239
+[241
 
 
 
 
-] [240] [241] [242] [243] [244] [245] [246] [247]) [248]
+] [242] [243] [244] [245] [246] [247] [248] [249]) [250]
 \openout2 = `chapter25.aux'.
 
  (chapter25.tex
 Ch\uhorn \ohorn ng 25.
-[249
+[251
 
 
 
 
-] [250] [251] [252] [253] [254]) [255]
+] [252] [253] [254] [255] [256]) [257]
 \openout2 = `chapter26.aux'.
 
- (chapter26.tex [256
+ (chapter26.tex [258
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 26.
-[257] [258] [259] [260] [261] [262] [263]) [264]
+[259] [260] [261] [262] [263] [264] [265]) [266]
 \openout2 = `chapter27.aux'.
 
  (chapter27.tex
 Ch\uhorn \ohorn ng 27.
-[265
+[267
 
 
 
 
-] [266] [267] [268] [269]) [270]
+] [268] [269] [270] [271]) [272]
 \openout2 = `chapter28.aux'.
 
  (chapter28.tex
 Ch\uhorn \ohorn ng 28.
-[271
+[273
 
 
 
 
-] [272] [273] [274] [275] [276] [277]
+] [274] [275] [276] [277] [278] [279]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [278]) [279]
+ [280]) [281]
 \openout2 = `chapter29.aux'.
 
- (chapter29.tex [280
+ (chapter29.tex [282
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 29.
-[281] [282] [283] [284] [285] [286] [287] [288] [289] [290]) [291]
+[283] [284] [285] [286] [287] [288] [289] [290] [291] [292]) [293]
 \openout2 = `chapter30.aux'.
 
- (chapter30.tex [292
+ (chapter30.tex [294
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 30.
-[293] [294] [295] [296])
+[295] [296] [297] [298])
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [297] [298]
+ [299] [300]
 \openout2 = `list.aux'.
 
- (list.tex [299
+ (list.tex [301
 
 
 
 
 
-] [300] [301] [302]) [303] [304
+] [302] [303] [304]) [305] [306
 
 
 
-] (book.ind [305
+] (book.ind [307
 
-] [306] [307]) [308] (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04.aux) (chapter05.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10.aux) (chapter11.aux) (chapter12.aux) (chapter13.aux) (chapter14.aux) (chapter15.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
+] [308] [309]) [310] (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04.aux) (chapter05.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10.aux) (chapter11.aux) (chapter12.aux) (chapter13.aux) (chapter14.aux) (chapter15.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -2360,20 +2381,20 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `book.out' has not changed.
-(rerunfilecheck)             Checksum: 12A90C93DA865905AB7A8D4D830242E1;22075.
+(rerunfilecheck)             Checksum: D2D2E9DA5CE6FA835E02DAAA3268C946;22146.
  ) 
 Here is how much of TeX's memory you used:
- 37006 strings out of 475385
- 675161 string characters out of 2776906
- 1118753 words of memory out of 3000000
- 55475 multiletter control sequences out of 15000+600000
+ 37961 strings out of 475385
+ 692177 string characters out of 2776906
+ 1148945 words of memory out of 3000000
+ 56415 multiletter control sequences out of 15000+600000
  611042 words of font info for 382 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 100i,18n,104p,1032b,1987s stack positions out of 10000i,1000n,20000p,200000b,80000s
+ 100i,18n,104p,1032b,2002s stack positions out of 10000i,1000n,20000p,200000b,80000s
 {C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc}{C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}<C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/skaknew/SkakNew-Figurine.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-bb.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mex.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mlit.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-ms.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncb8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncr8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncr8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncri8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncri8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr12.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr9.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb>
-Output written on book.pdf (318 pages, 1714224 bytes).
+Output written on book.pdf (320 pages, 1717518 bytes).
 PDF statistics:
- 4271 PDF objects out of 4296 (max. 8388607)
- 1724 named destinations out of 1728 (max. 500000)
+ 4280 PDF objects out of 4296 (max. 8388607)
+ 1726 named destinations out of 1728 (max. 500000)
  50909 words of extra memory for PDF output out of 51595 (max. 10000000)
 
