@@ -586,24 +586,20 @@ for (int y = 1; y <= n; y++) {
 \end{lstlisting}
 Độ phức tạp của thuật toán là $O(n^2)$.
 
-\section{Knapsack problems}
+\section{Bài toán cái túi}
 
-\index{knapsack}
+\index{Cái túi}
 
-The term \key{knapsack} refers to problems where
-a set of objects is given, and 
-subsets with some properties
-have to be found.
-Knapsack problems can often be solved
-using Quy hoạch động.
+Từ khóa \key{knapsack - cái túi} đề cập đến các bài toán
+trong đó một tập các đối tượng được cho trước,
+và ta phải tìm các tập con thỏa mãn một số tính chất nào đó.
+Các bài toán cái túi thường có thể giải được bằng quy hoạch động. 
 
-In this section, we focus on the following
-problem: Given a list of weights
-$[w_1,w_2,\ldots,w_n]$,
-determine all
-sums that can be constructed using the weights.
-For example, if the weights are
-$[1,3,3,5]$, the following sums are possible:
+Trong phần này, ta tập trung vào bài toán sau:
+Cho một danh sách các trọng lượng
+$[w_1,w_2,\ldots,w_n]$, tìm tất cả các tổng
+có thể tạo được từ các số này.
+Ví dụ, nếu các số là $[1,3,3,5]$, ta có thể tạo được các tổng sau:
 
 \begin{center}
 \begin{tabular}{rrrrrrrrrrrrr}
@@ -613,41 +609,37 @@ $[1,3,3,5]$, the following sums are possible:
 \end{tabular}
 \end{center}
 
-In this case, all sums between $0 \ldots 12$
-are possible, except 2 and 10.
-For example, the sum 7 is possible because we
-can select the weights $[1,3,3]$.
+Trong trường hợp này, mọi tổng từ $0 \ldots 12$ đều có thể tạo được,
+ngoại trừ 2 và 10.
+Ví dụ, tổng 7 có thể tạo được bởi cách chọn các trọng lượng $[1,3,3]$.
 
-To solve the problem, we focus on subproblems
-where we only use the first $k$ weights
-to construct sums.
-Let $\texttt{possible}(x,k)=\textrm{true}$ if
-we can construct a sum $x$
-using the first $k$ weights,
-and otherwise $\texttt{possible}(x,k)=\textrm{false}$.
-The values of the function can be recursively
-calculated as follows:
+Để giải bài toán này, ta tập trung vào các bài toán con
+mà trong đó ta chỉ sử dụng $k$ trọng lượng đầu tiên
+để tạo ra tổng.
+Đặt $\texttt{possible}(x,k)=\textrm{true}$ nếu tồn tại cách tạo tổng $x$
+bằng cách sử dụng $k$ số đầu tiên, 
+và ngược lại $\texttt{possible}(x,k)=\textrm{false}$.
+Giá trị của hàm này có thể được tính đệ quy như sau:
 \[ \texttt{possible}(x,k) = \texttt{possible}(x-w_k,k-1) \lor \texttt{possible}(x,k-1) \]
-The formula is based on the fact that we can
-either use or not use the weight $w_k$ in the sum.
-If we use $w_k$, the remaining task is to
-form the sum $x-w_k$ using the first $k-1$ weights,
-and if we do not use $w_k$,
-the remaining task is to form the sum $x$
-using the first $k-1$ weights.
-As the base cases,
+Công thức này dựa trên sự thật rằng ta có thể dùng hoặc không 
+dùng trọng lượng $w_k$ vào trong tổng.
+Nếu ta dùng $w_k$, thì việc còn lại là tạo tổng $x-w_k$
+bằng cách sử dụng $k-1$ trọng lượng đầu tiên,
+và nếu ta không dùng $w_k$,
+thì việc còn lại là tạo tổng $x$
+bằng cách sử dụng $k-1$ trọng lượng đầu tiên.
+Trường hợp gốc
 \begin{equation*}
     \texttt{possible}(x,0) = \begin{cases}
                \textrm{true}    & x = 0\\
                \textrm{false}   & x \neq 0 \\
            \end{cases}
 \end{equation*}
-because if no weights are used,
-we can only form the sum 0.
+bởi nếu không dùng trọng lượng nào,
+ta chỉ có thể tạo được tổng 0.
 
-The following table shows all values of the function
-for the weights $[1,3,3,5]$ (the symbol ''X''
-indicates the true values):
+Bảng sau cho thấy mọi giá trị của hàm
+với các trọng số $[1,3,3,5]$ (ký hiệu ''X'' cho biết chân trị):
 
 \begin{center}
 \begin{tabular}{r|rrrrrrrrrrrrr}
@@ -661,14 +653,13 @@ $k \backslash x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
 \end{tabular}
 \end{center}
 
-After calculating those values, $\texttt{possible}(x,n)$
-tells us whether we can construct a
-sum $x$ using \emph{all} weights.
+Sau khi tính toán các giá trị đó, $\texttt{possible}(x,k)$
+cho ta biết liệu ta có thể tạo tổng $x$
+bằng cách sử dụng \emph{tất cả} các trọng lượng.
 
-Let $W$ denote the total sum of the weights.
-The following $O(nW)$ time
-Quy hoạch động solution
-corresponds to the recursive function:
+Đặt $W$ là tổng của tất cả các trọng lượng.
+Lời giải quy hoạch động với độ phức tạp $O(nW)$ sau đây
+tương ứng với hàm đệ quy:
 \begin{lstlisting}
 possible[0][0] = true;
 for (int k = 1; k <= n; k++) {
@@ -679,11 +670,10 @@ for (int k = 1; k <= n; k++) {
 }
 \end{lstlisting}
 
-However, here is a better implementation that only uses
-a one-dimensional array $\texttt{possible}[x]$
-that indicates whether we can construct a subset with sum $x$.
-The trick is to update the array from right to left for
-each new weight:
+Tuy nhiên, tiếp đây là một cách cài đặt tốt hơn chỉ sử dụng
+một mảng một chiều $\texttt{possible}[x]$
+cho biết liệu ta có thể chọn ra một tập con có tổng $x$.
+Mẹo là cập nhật mảng từ phải sang trái với mỗi trọng lượng mới:
 \begin{lstlisting}
 possible[0] = true;
 for (int k = 1; k <= n; k++) {
@@ -693,52 +683,46 @@ for (int k = 1; k <= n; k++) {
 }
 \end{lstlisting}
 
-Note that the general idea presented here can be used
-in many knapsack problems.
-For example, if we are given objects with weights and values,
-we can determine for each weight sum the maximum value
-sum of a subset.
+Lưu ý rằng ý tưởng chung được đề cập ở đây có thể được áp dụng
+trong nhiều bài toán dạng cái túi.
+Ví dụ, nếu ta được cho trước các đối tượng cùng trọng lượng và giá trị,
+ta có thể tính được tổng giá trị lớn nhất của một tập con
+với tổng trọng lượng bất kì.
 
-\section{Edit distance}
+\section{Khoảng cách chỉnh sửa}
 
-\index{edit distance}
-\index{Levenshtein distance}
+\index{khoảng cách chỉnh sửa}
+\index{khoảng cách Levenshtein}
 
-The \key{edit distance} or \key{Levenshtein distance}\footnote{The distance
-is named after V. I. Levenshtein who studied it in connection with binary codes \cite{lev66}.}
-is the minimum number of editing operations
-needed to transform a string
-into another string.
-The allowed editing operations are as follows:
+\key{Khoảng cách chỉnh sửa} hay \key{khoảng cách Levenshtein}\footnote{Khoảng cách được đặt tên theo V. I. Levenshtein, người đã nghiên cứu 
+nó cùng với mã nhị phân \cite{lev66}.}
+là số lượng tối thiểu các thao tác chỉnh sửa cần thiết 
+để chuyển đổi một chuỗi thành một chuỗi khác.
+Những thao tác chỉnh sửa được cho phép là:
 \begin{itemize}
-\item insert a character (e.g. \texttt{ABC} $\rightarrow$ \texttt{ABCA})
-\item remove a character (e.g. \texttt{ABC} $\rightarrow$ \texttt{AC})
-\item modify a character (e.g. \texttt{ABC} $\rightarrow$ \texttt{ADC})
+\item chèn một kí tự (e.g. \texttt{ABC} $\rightarrow$ \texttt{ABCA})
+\item xóa một kí tự (e.g. \texttt{ABC} $\rightarrow$ \texttt{AC})
+\item chỉnh sửa một kí tự (e.g. \texttt{ABC} $\rightarrow$ \texttt{ADC})
 \end{itemize}
 
-For example, the edit distance between
-\texttt{LOVE} and \texttt{MOVIE} is 2,
-because we can first perform the operation
- \texttt{LOVE} $\rightarrow$ \texttt{MOVE}
-(modify) and then the operation
-\texttt{MOVE} $\rightarrow$ \texttt{MOVIE}
-(insert).
-This is the smallest possible number of operations,
-because it is clear that only one operation is not enough.
+Ví dụ, khoảng cách chỉnh sửa giữa \texttt{LOVE} và \texttt{MOVIE} là 2,
+bởi đầu tiên ta có thể thực hiện thao tác
+\texttt{LOVE} $\rightarrow$ \texttt{MOVE} (chỉnh sửa)
+và sau đó là thao tác
+\texttt{MOVE} $\rightarrow$ \texttt{MOVIE} (chèn).
+Đây là số lượng thao tác tối thiểu,
+vì rõ ràng chỉ một thao tác là không đủ.
 
-Suppose that we are given a string \texttt{x}
-of length $n$ and a string \texttt{y} of length $m$,
-and we want to calculate the edit distance between
-\texttt{x} and \texttt{y}.
-To solve the problem, we define a function
-$\texttt{distance}(a,b)$ that gives the
-edit distance between prefixes
-$\texttt{x}[0 \ldots a]$ and $\texttt{y}[0 \ldots b]$.
-Thus, using this function, the edit distance
-between \texttt{x} and \texttt{y} equals $\texttt{distance}(n-1,m-1)$.
+Giả sử ta được cho một chuỗi \texttt{x} độ dài $n$
+và một chuỗi \texttt{y} độ dài $m$,
+và ta muốn tính khoảng cách chỉnh sửa giữa \texttt{x} và \texttt{y}.
+Để giải quyết bài toán, ta định nghĩa một hàm
+$\texttt{distance}(a,b)$ cho biết khoảng cách chỉnh sửa
+giữa các tiền tố $\texttt{x}[0 \ldots a]$ và $\texttt{y}[0 \ldots b]$.
+Từ đó, dùng hàm này, có được khoảng cách chỉnh sửa 
+giữa \texttt{x} và \texttt{y} bằng $\texttt{distance}(n-1,m-1)$.
 
-We can calculate values of \texttt{distance}
-as follows:
+Ta có thể tính giá trị của $\texttt{distance}$ như sau:
 \begin{equation*}
 \begin{split}
 \texttt{distance}(a,b) = \min(& \texttt{distance}(a,b-1)+1, \\
@@ -746,23 +730,21 @@ as follows:
                            & \texttt{distance}(a-1,b-1)+\texttt{cost}(a,b)).
 \end{split}
 \end{equation*}
-Here $\texttt{cost}(a,b)=0$ if $\texttt{x}[a]=\texttt{y}[b]$,
-and otherwise $\texttt{cost}(a,b)=1$.
-The formula considers the following ways to
-edit the string \texttt{x}:
+Ở đây $\texttt{cost}(a,b)=0$ nếu $\texttt{x}[a]=\texttt{y}[b]$,
+ngược lại $\texttt{cost}(a,b)=1$.
+Công thức này xét các cách chỉnh sửa chuỗi \texttt{x}:
 \begin{itemize}
-\item $\texttt{distance}(a,b-1)$: insert a character at the end of \texttt{x}
-\item $\texttt{distance}(a-1,b)$: remove the last character from \texttt{x}
-\item $\texttt{distance}(a-1,b-1)$: match or modify the last character of \texttt{x}
+    \item $\texttt{distance}(a,b-1)$: chèn một kí tự vào cuối \texttt{x}
+    \item $\texttt{distance}(a-1,b)$: xóa kí tự cuối cùng của \texttt{x}
+    \item $\texttt{distance}(a-1,b-1)$: so khớp hoặc chỉnh sửa kí tự cuối cùng của \texttt{x}
 \end{itemize}
-In the two first cases, one editing operation is needed
-(insert or remove).
-In the last case, if $\texttt{x}[a]=\texttt{y}[b]$,
-we can match the last characters without editing,
-and otherwise one editing operation is needed (modify).
+Trong hai trường hợp đầu, chỉ cần một thao tác chỉnh sửa
+(chèn hoặc xóa).
+Trong trường hợp thứ ba, nếu $\texttt{x}[a]=\texttt{y}[b]$,
+ta có thể khớp hai kí tự cuối cùng mà không cần chỉnh sửa,
+ngược lại cần một thao tác chỉnh sửa (thay đổi).
 
-The following table shows the values of \texttt{distance}
-in the example case:
+Bảng sau cho thấy giá trị của \texttt{distance} trong ví dụ trên:
 \begin{center}
 \begin{tikzpicture}[scale=.65]
   \begin{scope}
@@ -814,12 +796,10 @@ in the example case:
 \end{tikzpicture}
 \end{center}
 
-The lower-right corner of the table
-tells us that the edit distance between
-\texttt{LOVE} and \texttt{MOVIE} is 2.
-The table also shows how to construct
-the shortest sequence of editing operations.
-In this case the path is as follows:
+Góc dưới bên phải của bảng cho thấy
+khoảng cách chỉnh sửa giữa \texttt{LOVE} và \texttt{MOVIE} là 2.
+Bảng cũng cho thấy cách xây dựng chuỗi chỉnh sửa ngắn nhất.
+Trong trường hợp này, đường đi như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=.65]
@@ -875,16 +855,21 @@ In this case the path is as follows:
 \end{tikzpicture}
 \end{center}
 
-The last characters of \texttt{LOVE} and \texttt{MOVIE}
-are equal, so the edit distance between them
-equals the edit distance between \texttt{LOV} and \texttt{MOVI}.
-We can use one editing operation to remove the
-character \texttt{I} from \texttt{MOVI}.
-Thus, the edit distance is one larger than
-the edit distance between \texttt{LOV} and \texttt{MOV}, etc.
+Kí tự cuối cùng của \texttt{LOVE} và \texttt{MOVIE} giống nhau,
+vì thế khoảng cách chỉnh sửa giữa chúng 
+bằng khoảng cách chỉnh sửa giữa \texttt{LOV} và \texttt{MOVI}.
+Ta có thể sử dụng một phép chỉnh sửa để loại bỏ kí tự \texttt{I} khỏi \texttt{MOVI}.
+Do đó, khoảng cách chỉnh sửa lớn hơn một so với 
+khoảng cách giữa \texttt{LOV} và \texttt{MOV}, v.v.
 
 \section{Counting tilings}
 
+Đôi lúc các trạng thái của một giải thuật quy hoạch động
+phức tạp hơn là các tổ hợp cố định của các số.
+Ví dụ, xét bài toán tính số cách khác nhau để
+điền vào một lưới $n \times m$ bằng các ô gạch 
+kích thước $1 \times 2$ và $2 \times 1$.
+Ví dụ, một cách điền hợp lệ cho lưới $4 \times 7$ là
 Sometimes the states of a Quy hoạch động solution
 are more complex than fixed combinations of numbers.
 As an example,
@@ -915,15 +900,15 @@ for the $4 \times 7$ grid is
 
 \end{tikzpicture}
 \end{center}
-and the total number of solutions is 781.
+và tổng số nghiệm là 781.
 
-The problem can be solved using Quy hoạch động
-by going through the grid row by row.
-Each row in a solution can be represented as a
-string that contains $m$ characters from the set
+Bài toán này có thể giải được dùng quy hoạch động
+bằng cách duyệt qua từng dòng một của lưới.
+Mỗi dòng trong một cách lát có thể được biểu diễn
+dưới dạng một chuỗi gồm $m$ kí tự từ tập
 $\{\sqcap, \sqcup, \sqsubset, \sqsupset \}$.
-For example, the above solution consists of four rows
-that correspond to the following strings:
+Ví dụ, cách điền trên gồm 4 dòng tương ứng với
+những chuỗi sau:
 \begin{itemize}
 \item
 $\sqcap \sqsubset \sqsupset \sqcap \sqsubset \sqsupset \sqcap$
@@ -935,59 +920,54 @@ $\sqsubset \sqsupset \sqsubset \sqsupset \sqcup \sqcup \sqcap$
 $\sqsubset \sqsupset \sqsubset \sqsupset \sqsubset \sqsupset \sqcup$
 \end{itemize}
 
-Let $\texttt{count}(k,x)$ denote the number of ways to
-construct a solution for rows $1 \ldots k$
-of the grid such that string $x$ corresponds to row $k$.
-It is possible to use Quy hoạch động here,
-because the state of a row is constrained
-only by the state of the previous row.
+Đặt $\texttt{count}(k,x)$ là số cách để xây dựng một cách điền
+cho dòng $1 \ldots k$ của lưới
+sao cho chuỗi $x$ tương ứng với dòng $k$.
+Ta có thể sử dụng quy hoạch động ở đây,
+vì trạng thái của một dòng chỉ bị ràng buộc
+bởi trạng thái của dòng trước đó.
 
-A solution is valid if row $1$ does not contain
-the character $\sqcup$,
-row $n$ does not contain the character $\sqcap$,
-and all consecutive rows are \emph{compatible}.
-For example, the rows
-$\sqcup \sqsubset \sqsupset \sqcup \sqcap \sqcap \sqcup$ and
+Một cách điền là hợp lệ nếu dòng $1$ không chứa
+kí tự $\sqcup$,
+dòng $n$ không chứa kí tự $\sqcap$,
+và mỗi hai dòng liên tiếp nhau là \emph{tương thích}.
+Ví dụ, các dòng
+$\sqcup \sqsubset \sqsupset \sqcup \sqcap \sqcap \sqcup$ và
 $\sqsubset \sqsupset \sqsubset \sqsupset \sqcup \sqcup \sqcap$ 
-are compatible, while the rows
-$\sqcap \sqsubset \sqsupset \sqcap \sqsubset \sqsupset \sqcap$ and
+là tương thích, trong khi các dòng
+$\sqcap \sqsubset \sqsupset \sqcap \sqsubset \sqsupset \sqcap$ và
 $\sqsubset \sqsupset \sqsubset \sqsupset \sqsubset \sqsupset \sqcup$
-are not compatible.
+là không tương thích.
 
-Since a row consists of $m$ characters and there are
-four choices for each character, the number of distinct
-rows is at most $4^m$.
-Thus, the time complexity of the solution is
-$O(n 4^{2m})$ because we can go through the
-$O(4^m)$ possible states for each row,
-and for each state, there are $O(4^m)$
-possible states for the previous row.
-In practice, it is a good idea to rotate the grid
-so that the shorter side has length $m$,
-because the factor $4^{2m}$ dominates the time complexity.
+Vì một dòng chứa $m$ kí tự và có $4$ lựa chọn cho mỗi kí tự,
+số lượng dòng khác nhau tối đa là $4^m$.
+Vì vậy, độ phức tạp thời gian của thuật toán là
+$O(n 4^{2m})$ vì ta có thể phải duyệt qua
+$O(4^m)$ trạng thái có thể cho mỗi dòng,
+và với mỗi trạng thái, ta có $O(4^m)$
+trạng thái có thể cho dòng trước đó.
+Trong thực tế, ta nên xoay lưới sao cho
+cạnh ngắn hơn có độ dài $m$, vì 
+hệ số $4^{2m}$ chiếm đa số độ phức tạp thời gian.
 
-It is possible to make the solution more efficient
-by using a more compact representation for the rows.
-It turns out that it is sufficient to know which
-columns of the previous row contain the upper square
-of a vertical tile.
-Thus, we can represent a row using only characters
-$\sqcap$ and $\Box$, where $\Box$ is a combination
-of characters
-$\sqcup$, $\sqsubset$ and $\sqsupset$.
-Using this representation, there are only
-$2^m$ distinct rows and the time complexity is
-$O(n 2^{2m})$.
+Có thể cải thiện thuật toán bằng cách sử dụng
+một biểu diễn gọn hơn cho các dòng.
+Hóa ra ta chỉ cần biết những cột của dòng trước đó
+có chứa góc trên của một ô vuông dọc.
+Do đó, ta có thể biểu diễn một dòng chỉ bằng
+các kí tự $\sqcap$ và $\Box$, trong đó $\Box$ là
+một tổ hợp của các kí tự
+$\sqcup$, $\sqsubset$ và $\sqsupset$.
+Dùng cách biểu diễn này, chỉ có $2^m$ dòng khác nhau
+nên độ phức tạp thời gian là $O(n 2^{2m})$.
 
-As a final note, there is also a surprising direct formula
-for calculating the number of tilings\footnote{Surprisingly,
-this formula was discovered in 1961 by two research teams \cite{kas61,tem61}
-that worked independently.}:
+Một ghi chú cuối cùng, có một công thức trực tiếp
+khá bất ngờ để tính số cách điền\footnote{Trùng hợp là, công thức này
+được phát hiện vào năm 1961 bởi hai nhóm nghiên cứu \cite{kas61,tem61} 
+hoạt động độc lập.}:
 \[ \prod_{a=1}^{\lceil n/2 \rceil} \prod_{b=1}^{\lceil m/2 \rceil} 4 \cdot (\cos^2 \frac{\pi a}{n + 1} + \cos^2 \frac{\pi b}{m+1})\]
-This formula is very efficient, because it calculates
-the number of tilings in $O(nm)$ time,
-but since the answer is a product of real numbers,
-a problem when using the formula is
-how to store the intermediate results accurately.
-
-
+Công thức này rất nhanh, vì nó chỉ cần tính
+số cách điền trong độ phức tạp thời gian $O(nm)$,
+nhưng bởi vì kết quả là một tích của các số thực,
+một vấn đề khi sử dụng công thức này là
+làm sao để lưu trữ các kết quả trung gian một cách chính xác.
