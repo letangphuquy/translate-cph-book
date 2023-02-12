@@ -293,7 +293,7 @@ Con trỏ phải không di chuyển, và một lời giải $5 + 7 = 12$ đã đ
 
 Thời gian chạy của thuật toán là
 $O(n \log n)$, bởi vì đầu tiên nó sắp xếp
-dãy trong $O(n \log n)$ thời gian,
+mảng trong $O(n \log n)$ thời gian,
 và sau đó cả hai con trỏ di chuyển $O(n)$ bước.
 
 Lưu ý rằng có thể giải quyết bài toán
@@ -315,39 +315,38 @@ người ta cho rằng việc giải quyết bài toán 3SUM hiệu quả hơn t
 là không thể.
 Tuy nhiên, trong 2014, nó hoá ra là \cite{gro14} rằng đây không phải là một vấn đề nữa}. Bạn có biết làm thế nào không?
 
-\section{Nearest smaller elements}
+\section{Các phần tử nhỏ hơn gần nhất}
 
-\index{nearest smaller elements}
+\index{các phần tử nhỏ hơn gần nhất}
 
-Amortized analysis is often used to
-estimate the number of operations
-performed on a data structure.
-The operations may be distributed unevenly so
-that most operations occur during a
-certain phase of the algorithm, but the total
-number of the operations is limited.
+Amortized analysis thường được dùng để
+ước lượng số lượng phép tính
+được thực hiện trong một cấu trúc dữ liệu.
+Các phép tính có thể được phân phối không đồng đều vì vậy
+hầu hết các phép tính xuất hiện trong một 
+giai đoạn nhất định của thuật toán, nhưng tổng
+số lượng phép tính bị giới hạn.
 
-As an example, consider the problem
-of finding for each array element
-the \key{nearest smaller element}, i.e.,
-the first smaller element that precedes the element
-in the array.
-It is possible that no such element exists,
-in which case the algorithm should report this.
-Next we will see how the problem can be
-efficiently solved using a stack structure.
+Ví dụ, xét bài toán
+tìm \key{phần tử nhỏ hơn gần nhất}
+với mỗi phần tử mảng, tức là,
+phần tử nhỏ hơn đầu tiên mà đứng trước phần tử đó
+trong mảng.
+Có thể không tồn tại phần tử nào như vậy,
+trong trường hợp đó thuật toán sẽ báo cáo điều này.
+Tiếp theo chúng ta sẽ xem bài toán có thể được
+giải quyết hiệu quả bằng cách sử dụng cấu trúc ngăn xếp.
 
-We go through the array from left to right
-and maintain a stack of array elements.
-At each array position, we remove elements from the stack
-until the top element is smaller than the
-current element, or the stack is empty.
-Then, we report that the top element is
-the nearest smaller element of the current element,
-or if the stack is empty, there is no such element.
-Finally, we add the current element to the stack.
+Chúng ta duyệt qua mảng từ trái qua phải
+và duy trì một ngăn xếp gồm các phần tử mảng.
+Tại mỗi vị trí mảng, chúng ta loại bỏ phần tử ở đỉnh khỏi ngăn xếp
+cho đến khi nó nhỏ hơn phần tử hiện tại.
+Sau đó, chúng ta thông báo rằng phần tử ở đỉnh là
+phần tử nhỏ hơn gần nhất của phần tử hiện tại
+hoặc không có phần tử nào như vậy nếu ngăn xếp rỗng.
+Cuối cùng, chúng ta thêm phần tử hiện tại vào ngăn xếp.
 
-As an example, consider the following array:
+Ví dụ, xét mảng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -363,10 +362,11 @@ As an example, consider the following array:
 \end{tikzpicture}
 \end{center}
 
-First, the elements 1, 3 and 4 are added to the stack,
-because each element is larger than the previous element.
-Thus, the nearest smaller element of 4 is 3,
-and the nearest smaller element of 3 is 1.
+Đầu tiên, các phần tử 1, 3 và 4 được thêm vào ngăn xếp 
+bởi vì mỗi phần tử đều lớn hơn phần tử đứng trước.
+Vì vậy, phần tử nhỏ hơn gần nhất của 4 là 3,
+và phần tử nhỏ hơn gần nhất của 3 là 1.
+
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (2,0) rectangle (3,1);
@@ -394,11 +394,11 @@ and the nearest smaller element of 3 is 1.
 \end{tikzpicture}
 \end{center}
 
-The next element 2 is smaller than the two top
-elements in the stack.
-Thus, the elements 3 and 4 are removed from the stack,
-and then the element 2 is added to the stack.
-Its nearest smaller element is 1:
+Phần tử tiếp theo 2 nhỏ hơn hai 
+phần tử ở đỉnh của ngăn xếp.
+Vì vậy, các phần tử 3 và 4 bị loại bỏ khỏi ngăn xếp,
+và sau đó phần tử 2 được thêm vào ngăn xếp.
+Phần tử nhỏ hơn gần nhất của nó là 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (3,0) rectangle (4,1);
@@ -423,9 +423,9 @@ Its nearest smaller element is 1:
 \end{tikzpicture}
 \end{center}
 
-Then, the element 5 is larger than the element 2,
-so it will be added to the stack, and
-its nearest smaller element is 2:
+Sau đó, phần tử 5 lớn hơn phần tử 2,
+vì vậy nó sẽ được thêm vào ngăn xếp, và
+phần tử nhỏ hơn gần nhất của nó là 2:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (4,0) rectangle (5,1);
@@ -453,8 +453,8 @@ its nearest smaller element is 2:
 \end{tikzpicture}
 \end{center}
 
-After this, the element 5 is removed from the stack
-and the elements 3 and 4 are added to the stack:
+Sau đó, phần tử 5 bị loại bỏ khỏi khỏi ngăn xếp
+và các phần tử 3 và 4 được thêm vào ngăn xếp:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (6,0) rectangle (7,1);
@@ -485,9 +485,9 @@ and the elements 3 and 4 are added to the stack:
 \end{tikzpicture}
 \end{center}
 
-Finally, all elements except 1 are removed
-from the stack and the last element 2
-is added to the stack:
+Cuối cùng, mọi phần tử trừ 1 bị loại bỏ
+khỏi ngăn xếp và phần tử cuối cùng 2
+được thêm vào ngăn xếp:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -513,17 +513,17 @@ is added to the stack:
 \end{tikzpicture}
 \end{center}
 
-The efficiency of the algorithm depends on
-the total number of stack operations.
-If the current element is larger than
-the top element in the stack, it is directly
-added to the stack, which is efficient.
-However, sometimes the stack can contain several
-larger elements and it takes time to remove them.
-Still, each element is added \emph{exactly once} to the stack
-and removed \emph{at most once} from the stack.
-Thus, each element causes $O(1)$ stack operations,
-and the algorithm works in $O(n)$ time.
+Độ hiệu quả của thuật toán phụ thuộc vào
+tổng số lượng phép tỉnh trên ngăn xếp.
+Nếu phần tử hiện tại lớn hơn
+phần tử ở đỉnh trong ngăn xếp, nó được
+thêm trực tiếp vào ngăn xếp, điều này thì hiệu quả.
+Tuy nhiên, đôi khi ngăn xếp có thể chứa vài
+phần tử lớn hơn và phải mất thời gian để loại bỏ chúng.
+Tuy vậy, mỗi phần tử được thêm \emph{đúng một lần} vào ngăn xếp
+và bị loại bỏ \emph{tối đa một lần} khỏi ngăn xếp.
+Vì vậy, mỗi phần tử tạo ra $O(1)$ phép tỉnh trên ngăn xếp,
+và thuật toán hoạt động trong $O(n)$ thời gian.
 
 \section{Sliding window minimum}
 
