@@ -1,6 +1,6 @@
-\chapter{Amortized analysis}
+\chapter{Phân tích khấu trừ}
 
-\index{amortized analysis}
+\index{phân tích khấu trừ}
 
 Độ phức tạp về thời gian của một thuật toán
 thường dễ dàng phân tích
@@ -11,7 +11,7 @@ và các vòng lặp được thực hiện bao nhiêu lần.
 Tuy nhiên, đôi khi một cách phân tích đơn giản 
 không đưa ra một bức tranh chân thực về độ hiệu quả của thuật toán.
 
-\key{Amortized analysis} có thể được dùng để phân tích
+\key{Phân tích khấu trừ} có thể được dùng để phân tích
 những thuật toán có chứa các phép tính có độ phức tạp về thời gian khác nhau.
 Ý tưởng là ước lượng tổng thời gian được sử dụng để 
 tất cả các phép tính như vậy trong 
@@ -142,7 +142,7 @@ tổng mảng con sẽ vượt quá $x$.
 \end{tikzpicture}
 \end{center}
 
-Lần nữa, con trỏ trái di chuyển một bước sang phải,
+Lần nữa, con trỏ trái di chuyển một bước sang phải
 và lần này con trỏ phải di chuyển ba
 bước sang phải.
 Tổng mảng con là $2+5+1=8$, vì vậy một mảng con
@@ -176,7 +176,7 @@ $O(n)$ bước trong thuật toán,
 bởi vì nó chỉ di chuyển sang phải.
 
 Vì cả con trỏ trái và phải
-di chuyển $O(n)$ bước trong thuật toán,
+di chuyển $O(n)$ bước trong thuật toán
 nên thuật toán hoạt động trong $O(n)$ thời gian.
 
 \subsubsection{Bài toán 2SUM}
@@ -187,7 +187,7 @@ Một bài toán khác có thể được giải quyết bằng cách sử dụn
 phương pháp hai con trỏ là bài toán sau,
 cón được biết đến với \key{bài toán 2SUM}:
 cho một mảng gồm $n$ số và một tổng đích $x$, tìm 
-hai giá trị mảng sao cho tổng của chúng là $x$,
+hai giá trị mảng sao cho tổng của chúng là $x$
 hoặc thông báo rằng chúng không tồn tại.
 
 Để giải quyết bài toán, đầu tiên chúng ta
@@ -199,7 +199,7 @@ và di chuyển một bước sang phải trong mỗi lượt.
 Con trỏ phải bắt đầu tại giá trị cuối cùng
 và luôn luôn di chuyển sang trái cho đến khi tổng của
 giá trị trái và phải tối đa là $x$.
-Nếu tổng đúng bằng $x$,
+Nếu tổng đúng bằng $x$ thì
 một lời giải đã được tìm thấy.
 
 Ví dụ, xét mảng sau 
@@ -269,7 +269,7 @@ và tổng trở thành $4+7=11$.
 \end{center}
 
 Sau đó, con trỏ trái di chuyển một bước sang phải lần nữa.
-Con trỏ phải không di chuyển, và một lời giải $5 + 7 = 12$ đã được tìm thấy.
+Con trỏ phải không di chuyển và một lời giải $5 + 7 = 12$ đã được tìm thấy.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -293,7 +293,7 @@ Con trỏ phải không di chuyển, và một lời giải $5 + 7 = 12$ đã đ
 
 Thời gian chạy của thuật toán là
 $O(n \log n)$, bởi vì đầu tiên nó sắp xếp
-mảng trong $O(n \log n)$ thời gian,
+mảng trong $O(n \log n)$ thời gian
 và sau đó cả hai con trỏ di chuyển $O(n)$ bước.
 
 Lưu ý rằng có thể giải quyết bài toán
@@ -313,13 +313,13 @@ Sử dụng ý tưởng của thuật toán trên,
 bài toán này có thể được giải quyết trong $O(n^2)$ thời gian\footnote{Trong một thời gian dài,
 người ta cho rằng việc giải quyết bài toán 3SUM hiệu quả hơn trong $O(n^2)$ thời gian
 là không thể.
-Tuy nhiên, trong 2014, nó hoá ra là \cite{gro14} rằng đây không phải là một vấn đề nữa}. Bạn có biết làm thế nào không?
+Tuy nhiên, trong 2014, nó hoá ra là \cite{gro14} rằng đây không phải là một vấn đề nữa.}. Bạn có thấy làm thế nào không?
 
-\section{Các phần tử nhỏ hơn gần nhất}
+\section{Phần tử nhỏ hơn gần nhất}
 
-\index{các phần tử nhỏ hơn gần nhất}
+\index{phần tử nhỏ hơn gần nhất}
 
-Amortized analysis thường được dùng để
+Phân tích khấu trừ thường được dùng để
 ước lượng số lượng phép tính
 được thực hiện trong một cấu trúc dữ liệu.
 Các phép tính có thể được phân phối không đồng đều vì vậy
@@ -333,7 +333,7 @@ với mỗi phần tử mảng, tức là,
 phần tử nhỏ hơn đầu tiên mà đứng trước phần tử đó
 trong mảng.
 Có thể không tồn tại phần tử nào như vậy,
-trong trường hợp đó thuật toán sẽ báo cáo điều này.
+trong trường hợp đó thuật toán sẽ thông báo điều này.
 Tiếp theo chúng ta sẽ xem bài toán có thể được
 giải quyết hiệu quả bằng cách sử dụng cấu trúc ngăn xếp.
 
@@ -364,7 +364,7 @@ Ví dụ, xét mảng sau:
 
 Đầu tiên, các phần tử 1, 3 và 4 được thêm vào ngăn xếp 
 bởi vì mỗi phần tử đều lớn hơn phần tử đứng trước.
-Vì vậy, phần tử nhỏ hơn gần nhất của 4 là 3,
+Vì vậy, phần tử nhỏ hơn gần nhất của 4 là 3
 và phần tử nhỏ hơn gần nhất của 3 là 1.
 
 \begin{center}
@@ -396,8 +396,8 @@ và phần tử nhỏ hơn gần nhất của 3 là 1.
 
 Phần tử tiếp theo 2 nhỏ hơn hai 
 phần tử ở đỉnh của ngăn xếp.
-Vì vậy, các phần tử 3 và 4 bị loại bỏ khỏi ngăn xếp,
-và sau đó phần tử 2 được thêm vào ngăn xếp.
+Vì vậy, các phần tử 3 và 4 bị loại bỏ khỏi ngăn xếp
+và sau đó, phần tử 2 được thêm vào ngăn xếp.
 Phần tử nhỏ hơn gần nhất của nó là 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -522,43 +522,41 @@ Tuy nhiên, đôi khi ngăn xếp có thể chứa vài
 phần tử lớn hơn và phải mất thời gian để loại bỏ chúng.
 Tuy vậy, mỗi phần tử được thêm \emph{đúng một lần} vào ngăn xếp
 và bị loại bỏ \emph{tối đa một lần} khỏi ngăn xếp.
-Vì vậy, mỗi phần tử tạo ra $O(1)$ phép tỉnh trên ngăn xếp,
+Vì vậy, mỗi phần tử tạo ra $O(1)$ phép tỉnh trên ngăn xếp
 và thuật toán hoạt động trong $O(n)$ thời gian.
 
-\section{Sliding window minimum}
+\section{Đoạn tịnh tiến nhỏ nhất}
 
-\index{sliding window}
-\index{sliding window minimum}
+\index{đoạn tịnh tiến}
+\index{đoạn tịnh tiến nhỏ nhất}
 
-A \key{sliding window} is a constant-size subarray
-that moves from left to right through the array.
-At each window position,
-we want to calculate some information
-about the elements inside the window.
-In this section, we focus on the problem
-of maintaining the \key{sliding window minimum},
-which means that
-we should report the smallest value inside each window.
+Một \key{đoạn tịnh tiến} là một mảng con có kích thước không đổi
+di chuyển từ trái sang phải trong mảng.
+Tại mỗi vị trí đoạn,
+chúng ta muốn tính toán một số thông tin về các phần tử nằm trong đoạn.
+Trong phần này, chúng ta tập trung vào bài toán
+về việc duy trì \key{đoạn tịnh tiến nhỏ nhất},
+nghĩa là
+chúng ta sẽ thông báo giá trị nhỏ nhất nằm trong mỗi đoạn.
 
-The sliding window minimum can be calculated
-using a similar idea that we used to calculate
-the nearest smaller elements.
-We maintain a queue
-where each element is larger than
-the previous element,
-and the first element
-always corresponds to the minimum element inside the window.
-After each window move,
-we remove elements from the end of the queue
-until the last queue element
-is smaller than the new window element,
-or the queue becomes empty.
-We also remove the first queue element
-if it is not inside the window anymore.
-Finally, we add the new window element
-to the end of the queue.
+Đoạn tịnh tiến nhỏ nhất có thể được tính toán
+bằng cách sử dụng một ý tưởng tương tự mà chúng ta đã dùng để tính toán
+các phần tử nhỏ hơn gần nhất.
+Chúng ta duy trì một hàng đợi
+mà trong đó mỗi phần tử lớn hơn phần tử đứng trước
+và phần tử đầu tiên
+luôn luôn tương ứng với phần tử nhỏ nhất nằm trong đoạn.
+Sau mỗi đoạn di chuyển,
+chúng ta loại bỏ các phần tử khỏi cuối hàng đợi
+cho đến khi phần tử cuối của hàng đợi
+nhỏ hơn phần tử của đoạn mới
+hoặc hàng đợi trở nên rỗng.
+Chúng ta cũng loại bỏ phần tử đầu tiên của hàng đợi
+nếu nó không nằm trong đoạn nữa.
+Cuối cùng, chúng ta thêm phần tử của đoạn mới
+vào cuối hàng đợi.
 
-As an example, consider the following array:
+Ví dụ, xét mảng sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -575,8 +573,8 @@ As an example, consider the following array:
 \end{tikzpicture}
 \end{center}
 
-Suppose that the size of the sliding window is 4.
-At the first window position, the smallest value is 1:
+Giả sử kích thước của đoạn tịnh tiến là 4.
+Tại vị trí đoạn đầu tiên, phần tử nhỏ nhất là 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (0,0) rectangle (4,1);
@@ -604,12 +602,12 @@ At the first window position, the smallest value is 1:
 \end{tikzpicture}
 \end{center}
 
-Then the window moves one step right.
-The new element 3 is smaller than the elements
-4 and 5 in the queue, so the elements 4 and 5
-are removed from the queue
-and the element 3 is added to the queue.
-The smallest value is still 1.
+Sau dó, đoạn di chuyển một bước sang phải.
+Phần tử mới 3 nhỏ hơn các phần tử
+4 và 5 trong hàng đợi, vì vậy các phần tử 4 và 5
+bị loại bỏ khỏi hàng đợi
+và phần tử 3 được thêm vào hàng đợi.
+Giá trị nhỏ nhất vẫn là 1.
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (5,1);
@@ -634,12 +632,12 @@ The smallest value is still 1.
 \end{tikzpicture}
 \end{center}
 
-After this, the window moves again,
-and the smallest element 1
-does not belong to the window anymore.
-Thus, it is removed from the queue and the smallest
-value is now 3. Also the new element 4
-is added to the queue.
+Sau đó, đoạn di chuyển lần nữa
+và phần tử nhỏ nhất 1
+không thuộc về đoạn nữa.
+Vì vậy, nó bị loại bỏ khỏi hàng đợi và
+giá trị nhỏ nhất bây giờ là 3. Đồng thời phần tử mới 4
+được thêm vào hàng đợi.
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (2,0) rectangle (6,1);
@@ -664,10 +662,10 @@ is added to the queue.
 \end{tikzpicture}
 \end{center}
 
-The next new element 1 is smaller than all elements
-in the queue.
-Thus, all elements are removed from the queue
-and it will only contain the element 1:
+Phần tử tiếp theo 1 nhỏ hơn mọi phần tử
+trong hàng đợi.
+Vì vậy, mọi phần tử bị loại bỏ khỏi hàng đợi
+và nó sẽ chỉ chứa phần tử 1:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (3,0) rectangle (7,1);
@@ -688,10 +686,10 @@ and it will only contain the element 1:
 \end{tikzpicture}
 \end{center}
 
-Finally the window reaches its last position.
-The element 2 is added to the queue,
-but the smallest value inside the window
-is still 1.
+Cuối cùng, đoạn đến vị trí cuối cùng của nó.
+Phần tử 2 được thêm vào hàng đợi,
+nhưng giá trị nhỏ nhất nằm trong đoạn
+vẫn là 1.
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (4,0) rectangle (8,1);
@@ -716,9 +714,9 @@ is still 1.
 \end{tikzpicture}
 \end{center}
 
-Since each array element
-is added to the queue exactly once and
-removed from the queue at most once,
-the algorithm works in $O(n)$ time.
+Bởi vì mỗi phần tử mảng
+được thêm vào hàng đợi chính xác một lần vài
+bị loại bỏ khỏi hàng đợi tối đa một lần
+nên thuật toán hoạt động trong $O(n)$ thời gian.
 
 
