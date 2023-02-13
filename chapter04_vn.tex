@@ -3,7 +3,7 @@
 \index{data structure}
 
 Một \key{cấu trúc dữ liệu} là một cách để lưu trữ thông tin trong bộ nhớ máy tính.
-Chọn cấu trúc dữ liệu hợp lý cho một bài toán là điều rất quan trọng, vì mỗi cấu trúc đều có những mặt có lợi và bất lợi riêng.
+Chọn cấu trúc dữ liệu hợp lý cho một bài toán là điều rất quan trọng, vì mỗi cấu trúc đều có những mặt thuận lợi và bất tiện riêng.
 Khi giải bài, câu hỏi quan trọng nhất cần đặt ra là: những thao tác nào cần được tối ưu trong cấu trúc dữ liệu mà ta sẽ chọn?
 
 Chương này sẽ giới thiệu một số cấu trúc dữ liệu quan trọng nhất trong Thư viện chuẩn (STL) của C++.
@@ -19,67 +19,68 @@ Một \key{mảng động} là một mảng mà độ dài của nó có thể t
 Cấu trúc mảng động phổ biến nhất trong C++ là kiểu dữ liệu \texttt{vector}, và ta có thể sử dụng gần giống như một kiểu dữ liệu mảng bình thường.
 
 Đoạn code dưới đây sẽ tạo ra một vector rỗng và thêm ba phần tử vào đó:
-
-\begin{lstlisting}
+% \inputminted[linenos]{cpp}{code_chap4/initvector.cpp}
+\begin{minted}{cpp}
 vector<int> v;
 v.push_back(3); // [3]
 v.push_back(2); // [3,2]
 v.push_back(5); // [3,2,5]
-\end{lstlisting}
+\end{minted}
 
 Sau đó, các phần tử có thể được truy cập như trong một mảng bình thường:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 cout << v[0] << "\n"; // 3
 cout << v[1] << "\n"; // 2
 cout << v[2] << "\n"; // 5
-\end{lstlisting}
+\end{minted}
 
 Hàm \texttt{size} trả về số phần tử trong vector. 
 Đoạn code dưới đây sẽ duyệt qua vector và in ra từng phần tử trong đó:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 for (int i = 0; i < v.size(); i++) {
     cout << v[i] << "\n";
 }
-\end{lstlisting}
+\end{minted}
 
 \begin{samepage}
 Dưới đây là một cách ngắn hơn để duyệt qua một vector:
-\begin{lstlisting}
+\begin{minted}{cpp}
 for (auto x : v) {
     cout << x << "\n";
 }
-\end{lstlisting}
+\end{minted}
 \end{samepage}
 
 Hàm \texttt{back} trả về phần tử cuối cùng của vector, và hàm \texttt{pop\_back} xoá đi phần tử cuối đó:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 vector<int> v;
 v.push_back(5);
 v.push_back(2);
 cout << v.back() << "\n"; // 2
 v.pop_back();
 cout << v.back() << "\n"; // 5
-\end{lstlisting}
+\end{minted}
 
 Đoạn code sau đây tạo một vector với năm phần tử:
 
-\begin{lstlisting}
+
+\begin{minted}{cpp}
 vector<int> v = {2,4,2,5,1};
-\end{lstlisting}
+\end{minted}
 
 Một cách khác dùng để tạo mảng là cho sẵn số lượng phần tử, và giá trị ban đầu của mỗi phần tử:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 // size 10, initial value 0
 vector<int> v(10);
-\end{lstlisting}
-\begin{lstlisting}
+\end{minted}
+\begin{minted}{cpp}
 // size 10, initial value 5
 vector<int> v(10, 5);
-\end{lstlisting}
+\end{minted}
 
 Phần cài đặt bên trong của một vector thực ra sử dụng một mảng thường.
 Nếu độ dài của vector tăng và mảng đó không đủ phần tử, một mảng mới sẽ được tạo để dời toàn bộ phần tử từ mảng cũ sang.
@@ -95,7 +96,7 @@ và hàm $\texttt{find}(t)$ tìm vị trí xuất hiện đầu tiên của mộ
 
 Đoạn code sau đây minh hoạ một số phép tính trên xâu:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 string a = "hatti";
 string b = a+a;
 cout << b << "\n"; // hattihatti
@@ -103,7 +104,7 @@ b[5] = 'v';
 cout << b << "\n"; // hattivatti
 string c = b.substr(3,4);
 cout << c << "\n"; // tiva
-\end{lstlisting}
+\end{minted}
 
 \section{Cấu trúc tập hợp}
 
@@ -118,26 +119,11 @@ Cấu trúc \texttt{set} dựa trên một cây nhị phân cân bằng, và cá
 Cấu trúc \texttt{unordered\_set} sử dụng hàm băm, và các theo tác chạy trong thời gian trung bình là $\mathcal{O}(1)$.
 
 Việc lựa chọn kiểu cài đặt nào của cấu trúc tập hợp thường tuỳ theo ý thích của mỗi người.
-Điểm 
+Điểm mạnh của \texttt{set} là nó duy trì thứ tự của các phần tử và cung cấp những hàm mà không có trong \texttt{unordered\_set}. Ngược lại, \texttt{unordered\_set} trong nhiều trường hợp có thể tối ưu hơn.
 
-The choice of which set implementation to use
-is often a matter of taste.
-The benefit of the \texttt{set} structure
-is that it maintains the order of the elements
-and provides functions that are not available
-in \texttt{unordered\_set}.
-On the other hand, \texttt{unordered\_set}
-can be more efficient.
+Đoạn code dưới đây tạo một tập hợp chứa các số nguyên, và mô phỏng một số thao tác. Hàm \texttt{insert} thêm một phần tử vào tập, hàm \texttt{count} trả về số lần xuất hiện của một giá trị trong tập, và hàm \texttt{erase} xoá đi một phần tử khỏi tập hợp.
 
-The following code creates a set
-that contains integers,
-and shows some of the operations.
-The function \texttt{insert} adds an element to the set,
-the function \texttt{count} returns the number of occurrences
-of an element in the set,
-and the function \texttt{erase} removes an element from the set.
-
-\begin{lstlisting}
+\begin{minted}{cpp}
 set<int> s;
 s.insert(3);
 s.insert(2);
@@ -148,72 +134,59 @@ s.erase(3);
 s.insert(4);
 cout << s.count(3) << "\n"; // 0
 cout << s.count(4) << "\n"; // 1
-\end{lstlisting}
+\end{minted}
 
-A set can be used mostly like a vector,
-but it is not possible to access
-the elements using the \texttt{[]} notation.
-The following code creates a set,
-prints the number of elements in it, and then
-iterates through all the elements:
-\begin{lstlisting}
+Một tập hợp có thể được sử dụng gần giống như một vector, nhưng không thể truy cập vào các phần tử sử dụng ký hiệu \texttt{[]}. Đoạn code dưới đây tạo ra một tập hợp, in ra số lượng phần tử trong tập, và duyệt qua từng phần tử của nó.
+
+\begin{minted}{cpp}
 set<int> s = {2,5,6,8};
 cout << s.size() << "\n"; // 4
 for (auto x : s) {
     cout << x << "\n";
 }
-\end{lstlisting}
+\end{minted}
 
-An important property of sets is
-that all their elements are \emph{distinct}.
-Thus, the function \texttt{count} always returns
-either 0 (the element is not in the set)
-or 1 (the element is in the set),
-and the function \texttt{insert} never adds
-an element to the set if it is
-already there.
-The following code illustrates this:
+Một tính chất quan trọng của tập hợp đó là tất cả các phần tử đều \emph{khác nhau}. Do đó, hàm \texttt{count} luôn trả về một trong hai giá trị: 0 (phần tử không có trong tập) hoặc 1 (phần tử có trong tập), và hàm \texttt{insert} không bao giờ thêm phần tử vào tập hợp nếu nó đã xuất hiện rồi. Đoạn code dưới đây sẽ minh họa điều này:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 set<int> s;
 s.insert(5);
 s.insert(5);
 s.insert(5);
 cout << s.count(5) << "\n"; // 1
-\end{lstlisting}
+\end{minted}
 
-C++ also contains the structures
-\texttt{multiset} and \texttt{unordered\_multiset}
-that otherwise work like \texttt{set}
-and \texttt{unordered\_set}
-but they can contain multiple instances of an element.
-For example, in the following code all three instances
-of the number 5 are added to a multiset:
+C++ cũng hỗ trợ cấu trúc \texttt{multiset} và \texttt{unordered\_multiset} hoạt động giống như \texttt{set}
+và \texttt{unordered\_set} nhưng có thể chứa nhiều phần tử cùng một giá trị. Ví dụ như đoạn code dưới đây, cả ba lần xuất hiện của phần tử 5 đều được thêm vào \texttt{multiset}:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 multiset<int> s;
 s.insert(5);
 s.insert(5);
 s.insert(5);
 cout << s.count(5) << "\n"; // 3
-\end{lstlisting}
-The function \texttt{erase} removes
-all instances of an element
-from a multiset:
-\begin{lstlisting}
+\end{minted}
+Hàm \texttt{erase} loại bỏ toàn bộ những lần xuất hiện của một phần tử của một phần tử trong một multiset:
+% The function \texttt{erase} removes
+% all instances of an element
+% from a multiset:
+\begin{minted}{cpp}
 s.erase(5);
 cout << s.count(5) << "\n"; // 0
-\end{lstlisting}
-Often, only one instance should be removed,
-which can be done as follows:
-\begin{lstlisting}
+\end{minted}
+Đôi khi, chúng ta chỉ muốn loại bỏ duy nhất một phần tử có giá trị đó, khi đó chúng ta có thể làm như sau:
+% Often, only one instance should be removed,
+% which can be done as follows:
+\begin{minted}{cpp}
 s.erase(s.find(5));
 cout << s.count(5) << "\n"; // 2
-\end{lstlisting}
+\end{minted}
 
 \section{Map structures}
 
 \index{map}
+
+Một \key{ánh xạ} là một mảng tổng quát gồm các cặp khóa-giá trị. Khóa trong một mảng bình thường 
 
 A \key{map} is a generalized array
 that consists of key-value-pairs.
@@ -236,13 +209,13 @@ and accessing elements takes $O(1)$ time on average.
 The following code creates a map
 where the keys are strings and the values are integers:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 map<string,int> m;
 m["monkey"] = 4;
 m["banana"] = 3;
 m["harpsichord"] = 9;
 cout << m["banana"] << "\n"; // 3
-\end{lstlisting}
+\end{minted}
 
 If the value of a key is requested
 but the map does not contain it,
@@ -252,24 +225,24 @@ For example, in the following code,
 the key ''aybabtu'' with value 0
 is added to the map.
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 map<string,int> m;
 cout << m["aybabtu"] << "\n"; // 0
-\end{lstlisting}
+\end{minted}
 The function \texttt{count} checks
 if a key exists in a map:
-\begin{lstlisting}
+\begin{minted}{cpp}
 if (m.count("aybabtu")) {
     // key exists
 }
-\end{lstlisting}
+\end{minted}
 The following code prints all the keys and values
 in a map:
-\begin{lstlisting}
+\begin{minted}{cpp}
 for (auto x : m) {
     cout << x.first << " " << x.second << "\n";
 }
-\end{lstlisting}
+\end{minted}
 
 \section{Iterators and ranges}
 
@@ -320,22 +293,22 @@ the elements using the function \texttt{random\_shuffle}.
 \index{reverse@\texttt{reverse}}
 \index{random\_shuffle@\texttt{random\_shuffle}}
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 sort(v.begin(), v.end());
 reverse(v.begin(), v.end());
 random_shuffle(v.begin(), v.end());
-\end{lstlisting}
+\end{minted}
 
 These functions can also be used with an ordinary array.
 In this case, the functions are given pointers to the array
 instead of iterators:
 
 \newpage
-\begin{lstlisting}
+\begin{minted}{cpp}
 sort(a, a+n);
 reverse(a, a+n);
 random_shuffle(a, a+n);
-\end{lstlisting}
+\end{minted}
 
 \subsubsection{Set iterators}
 
@@ -343,22 +316,22 @@ Iterators are often used to access
 elements of a set.
 The following code creates an iterator
 \texttt{it} that points to the smallest element in a set:
-\begin{lstlisting}
+\begin{minted}{cpp}
 set<int>::iterator it = s.begin();
-\end{lstlisting}
+\end{minted}
 A shorter way to write the code is as follows:
-\begin{lstlisting}
+\begin{minted}{cpp}
 auto it = s.begin();
-\end{lstlisting}
+\end{minted}
 The element to which an iterator points
 can be accessed using the \texttt{*} symbol.
 For example, the following code prints
 the first element in the set:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 auto it = s.begin();
 cout << *it << "\n";
-\end{lstlisting}
+\end{minted}
 
 Iterators can be moved using the operators
 \texttt{++} (forward) and \texttt{--} (backward),
@@ -367,28 +340,28 @@ or previous element in the set.
 
 The following code prints all the elements
 in increasing order:
-\begin{lstlisting}
+\begin{minted}{cpp}
 for (auto it = s.begin(); it != s.end(); it++) {
     cout << *it << "\n";
 }
-\end{lstlisting}
+\end{minted}
 The following code prints the largest element in the set:
-\begin{lstlisting}
+\begin{minted}{cpp}
 auto it = s.end(); it--;
 cout << *it << "\n";
-\end{lstlisting}
+\end{minted}
 
 The function $\texttt{find}(x)$ returns an iterator
 that points to an element whose value is $x$.
 However, if the set does not contain $x$,
 the iterator will be \texttt{end}.
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 auto it = s.find(x);
 if (it == s.end()) {
     // x is not found
 }
-\end{lstlisting}
+\end{minted}
 
 The function $\texttt{lower\_bound}(x)$ returns
 an iterator to the smallest element in the set
@@ -406,7 +379,7 @@ does not maintain the order of the elements.
 For example, the following code finds the element
 nearest to $x$:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 auto it = s.lower_bound(x);
 if (it == s.begin()) {
     cout << *it << "\n";
@@ -419,7 +392,7 @@ if (it == s.begin()) {
     if (x-b < a-x) cout << b << "\n";
     else cout << a << "\n";
 }
-\end{lstlisting}
+\end{minted}
 
 The code assumes that the set is not empty,
 and goes through all possible cases
@@ -445,7 +418,7 @@ A \key{bitset} is an array
 whose each value is either 0 or 1.
 For example, the following code creates
 a bitset that contains 10 elements:
-\begin{lstlisting}
+\begin{minted}{cpp}
 bitset<10> s;
 s[1] = 1;
 s[3] = 1;
@@ -453,7 +426,7 @@ s[4] = 1;
 s[7] = 1;
 cout << s[4] << "\n"; // 1
 cout << s[5] << "\n"; // 0
-\end{lstlisting}
+\end{minted}
 
 The benefit of using bitsets is that
 they require less memory than ordinary arrays,
@@ -469,28 +442,28 @@ bit operators, which makes it possible to
 optimize algorithms using bit sets.
 
 The following code shows another way to create the above bitset:
-\begin{lstlisting}
+\begin{minted}{cpp}
 bitset<10> s(string("0010011010")); // from right to left
 cout << s[4] << "\n"; // 1
 cout << s[5] << "\n"; // 0
-\end{lstlisting}
+\end{minted}
 
 The function \texttt{count} returns the number
 of ones in the bitset:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 bitset<10> s(string("0010011010"));
 cout << s.count() << "\n"; // 4
-\end{lstlisting}
+\end{minted}
 
 The following code shows examples of using bit operations:
-\begin{lstlisting}
+\begin{minted}{cpp}
 bitset<10> a(string("0010110110"));
 bitset<10> b(string("1011011000"));
 cout << (a&b) << "\n"; // 0010010000
 cout << (a|b) << "\n"; // 1011111110
 cout << (a^b) << "\n"; // 1001101110
-\end{lstlisting}
+\end{minted}
 
 \subsubsection{Deque}
 
@@ -506,14 +479,14 @@ it also includes the functions
 which are not available in a vector.
 
 A deque can be used as follows:
-\begin{lstlisting}
+\begin{minted}{cpp}
 deque<int> d;
 d.push_back(5); // [5]
 d.push_back(2); // [5,2]
 d.push_front(3); // [3,5,2]
 d.pop_back(); // [3,5]
 d.pop_front(); // [5]
-\end{lstlisting}
+\end{minted}
 
 The internal implementation of a deque
 is more complex than that of a vector,
@@ -534,7 +507,7 @@ It is only possible to access the top
 element of a stack.
 
 The following code shows how a stack can be used:
-\begin{lstlisting}
+\begin{minted}{cpp}
 stack<int> s;
 s.push(3);
 s.push(2);
@@ -542,7 +515,7 @@ s.push(5);
 cout << s.top(); // 5
 s.pop();
 cout << s.top(); // 2
-\end{lstlisting}
+\end{minted}
 \subsubsection{Queue}
 
 \index{queue}
@@ -555,7 +528,7 @@ It is only possible to access the first
 and last element of a queue.
 
 The following code shows how a queue can be used:
-\begin{lstlisting}
+\begin{minted}{cpp}
 queue<int> q;
 q.push(3);
 q.push(2);
@@ -563,7 +536,7 @@ q.push(5);
 cout << q.front(); // 3
 q.pop();
 cout << q.front(); // 2
-\end{lstlisting}
+\end{minted}
 
 \subsubsection{Priority queue}
 
@@ -594,7 +567,7 @@ and it is possible to find and remove the
 largest element in the queue.
 The following code illustrates this:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 priority_queue<int> q;
 q.push(3);
 q.push(5);
@@ -607,7 +580,7 @@ q.pop();
 q.push(6);
 cout << q.top() << "\n"; // 6
 q.pop();
-\end{lstlisting}
+\end{minted}
 \end{samepage}
 
 If we want to create a priority queue
@@ -615,9 +588,9 @@ that supports finding and removing
 the smallest element,
 we can do it as follows:
 
-\begin{lstlisting}
+\begin{minted}{cpp}
 priority_queue<int,vector<int>,greater<int>> q;
-\end{lstlisting}
+\end{minted}
 
 \subsubsection{Policy-based data structures}
 
@@ -628,45 +601,45 @@ Such structures are called \emph{policy-based}
 data structures.
 To use these structures, the following lines
 must be added to the code:
-\begin{lstlisting}
+\begin{minted}{cpp}
 #include <ext/pb_ds/assoc_container.hpp>
 using namespace __gnu_pbds; 
-\end{lstlisting}
+\end{minted}
 After this, we can define a data structure \texttt{indexed\_set} that
 is like \texttt{set} but can be indexed like an array.
 The definition for \texttt{int} values is as follows:
-\begin{lstlisting}
+\begin{minted}{cpp}
 typedef tree<int,null_type,less<int>,rb_tree_tag,
              tree_order_statistics_node_update> indexed_set; 
-\end{lstlisting}
+\end{minted}
 Now we can create a set as follows:
-\begin{lstlisting}
+\begin{minted}{cpp}
 indexed_set s;
 s.insert(2);
 s.insert(3);
 s.insert(7);
 s.insert(9);
-\end{lstlisting}
+\end{minted}
 The speciality of this set is that we have access to
 the indices that the elements would have in a sorted array.
 The function $\texttt{find\_by\_order}$ returns
 an iterator to the element at a given position:
-\begin{lstlisting}
+\begin{minted}{cpp}
 auto x = s.find_by_order(2);
 cout << *x << "\n"; // 7
-\end{lstlisting}
+\end{minted}
 And the function $\texttt{order\_of\_key}$
 returns the position of a given element:
-\begin{lstlisting}
+\begin{minted}{cpp}
 cout << s.order_of_key(7) << "\n"; // 2
-\end{lstlisting}
+\end{minted}
 If the element does not appear in the set,
 we get the position that the element would have
 in the set:
-\begin{lstlisting}
+\begin{minted}{cpp}
 cout << s.order_of_key(6) << "\n"; // 2
 cout << s.order_of_key(8) << "\n"; // 3
-\end{lstlisting}
+\end{minted}
 Both the functions work in logarithmic time.
 
 \section{Comparison to sorting}
