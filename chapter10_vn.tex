@@ -200,48 +200,45 @@ for (int i = 31; i >= 0; i--) {
 }
 \end{lstlisting}
 
-It is also possible to modify single bits
-of numbers using similar ideas.
-For example, the formula $x$ | $(1 < < k)$
-sets the $k$th bit of $x$ to one,
-the formula
+Ta cũng có thể chỉnh sửa từng bit của một số 
+theo ý tưởng tương tự.
+Ví dụ, công thức $x$ | $(1 < < k)$ sẽ gán 
+bit thứ $k$ của $x$ thành 1, công thức 
 $x$ \& \textasciitilde $(1 < < k)$
-sets the $k$th bit of $x$ to zero,
-and the formula
-$x$ $\XOR$ $(1 < < k)$
-inverts the $k$th bit of $x$.
+sẽ gán bit thứ $k$ của $x$ thành 0,
+và công thức $x$ $\XOR$ $(1 < < k)$
+sẽ đảo bit thứ $k$ của $x$.
 
-The formula $x$ \& $(x-1)$ sets the last
-one bit of $x$ to zero,
-and the formula $x$ \& $-x$ sets all the
-one bits to zero, except for the last one bit.
-The formula $x$ | $(x-1)$
-inverts all the bits after the last one bit.
-Also note that a positive number $x$ is
-a power of two exactly when $x$ \& $(x-1) = 0$.
+Công thức $x$ \& $(x-1)$ gán bit 1 thấp nhất 
+của $x$ thành 0, và công thức $x$ \& $-x$
+gán tất cả bit 1 thành 0, trừ bit 1 cuối cùng.
+Công thức $x$ | $(x-1)$ đảo tất cả các bit 
+sau bit 1 cuối cùng.
+Lưu ý rằng một số dương $x$ là một lũy thừa của 2
+khi và chỉ khi $x$ \& $(x-1) = 0$.
 
-\subsubsection*{Additional functions}
+\subsubsection*{Các hàm bổ sung}
 
-The g++ compiler provides the following
-functions for counting bits:
+Trình biên dịch g++ cung cấp một số hàm 
+sau đây:
 
 \begin{itemize}
 \item
 $\texttt{\_\_builtin\_clz}(x)$:
-the number of zeros at the beginning of the number
+trả về số lượng chữ số 0 ở đầu biểu diễn
 \item
 $\texttt{\_\_builtin\_ctz}(x)$:
-the number of zeros at the end of the number
+trả về số lượng chữ số 0 ở cuối biểu diễn
 \item
 $\texttt{\_\_builtin\_popcount}(x)$:
-the number of ones in the number
+trả về số bit 1 trong biểu diễn
 \item
 $\texttt{\_\_builtin\_parity}(x)$:
-the parity (even or odd) of the number of ones
+tính chẵn lẻ của số lượng bit 1 trong biểu diễn
 \end{itemize}
 \begin{samepage}
 
-The functions can be used as follows:
+Các hàm có thể được gọi như sau:
 \begin{lstlisting}
 int x = 5328; // 00000000000000000001010011010000
 cout << __builtin_clz(x) << "\n"; // 19
@@ -251,35 +248,34 @@ cout << __builtin_parity(x) << "\n"; // 1
 \end{lstlisting}
 \end{samepage}
 
-While the above functions only support \texttt{int} numbers,
-there are also \texttt{long long} versions of
-the functions available with the suffix \texttt{ll}.
+Các hàm trên chỉ hỗ trợ kiểu biến \texttt{int}. Tuy nhiên,
+ta có thể gọi phiên bản \texttt{long long} của hàm bằng cách thêm
+hậu tố \texttt{ll} vào tên hàm.
 
-\section{Representing sets}
+\section{Biểu diễn tập hợp}
 
-Every subset of a set
-$\{0,1,2,\ldots,n-1\}$
-can be represented as an $n$ bit integer
-whose one bits indicate which
-elements belong to the subset.
-This is an efficient way to represent sets,
-because every element requires only one bit of memory,
-and set operations can be implemented as bit operations.
+Mỗi tập con của một tập hợp $\{0,1,2,\ldots,n-1\}$
+có thể được biểu diễn bằng một số nguyên $n$ bit 
+với mỗi bit 1 thể hiện phần tử có xuất hiện trong
+tập con hay không. Đây là một cách hiệu quả để 
+biểu diễn các tập hợp, do tất cả phần tử chỉ cần một 
+bit trong bộ nhớ và các thao tác trên tập hợp có thể 
+được đưa về cài đặt bằng các thao tác trên bit.
 
-For example, since \texttt{int} is a 32-bit type,
-an \texttt{int} number can represent any subset
-of the set $\{0,1,2,\ldots,31\}$.
-The bit representation of the set $\{1,3,4,8\}$ is
-\[00000000000000000000000100011010,\]
-which corresponds to the number $2^8+2^4+2^3+2^1=282$.
+Ví dụ, kiểu \texttt{int} là một kiểu dữ liệu 32-bit,
+một số \texttt{int} có thể biểu diễn bất kì tập con nào 
+của tập hợp $\{0,1,2,\ldots,31\}$.
+Biểu diễn nhị phân của tập $\{1,3,4,8\}$ là
+\[00000000000000000000000100011010,\], tương đương
+với số $2^8+2^4+2^3+2^1=282$.
 
-\subsubsection{Set implementation}
+\subsubsection{Cài đặt tập hợp}
 
-The following code declares an \texttt{int}
-variable $x$ that can contain
-a subset of $\{0,1,2,\ldots,31\}$.
-After this, the code adds the elements 1, 3, 4 and 8
-to the set and prints the size of the set.
+Đoạn code sau khai báo một biến \texttt{int}
+$x$ có thể biểu diễn một tập con của tập
+$\{0,1,2,\ldots,31\}$.
+Sau đó, đoạn code thêm các phần tử 1, 3, 4, và 8
+vào tập hợp và in ra kích thước của tập hợp.
 \begin{lstlisting}
 int x = 0;
 x |= (1<<1);
@@ -288,8 +284,8 @@ x |= (1<<4);
 x |= (1<<8);
 cout << __builtin_popcount(x) << "\n"; // 4
 \end{lstlisting}
-Then, the following code prints all
-elements that belong to the set:
+Sau đó, đoạn code sau in ra tất cả các phần tử 
+thuộc tập hợp
 \begin{lstlisting}
 for (int i = 0; i < 32; i++) {
     if (x&(1<<i)) cout << i << " ";
@@ -297,24 +293,24 @@ for (int i = 0; i < 32; i++) {
 // output: 1 3 4 8
 \end{lstlisting}
 
-\subsubsection{Set operations}
+\subsubsection{Thao tác trên tập hợp}
 
-Set operations can be implemented as follows as bit operations:
+Các thao tác trên tập hợp có thể được cài đặt 
+tương tự như các thao tác trên bit:
 
 \begin{center}
 \begin{tabular}{lll}
-& set syntax & bit syntax \\
+& cú pháp tập hợp & cú pháp bit \\
 \hline
-intersection & $a \cap b$ & $a$ \& $b$ \\
-union & $a \cup b$ & $a$ | $b$ \\
-complement & $\bar a$ & \textasciitilde$a$ \\
-difference & $a \setminus b$ & $a$ \& (\textasciitilde$b$) \\
+giao & $a \cap b$ & $a$ \& $b$ \\
+hợp & $a \cup b$ & $a$ | $b$ \\
+bù & $\bar a$ & \textasciitilde$a$ \\
+hiệu & $a \setminus b$ & $a$ \& (\textasciitilde$b$) \\
 \end{tabular}
 \end{center}
 
-For example, the following code first constructs
-the sets $x=\{1,3,4,8\}$ and $y=\{3,6,8,9\}$,
-and then constructs the set $z = x \cup y = \{1,3,4,6,8,9\}$:
+Ví dụ, đoạn code sau ban đầu tạo các tập hợp $x=\{1,3,4,8\}$
+và $y=\{3,6,8,9\}$, sau đó tạo tập $z = x \cup y = \{1,3,4,6,8,9\}$:
 
 \begin{lstlisting}
 int x = (1<<1)|(1<<3)|(1<<4)|(1<<8);
@@ -323,73 +319,72 @@ int z = x|y;
 cout << __builtin_popcount(z) << "\n"; // 6
 \end{lstlisting}
 
-\subsubsection{Iterating through subsets}
+\subsubsection{Duyệt các tập con}
 
-The following code goes through
-the subsets of $\{0,1,\ldots,n-1\}$:
+Đoạn code sau duyệt qua các tập con 
+của tập $\{0,1,\ldots,n-1\}$:
 
 \begin{lstlisting}
 for (int b = 0; b < (1<<n); b++) {
-    // process subset b
+    // xử lí tập con b
 }
 \end{lstlisting}
-The following code goes through
-the subsets with exactly $k$ elements:
+Đoạn code sau duyệt qua các tập con 
+có đúng $k$ phần tử:
 \begin{lstlisting}
 for (int b = 0; b < (1<<n); b++) {
     if (__builtin_popcount(b) == k) {
-        // process subset b
+        // xử lí tập con b
     }
 }
 \end{lstlisting}
-The following code goes through the subsets
-of a set $x$:
+Đoạn code sau duyệt qua các tập con của một 
+tập $x$:
 \begin{lstlisting}
 int b = 0;
 do {
-    // process subset b
+    // xử lí tập con b
 } while (b=(b-x)&x);
 \end{lstlisting}
 
-\section{Bit optimizations}
+\section{Tối ưu bit}
 
-Many algorithms can be optimized using
-bit operations.
-Such optimizations do not change the
-time complexity of the algorithm,
-but they may have a large impact
-on the actual running time of the code.
-In this section we discuss examples
-of such situations.
+Đa số các thuật toán có thể được tối ưu bằng 
+xử lí bit.
+Những cách tối ưu này không làm thay đổi 
+độ phức tạp thuật toán, tuy nhiên chúng
+có thể có tác động không nhỏ vào thời gian 
+chạy của chương trình.
+Trong phần này ta sẽ tìm hiểu về các ví dụ
+của cách tối ưu trên.
 
-\subsubsection{Hamming distances}
+\subsubsection{Khoảng cách Hamming}
 
-\index{Hamming distance}
-The \key{Hamming distance}
-$\texttt{hamming}(a,b)$ between two
-strings $a$ and $b$ of equal length is
-the number of positions where the strings differ.
-For example,
+\index{khoảng cách Hamming}
+\key{Khoảng cách Hamming} giữa hai chuỗi 
+$a$ và $b$ cùng độ dài là số lượng 
+vị trí mà kí tự giữa hai chuỗi khác nhau.
+Ví dụ, 
 \[\texttt{hamming}(01101,11001)=2.\]
 
-Consider the following problem: Given
-a list of $n$ bit strings, each of length $k$,
-calculate the minimum Hamming distance
-between two strings in the list.
-For example, the answer for $[00111,01101,11110]$
-is 2, because
+Xét bài toán sau: cho một danh sách $n$ xâu nhị phân
+độ dài $k$, hãy tính khoảng cách Hamming nhỏ nhất giữa hai 
+xâu bất kì trong danh sách. 
+Ví dụ, đáp án cho danh sách $[00111,01101,11110]$
+là 2, bởi vì
+
 \begin{itemize}[noitemsep]
 \item $\texttt{hamming}(00111,01101)=2$,
-\item $\texttt{hamming}(00111,11110)=3$, and
+\item $\texttt{hamming}(00111,11110)=3$, và
 \item $\texttt{hamming}(01101,11110)=3$.
 \end{itemize}
 
-A straightforward way to solve the problem is
-to go through all pairs of strings and calculate
-their Hamming distances,
-which yields an $O(n^2 k)$ time algorithm.
-The following function can be used to
-calculate distances:
+Lời giải trực quan nhất cho bài toán chính là
+duyệt qua tất cả các cặp xâu và tính khoảng cách
+Hamming giữa chúng,
+dẫn đến độ phức tạp thời gian $O(n^2 k)$.
+Hàm trong đoạn code sau đây có thể được
+dùng để tính khoảng cách:
 \begin{lstlisting}
 int hamming(string a, string b) {
     int d = 0;
