@@ -395,40 +395,40 @@ int hamming(string a, string b) {
 }
 \end{lstlisting}
 
-However, if $k$ is small, we can optimize the code
-by storing the bit strings as integers and
-calculating the Hamming distances using bit operations.
-In particular, if $k \le 32$, we can just store
-the strings as \texttt{int} values and use the
-following function to calculate distances:
+Tuy nhiên, nếu $k$ nhỏ, ta có thể tối ưu đoạn code
+bằng cách lưu xâu nhị phân vào các số nguyên, rồi
+dùng các thao tác trên bit để tính khoảng cách Hamming. 
+Cụ thể, nếu $k \le 32$, ta có thể lưu các xâu vào 
+các biến \texttt{int} rồi dùng hàm sau để tính 
+khoảng cách:
 \begin{lstlisting}
 int hamming(int a, int b) {
     return __builtin_popcount(a^b);
 }
 \end{lstlisting}
-In the above function, the xor operation constructs
-a bit string that has one bits in positions
-where $a$ and $b$ differ.
-Then, the number of bits is calculated using
-the \texttt{\_\_builtin\_popcount} function.
+Trong hàm trên, toán tử xor trả về một xâu nhị phân 
+có các bit 1 ở vị trí mà $a$ và $b$ khác nhau.
+Sau đó, số bit 1 được tính thông qua hàm
+\texttt{\_\_builtin\_popcount}.
 
-To compare the implementations, we generated
-a list of 10000 random bit strings of length 30.
-Using the first approach, the search took
-13.5 seconds, and after the bit optimization,
-it only took 0.5 seconds.
-Thus, the bit optimized code was almost
-30 times faster than the original code.
+Để so sánh hai cách cài đặt, ta sinh một
+danh sách ngẫu nhiên 10000 xâu nhị phân độ
+dài 30. Với đoạn code đầu tiên, chương trình mất 
+13.5 giây để tính, sau khi được tối ưu bằng bit,
+chương trình chỉ còn chạy trong 0.5 giây.
+Do đó, đoạn code sử dụng bit để tối ưu 
+chạy nhanh gấp khoảng 30 lần so với đoạn code trước đó.
 
-\subsubsection{Counting subgrids}
+\subsubsection{Đếm hình chữ nhật con}
 
-As another example, consider the
-following problem:
-Given an $n \times n$ grid whose
-each square is either black (1) or white (0),
-calculate the number of subgrids
-whose all corners are black.
-For example, the grid
+Một ví dụ khác, xét bài toán sau:
+Cho một lưới ô vuông kích thước 
+$n \times n$ trong đó mỗi ô 
+được tô màu đen (1) hoặc trắng (0),
+hãy tính số lượng hình chữ nhật con 
+trên lưới sao cho bốn góc hình chữ nhật 
+đều được tô đen.
+Ví dụ, lưới ô vuông sau 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
 \fill[black] (1,1) rectangle (2,2);
@@ -442,7 +442,7 @@ For example, the grid
 \draw (0,0) grid (5,5);
 \end{tikzpicture}
 \end{center}
-contains two such subgrids:
+có hai hình chữ nhật con thỏa mãn:
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
 \fill[black] (1,1) rectangle (2,2);
@@ -470,64 +470,59 @@ contains two such subgrids:
 \end{tikzpicture}
 \end{center}
 
-There is an $O(n^3)$ time algorithm for solving the problem:
-go through all $O(n^2)$ pairs of rows and for each pair
-$(a,b)$ calculate the number of columns that contain a black
-square in both rows in $O(n)$ time.
-The following code assumes that $\texttt{color}[y][x]$
-denotes the color in row $y$ and column $x$:
+Ta có thể giải bài toán trong $O(n^3)$ như sau:
+Duyệt qua tất cả $O(n^2)$ cặp dòng, với mỗi cặp $(a, b)$
+đếm số lượng cột có ô đen ở cả hai dòng trong $O(n)$.
+Đoạn code sau giả sử $\texttt{color}[y][x]$ là màu của ô vuông
+ở dòng $y$ và cột $x$:
 \begin{lstlisting}
 int count = 0;
 for (int i = 0; i < n; i++) {
     if (color[a][i] == 1 && color[b][i] == 1) count++;
 }
 \end{lstlisting}
-Then, those columns
-account for $\texttt{count}(\texttt{count}-1)/2$ subgrids with black corners,
-because we can choose any two of them to form a subgrid.
+Sau đó, các cột tìm được sẽ cho ra $\texttt{count}(\texttt{count}-1)/2$
+hình chữ nhật với các góc màu đèn, do ta có thể chọn bất kì hai cột khác nhau 
+trong số đó để tạo thành một hình chữ nhật thỏa mãn.
 
-To optimize this algorithm, we divide the grid into blocks
-of columns such that each block consists of $N$
-consecutive columns. Then, each row is stored as
-a list of $N$-bit numbers that describe the colors
-of the squares. Now we can process $N$ columns at the same time
-using bit operations. In the following code,
-$\texttt{color}[y][k]$ represents
-a block of $N$ colors as bits.
+Để cải tiến thuật toán, ta chia lưới ô vuông thành các 
+nhóm cột, mỗi nhóm gồm $N$ cột liên tiếp. Sau đó, lưu 
+mỗi dòng thành một danh sách các số nguyên $N$-bit 
+biễu diễn cho màu của các ô vuông. Giờ ta có thể 
+xử lí $N$ cột trong cùng một lúc bằng xử lí bit.
+Trong đoạn code sau, $\texttt{color}[y][k]$ biểu diễn
+màu của một nhóm $N$ màu dưới dạng bit.                                            
 \begin{lstlisting}
 int count = 0;
 for (int i = 0; i <= n/N; i++) {
     count += __builtin_popcount(color[a][i]&color[b][i]);
 }
 \end{lstlisting}
-The resulting algorithm works in $O(n^3/N)$ time.
+Độ phức tạp của thuật toán chỉ còn $O(n^3/N)$.
 
-We generated a random grid of size $2500 \times 2500$
-and compared the original and bit optimized implementation.
-While the original code took $29.6$ seconds,
-the bit optimized version only took $3.1$ seconds
-with $N=32$ (\texttt{int} numbers) and $1.7$ seconds
-with $N=64$ (\texttt{long long} numbers).
+Ta sinh một lưới ô vuông ngẫu nhiên kích thước 
+$2500 \times 2500$ để so sánh hai cách cài đặt trên.
+Đoạn code đầu tiên chạy trong $29.6$ giây, 
+trong khi đó, đoạn code sử dụng cách tối ưu bit cho 
+thời gian chạy là $3.1$ giây với $N=32$ (kiểu \texttt{int})
+và $1.7$ giây với $N=64$ (kiểu \texttt{long long}). 
 
-\section{Dynamic programming}
+\section{Quy hoạch động}
 
-Bit operations provide an efficient and convenient
-way to implement dynamic programming algorithms
-whose states contain subsets of elements,
-because such states can be stored as integers.
-Next we discuss examples of combining
-bit operations and dynamic programming.
+Xử lí bit giúp ta dễ dàng cài đặt các thuật toán quy hoạch động
+có trạng thái là một tập con của tập các phần tử,
+vì các trạng thái này có thể được lưu vào các 
+số nguyên. Tiếp theo, ta sẽ tìm hiểu về cách
+ứng dụng xử lí bit vào quy hoạch động.
 
-\subsubsection{Optimal selection}
+\subsubsection{Lựa chọn tối ưu}
 
-As a first example, consider the following problem:
-We are given the prices of $k$ products
-over $n$ days, and we want to buy each product
-exactly once.
-However, we are allowed to buy at most one product
-in a day.
-What is the minimum total price?
-For example, consider the following scenario ($k=3$ and $n=8$):
+Xét bài toán sau:
+Cho danh sách giá tiền của $k$ món hàng qua $n$ ngày.
+Mỗi ngày bạn được phép mua tối đa một món.
+Hãy xác định chi phí tối thiểu để mua mỗi món hàng
+đúng một lần.
+Xét test ví dụ sau ($k=3$ và $n=8$):
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \draw (0, 0) grid (8,3);
@@ -545,7 +540,7 @@ For example, consider the following scenario ($k=3$ and $n=8$):
         {\node at (\x+0.5,0.5) {\v};}
 \end{tikzpicture}
 \end{center}
-In this scenario, the minimum total price is $5$:
+Trong test ví dụ trên, chi phí tối thiểu là $5$:
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \fill [color=lightgray] (1, 1) rectangle (2, 2);
@@ -567,41 +562,38 @@ In this scenario, the minimum total price is $5$:
 \end{tikzpicture}
 \end{center}
 
-Let $\texttt{price}[x][d]$ denote the price of product $x$
-on day $d$.
-For example, in the above scenario $\texttt{price}[2][3] = 7$.
-Then, let $\texttt{total}(S,d)$ denote the minimum total
-price for buying a subset $S$ of products by day $d$.
-Using this function, the solution to the problem is
-$\texttt{total}(\{0 \ldots k-1\},n-1)$.
+Gọi $\texttt{price}[x][d]$ là giá của món hàng $x$
+vào ngày $d$ (chẳng hạn, trong test ví dụ trên $\texttt{price}[2][3] = 7$).
+Sau đó, gọi $\texttt{total}(S,d)$ là chi phí tối thiểu 
+để mua một tập con $S$ của các món hàng sau $d$ ngày.
+Khi đó, đáp án cho bài toán là $\texttt{total}(\{0 \ldots k-1\},n-1)$.
 
-First, $\texttt{total}(\emptyset,d) = 0$,
-because it does not cost anything to buy an empty set,
-and $\texttt{total}(\{x\},0) = \texttt{price}[x][0]$,
-because there is one way to buy one product on the first day.
-Then, the following recurrence can be used:
+Ban đầu, $\texttt{total}(\emptyset,d) = 0$,
+do một tập rỗng không mất chi phí nào, và 
+$\texttt{total}(\{x\},0) = \texttt{price}[x][0]$,
+do chỉ có một cách để mua một món hàng vào ngày đầu tiên.
+Khi đó, ta có công thức truy hồi sau:
 \begin{equation*}
 \begin{split}
 \texttt{total}(S,d) = \min( & \texttt{total}(S,d-1), \\
 & \min_{x \in S} (\texttt{total}(S \setminus x,d-1)+\texttt{price}[x][d]))
 \end{split}
 \end{equation*}
-This means that we either do not buy any product on day $d$
-or buy a product $x$ that belongs to $S$.
-In the latter case, we remove $x$ from $S$ and add the
-price of $x$ to the total price.
+Ở công thức trên, ta có thể lựa chọn không mua hàng 
+vào ngày $d$, hoặc mua một món $x$ thuộc tập $S$.
+Trong trường hợp thứ hai, ta cần loại $x$ khỏi tập $S$
+và cộng thêm giá của món $x$ vào tổng chi phí.
 
-The next step is to calculate the values of the function
-using dynamic programming.
-To store the function values, we declare an array
+Bước tiếp theo, ta đi tính giá trị của hàm bằng quy 
+hoạch động. Ta lưu giá trị của hàm vào một mảng hai chiều
 \begin{lstlisting}
 int total[1<<K][N];
 \end{lstlisting}
-where $K$ and $N$ are suitably large constants.
-The first dimension of the array corresponds to a bit
-representation of a subset.
+với $K$ và $N$ là các hằng số vừa đủ to.
+Chiều thứ nhất của mảng dùng để lưu biểu diễn nhị phân 
+của từng tập con.
 
-First, the cases where $d=0$ can be processed as follows:
+Đầu tiên, trường hợp $d=0$, ta có thể xử lí như sau:
 \begin{lstlisting}
 for (int x = 0; x < k; x++) {
     total[1<<x][0] = price[x][0];
@@ -621,35 +613,30 @@ for (int d = 1; d < n; d++) {
     }
 }
 \end{lstlisting}
-The time complexity of the algorithm is $O(n 2^k k)$.
+Độ phức tạp thời gian của thuật toán trên là $O(n 2^k k)$.
 
-\subsubsection{From permutations to subsets}
+\subsubsection{Từ hoán vị đến tập con}
 
-Using dynamic programming, it is often possible
-to change an iteration over permutations into
-an iteration over subsets\footnote{This technique was introduced in 1962
+Với quy hoạch động, ta thường có thể chuyển
+cách duyệt một hoán vị về duyệt các tập con
+\footnote{This technique was introduced in 1962
 by M. Held and R. M. Karp \cite{hel62}.}.
-The benefit of this is that
-$n!$, the number of permutations,
-is much larger than $2^n$, the number of subsets.
-For example, if $n=20$, then
-$n! \approx 2.4 \cdot 10^{18}$ and $2^n \approx 10^6$.
-Thus, for certain values of $n$,
-we can efficiently go through the subsets but not through the permutations.
+Ưu điểm của việc này là số lượng hoán vị, $n!$,
+lớn hơn nhiều so với số lượng tập con, $2^n$.
+Ví dụ, nếu $n=20$, thì $n! \approx 2.4 \cdot 10^{18}$ và $2^n \approx 10^6$.
+Vì vậy, việc duyệt qua các tập con luôn hiệu quả hơn duyệt các hoán vị.
 
-As an example, consider the following problem:
-There is an elevator with maximum weight $x$,
-and $n$ people with known weights
-who want to get from the ground floor
-to the top floor.
-What is the minimum number of rides needed
-if the people enter the elevator in an optimal order?
+Xét bài toán sau:
+Cho một chiếc thang máy với sức chịu tối đa là $x$,
+và $n$ người biết trước cân nặng muốn đi từ tầng 
+trệt lên tầng cao nhất. Hãy xác định thứ tự lên thang 
+máy tối ưu sao cho số lượt lên thang máy là ít nhất.
 
-For example, suppose that $x=10$, $n=5$
-and the weights are as follows:
+Ví dụ, giả sử $x=10$, $n=5$ và cân nặng của 
+mọi người là như sau:
 \begin{center}
 \begin{tabular}{ll}
-person & weight \\
+người & cân nặng \\
 \hline
 0 & 2 \\
 1 & 3 \\
@@ -658,73 +645,68 @@ person & weight \\
 4 & 6 \\
 \end{tabular}
 \end{center}
-In this case, the minimum number of rides is 2.
-One optimal order is $\{0,2,3,1,4\}$,
-which partitions the people into two rides:
-first $\{0,2,3\}$ (total weight 10),
-and then $\{1,4\}$ (total weight 9).
+Trong trường hợp này, số lượt lên thang máy ít nhất là $2$.
+Một thứ tự tối ưu là $\{0,2,3,1,4\}$, với lượt thứ nhất gồm 
+những người $\{0,2,3\}$ (tổng cân nặng là 10), và lượt hai 
+gồm $\{1,4\}$ (tổng cân nặng là 9).
 
-The problem can be easily solved in $O(n! n)$ time
-by testing all possible permutations of $n$ people.
-However, we can use dynamic programming to get
-a more efficient $O(2^n n)$ time algorithm.
-The idea is to calculate for each subset of people
-two values: the minimum number of rides needed and
-the minimum weight of people who ride in the last group.
+Bài toán có thể được giải một cách đơn giản trong
+$O(n! n)$ bằng cách duyệt qua tất cả các hoán vị 
+của $n$ người.
+Tuy nhiên, ta có thể dùng quy hoạch động để đạt 
+độ phức tạp tốt hơn là $O(2^n n)$.
+Ý tưởng đó là ta tính cho mỗi tập con hai giá trị:
+số lượt lên thang máy tối thiểu và 
+tổng cân nặng nhỏ nhất của nhóm cuối cùng lên thang máy.
 
-Let $\texttt{weight}[p]$ denote the weight of
-person $p$.
-We define two functions:
-$\texttt{rides}(S)$ is the minimum number of
-rides for a subset $S$,
-and $\texttt{last}(S)$ is the minimum weight
-of the last ride.
-For example, in the above scenario
+Gọi $\texttt{weight}[p]$ là cân nặng của người $p$.
+Ta định nghĩa hai hàm:
+$\texttt{rides}(S)$ là số lượt lên thang máy cho một tập con $S$,
+và $\texttt{last}(S)$ là tổng cân nặng tối thiểu của nhóm cuối cùng.
+Ví dụ, trong bộ dữ liệu phía trên
 \[ \texttt{rides}(\{1,3,4\})=2 \hspace{10px} \textrm{and}
 \hspace{10px} \texttt{last}(\{1,3,4\})=5,\]
-because the optimal rides are $\{1,4\}$ and $\{3\}$,
-and the second ride has weight 5.
-Of course, our final goal is to calculate the value
-of $\texttt{rides}(\{0 \ldots n-1\})$.
+vì số lượt tối ưu là $\{1,4\}$ và $\{3\}$, và lượt cuối có 
+tổng cân nặng là 5.
+Tất nhiên, mục tiêu cuối cùng của chúng ta là tính 
+giá trị của $\texttt{rides}(\{0 \ldots n-1\})$.
 
-We can calculate the values
-of the functions recursively and then apply
-dynamic programming.
-The idea is to go through all people
-who belong to $S$ and optimally
-choose the last person $p$ who enters the elevator.
-Each such choice yields a subproblem
-for a smaller subset of people.
-If $\texttt{last}(S \setminus p)+\texttt{weight}[p] \le x$,
-we can add $p$ to the last ride.
-Otherwise, we have to reserve a new ride
-that initially only contains $p$.
+Ta đi xác định công thức truy hồi của hàm
+và cài đặt quy hoạch động.
+Ý tưởng đó là ta duyệt qua những người 
+thuộc tập con $S$ và chọn người $p$ - người cuối cùng
+lên thang máy một cách tối ưu.
+Mỗi lựa chọn sẽ dẫn đến một bài toán con với 
+kích thước nhỏ hơn. 
+Nếu $\texttt{last}(S \setminus p)+\texttt{weight}[p] \le x$,
+ta có thể thêm người $p$ vào lượt đi thang máy cuối cùng.
+Ngược lại, ta phải thêm một lượt mới, ban đầu chỉ gồm 
+người $p$.
 
-To implement dynamic programming,
-we declare an array
+Khi cài đặt quy hoạch động, ta khai báo một mảng
 \begin{lstlisting}
 pair<int,int> best[1<<N];
 \end{lstlisting}
-that contains for each subset $S$
-a pair $(\texttt{rides}(S),\texttt{last}(S))$.
-We set the value for an empty group as follows:
+sao cho mỗi tập con $S$ lưu một pair
+$(\texttt{rides}(S),\texttt{last}(S))$.
+Ta khởi tạo giá trị cho tập rỗng như sau:
 \begin{lstlisting}
 best[0] = {1,0};
 \end{lstlisting}
-Then, we can fill the array as follows:
+Sau đó, ta có thể điền phần còn lại của mảng như sau:
 
 \begin{lstlisting}
 for (int s = 1; s < (1<<n); s++) {
-    // initial value: n+1 rides are needed
+    // giá trị khởi tạo: cần n+1 lượt
     best[s] = {n+1,0};
     for (int p = 0; p < n; p++) {
         if (s&(1<<p)) {
             auto option = best[s^(1<<p)];
             if (option.second+weight[p] <= x) {
-                // add p to an existing ride
+                // thêm người p vào lượt cuối cùng
                 option.second += weight[p];
             } else {
-                // reserve a new ride for p
+                // đợi thêm 1 lượt cho người p 
                 option.first++;
                 option.second = weight[p];
             }
@@ -733,22 +715,21 @@ for (int s = 1; s < (1<<n); s++) {
     }
 }
 \end{lstlisting}
-Note that the above loop guarantees that
-for any two subsets $S_1$ and $S_2$
-such that $S_1 \subset S_2$, we process $S_1$ before $S_2$.
-Thus, the dynamic programming values are calculated in the
-correct order.
+Lưu ý rằng vòng lặp ở trên đảm bảo 
+với mỗi cặp tập con $S_1$ và $S_2$ sao cho 
+$S_1 \subset S_2$, ta xét $S_1$ trước khi xét $S_2$.
+Do đó, các giá trị quy hoạch động được tính theo đúng thứ tự.
 
-\subsubsection{Counting subsets}
+\subsubsection{Đếm tập con}
 
-Our last problem in this chapter is as follows:
-Let $X=\{0 \ldots n-1\}$, and each subset $S \subset X$
-is assigned an integer $\texttt{value}[S]$.
-Our task is to calculate for each $S$
-\[\texttt{sum}(S) = \sum_{A \subset S} \texttt{value}[A],\]
-i.e., the sum of values of subsets of $S$.
+Bài toán cuối cùng của chương này được phát biểu như sau:
+Gọi $X=\{0 \ldots n-1\}$, và mỗi tập con $S \subset X$ được 
+dán nhãn bằng một số nguyên $\texttt{value}[S]$.
+Với mỗi tập con $S$, hãy tính 
+\[\texttt{sum}(S) = \sum_{A \subset S} \texttt{value}[A],\], 
+tức tổng giá trị các nhãn của các tập con của $S$.
 
-For example, suppose that $n=3$ and the values are as follows:
+Ví dụ, giả sử $n=3$ và các nhãn có giá trị như sau:
 \begin{multicols}{2}
 \begin{itemize}
 \item $\texttt{value}[\emptyset] = 3$
@@ -761,7 +742,7 @@ For example, suppose that $n=3$ and the values are as follows:
 \item $\texttt{value}[\{0,1,2\}] = 3$
 \end{itemize}
 \end{multicols}
-In this case, for example,
+Trong trường hợp trên, ta có 
 \begin{equation*}
 \begin{split}
 \texttt{sum}(\{0,2\}) &= \texttt{value}[\emptyset]+\texttt{value}[\{0\}]+\texttt{value}[\{2\}]+\texttt{value}[\{0,2\}] \\ 
@@ -769,51 +750,50 @@ In this case, for example,
 \end{split}
 \end{equation*}
 
-Because there are a total of $2^n$ subsets,
-one possible solution is to go through all
-pairs of subsets in $O(2^{2n})$ time.
-However, using dynamic programming, we
-can solve the problem in $O(2^n n)$ time.
-The idea is to focus on sums where the
-elements that may be removed from $S$ are restricted.
+Bởi vì có tổng cộng $2^n$ tập con, ta có thể giải 
+bằng cách duyệt qua tất cả các cặp tập con trong $O(2^{2n})$.
+Tuy nhiên, với quy hoạch động, ta có thể giải bài toán 
+trong $O(2^n n)$. Ý tưởng đó là ràng buộc lại các phần tử
+có thể bỏ khỏi $S$.
 
-Let $\texttt{partial}(S,k)$ denote the sum of
-values of subsets of $S$ with the restriction
-that only elements $0 \ldots k$
-may be removed from $S$.
-For example,
+Gọi $\texttt{partial}(S,k)$ là tổng giá trị của 
+các tập con của $S$ với ràng buộc là chỉ có các phần tử
+$0 \ldots k$ có thể được loại bỏ khỏi $S$.
+
+Ví dụ,
 \[\texttt{partial}(\{0,2\},1)=\texttt{value}[\{2\}]+\texttt{value}[\{0,2\}],\]
-because we may only remove elements $0 \ldots 1$.
-We can calculate values of \texttt{sum} using
-values of \texttt{partial}, because
+vì ta chỉ có thể bỏ các phần tử $0 \ldots 1$.
+Ta có thể tính giá trị của mảng \texttt{sum}
+thông qua giá trị của \texttt{partial}, do 
 \[\texttt{sum}(S) = \texttt{partial}(S,n-1).\]
-The base cases for the function are
+Trường hợp cơ bản của hàm là 
 \[\texttt{partial}(S,-1)=\texttt{value}[S],\]
-because in this case no elements can be removed from $S$.
-Then, in the general case we can use the following recurrence:
+do trong trường hợp này, không có phần tử nào có thể 
+bỏ khỏi $S$.
+Sau đó, trong trường hợp tổng quát, ta có công thức truy hồi sau:
 \begin{equation*}
     \texttt{partial}(S,k) = \begin{cases}
                \texttt{partial}(S,k-1) & k \notin S \\
                \texttt{partial}(S,k-1) + \texttt{partial}(S \setminus \{k\},k-1) & k \in S
            \end{cases}
 \end{equation*}
-Here we focus on the element $k$.
-If $k \in S$, we have two options: we may either keep $k$ in $S$
-or remove it from $S$.
+Ở đây, ta chú ý vào giá trị $k$.
+Nếu $k \in S$, ta có hai lựa chọn: giữ $k$ lại trong $S$ hoặc 
+bỏ $k$ ra khỏi $S$.
 
-There is a particularly clever way to implement the
-calculation of sums. We can declare an array
+Có một cách cài đặt rất hay để tính tổng các tập con.
+Đầu tiên, ta khai báo một mảng
 \begin{lstlisting}
 int sum[1<<N];
 \end{lstlisting}
-that will contain the sum of each subset.
-The array is initialized as follows:
+để lưu tổng cần tính của từng tập con.
+Mảng được khởi tạo như sau:
 \begin{lstlisting}
 for (int s = 0; s < (1<<n); s++) {
     sum[s] = value[s];
 }
 \end{lstlisting}
-Then, we can fill the array as follows:
+Sau đó, ta có thể tính các phần tử trong mảng như sau:
 \begin{lstlisting}
 for (int k = 0; k < n; k++) {
     for (int s = 0; s < (1<<n); s++) {
@@ -821,8 +801,8 @@ for (int k = 0; k < n; k++) {
     }
 }
 \end{lstlisting}
-This code calculates the values of $\texttt{partial}(S,k)$
-for $k=0 \ldots n-1$ to the array \texttt{sum}.
-Since $\texttt{partial}(S,k)$ is always based on
-$\texttt{partial}(S,k-1)$, we can reuse the array
-\texttt{sum}, which yields a very efficient implementation.
+Đoạn code phía trên được dùng để tính giá trị của $\texttt{partial}(S,k)$
+với $k=0 \ldots n-1$ vào mảng \texttt{sum}. 
+Do $\texttt{partial}(S,k)$ luôn được tính dựa vào
+$\texttt{partial}(S,k-1)$, nên ta có thể tái sử dụng mảng 
+\texttt{sum} và có một cách cài đặt rất tối ưu.
