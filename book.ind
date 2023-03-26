@@ -1,0 +1,409 @@
+\begin{theindex}
+
+  \item 2SAT problem, \hyperpage{172}
+  \item 3SAT problem, \hyperpage{174}
+
+  \indexspace
+
+  \item adjacency list, \hyperpage{121}
+  \item adjacency matrix, \hyperpage{122}
+  \item alphabet, \hyperpage{259}
+  \item ancestor, \hyperpage{175}
+  \item and operation, \hyperpage{104}
+  \item Andrew's algorithm, \hyperpage{299}
+  \item antichain, \hyperpage{207}
+
+  \indexspace
+
+  \item backtracking, \hyperpage{56}
+  \item Bellman–Ford algorithm, \hyperpage{133}
+  \item binary tree, \hyperpage{149}
+  \item binomial coefficient, \hyperpage{222}
+  \item binomial distribution, \hyperpage{246}
+  \item bipartite graph, \hyperpage{120}, \hyperpage{130}
+  \item birthday paradox, \hyperpage{263}
+  \item bit representation, \hyperpage{103}
+  \item bit shift, \hyperpage{105}
+  \item bitset, \hyperpage{46}
+  \item border, \hyperpage{260}
+  \item breadth-first search, \hyperpage{127}
+  \item Burnside's lemma, \hyperpage{229}
+  \item bài toán 2SUM, \hyperpage{86}
+  \item Bài toán 3SUM, \hyperpage{87}
+  \item bài toán NP-khó, \hyperpage{23}
+  \item Bảng nhớ, \hyperpage{73}
+  \item bảng thưa, \hyperpage{93}
+
+  \indexspace
+
+  \item Catalan number, \hyperpage{225}
+  \item Cayley's formula, \hyperpage{230}
+  \item child, \hyperpage{143}
+  \item Chinese remainder theorem, \hyperpage{219}
+  \item closest pair, \hyperpage{297}
+  \item cofactor, \hyperpage{235}
+  \item collision, \hyperpage{262}
+  \item coloring, \hyperpage{120}, \hyperpage{249}
+  \item combinatorics, \hyperpage{221}
+  \item complete graph, \hyperpage{119}
+  \item \texttt{complex}, \hyperpage{284}
+  \item complex number, \hyperpage{284}
+  \item component, \hyperpage{118}
+  \item component graph, \hyperpage{169}
+  \item conditional probability, \hyperpage{244}
+  \item connected graph, \hyperpage{118}, \hyperpage{129}
+  \item coprime, \hyperpage{215}
+  \item cross product, \hyperpage{286}
+  \item cut, \hyperpage{196}
+  \item cycle, \hyperpage{118}, \hyperpage{130}, \hyperpage{161}, 
+		\hyperpage{167}
+  \item cycle detection, \hyperpage{167}
+  \item các loại độ phức tạp, \hyperpage{22}
+  \item Cái túi, \hyperpage{78}
+  \item cây chỉ số nhị phân, \hyperpage{94}
+  \item cây phân đoạn, \hyperpage{97}
+  \item Công thức Binet, \hyperpage{15}
+  \item Công thức Faulhaber, \hyperpage{11}
+  \item Cấp số nhân, \hyperpage{11}
+
+  \indexspace
+
+  \item data structure, \hyperpage{39}
+  \item De Bruijn sequence, \hyperpage{192}
+  \item degree, \hyperpage{119}
+  \item depth-first search, \hyperpage{125}
+  \item deque, \hyperpage{47}
+  \item derangement, \hyperpage{228}
+  \item determinant, \hyperpage{235}
+  \item diameter, \hyperpage{145}
+  \item Dijkstra's algorithm, \hyperpage{136}, \hyperpage{165}
+  \item Dilworth's theorem, \hyperpage{207}
+  \item Diophantine equation, \hyperpage{218}
+  \item Dirac's theorem, \hyperpage{192}
+  \item directed graph, \hyperpage{118}
+  \item distance function, \hyperpage{291}
+  \item distribution, \hyperpage{246}
+  \item divisibility, \hyperpage{211}
+  \item divisor, \hyperpage{211}
+  \item dynamic array, \hyperpage{39}
+  \item dynamic segment tree, \hyperpage{277}
+  \item dãy chênh lệch, \hyperpage{102}
+  \item dãy con tăng dài nhất, \hyperpage{76}
+
+  \indexspace
+
+  \item edge, \hyperpage{117}
+  \item edge list, \hyperpage{123}
+  \item Edmonds–Karp algorithm, \hyperpage{199}
+  \item Euclid's algorithm, \hyperpage{214}
+  \item Euclid's formula, \hyperpage{220}
+  \item Euclidean distance, \hyperpage{291}
+  \item Euler tour technique, \hyperpage{180}
+  \item Euler's theorem, \hyperpage{216}
+  \item Euler's totient function, \hyperpage{215}
+  \item Eulerian circuit, \hyperpage{188}
+  \item Eulerian path, \hyperpage{187}
+  \item expected value, \hyperpage{245}
+  \item extended Euclid's algorithm, \hyperpage{218}
+
+  \indexspace
+
+  \item factor, \hyperpage{211}
+  \item Fenwick tree, \hyperpage{94}
+  \item Fermat's theorem, \hyperpage{216}
+  \item Fibonacci number, \hyperpage{220}, \hyperpage{236}
+  \item flow, \hyperpage{195}
+  \item Floyd's algorithm, \hyperpage{168}
+  \item Floyd–Warshall algorithm, \hyperpage{139}
+  \item Ford–Fulkerson algorithm, \hyperpage{196}
+  \item Freivalds' algoritm, \hyperpage{249}
+  \item functional graph, \hyperpage{166}
+
+  \indexspace
+
+  \item geometric distribution, \hyperpage{246}
+  \item geometry, \hyperpage{283}
+  \item giai thừa - factorial, \hyperpage{14}
+  \item Giao hoán - intersection, \hyperpage{12}
+  \item Giải thuật tham lam, \hyperpage{63}
+  \item Goldbach's conjecture, \hyperpage{213}
+  \item graph, \hyperpage{117}
+  \item greatest common divisor, \hyperpage{214}
+  \item Grundy number, \hyperpage{255}
+  \item Grundy's game, \hyperpage{257}
+
+  \indexspace
+
+  \item Hall's theorem, \hyperpage{203}
+  \item Hamiltonian circuit, \hyperpage{191}
+  \item Hamiltonian path, \hyperpage{191}
+  \item Hamming distance, \hyperpage{108}
+  \item harmonic sum, \hyperpage{214}
+  \item hash value, \hyperpage{261}
+  \item hashing, \hyperpage{261}
+  \item heap, \hyperpage{48}
+  \item Heron's formula, \hyperpage{283}
+  \item heuristic, \hyperpage{194}
+  \item Hierholzer's algorithm, \hyperpage{189}
+  \item hàm so sánh, \hyperpage{34}
+  \item Hằng số, \hyperpage{24}
+  \item hội - conjuction, \hyperpage{13}
+
+  \indexspace
+
+  \item identity matrix, \hyperpage{234}
+  \item in-order, \hyperpage{149}
+  \item inclusion-exclusion, \hyperpage{227}
+  \item indegree, \hyperpage{119}
+  \item independence, \hyperpage{244}
+  \item independent set, \hyperpage{204}
+  \item input and output, \hyperpage{4}
+  \item intersection point, \hyperpage{296}
+  \item inverse matrix, \hyperpage{236}
+  \item iterator, \hyperpage{43}
+
+  \indexspace
+
+  \item khoảng cách chỉnh sửa, \hyperpage{80}
+  \item khoảng cách Levenshtein, \hyperpage{80}
+  \item Khác biệt - difference, \hyperpage{12}
+  \item Kirchhoff's theorem, \hyperpage{239}
+  \item knight's tour, \hyperpage{193}
+  \item Kosaraju's algorithm, \hyperpage{170}
+  \item Kruskal's algorithm, \hyperpage{152}
+  \item Kőnig's theorem, \hyperpage{204}
+  \item Kết hợp - union, \hyperpage{12}
+
+  \indexspace
+
+  \item Lagrange's theorem, \hyperpage{219}
+  \item Laplacean matrix, \hyperpage{240}
+  \item Las Vegas algorithm, \hyperpage{248}
+  \item lazy propagation, \hyperpage{274}
+  \item lazy segment tree, \hyperpage{274}
+  \item leaf, \hyperpage{143}
+  \item least common multiple, \hyperpage{214}
+  \item Legendre's conjecture, \hyperpage{213}
+  \item lexicographical order, \hyperpage{260}
+  \item line segment intersection, \hyperpage{287}
+  \item linear recurrence, \hyperpage{236}
+  \item logarithm, \hyperpage{15}
+  \item logarithm-tự-nhiên, \hyperpage{15}
+  \item logic, \hyperpage{13}
+  \item losing state, \hyperpage{251}
+  \item lowest common ancestor, \hyperpage{179}
+  \item Lý thuyết tập hợp, \hyperpage{12}
+  \item lượng từ - quantifier, \hyperpage{14}
+
+  \indexspace
+
+  \item macro, \hyperpage{9}
+  \item Manhattan distance, \hyperpage{291}
+  \item map, \hyperpage{42}
+  \item Markov chain, \hyperpage{247}
+  \item matching, \hyperpage{202}
+  \item matrix, \hyperpage{233}
+  \item matrix multiplication, \hyperpage{234}, \hyperpage{249}
+  \item matrix power, \hyperpage{235}
+  \item maximum flow, \hyperpage{195}
+  \item maximum independent set, \hyperpage{204}
+  \item maximum matching, \hyperpage{202}
+  \item maximum query, \hyperpage{91}
+  \item maximum spanning tree, \hyperpage{152}
+  \item meet in the middle, \hyperpage{61}
+  \item mex function, \hyperpage{255}
+  \item minimum cut, \hyperpage{196}, \hyperpage{199}
+  \item minimum node cover, \hyperpage{204}
+  \item minimum query, \hyperpage{91}
+  \item minimum spanning tree, \hyperpage{151}
+  \item misère game, \hyperpage{254}
+  \item Mo's algorithm, \hyperpage{271}
+  \item modular arithmetic, \hyperpage{215}
+  \item modular inverse, \hyperpage{217}
+  \item Monte Carlo algorithm, \hyperpage{248}
+  \item multinomial coefficient, \hyperpage{224}
+  \item Mã hóa Huffman, \hyperpage{69}
+  \item Mã hóa nhị phân, \hyperpage{68}
+  \item mảng tổng tiền tố, \hyperpage{92}
+
+  \indexspace
+
+  \item negative cycle, \hyperpage{135}
+  \item neighbor, \hyperpage{119}
+  \item \texttt{next\_permutation}, \hyperpage{55}
+  \item nghịch thế, \hyperpage{28}
+  \item Ngôn ngữ lập trình, \hyperpage{3}
+  \item nim game, \hyperpage{253}
+  \item nim sum, \hyperpage{253}
+  \item node, \hyperpage{117}
+  \item node cover, \hyperpage{204}
+  \item not operation, \hyperpage{105}
+  \item number theory, \hyperpage{211}
+  \item nén chỉ số, \hyperpage{101}
+  \item Nén dữ liệu, \hyperpage{68}
+
+  \indexspace
+
+  \item or operation, \hyperpage{105}
+  \item order statistic, \hyperpage{248}
+  \item Ore's theorem, \hyperpage{192}
+  \item outdegree, \hyperpage{119}
+
+  \indexspace
+
+  \item \texttt{pair}, \hyperpage{33}
+  \item parent, \hyperpage{143}
+  \item parenthesis expression, \hyperpage{225}
+  \item Pascal's triangle, \hyperpage{223}
+  \item path, \hyperpage{117}
+  \item path cover, \hyperpage{205}
+  \item pattern matching, \hyperpage{259}
+  \item perfect matching, \hyperpage{203}
+  \item perfect number, \hyperpage{212}
+  \item period, \hyperpage{260}
+  \item permutation, \hyperpage{55}
+  \item persistent segment tree, \hyperpage{278}
+  \item phân tích khấu trừ, \hyperpage{85}
+  \item phép toán modulo, \hyperpage{7}
+  \item phương pháp hai con trỏ, \hyperpage{85}
+  \item Phần dư, \hyperpage{7}
+  \item Phần phụ, \hyperpage{12}
+  \item phần tử nhỏ hơn gần nhất, \hyperpage{87}
+  \item phủ định - negation, \hyperpage{13}
+  \item Pick's theorem, \hyperpage{290}
+  \item point, \hyperpage{284}
+  \item polynomial hashing, \hyperpage{261}
+  \item post-order, \hyperpage{149}
+  \item pre-order, \hyperpage{149}
+  \item prefix, \hyperpage{259}
+  \item Prim's algorithm, \hyperpage{157}
+  \item prime, \hyperpage{211}
+  \item prime decomposition, \hyperpage{211}
+  \item priority queue, \hyperpage{48}
+  \item probability, \hyperpage{241}
+  \item Prüfer code, \hyperpage{230}
+  \item Pythagorean triple, \hyperpage{220}
+
+  \indexspace
+
+  \item queen problem, \hyperpage{56}
+  \item queue, \hyperpage{48}
+  \item quickselect, \hyperpage{248}
+  \item quicksort, \hyperpage{248}
+  \item Quy hoạch động, \hyperpage{71}
+
+  \indexspace
+
+  \item random variable, \hyperpage{245}
+  \item \texttt{random\_shuffle}, \hyperpage{43}
+  \item randomized algorithm, \hyperpage{248}
+  \item range query, \hyperpage{91}
+  \item regular graph, \hyperpage{119}
+  \item \texttt{reverse}, \hyperpage{43}
+  \item root, \hyperpage{143}
+  \item rooted tree, \hyperpage{143}
+  \item rotation, \hyperpage{259}
+
+  \indexspace
+
+  \item scaling algorithm, \hyperpage{199}
+  \item segment tree, \hyperpage{273}
+  \item set, \hyperpage{41}
+  \item shoelace formula, \hyperpage{289}
+  \item shortest path, \hyperpage{133}
+  \item sieve of Eratosthenes, \hyperpage{214}
+  \item simple graph, \hyperpage{121}
+  \item \texttt{sort}, \hyperpage{43}
+  \item spanning tree, \hyperpage{151}, \hyperpage{239}
+  \item sparse segment tree, \hyperpage{277}
+  \item SPFA algorithm, \hyperpage{136}
+  \item Sprague–Grundy theorem, \hyperpage{254}
+  \item square matrix, \hyperpage{233}
+  \item square root algorithm, \hyperpage{267}
+  \item stack, \hyperpage{47}
+  \item string, \hyperpage{40}, \hyperpage{259}
+  \item string hashing, \hyperpage{261}
+  \item strongly connected component, \hyperpage{169}
+  \item strongly connected graph, \hyperpage{169}
+  \item subsequence, \hyperpage{259}
+  \item subset, \hyperpage{53}
+  \item substring, \hyperpage{259}
+  \item subtree, \hyperpage{143}
+  \item successor graph, \hyperpage{166}
+  \item suffix, \hyperpage{259}
+  \item sum query, \hyperpage{91}
+  \item suy ra - implication, \hyperpage{13}
+  \item sweep line, \hyperpage{295}
+  \item sắp xếp, \hyperpage{27}
+  \item \texttt{sắp xếp}, \hyperpage{31}
+  \item sắp xếp nổi bọt, \hyperpage{27}
+  \item Sắp xếp trộn, \hyperpage{29}
+  \item sắp xếp đếm phân phối, \hyperpage{31}
+  \item Số Fibonacci, \hyperpage{14}
+  \item Số nguyên, \hyperpage{6}
+  \item số thực, \hyperpage{7}
+
+  \indexspace
+
+  \item Thuật toán Kadane, \hyperpage{25}
+  \item topological sorting, \hyperpage{161}
+  \item toán tử so sánh, \hyperpage{33}
+  \item transpose, \hyperpage{233}
+  \item tree, \hyperpage{118}, \hyperpage{143}
+  \item tree query, \hyperpage{175}
+  \item tree traversal array, \hyperpage{176}
+  \item trie, \hyperpage{260}
+  \item \texttt{tuple}, \hyperpage{33}
+  \item \texttt{typedef}, \hyperpage{8}
+  \item tuyển - disjunction, \hyperpage{13}
+  \item twin prime, \hyperpage{213}
+  \item two-dimensional segment tree, \hyperpage{280}
+  \item tìm kiếm nhị phân, \hyperpage{34}
+  \item tương đương - equivalence, \hyperpage{13}
+  \item Tập con - subset, \hyperpage{12}
+  \item Tập hợp, \hyperpage{12}
+  \item tổng điều hòa - harmonic sum, \hyperpage{12}
+  \item Từ khóa, \hyperpage{68}
+
+  \indexspace
+
+  \item uniform distribution, \hyperpage{246}
+  \item union-find structure, \hyperpage{155}
+  \item universal set, \hyperpage{12}
+
+  \indexspace
+
+  \item vector, \hyperpage{39}, \hyperpage{233}, \hyperpage{284}
+  \item vị từ - predicate, \hyperpage{14}
+
+  \indexspace
+
+  \item Warnsdorf's rule, \hyperpage{194}
+  \item weighted graph, \hyperpage{119}
+  \item Wilson's theorem, \hyperpage{220}
+  \item winning state, \hyperpage{251}
+
+  \indexspace
+
+  \item xor operation, \hyperpage{105}
+
+  \indexspace
+
+  \item Z-algorithm, \hyperpage{264}
+  \item Z-array, \hyperpage{264}
+  \item Zeckendorf's theorem, \hyperpage{220}
+
+  \indexspace
+
+  \item đoạn con có tổng lớn nhất, \hyperpage{24}
+  \item đoạn tịnh tiến, \hyperpage{89}
+  \item đoạn tịnh tiến nhỏ nhất, \hyperpage{89}
+  \item độ phức tạp bình phương, \hyperpage{22}
+  \item độ phức tạp hằng số, \hyperpage{22}
+  \item độ phức tạp logarit, \hyperpage{22}
+  \item độ phức tạp lập phương, \hyperpage{23}
+  \item độ phức tạp thời gian, \hyperpage{19}
+  \item độ phức tạp tuyến tính, \hyperpage{22}
+  \item độ phức tạp đa thức, \hyperpage{23}
+
+\end{theindex}
