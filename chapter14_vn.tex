@@ -1,0 +1,608 @@
+\chapter{Các thuật toán trên cây}
+
+\index{cây}
+
+\key{Cây} là một đồ thị liên thông, không có chu trình
+gồm $n$ đỉnh và $n-1$ cạnh.
+Xóa bỏ một cạnh bất kỳ trên cây sẽ chia cây thành hai phần,
+và thêm một cạnh bất kỳ vào cây sẽ tạo ra một chu trình.
+Hơn nữa, luôn luôn tồn tại một đường đi duy nhất giữa hai đỉnh bất kỳ trên cây.
+
+Ví dụ, cây sau đây gồm 8 đỉnh và 7 cạnh:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\node[draw, circle] (8) at (-4,1) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+\end{tikzpicture}
+\end{center}
+
+\index{lá}
+
+\key{Lá} của một cây là các đỉnh có bậc bằng 1,
+tức là chỉ có một đỉnh kề.
+Ví dụ, các lá của cây trên là các đỉnh 3, 5, 7 và 8.
+The \key{leaves} of a cây are the nodes
+with degree 1, i.e., with only one neighbor.
+For example, the leaves of the above cây
+are nodes 3, 5, 7 and 8.
+
+\index{gốc}
+\index{cây có gốc}
+
+Trong một cây \key{có gốc}, một đỉnh 
+được chỉ định là \key{gốc} của cây,
+và tất cả các đỉnh khác được đặt dưới gốc.
+Ví dụ, trong cây sau đây,
+đỉnh 1 là gốc của cây.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (4) at (2,1) {$4$};
+\node[draw, circle] (2) at (-2,1) {$2$};
+\node[draw, circle] (3) at (0,1) {$3$};
+\node[draw, circle] (7) at (2,-1) {$7$};
+\node[draw, circle] (5) at (-3,-1) {$5$};
+\node[draw, circle] (6) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (6) -- (8);
+\end{tikzpicture}
+\end{center}
+
+\index{con}
+\index{cha}
+
+Trong một cây có gốc, \key{con} của một đỉnh
+là các đỉnh kề thấp hơn,
+và \key{cha} của một đỉnh chính là đỉnh kề cao hơn nó.
+Mỗi đỉnh có đúng một cha, ngoại trừ nút gốc.
+Ví dụ, trong cây trên,
+con của đỉnh 2 là các đỉnh 5 và 6,
+và cha nó là đỉnh 1.
+
+
+\index{cây con}
+
+Cấu trúc của một cây có gốc có tính \emph{đệ quy}:
+mỗi đỉnh của cây đóng vai trò là gốc của một \key{cây con}
+chứa chính nó và tất cả các đỉnh thuộc vào cây con của các con của nó.
+Ví dụ, trong cây trên, cây con của đỉnh 2
+bao gồm các đỉnh 2, 5, 6 và 8:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (2) at (-2,1) {$2$};
+\node[draw, circle] (5) at (-3,-1) {$5$};
+\node[draw, circle] (6) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (6) -- (8);
+\end{tikzpicture}
+\end{center}
+
+\section{Duyệt cây}
+
+Các thuật toán duyệt đồ thị tổng quát
+có thể được sử dụng để duyệt qua các đỉnh của một cây.
+Tuy nhiên, duyệt cây dễ cài đặt hơn so với đồ thị tổng quát,
+bởi vì không có chu trình trong cây và không thể
+đi đến một đỉnh từ nhiều hướng khác nhau.
+
+Cách thông thường để duyệt cây là bắt đầu 
+tìm kiếm theo chiều sâu tại một đỉnh bất kỳ.
+Có thể sử dụng hàm đệ quy sau:
+
+\begin{lstlisting}
+void dfs(int s, int e) {
+    // process node s
+    for (auto u : adj[s]) {
+        if (u != e) dfs(u, s);
+    }
+}
+\end{lstlisting}
+
+Hàm này có hai tham số: $s$ là đỉnh hiện tại
+và $e$ là đỉnh trước đó.
+Mục đích của tham số $e$ là để đảm bảo
+rằng thuật tìm kiếm chỉ di chuyển đến các đỉnh
+chưa được thăm.
+
+Lời gọi hàm sau sẽ bắt đầu việc tìm kiếm từ đỉnh $x$:
+
+\begin{lstlisting}
+dfs(x, 0);
+\end{lstlisting}
+
+Trong lần gọi đầu tiên, $e=0$ vì không có đỉnh nào
+trước đó, và ta được phép đi đến bất kỳ hướng nào trong cây.
+
+\subsubsection{Dynamic programming}
+
+Dynamic programming can be used to calculate
+some information during a cây duyệt.
+Using dynamic programming, we can, for example,
+calculate in $O(n)$ time for each node of a rooted cây the
+number of nodes in its cây con
+or the length of the longest path from the node
+to a lá.
+
+As an example, let us calculate for each node $s$
+a value $\texttt{count}[s]$: the number of nodes in its cây con.
+The cây con contains the node itself and
+all nodes in the các cây con of its children,
+so we can calculate the number of nodes
+recursively using the following code:
+
+\begin{lstlisting}
+void dfs(int s, int e) {
+    count[s] = 1;
+    for (auto u : adj[s]) {
+        if (u == e) continue;
+        dfs(u, s);
+        count[s] += count[u];
+    }
+}
+\end{lstlisting}
+
+\section{Diameter}
+
+\index{diameter}
+
+The \key{diameter} of a cây
+is the maximum length of a path between two nodes.
+For example, consider the following cây:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+The diameter of this cây is 4,
+which corresponds to the following path:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+Note that there may be several maximum-length paths.
+In the above path, we could replace node 6 with node 5
+to obtain another path with length 4.
+
+Next we will discuss two $O(n)$ time algorithms
+for calculating the diameter of a cây.
+The first algorithm is based on dynamic programming,
+and the second algorithm uses two depth-first searches.
+
+\subsubsection{Algorithm 1}
+
+A general way to approach many cây problems
+is to first gốc the cây arbitrarily.
+After this, we can try to solve the problem
+separately for each cây con.
+Our first algorithm for calculating the diameter
+is based on this idea.
+
+An important observation is that every path
+in a rooted cây has a \emph{highest point}:
+the highest node that belongs to the path.
+Thus, we can calculate for each node the length
+of the longest path whose highest point is the node.
+One of those paths corresponds to the diameter of the cây.
+
+For example, in the following cây,
+node 1 is the highest point on the path
+that corresponds to the diameter:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+We calculate for each node $x$ two values:
+\begin{itemize}
+\item $\texttt{tolá}(x)$: the maximum length of a path from $x$ to any lá
+\item $\texttt{maxLength}(x)$: the maximum length of a path
+whose highest point is $x$
+\end{itemize}
+For example, in the above cây,
+$\texttt{tolá}(1)=2$, because there is a path
+$1 \rightarrow 2 \rightarrow 6$,
+and $\texttt{maxLength}(1)=4$,
+because there is a path
+$6 \rightarrow 2 \rightarrow 1 \rightarrow 4 \rightarrow 7$.
+In this case, $\texttt{maxLength}(1)$ equals the diameter.
+
+Dynamic programming can be used to calculate the above
+values for all nodes in $O(n)$ time.
+First, to calculate $\texttt{tolá}(x)$,
+we go through the children of $x$,
+choose a child $c$ with maximum $\texttt{tolá}(c)$
+and add one to this value.
+Then, to calculate $\texttt{maxLength}(x)$,
+we choose two distinct children $a$ and $b$
+such that the sum $\texttt{tolá}(a)+\texttt{tolá}(b)$
+is maximum and add two to this sum.
+
+\subsubsection{Algorithm 2}
+
+Another efficient way to calculate the diameter
+of a cây is based on two depth-first searches.
+First, we choose an arbitrary node $a$ in the cây
+and find the farthest node $b$ from $a$.
+Then, we find the farthest node $c$ from $b$.
+The diameter of the cây is the distance between $b$ and $c$.
+
+In the following graph, $a$, $b$ and $c$ could be:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\node[color=red] at (2,1.6) {$a$};
+\node[color=red] at (-2,1.6) {$b$};
+\node[color=red] at (4,1.6) {$c$};
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+This is an elegant method, but why does it work?
+
+It helps to draw the cây differently so that
+the path that corresponds to the diameter
+is horizontal, and all other
+nodes hang from it:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (2,1) {$1$};
+\node[draw, circle] (2) at (4,1) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,-1) {$3$};
+\node[draw, circle] (5) at (6,1) {$7$};
+\node[draw, circle] (6) at (0,-1) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\node[color=red] at (2,-1.6) {$a$};
+\node[color=red] at (-2,1.6) {$b$};
+\node[color=red] at (6,1.6) {$c$};
+\node[color=red] at (2,1.6) {$x$};
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Node $x$ indicates the place where the path
+from node $a$ joins the path that corresponds
+to the diameter.
+The farthest node from $a$
+is node $b$, node $c$ or some other node
+that is at least as far from node $x$.
+Thus, this node is always a valid choice for
+an endpoint of a path that corresponds to the diameter.
+
+\section{All longest paths}
+
+Our next problem is to calculate for every node
+in the cây the maximum length of a path
+that begins at the node.
+This can be seen as a generalization of the
+cây diameter problem, because the largest of those
+lengths equals the diameter of the cây.
+Also this problem can be solved in $O(n)$ time.
+
+As an example, consider the following cây:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (-1.5,-1) {$4$};
+\node[draw, circle] (3) at (2,0) {$2$};
+\node[draw, circle] (4) at (-1.5,1) {$3$};
+\node[draw, circle] (6) at (3.5,-1) {$6$};
+\node[draw, circle] (7) at (3.5,1) {$5$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+
+Let $\texttt{maxLength}(x)$ denote the maximum length
+of a path that begins at node $x$.
+For example, in the above cây,
+$\texttt{maxLength}(4)=3$, because there
+is a path $4 \rightarrow 1 \rightarrow 2 \rightarrow 6$.
+Here is a complete table of the values:
+\begin{center}
+\begin{tabular}{l|lllllll}
+node $x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+$\texttt{maxLength}(x)$ & 2 & 2 & 3 & 3 & 3 & 3 \\
+\end{tabular}
+\end{center}
+
+Also in this problem, a good starting point
+for solving the problem is to gốc the cây arbitrarily:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+
+The first part of the problem is to calculate for every node $x$
+the maximum length of a path that goes through a child of $x$.
+For example, the longest path from node 1
+goes through its child 2:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,->,color=red,line width=2pt] (1) -- (3);
+\path[draw,thick,->,color=red,line width=2pt] (3) -- (6);
+\end{tikzpicture}
+\end{center}
+This part is easy to solve in $O(n)$ time, because we can use
+dynamic programming as we have done previously.
+
+Then, the second part of the problem is to calculate
+for every node $x$ the maximum length of a path
+through its cha $p$.
+For example, the longest path
+from node 3 goes through its cha 1:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,->,color=red,line width=2pt] (4) -- (1);
+\path[draw,thick,->,color=red,line width=2pt] (1) -- (3);
+\path[draw,thick,->,color=red,line width=2pt] (3) -- (6);
+\end{tikzpicture}
+\end{center}
+
+At first glance, it seems that we should choose
+the longest path from $p$.
+However, this \emph{does not} always work,
+because the longest path from $p$
+may go through $x$.
+Here is an example of this situation:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,->,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,->,color=red,line width=2pt] (1) -- (2);
+\end{tikzpicture}
+\end{center}
+
+Still, we can solve the second part in
+$O(n)$ time by storing \emph{two} maximum lengths
+for each node $x$:
+\begin{itemize}
+\item $\texttt{maxLength}_1(x)$:
+the maximum length of a path from $x$
+\item $\texttt{maxLength}_2(x)$
+the maximum length of a path from $x$
+in another direction than the first path
+\end{itemize}
+For example, in the above graph,
+$\texttt{maxLength}_1(1)=2$
+using the path $1 \rightarrow 2 \rightarrow 5$,
+and $\texttt{maxLength}_2(1)=1$
+using the path $1 \rightarrow 3$.
+
+Finally, if the path that corresponds to
+$\texttt{maxLength}_1(p)$ goes through $x$,
+we conclude that the maximum length is
+$\texttt{maxLength}_2(p)+1$,
+and otherwise the maximum length is
+$\texttt{maxLength}_1(p)+1$.
+
+
+\section{Binary câys}
+
+\index{binary cây}
+
+\begin{samepage}
+A \key{binary cây} is a rooted cây
+where each node has a left and right cây con.
+It is possible that a cây con of a node is empty.
+Thus, every node in a binary cây has
+zero, one or two children.
+
+For example, the following cây is a binary cây:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (-1.5,-1.5) {$2$};
+\node[draw, circle] (3) at (1.5,-1.5) {$3$};
+\node[draw, circle] (4) at (-3,-3) {$4$};
+\node[draw, circle] (5) at (0,-3) {$5$};
+\node[draw, circle] (6) at (-1.5,-4.5) {$6$};
+\node[draw, circle] (7) at (3,-3) {$7$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+\index{pre-order}
+\index{in-order}
+\index{post-order}
+
+The nodes of a binary cây have three natural
+orderings that correspond to different ways to 
+recursively traverse the cây:
+
+\begin{itemize}
+\item \key{pre-order}: first process the gốc,
+then traverse the left cây con, then traverse the right cây con
+\item \key{in-order}: first traverse the left cây con,
+then process the gốc, then traverse the right cây con
+\item \key{post-order}: first traverse the left cây con,
+then traverse the right cây con, then process the gốc
+\end{itemize}
+
+For the above cây, the nodes in
+pre-order are
+$[1,2,4,5,6,3,7]$,
+in in-order $[4,2,6,5,1,3,7]$
+and in post-order $[4,6,5,2,7,3,1]$.
+
+If we know the pre-order and in-order
+of a cây, we can reconstruct the exact structure of the cây.
+For example, the above cây is the only possible cây
+with pre-order $[1,2,4,5,6,3,7]$ and
+in-order $[4,2,6,5,1,3,7]$.
+In a similar way, the post-order and in-order
+also determine the structure of a cây.
+
+However, the situation is different if we only know
+the pre-order and post-order of a cây.
+In this case, there may be more than one cây
+that match the orderings.
+For example, in both of the câys
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (-1.5,-1.5) {$2$};
+\path[draw,thick,-] (1) -- (2);
+
+\node[draw, circle] (1b) at (0+4,0) {$1$};
+\node[draw, circle] (2b) at (1.5+4,-1.5) {$2$};
+\path[draw,thick,-] (1b) -- (2b);
+\end{tikzpicture}
+\end{center}
+the pre-order is $[1,2]$ and the post-order is $[2,1]$,
+but the structures of the câys are different.
+
