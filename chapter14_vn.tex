@@ -515,18 +515,19 @@ $\texttt{maxLength}_2(p)+1$,
 ngược lại độ dài lớn nhất là
 $\texttt{maxLength}_1(p)+1$.
 
-\section{Binary câys}
+\section{Cây nhị phân}
 
-\index{binary cây}
+\index{cây nhị phân}
 
 \begin{samepage}
-A \key{binary cây} is a rooted cây
-where each node has a left and right cây con.
-It is possible that a cây con of a node is empty.
-Thus, every node in a binary cây has
-zero, one or two children.
+Cây nhị phân là một cây có gốc
+mà trong đó mỗi nút có một cây con trái và một cây con phải.
+Cây con có thể rỗng.
+Do đó, mỗi nút trong cây nhị phân có thể có
+không, một hoặc hai con.
 
-For example, the following cây is a binary cây:
+Ví dụ, cây sau đây là một cây nhị phân:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -551,38 +552,35 @@ For example, the following cây is a binary cây:
 \index{in-order}
 \index{post-order}
 
-The nodes of a binary cây have three natural
-orderings that correspond to different ways to 
-recursively traverse the cây:
+Các nút của cây nhị phân có ba thứ tự tự nhiên
+tương ứng với các cách khác nhau để duyệt cây bằng đệ quy:
 
 \begin{itemize}
-\item \key{pre-order}: first process the gốc,
-then traverse the left cây con, then traverse the right cây con
-\item \key{in-order}: first traverse the left cây con,
-then process the gốc, then traverse the right cây con
-\item \key{post-order}: first traverse the left cây con,
-then traverse the right cây con, then process the gốc
+\item \key{pre-order}: xử lý nút gốc trước,
+sau đó duyệt cây con trái, sau đó duyệt cây con phải
+\item \key{in-order}: duyệt cây con trái trước,
+sau đó xử lý nút gốc, sau đó duyệt cây con phải
+\item \key{post-order}: duyệt cây con trái trước,
+sau đó duyệt cây con phải, sau đó xử lý nút gốc
 \end{itemize}
 
-For the above cây, the nodes in
-pre-order are
+Với cấy trên, các nút theo thứ tự pre-order là
 $[1,2,4,5,6,3,7]$,
-in in-order $[4,2,6,5,1,3,7]$
-and in post-order $[4,6,5,2,7,3,1]$.
+theo thứ tự in-order là $[4,2,6,5,1,3,7]$
+và theo thứ tự post-order là $[4,6,5,2,7,3,1]$.
 
-If we know the pre-order and in-order
-of a cây, we can reconstruct the exact structure of the cây.
-For example, the above cây is the only possible cây
-with pre-order $[1,2,4,5,6,3,7]$ and
-in-order $[4,2,6,5,1,3,7]$.
-In a similar way, the post-order and in-order
-also determine the structure of a cây.
+Nếu ta biết thứ tự pre-order và in-order của một cây,
+ta có thể dựng lại chính xác cấu trúc của cây đó.
+Ví dụ, cây trên là cây duy nhất có thể có
+thứ tự pre-order là $[1,2,4,5,6,3,7]$ và
+thứ tự in-order là $[4,2,6,5,1,3,7]$.
+Tương tự, thứ tự post-order và in-order
+cũng xác định cấu trúc của cây.
 
-However, the situation is different if we only know
-the pre-order and post-order of a cây.
-In this case, there may be more than one cây
-that match the orderings.
-For example, in both of the câys
+Tuy nhiên, nếu ta chỉ biết thứ tự pre-order và post-order 
+thì khác. Trong trường hợp này, có thể có nhiều hơn một cây
+có các thứ tự khớp nhau.
+Ví dụ, trong cả hai cây sau đây
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -594,6 +592,6 @@ For example, in both of the câys
 \path[draw,thick,-] (1b) -- (2b);
 \end{tikzpicture}
 \end{center}
-the pre-order is $[1,2]$ and the post-order is $[2,1]$,
-but the structures of the câys are different.
+thứ tự pre-order là $[1,2]$ và thứ tự post-order là $[2,1]$,
+nhưng cấu trúc của các cây là khác nhau.
 
