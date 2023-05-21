@@ -1,0 +1,597 @@
+\chapter{Các thuật toán trên cây}
+
+\index{cây}
+
+\key{Cây} là một đồ thị liên thông, không có chu trình
+gồm $n$ đỉnh và $n-1$ cạnh.
+Xóa bỏ một cạnh bất kỳ trên cây sẽ chia cây thành hai phần,
+và thêm một cạnh bất kỳ vào cây sẽ tạo ra một chu trình.
+Hơn nữa, luôn luôn tồn tại một đường đi duy nhất giữa hai đỉnh bất kỳ trên cây.
+
+Ví dụ, cây sau đây gồm 8 đỉnh và 7 cạnh:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\node[draw, circle] (8) at (-4,1) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+\end{tikzpicture}
+\end{center}
+
+\index{lá}
+
+\key{Lá} của một cây là các đỉnh có bậc bằng 1,
+tức là chỉ có một đỉnh kề.
+Ví dụ, các lá của cây trên là các đỉnh 3, 5, 7 và 8.
+
+\index{gốc}
+\index{cây có gốc}
+
+Trong một cây \key{có gốc}, một đỉnh 
+được chỉ định là \key{gốc} của cây,
+và tất cả các đỉnh khác được đặt dưới gốc.
+Ví dụ, trong cây sau đây,
+đỉnh 1 là gốc của cây.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (4) at (2,1) {$4$};
+\node[draw, circle] (2) at (-2,1) {$2$};
+\node[draw, circle] (3) at (0,1) {$3$};
+\node[draw, circle] (7) at (2,-1) {$7$};
+\node[draw, circle] (5) at (-3,-1) {$5$};
+\node[draw, circle] (6) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (6) -- (8);
+\end{tikzpicture}
+\end{center}
+
+\index{con}
+\index{cha}
+
+Trong một cây có gốc, \key{con} của một đỉnh
+là các đỉnh kề thấp hơn,
+và \key{cha} của một đỉnh chính là đỉnh kề cao hơn nó.
+Mỗi đỉnh có đúng một cha, ngoại trừ nút gốc.
+Ví dụ, trong cây trên,
+con của đỉnh 2 là các đỉnh 5 và 6,
+và cha nó là đỉnh 1.
+
+
+\index{cây con}
+
+Cấu trúc của một cây có gốc có tính \emph{đệ quy}:
+mỗi đỉnh của cây đóng vai trò là gốc của một \key{cây con}
+chứa bản thân đỉnh đó và tất cả các đỉnh thuộc vào cây con của các con của nó.
+Ví dụ, trong cây trên, cây con của đỉnh 2
+bao gồm các đỉnh 2, 5, 6 và 8:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (2) at (-2,1) {$2$};
+\node[draw, circle] (5) at (-3,-1) {$5$};
+\node[draw, circle] (6) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (6) -- (8);
+\end{tikzpicture}
+\end{center}
+
+\section{Duyệt cây}
+
+Các thuật toán duyệt đồ thị tổng quát
+có thể được sử dụng để duyệt qua các đỉnh của một cây.
+Tuy nhiên, duyệt cây dễ cài đặt hơn so với đồ thị tổng quát,
+bởi vì không có chu trình trong cây và không thể
+đi đến một đỉnh từ nhiều hướng khác nhau.
+
+Cách thông thường để duyệt cây là bắt đầu 
+tìm kiếm theo chiều sâu tại một đỉnh bất kỳ.
+Có thể sử dụng hàm đệ quy sau:
+
+\begin{lstlisting}
+void dfs(int s, int e) {
+    // process node s
+    for (auto u : adj[s]) {
+        if (u != e) dfs(u, s);
+    }
+}
+\end{lstlisting}
+
+Hàm này có hai tham số: $s$ là đỉnh hiện tại
+và $e$ là đỉnh trước đó.
+Mục đích của tham số $e$ là để đảm bảo
+rằng thuật tìm kiếm chỉ di chuyển đến các đỉnh
+chưa được thăm.
+
+Lời gọi hàm sau sẽ bắt đầu việc tìm kiếm từ đỉnh $x$:
+
+\begin{lstlisting}
+dfs(x, 0);
+\end{lstlisting}
+
+Trong lần gọi đầu tiên, $e=0$ vì không có đỉnh nào
+trước đó, và ta được phép đi đến bất kỳ hướng nào trong cây.
+
+\subsubsection{Quy hoạch động}
+
+Có thể sử dụng quy hoạch động để tính toán
+một số thông tin trong quá trình duyệt cây.
+Ví dụ, ta có thể tính toán các thông tin sau
+trong thời gian $O(n)$ cho toàn bộ đỉnh của một cây có gốc:
+số lượng đỉnh nằm trong mỗi cây con,
+hoặc độ dài lớn nhất của đường đi từ một đỉnh tới lá.
+
+Để thí dụ, hãy tính cho mỗi đỉnh $s$ một giá trị $\texttt{count}[s]$:
+số lượng đỉnh trong cây con của nó.
+Cây con này chứa bản thân đỉnh $s$ và tất cả các đỉnh thuộc vào cây con của các con của nó,
+vì vậy ta có thể tính toán số lượng đỉnh
+một cách đệ quy bằng đoạn mã sau:
+
+\begin{lstlisting}
+void dfs(int s, int e) {
+    count[s] = 1;
+    for (auto u : adj[s]) {
+        if (u == e) continue;
+        dfs(u, s);
+        count[s] += count[u];
+    }
+}
+\end{lstlisting}
+
+\section{Đường kính}
+
+\index{Đường kính}
+
+\key{Đường kính} của cây
+là độ dài lớn nhất của đường đi giữa hai đỉnh bất kỳ.
+Ví dụ, xét cây sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+Đường kính của cây này là 4,
+tương ứng với đường đi sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+Lưu ý rằng có thể có nhiều đường đi có độ dài lớn nhất.
+Trong đường đi trên, ta có thể thay thế đỉnh 6 bằng đỉnh 5
+để thu được một đường đi khác có độ dài 4.
+
+TIếp theo, ta sẽ thảo luận hai thuật toán
+có độ phức tạp $O(n)$ dùng để tính đường kính của cây.
+Thuật toán đầu tiên dựa trên quy hoạch động,
+và thuật toán thứ hai sử dụng hai lần duyệt theo chiều sâu.
+
+\subsubsection{Thuật toán 1}
+
+Một hướng tổng quát để tiếp cận nhiều bài toán về cây
+là trước tiên, chọn một đỉnh bất kỳ làm gốc.
+Sau đó, ta có thể cố giải bài toán đó độc lập cho từng cây con.
+Thuật toán đầu tiên để tính đường kính
+dựa trên ý tưởng này.
+
+Có một nhận xét quan trọng là mỗi đường đi trong cây có gốc
+có một \emph{điểm cao nhất}: đỉnh cao nhất thuộc đường đi.
+Do đó, với mỗi đỉnh, ta có thể tính độ dài của đường đi dài nhất
+nhận đỉnh đấy làm điểm cao nhất.
+Một trong những đường đi đó chính là đường kính của cây.
+
+Ví dụ, với cây sau,
+đỉnh 1 là điểm cao nhất trên đường đi
+, mà đường đó tương ứng với đường kính:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Với mỗi đỉnh $x$, ta tính hai giá trị:
+\begin{itemize}
+    \item $\texttt{toLeaf}(x)$: độ dài đường đi dài nhất từ $x$ đến lá bất kỳ
+    \item $\texttt{maxLength}(x)$: độ dài đường đi dài nhất mà nhận $x$ làm điểm cao nhất
+\end{itemize}
+Ví dụ, với cây trên,
+$\texttt{toLeaf}(1)=2$, ứng với đường đi
+$1 \rightarrow 2 \rightarrow 6$,
+và $\texttt{maxLength}(1)=4$,
+ứng với
+$6 \rightarrow 2 \rightarrow 1 \rightarrow 4 \rightarrow 7$.
+Trong trường hợp này, $\texttt{maxLength}(1)$ chính là đường kính.
+
+Quy hoạch động có thể được sử dụng để tính các giá trị trên
+cho tất cả các đỉnh trong $O(n)$.
+Đầu tiên, để tính $\texttt{toLeaf}(x)$,
+ta duyệt qua các con của $x$,
+chọn một con $c$ có giá trị $\texttt{toLeaf}(c)$ lớn nhất
+và cộng thêm một vào giá trị này.
+Sau đó, để tính $\texttt{maxLength}(x)$,
+ta chọn hai con $a$ và $b$ khác nhau
+sao cho tổng $\texttt{toLeaf}(a)+\texttt{toLeaf}(b)$
+lớn nhất và cộng thêm hai vào tổng này.
+
+\subsubsection{Thuật toán 2}
+
+Một cách hiệu quả khác để tính đường kính của cây
+dựa trên hai lần duyệt theo chiều sâu. 
+Đầu tiên, ta chọn một đỉnh $a$ tùy ý trong cây
+và tìm đỉnh $b$ xa $a$ nhất.
+Sau đó, ta tìm đỉnh $c$ xa $b$ nhất.
+Đường kính của cây là khoảng cách giữa $b$ và $c$.
+
+Trong đồ thị sau, $a$, $b$ và $c$ có thể là:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,3) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,1) {$3$};
+\node[draw, circle] (5) at (4,1) {$7$};
+\node[draw, circle] (6) at (-2,3) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\node[color=red] at (2,1.6) {$a$};
+\node[color=red] at (-2,1.6) {$b$};
+\node[color=red] at (4,1.6) {$c$};
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Đây là một cách làm tinh tế, nhưng vì sao nó đúng?
+
+Sẽ dễ hình dung hơn nếu ta vẽ cây theo cách khác
+sao cho đường đi (tương ứng với đường kính) nằm ngang,
+và mọi đỉnh khác "treo" vào nó.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (2,1) {$1$};
+\node[draw, circle] (2) at (4,1) {$4$};
+\node[draw, circle] (3) at (0,1) {$2$};
+\node[draw, circle] (4) at (2,-1) {$3$};
+\node[draw, circle] (5) at (6,1) {$7$};
+\node[draw, circle] (6) at (0,-1) {$5$};
+\node[draw, circle] (7) at (-2,1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\node[color=red] at (2,-1.6) {$a$};
+\node[color=red] at (-2,1.6) {$b$};
+\node[color=red] at (6,1.6) {$c$};
+\node[color=red] at (2,1.6) {$x$};
+
+\path[draw,thick,-,color=red,line width=2pt] (7) -- (3);
+\path[draw,thick,-,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,-,color=red,line width=2pt] (1) -- (2);
+\path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Đỉnh $x$ báo hiệu nơi mà đường đi từ đỉnh $a$
+nhập vào đường đi tương ứng với đường kính 
+Đỉnh xa $a$ nhất là $b$, $c$ hoặc một đỉnh khác
+chí ít cũng phải cách $x$ một khoảng như vậy.
+Do đó, đỉnh này luôn là một lựa chọn hợp lý để làm
+đầu cuối của một đường đi tương ứng với đường kính.
+
+\section{Mọi đường đi dài nhất}
+
+Vấn đề tiếp theo của chúng ta là tính độ dài lớn nhất
+của đường đi bắt đầu từ một đỉnh bất kỳ trong cây, cho mọi đỉnh.
+Đây có thể được xem như là phiên bản tổng quát của bài toán
+tìm đường kính của cây, vì độ dài lớn nhất trong số những độ dài đó
+bằng chính đường kính của cây.
+Bài toán này cũng có thể giải được trong $O(n)$.
+
+Ví dụ, xét cây sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (-1.5,-1) {$4$};
+\node[draw, circle] (3) at (2,0) {$2$};
+\node[draw, circle] (4) at (-1.5,1) {$3$};
+\node[draw, circle] (6) at (3.5,-1) {$6$};
+\node[draw, circle] (7) at (3.5,1) {$5$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+
+Đặt $\texttt{maxLength}(x)$ là độ dài lớn nhất của
+một đường đi bắt đầu từ đỉnh $x$.
+Ví dụ, trong cây trên,
+$\texttt{maxLength}(4)=3$, vì có một đường đi $4 \rightarrow 1 \rightarrow 2 \rightarrow 6$.
+Dưới đây là bảng chứa đầy đủ các giá trị:
+\begin{center}
+\begin{tabular}{l|lllllll}
+đỉnh $x$ & 1 & 2 & 3 & 4 & 5 & 6 \\
+$\texttt{maxLength}(x)$ & 2 & 2 & 3 & 3 & 3 & 3 \\
+\end{tabular}
+\end{center}
+
+Trong bài này, việc đầu tiên cần làm
+\textbf{cũng} 
+là chọn một đỉnh bất kì làm gốc của cây.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+
+Phần đầu tiên của bài toán là với mỗi đỉnh $x$,
+tính độ dài lớn nhất của một đường đi xuống con của $x$.
+Ví dụ, độ dài lớn nhất của đường đi từ đỉnh 1
+xuống con 2 của nó là:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,->,color=red,line width=2pt] (1) -- (3);
+\path[draw,thick,->,color=red,line width=2pt] (3) -- (6);
+\end{tikzpicture}
+\end{center}
+
+Phần này dễ giải được trong $O(n)$, vì ta có thể sử dụng
+quy hoạch động như đã làm trước đó.
+
+Tiếp đến, phần thứ hai của bài toán là với mỗi đỉnh $x$ tính
+độ dài lớn nhất của một đường đi qua cha $p$ của nó.
+Ví dụ, đường đi dài nhất
+từ đỉnh 3 đi qua cha 1 của nó là:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,->,color=red,line width=2pt] (4) -- (1);
+\path[draw,thick,->,color=red,line width=2pt] (1) -- (3);
+\path[draw,thick,->,color=red,line width=2pt] (3) -- (6);
+\end{tikzpicture}
+\end{center}
+
+Thoạt nhìn, trông có vẻ như ta nên chọn
+đường đi dài nhất từ $p$.
+Tuy nhiên, điều này \emph{không phải} lúc nào cũng đúng,
+vì đường đi dài nhất từ $p$
+có thể đi qua $x$.
+Dưới đây là một ví dụ cho tình huống này:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+
+\path[draw,thick,->,color=red,line width=2pt] (3) -- (1);
+\path[draw,thick,->,color=red,line width=2pt] (1) -- (2);
+\end{tikzpicture}
+\end{center}
+
+Dù vậy, ta vẫn có thể giải phần thứ hai này trong $O(n)$
+bằng cách lưu trữ \emph{hai} độ dài lớn nhất
+với mỗi đỉnh $x$:
+\begin{itemize}
+\item $\texttt{maxLength}_1(x)$:
+độ dài lớn nhất của một đường đi từ $x$
+\item $\texttt{maxLength}_2(x)$:
+độ dài lớn nhất của một đường đi từ $x$
+khác hướng với đường đi đầu tiên
+\end{itemize}
+
+Ví dụ, trong đồ thị trên,
+$\texttt{maxLength}_1(1)=2$
+với đường đi $1 \rightarrow 2 \rightarrow 5$,
+và $\texttt{maxLength}_2(1)=1$
+ứng với đường đi $1 \rightarrow 3$.
+
+Cuối cùng, nếu đường đi tương ứng với
+$\texttt{maxLength}_1(p)$ đi qua $x$,
+ta kết luận rằng độ dài lớn nhất là
+$\texttt{maxLength}_2(p)+1$,
+ngược lại độ dài lớn nhất là
+$\texttt{maxLength}_1(p)+1$.
+
+\section{Cây nhị phân}
+
+\index{cây nhị phân}
+
+\begin{samepage}
+Cây nhị phân là một cây có gốc
+mà trong đó mỗi nút có một cây con trái và một cây con phải.
+Cây con có thể rỗng.
+Do đó, mỗi nút trong cây nhị phân có thể có
+không, một hoặc hai con.
+
+Ví dụ, cây sau đây là một cây nhị phân:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (-1.5,-1.5) {$2$};
+\node[draw, circle] (3) at (1.5,-1.5) {$3$};
+\node[draw, circle] (4) at (-3,-3) {$4$};
+\node[draw, circle] (5) at (0,-3) {$5$};
+\node[draw, circle] (6) at (-1.5,-4.5) {$6$};
+\node[draw, circle] (7) at (3,-3) {$7$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+\index{pre-order}
+\index{in-order}
+\index{post-order}
+
+Các nút của cây nhị phân có ba thứ tự tự nhiên
+tương ứng với các cách khác nhau để duyệt cây bằng đệ quy:
+
+\begin{itemize}
+\item \key{pre-order}: xử lý nút gốc trước,
+sau đó duyệt cây con trái, sau đó duyệt cây con phải
+\item \key{in-order}: duyệt cây con trái trước,
+sau đó xử lý nút gốc, sau đó duyệt cây con phải
+\item \key{post-order}: duyệt cây con trái trước,
+sau đó duyệt cây con phải, sau đó xử lý nút gốc
+\end{itemize}
+
+Với cấy trên, các nút theo thứ tự pre-order là
+$[1,2,4,5,6,3,7]$,
+theo thứ tự in-order là $[4,2,6,5,1,3,7]$
+và theo thứ tự post-order là $[4,6,5,2,7,3,1]$.
+
+Nếu ta biết thứ tự pre-order và in-order của một cây,
+ta có thể dựng lại chính xác cấu trúc của cây đó.
+Ví dụ, cây trên là cây duy nhất có thể có
+thứ tự pre-order là $[1,2,4,5,6,3,7]$ và
+thứ tự in-order là $[4,2,6,5,1,3,7]$.
+Tương tự, thứ tự post-order và in-order
+cũng xác định cấu trúc của cây.
+
+Tuy nhiên, nếu ta chỉ biết thứ tự pre-order và post-order 
+thì khác. Trong trường hợp này, có thể có nhiều hơn một cây
+có các thứ tự khớp nhau.
+Ví dụ, trong cả hai cây sau đây
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (-1.5,-1.5) {$2$};
+\path[draw,thick,-] (1) -- (2);
+
+\node[draw, circle] (1b) at (0+4,0) {$1$};
+\node[draw, circle] (2b) at (1.5+4,-1.5) {$2$};
+\path[draw,thick,-] (1b) -- (2b);
+\end{tikzpicture}
+\end{center}
+thứ tự pre-order là $[1,2]$ và thứ tự post-order là $[2,1]$,
+nhưng cấu trúc của các cây là khác nhau.
+
