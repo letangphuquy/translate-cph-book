@@ -156,10 +156,10 @@
 \indexentry{pre-order|hyperpage}{149}
 \indexentry{in-order|hyperpage}{149}
 \indexentry{post-order|hyperpage}{149}
-\indexentry{spanning tree|hyperpage}{151}
-\indexentry{minimum spanning tree|hyperpage}{151}
-\indexentry{maximum spanning tree|hyperpage}{152}
-\indexentry{Kruskal's algorithm|hyperpage}{152}
+\indexentry{cây khung|hyperpage}{151}
+\indexentry{cây khung nhỏ nhất|hyperpage}{151}
+\indexentry{cây khung lớn nhất|hyperpage}{152}
+\indexentry{thuật toán Kruskal|hyperpage}{152}
 \indexentry{union-find structure|hyperpage}{155}
 \indexentry{Prim's algorithm|hyperpage}{157}
 \indexentry{topological sorting|hyperpage}{161}

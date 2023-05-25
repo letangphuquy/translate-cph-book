@@ -1,0 +1,720 @@
+\chapter{Cây khung}
+
+\index{cây khung}
+
+Một \key{cây khung} của một đồ thị bao gồm
+tất cả các đỉnh và một số cạnh của đồ thị sao cho có một đường đi
+giữa hai đỉnh bất kỳ.
+Giống như cây nói chung, cây khung là một thành phần
+liên thông và không chứa chu trình.
+Thông thường có nhiều cách để xây dựng một cây khung.
+
+Ví dụ, xét đồ thị sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+Một cây khung của đồ thị như sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+
+Trọng lượng của một cây khung là tổng trọng lượng các cạnh của nó.
+Ví dụ, trọng lượng của cây khung trên là
+$3+5+9+3+2=22$.
+
+\index{cây khung nhỏ nhất}
+
+Một \key{cây khung nhỏ nhất}
+là một cây khung có trọng lượng nhỏ nhất có thể.
+Trọng lượng của cây khung nhỏ nhất cho đồ thị ví dụ
+là 20, và một cây như vậy có thể được xây dựng như sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+
+\index{cây khung lớn nhất}
+
+Hiểu theo cách tương tự, một \key{cây khung lớn nhất}
+là một cây khung có trọng lượng lớn nhất có thể.
+Trọng lượng của cây khung lớn nhất cho đồ thị ví dụ
+là 32:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\end{tikzpicture}
+\end{center}
+
+Lưu ý rằng một đồ thị có thể có nhiều
+cây khung nhỏ nhất và lớn nhất,
+vì vậy các cây khung không phải là duy nhất.
+
+It turns out that several greedy methods
+can be used to construct minimum and maximum
+spanning trees.
+In this chapter, we discuss two algorithms
+that process
+the edges of the graph ordered by their weights.
+We focus on finding minimum spanning trees,
+but the same algorithms can find
+maximum spanning trees by processing the edges in reverse order.
+
+Người ta phát hiện ra rằng có vài phương pháp tham lam
+có thể được sử dụng để xây dựng cây khung nhỏ nhất và lớn nhất.
+Trong chương này, ta sẽ thảo luận về hai thuật toán 
+mà xử lý 
+các cạnh của đồ thị theo thứ tự tăng dần về trọng lượng của chúng.
+Ta sẽ tập trung vào việc tìm cây khung nhỏ nhất.
+Các thuật toán tương tự cũng có thể tìm được
+cây khung lớn nhất bằng cách xử lý các cạnh theo thứ tự ngược lại.
+
+\section{Thuật toán Kruskal}
+
+\index{thuật toán Kruskal}
+
+Trong \key{thuật toán Kruskal}\footnote{Thuật toán được công bố vào năm 1956
+bởi J. B. Kruskal \cite{kru56}.}, cây khung ban đầu
+chỉ chứa các đỉnh của đồ thị
+và không chứa bất kỳ cạnh nào.
+Sau đó, thuật toán sẽ duyệt qua các cạnh
+theo thứ tự tăng dần về trọng lượng của chúng, và luôn luôn thêm một cạnh
+vào cây khung nếu nó không tạo thành chu trình.
+
+Thuật toán duy trì các thành phần 
+của cây.
+Ban đầu, mỗi đỉnh của đồ thị
+thuộc về một thành phần.
+Khi một cạnh được thêm vào cây,
+hai thành phần sẽ được gộp lại.
+Cuối cùng, tất cả các đỉnh thuộc về cùng một thành phần
+và một cây khung nhỏ nhất đã được tìm thấy.
+
+\subsubsection{Example}
+
+\begin{samepage}
+Hãy xem cách thuật toán Kruskal xử lý
+đồ thị sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+\begin{samepage}
+Bước đầu tiên của thuật toán là sắp xếp các cạnh
+theo thứ tự tăng dần về trọng lượng của chúng.
+Ta có được danh sách sau:
+
+\begin{tabular}{ll}
+\\
+cạnh & trọng lượng \\
+\hline
+5--6 & 2 \\
+1--2 & 3 \\
+3--6 & 3 \\
+1--5 & 5 \\
+2--3 & 5 \\
+2--5 & 6 \\
+4--6 & 7 \\
+3--4 & 9 \\
+\\
+\end{tabular}
+\end{samepage}
+
+Sau đó, thuật toán duyệt qua danh sách này
+và thêm mỗi cạnh vào cây nếu nó nối
+hai thành phần riêng biệt.
+
+Ban đầu, mỗi đỉnh thuộc về một thành phần:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+%\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+%\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+%\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+%\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+%\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+%\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+Cạnh đầu tiên được thêm vào cây là 
+cạnh 5--6, tạo thành thành phần $\{5,6\}$
+bằng cách gộp hai thành phần $\{5\}$ và $\{6\}$:
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+%\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+%\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+%\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+%\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+%\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+Sau đó, các cạnh 1--2, 3--6 và 1--5 được thêm vào tương tự:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+%\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+%\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+
+Sau các bước này, hầu hết các thành phần đã được gộp
+và còn hai thành phần trong cây:
+$\{1,2,3,5,6\}$ và $\{4\}$.
+
+Cạnh tiếp theo trong danh sách là cạnh 2--3,
+nhưng nó sẽ không được thêm vào cây, vì
+đỉnh 2 và 3 đã ở trong cùng một thành phần.
+Vì lý do tương tự, cạnh 2--5 cũng sẽ không được thêm vào cây.
+
+\begin{samepage}
+Cuối cùng, cạnh 4--6 sẽ được thêm vào cây:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+%\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+Sau đó, thuật toán sẽ không thêm bất kỳ 
+cạnh mới nào nữa vì đồ thị đã liên thông
+và có một đường đi giữa hai đỉnh bất kỳ.
+Đồ thị thu được là một cây khung nhỏ nhất
+với trọng số $2+3+3+5+7=20$.
+
+\subsubsection{Tại sao thuật toán này hoạt động?}
+
+Đó là một câu hỏi hay. Tại sao thuật toán Kruskal hoạt động?
+Tại sao phương pháp tham lam đảm bảo rằng ta sẽ tìm thấy
+một cây khung nhỏ nhất?
+
+Hãy xem điều gì sẽ xảy ra nếu cạnh nhỏ nhất của 
+đồ thị \emph{không} được bao gồm trong cây khung.
+Ví dụ, giả sử rằng một cây khung 
+cho đồ thị trước đó sẽ không chứa 
+cạnh nhỏ nhất 5--6.
+Ta không biết được cấu trúc chính xác của một cây khung như vậy,
+nhưng trong mọi trường hợp nó phải chứa một số cạnh nào đó.
+Giả sử rằng cây sẽ như sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,-,dashed] (1) -- (2);
+\path[draw,thick,-,dashed] (2) -- (5);
+\path[draw,thick,-,dashed] (2) -- (3);
+\path[draw,thick,-,dashed] (3) -- (4);
+\path[draw,thick,-,dashed] (4) -- (6);
+\end{tikzpicture}
+\end{center}
+
+However, it is not possible that the above tree
+would be a minimum spanning tree for the graph.
+The reason for this is that we can remove an edge
+from the tree and replace it with the minimum weight edge 5--6.
+This produces a spanning tree whose weight is
+\emph{smaller}:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,-,dashed] (1) -- (2);
+\path[draw,thick,-,dashed] (2) -- (5);
+\path[draw,thick,-,dashed] (3) -- (4);
+\path[draw,thick,-,dashed] (4) -- (6);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\end{tikzpicture}
+\end{center}
+
+For this reason, it is always optimal
+to include the minimum weight edge
+in the tree to produce a minimum spanning tree.
+Using a similar argument, we can show that it
+is also optimal to add the next edge in weight order
+to the tree, and so on.
+Hence, Kruskal's algorithm works correctly and
+always produces a minimum spanning tree.
+
+\subsubsection{Implementation}
+
+When implementing Kruskal's algorithm,
+it is convenient to use
+the edge list representation of the graph.
+The first phase of the algorithm sorts the
+edges in the list in $O(m \log m)$ time.
+After this, the second phase of the algorithm
+builds the minimum spanning tree as follows:
+
+\begin{lstlisting}
+for (...) {
+  if (!same(a,b)) unite(a,b);
+}
+\end{lstlisting}
+
+The loop goes through the edges in the list
+and always processes an edge $a$--$b$
+where $a$ and $b$ are two nodes.
+Two functions are needed:
+the function \texttt{same} determines
+if $a$ and $b$ are in the same component,
+and the function \texttt{unite}
+joins the components that contain $a$ and $b$.
+
+The problem is how to efficiently implement
+the functions \texttt{same} and \texttt{unite}.
+One possibility is to implement the function
+\texttt{same} as a graph traversal and check if
+we can get from node $a$ to node $b$.
+However, the time complexity of such a function
+would be $O(n+m)$
+and the resulting algorithm would be slow,
+because the function \texttt{same} will be called for each edge in the graph.
+
+We will solve the problem using a union-find structure
+that implements both functions in $O(\log n)$ time.
+Thus, the time complexity of Kruskal's algorithm
+will be $O(m \log n)$ after sorting the edge list.
+
+\section{Union-find structure}
+
+\index{union-find structure}
+
+A \key{union-find structure} maintains
+a collection of sets.
+The sets are disjoint, so no element
+belongs to more than one set.
+Two $O(\log n)$ time operations are supported:
+the \texttt{unite} operation joins two sets,
+and the \texttt{find} operation finds the representative
+of the set that contains a given element\footnote{The structure presented here
+was introduced in 1971 by J. D. Hopcroft and J. D. Ullman \cite{hop71}.
+Later, in 1975, R. E. Tarjan studied a more sophisticated variant
+of the structure \cite{tar75} that is discussed in many algorithm
+textbooks nowadays.}.
+
+\subsubsection{Structure}
+
+In a union-find structure, one element in each set
+is the representative of the set,
+and there is a chain from any other element of the
+set to the representative.
+For example, assume that the sets are
+$\{1,4,7\}$, $\{5\}$ and $\{2,3,6,8\}$:
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (0,-1) {$1$};
+\node[draw, circle] (2) at (7,0) {$2$};
+\node[draw, circle] (3) at (7,-1.5) {$3$};
+\node[draw, circle] (4) at (1,0) {$4$};
+\node[draw, circle] (5) at (4,0) {$5$};
+\node[draw, circle] (6) at (6,-2.5) {$6$};
+\node[draw, circle] (7) at (2,-1) {$7$};
+\node[draw, circle] (8) at (8,-2.5) {$8$};
+
+\path[draw,thick,->] (1) -- (4);
+\path[draw,thick,->] (7) -- (4);
+
+\path[draw,thick,->] (3) -- (2);
+\path[draw,thick,->] (6) -- (3);
+\path[draw,thick,->] (8) -- (3);
+
+\end{tikzpicture}
+\end{center}
+In this case the representatives
+of the sets are 4, 5 and 2.
+We can find the representative of any element
+by following the chain that begins at the element.
+For example, the element 2 is the representative
+for the element 6, because
+we follow the chain $6 \rightarrow 3 \rightarrow 2$.
+Two elements belong to the same set exactly when
+their representatives are the same.
+
+Two sets can be joined by connecting the
+representative of one set to the
+representative of the other set.
+For example, the sets
+$\{1,4,7\}$ and $\{2,3,6,8\}$
+can be joined as follows:
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (2,-1) {$1$};
+\node[draw, circle] (2) at (7,0) {$2$};
+\node[draw, circle] (3) at (7,-1.5) {$3$};
+\node[draw, circle] (4) at (3,0) {$4$};
+\node[draw, circle] (6) at (6,-2.5) {$6$};
+\node[draw, circle] (7) at (4,-1) {$7$};
+\node[draw, circle] (8) at (8,-2.5) {$8$};
+
+\path[draw,thick,->] (1) -- (4);
+\path[draw,thick,->] (7) -- (4);
+
+\path[draw,thick,->] (3) -- (2);
+\path[draw,thick,->] (6) -- (3);
+\path[draw,thick,->] (8) -- (3);
+
+\path[draw,thick,->] (4) -- (2);
+\end{tikzpicture}
+\end{center}
+
+The resulting set contains the elements
+$\{1,2,3,4,6,7,8\}$.
+From this on, the element 2 is the representative
+for the entire set and the old representative 4
+points to the element 2.
+
+The efficiency of the union-find structure depends on
+how the sets are joined.
+It turns out that we can follow a simple strategy:
+always connect the representative of the
+\emph{smaller} set to the representative of the \emph{larger} set
+(or if the sets are of equal size,
+we can make an arbitrary choice).
+Using this strategy, the length of any chain
+will be $O(\log n)$, so we can
+find the representative of any element
+efficiently by following the corresponding chain.
+
+\subsubsection{Implementation}
+
+The union-find structure can be implemented
+using arrays.
+In the following implementation,
+the array \texttt{link} contains for each element
+the next element
+in the chain or the element itself if it is
+a representative,
+and the array \texttt{size} indicates for each representative
+the size of the corresponding set.
+
+Initially, each element belongs to a separate set:
+\begin{lstlisting}
+for (int i = 1; i <= n; i++) link[i] = i;
+for (int i = 1; i <= n; i++) size[i] = 1;
+\end{lstlisting}
+
+The function \texttt{find} returns
+the representative for an element $x$.
+The representative can be found by following
+the chain that begins at $x$.
+
+\begin{lstlisting}
+int find(int x) {
+    while (x != link[x]) x = link[x];
+    return x;
+}
+\end{lstlisting}
+
+The function \texttt{same} checks
+whether elements $a$ and $b$ belong to the same set.
+This can easily be done by using the
+function \texttt{find}:
+
+\begin{lstlisting}
+bool same(int a, int b) {
+    return find(a) == find(b);
+}
+\end{lstlisting}
+
+\begin{samepage}
+The function \texttt{unite} joins the sets
+that contain elements $a$ and $b$
+(the elements have to be in different sets).
+The function first finds the representatives
+of the sets and then connects the smaller
+set to the larger set.
+
+\begin{lstlisting}
+void unite(int a, int b) {
+    a = find(a);
+    b = find(b);
+    if (size[a] < size[b]) swap(a,b);
+    size[a] += size[b];
+    link[b] = a;
+}
+\end{lstlisting}
+\end{samepage}
+
+The time complexity of the function \texttt{find}
+is $O(\log n)$ assuming that the length of each
+chain is $O(\log n)$.
+In this case, the functions \texttt{same} and \texttt{unite}
+also work in $O(\log n)$ time.
+The function \texttt{unite} makes sure that the
+length of each chain is $O(\log n)$ by connecting
+the smaller set to the larger set.
+
+\section{Prim's algorithm}
+
+\index{Prim's algorithm}
+
+\key{Prim's algorithm}\footnote{The algorithm is
+named after R. C. Prim who published it in 1957 \cite{pri57}.
+However, the same algorithm was discovered already in 1930
+by V. Jarník.} is an alternative method
+for finding a minimum spanning tree.
+The algorithm first adds an arbitrary node
+to the tree.
+After this, the algorithm always chooses
+a minimum-weight edge that
+adds a new node to the tree.
+Finally, all nodes have been added to the tree
+and a minimum spanning tree has been found.
+
+Prim's algorithm resembles Dijkstra's algorithm.
+The difference is that Dijkstra's algorithm always
+selects an edge whose distance from the starting
+node is minimum, but Prim's algorithm simply selects
+the minimum weight edge that adds a new node to the tree.
+
+\subsubsection{Example}
+
+Let us consider how Prim's algorithm works
+in the following graph:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+
+%\path[draw=red,thick,-,line width=2pt] (5) -- (6);
+\end{tikzpicture}
+\end{center}
+Initially, there are no edges between the nodes:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+%\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+%\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+%\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+%\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+%\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+%\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+An arbitrary node can be the starting node,
+so let us choose node 1.
+First, we add node 2 that is connected by
+an edge of weight 3:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+%\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+%\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+%\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+%\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+%\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+
+After this, there are two edges with weight 5,
+so we can add either node 3 or node 5 to the tree.
+Let us add node 3 first:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+%\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+%\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+%\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+%\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+
+\begin{samepage}
+The process continues until all nodes have been included in the tree:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1.5,2) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (6.5,2) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:3] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:5] {} (3);
+%\path[draw,thick,-] (3) -- node[font=\small,label=above:9] {} (4);
+%\path[draw,thick,-] (1) -- node[font=\small,label=below:5] {} (5);
+\path[draw,thick,-] (5) -- node[font=\small,label=below:2] {} (6);
+\path[draw,thick,-] (6) -- node[font=\small,label=below:7] {} (4);
+%\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (5);
+\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+\subsubsection{Implementation}
+
+Like Dijkstra's algorithm, Prim's algorithm can be
+efficiently implemented using a priority queue.
+The priority queue should contain all nodes
+that can be connected to the current component using
+a single edge, in increasing order of the weights
+of the corresponding edges.
+
+The time complexity of Prim's algorithm is
+$O(n + m \log m)$ that equals the time complexity
+of Dijkstra's algorithm.
+In practice, Prim's and Kruskal's algorithms
+are both efficient, and the choice of the algorithm
+is a matter of taste.
+Still, most competitive programmers use Kruskal's algorithm.

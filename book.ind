@@ -67,6 +67,9 @@
   \item cycle, \hyperpage{118}, \hyperpage{130}, \hyperpage{161}, 
 		\hyperpage{167}
   \item cycle detection, \hyperpage{167}
+  \item cây khung, \hyperpage{151}
+  \item cây khung lớn nhất, \hyperpage{152}
+  \item cây khung nhỏ nhất, \hyperpage{151}
   \item Công thức Binet, \hyperpage{15}
   \item Công thức Faulhaber, \hyperpage{11}
   \item Cấp số nhân, \hyperpage{11}
@@ -179,7 +182,6 @@
   \item knapsack, \hyperpage{79}
   \item knight's tour, \hyperpage{193}
   \item Kosaraju's algorithm, \hyperpage{170}
-  \item Kruskal's algorithm, \hyperpage{152}
   \item Kőnig's theorem, \hyperpage{204}
   \item Kết hợp - union, \hyperpage{12}
 
@@ -222,7 +224,6 @@
   \item maximum independent set, \hyperpage{204}
   \item maximum matching, \hyperpage{202}
   \item maximum query, \hyperpage{91}
-  \item maximum spanning tree, \hyperpage{152}
   \item maximum subarray sum, \hyperpage{24}
   \item meet in the middle, \hyperpage{61}
   \item memoization, \hyperpage{73}
@@ -231,7 +232,6 @@
   \item minimum cut, \hyperpage{196}, \hyperpage{199}
   \item minimum node cover, \hyperpage{204}
   \item minimum query, \hyperpage{91}
-  \item minimum spanning tree, \hyperpage{151}
   \item misère game, \hyperpage{254}
   \item Mo's algorithm, \hyperpage{271}
   \item modular arithmetic, \hyperpage{215}
@@ -328,7 +328,7 @@
   \item simple graph, \hyperpage{121}
   \item \texttt{sort}, \hyperpage{32}, \hyperpage{43}
   \item sorting, \hyperpage{27}
-  \item spanning tree, \hyperpage{151}, \hyperpage{239}
+  \item spanning tree, \hyperpage{239}
   \item sparse segment tree, \hyperpage{277}
   \item sparse table, \hyperpage{93}
   \item SPFA algorithm, \hyperpage{136}
@@ -355,6 +355,7 @@
 
   \indexspace
 
+  \item thuật toán Kruskal, \hyperpage{152}
   \item time complexity, \hyperpage{19}
   \item topological sorting, \hyperpage{161}
   \item transpose, \hyperpage{233}
