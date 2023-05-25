@@ -45,15 +45,15 @@ Một cây khung của đồ thị như sau:
 \end{tikzpicture}
 \end{center}
 
-Trọng lượng của một cây khung là tổng trọng lượng các cạnh của nó.
-Ví dụ, trọng lượng của cây khung trên là
+Trọng số của một cây khung là tổng trọng số các cạnh của nó.
+Ví dụ, trọng số của cây khung trên là
 $3+5+9+3+2=22$.
 
 \index{cây khung nhỏ nhất}
 
 Một \key{cây khung nhỏ nhất}
-là một cây khung có trọng lượng nhỏ nhất có thể.
-Trọng lượng của cây khung nhỏ nhất cho đồ thị ví dụ
+là một cây khung có trọng số nhỏ nhất có thể.
+Trọng số của cây khung nhỏ nhất cho đồ thị ví dụ
 là 20, và một cây như vậy có thể được xây dựng như sau:
 
 \begin{center}
@@ -76,8 +76,8 @@ là 20, và một cây như vậy có thể được xây dựng như sau:
 \index{cây khung lớn nhất}
 
 Hiểu theo cách tương tự, một \key{cây khung lớn nhất}
-là một cây khung có trọng lượng lớn nhất có thể.
-Trọng lượng của cây khung lớn nhất cho đồ thị ví dụ
+là một cây khung có trọng số lớn nhất có thể.
+trọng số của cây khung lớn nhất cho đồ thị ví dụ
 là 32:
 
 \begin{center}
@@ -100,21 +100,11 @@ Lưu ý rằng một đồ thị có thể có nhiều
 cây khung nhỏ nhất và lớn nhất,
 vì vậy các cây khung không phải là duy nhất.
 
-It turns out that several greedy methods
-can be used to construct minimum and maximum
-spanning trees.
-In this chapter, we discuss two algorithms
-that process
-the edges of the graph ordered by their weights.
-We focus on finding minimum spanning trees,
-but the same algorithms can find
-maximum spanning trees by processing the edges in reverse order.
-
 Người ta phát hiện ra rằng có vài phương pháp tham lam
 có thể được sử dụng để xây dựng cây khung nhỏ nhất và lớn nhất.
 Trong chương này, ta sẽ thảo luận về hai thuật toán 
 mà xử lý 
-các cạnh của đồ thị theo thứ tự tăng dần về trọng lượng của chúng.
+các cạnh của đồ thị theo thứ tự tăng dần về trọng số của chúng.
 Ta sẽ tập trung vào việc tìm cây khung nhỏ nhất.
 Các thuật toán tương tự cũng có thể tìm được
 cây khung lớn nhất bằng cách xử lý các cạnh theo thứ tự ngược lại.
@@ -128,7 +118,7 @@ bởi J. B. Kruskal \cite{kru56}.}, cây khung ban đầu
 chỉ chứa các đỉnh của đồ thị
 và không chứa bất kỳ cạnh nào.
 Sau đó, thuật toán sẽ duyệt qua các cạnh
-theo thứ tự tăng dần về trọng lượng của chúng, và luôn luôn thêm một cạnh
+theo thứ tự tăng dần về trọng số của chúng, và luôn luôn thêm một cạnh
 vào cây khung nếu nó không tạo thành chu trình.
 
 Thuật toán duy trì các thành phần 
@@ -167,12 +157,12 @@ Hãy xem cách thuật toán Kruskal xử lý
 
 \begin{samepage}
 Bước đầu tiên của thuật toán là sắp xếp các cạnh
-theo thứ tự tăng dần về trọng lượng của chúng.
+theo thứ tự tăng dần về trọng số của chúng.
 Ta có được danh sách sau:
 
 \begin{tabular}{ll}
 \\
-cạnh & trọng lượng \\
+cạnh & trọng số \\
 \hline
 5--6 & 2 \\
 1--2 & 3 \\
@@ -300,14 +290,14 @@ với trọng số $2+3+3+5+7=20$.
 Tại sao phương pháp tham lam đảm bảo rằng ta sẽ tìm thấy
 một cây khung nhỏ nhất?
 
-Hãy xem điều gì sẽ xảy ra nếu cạnh nhỏ nhất của 
+Hãy xem điều gì sẽ xảy ra nếu cạnh có trọng số nhỏ nhất của 
 đồ thị \emph{không} được bao gồm trong cây khung.
 Ví dụ, giả sử rằng một cây khung 
-cho đồ thị trước đó sẽ không chứa 
-cạnh nhỏ nhất 5--6.
+trong đồ thị đã cho mà không chứa 
+cạnh có trọng số nhỏ nhất 5--6.
 Ta không biết được cấu trúc chính xác của một cây khung như vậy,
 nhưng trong mọi trường hợp nó phải chứa một số cạnh nào đó.
-Giả sử rằng cây sẽ như sau:
+Giả sử rằng cây có cấu trúc như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -326,12 +316,12 @@ Giả sử rằng cây sẽ như sau:
 \end{tikzpicture}
 \end{center}
 
-However, it is not possible that the above tree
-would be a minimum spanning tree for the graph.
-The reason for this is that we can remove an edge
-from the tree and replace it with the minimum weight edge 5--6.
-This produces a spanning tree whose weight is
-\emph{smaller}:
+Tuy nhiên, cây này không thể là 
+một cây khung nhỏ nhất của đồ thị.
+Lý do cho điều này là ta có thể loại bỏ một cạnh
+trong cây và thay thế nó bằng cạnh có trọng số nhỏ nhất 5--6.
+Điều này sẽ tạo ra một cây khung có trọng số
+\emph{nhỏ hơn}:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -350,24 +340,23 @@ This produces a spanning tree whose weight is
 \end{tikzpicture}
 \end{center}
 
-For this reason, it is always optimal
-to include the minimum weight edge
-in the tree to produce a minimum spanning tree.
-Using a similar argument, we can show that it
-is also optimal to add the next edge in weight order
-to the tree, and so on.
-Hence, Kruskal's algorithm works correctly and
-always produces a minimum spanning tree.
+Vì lý do này, việc bao gồm cạnh có trọng số nhỏ nhất
+trong cây luôn tối ưu để tạo ra một cây khung nhỏ nhất.
+Sử dụng lập luận tương tự, ta có thể chứng minh rằng
+việc thêm cạnh tiếp theo theo thứ tự tăng dần về trọng số
+vào cây cũng tối ưu, và cứ tiếp tục như vậy.
+Do đó, thuật toán Kruskal hoạt động chính xác và
+luôn tạo ra một cây khung nhỏ nhất.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-When implementing Kruskal's algorithm,
-it is convenient to use
-the edge list representation of the graph.
-The first phase of the algorithm sorts the
-edges in the list in $O(m \log m)$ time.
-After this, the second phase of the algorithm
-builds the minimum spanning tree as follows:
+Khi cài đặt thuật toán Kruskal,
+ta có thể sử dụng 
+cách biểu diễn danh sách cạnh của đồ thị.
+Giai đoạn đầu tiên của thuật toán là sắp xếp các
+cạnh trong danh sách trong $O(m \log m)$.
+Sau đó, giai đoạn thứ hai của thuật toán
+là xây dựng cây khung nhỏ nhất như sau:
 
 \begin{lstlisting}
 for (...) {
@@ -375,29 +364,31 @@ for (...) {
 }
 \end{lstlisting}
 
-The loop goes through the edges in the list
-and always processes an edge $a$--$b$
-where $a$ and $b$ are two nodes.
-Two functions are needed:
-the function \texttt{same} determines
-if $a$ and $b$ are in the same component,
-and the function \texttt{unite}
-joins the components that contain $a$ and $b$.
+Vòng lặp duyệt qua các cạnh trong danh sách
+và luôn xử lý một cạnh $a$--$b$
+trong đó $a$ và $b$ là hai đỉnh.
+Cần hai hàm:
+hàm \texttt{same} kiểm tra
+nếu $a$ và $b$ nằm trong cùng một thành phần,
+và hàm \texttt{unite}
+gộp thành phần chứa $a$ và thành phần chứa $b$.
 
-The problem is how to efficiently implement
-the functions \texttt{same} and \texttt{unite}.
-One possibility is to implement the function
-\texttt{same} as a graph traversal and check if
-we can get from node $a$ to node $b$.
-However, the time complexity of such a function
-would be $O(n+m)$
-and the resulting algorithm would be slow,
-because the function \texttt{same} will be called for each edge in the graph.
+Vấn đề là làm thế nào để cài đặt hiệu quả
+hai hàm \texttt{same} và \texttt{unite}.
+Một cách là cài đặt hàm 
+\texttt{same} như một hàm duyệt đồ thị và kiểm tra nếu 
+ta có thể đi từ đỉnh $a$ đến đỉnh $b$.
+Tuy nhiên, độ phức tạp của hàm này 
+sẽ là $O(n+m)$
+và thuật toán sẽ chạy chậm
+vì hàm \texttt{same} sẽ được gọi cho mỗi cạnh trong đồ thị.
 
 We will solve the problem using a union-find structure
 that implements both functions in $O(\log n)$ time.
 Thus, the time complexity of Kruskal's algorithm
 will be $O(m \log n)$ after sorting the edge list.
+
+Ta sẽ giải bài toán bằng cách sử dụng một cấu trúc
 
 \section{Union-find structure}
 
