@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 23.1) (preloaded format=pdflatex 2023.2.8)  26 MAY 2023 03:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 23.1) (preloaded format=pdflatex 2023.2.8)  26 MAY 2023 22:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -2110,12 +2110,14 @@ Ch\uhorn \ohorn ng 15.
 
 
 ] [152] [153] [154]
-Underfull \vbox (badness 3514) has occurred while \output is active []
+Overfull \hbox (3.79027pt too wide) in paragraph at lines 391--391
+|[]\T5/unc/b/n/17.28 C§u tróc dú li»u c¡c tªp khæng giao nhau| 
+ []
 
- [155] [156]
-Underfull \vbox (badness 2221) has occurred while \output is active []
 
- [157] [158]) [159]
+Underfull \vbox (badness 1902) has occurred while \output is active []
+
+ [155] [156] [157]) [158] [159]
 \openout2 = `chapter16.aux'.
 
  (chapter16.tex [160
@@ -2361,7 +2363,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `book.out' has not changed.
-(rerunfilecheck)             Checksum: 6C0F2F3B105410C480BFC807DF1200C3;21612.
+(rerunfilecheck)             Checksum: 24527B664E76075173F88B7563169808;21754.
  ) 
 Here is how much of TeX's memory you used:
  37009 strings out of 476374
@@ -2372,7 +2374,7 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  102i,18n,104p,1026b,1993s stack positions out of 10000i,1000n,20000p,200000b,200000s
 {C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc}{C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}<C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/skaknew/SkakNew-Figurine.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-bb.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mex.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mlit.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-ms.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncb8v.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncr8a.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncr8v.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncri8a.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncri8v.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr10.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr12.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr9.pfb><C:/Users/ADMIN/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb>
-Output written on book.pdf (320 pages, 1699689 bytes).
+Output written on book.pdf (320 pages, 1700526 bytes).
 PDF statistics:
  4281 PDF objects out of 4296 (max. 8388607)
  1726 named destinations out of 1728 (max. 500000)

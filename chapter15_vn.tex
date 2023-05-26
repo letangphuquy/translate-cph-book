@@ -383,38 +383,35 @@ sẽ là $O(n+m)$
 và thuật toán sẽ chạy chậm
 vì hàm \texttt{same} sẽ được gọi cho mỗi cạnh trong đồ thị.
 
-We will solve the problem using a union-find structure
-that implements both functions in $O(\log n)$ time.
-Thus, the time complexity of Kruskal's algorithm
-will be $O(m \log n)$ after sorting the edge list.
+Ta sẽ giải bài toán bằng cách sử dụng một cấu trúc dữ liệu các tập không giao nhau
+mà thực hiện cả hai hàm trong $O(\log n)$.
+Do đó, độ phức tạp của thuật toán Kruskal
+sẽ là $O(m \log n)$ sau khi sắp xếp danh sách cạnh.
 
-Ta sẽ giải bài toán bằng cách sử dụng một cấu trúc
+\section{Cấu trúc dữ liệu các tập không giao nhau}
 
-\section{Union-find structure}
+\index{cấu trúc dữ liệu các tập không giao nhau}
 
-\index{union-find structure}
+Một \key{cấu trúc dữ liệu các tập không giao nhau} duy trì
+một tập hợp các tập.
+Các tập này không giao nhau, do đó không có phần tử
+nào thuộc nhiều hơn một tập.
+Hai thao tác có độ phức tạp $O(\log n)$ được hỗ trợ:
+thao tác \texttt{unite} gộp hai tập,
+và thao tác \texttt{find} tìm đại diện
+của tập chứa một phần tử cho trước\footnote{Cấu trúc được trình bày ở đây
+được giới thiệu vào năm 1971 bởi J. D. Hopcroft và J. D. Ullman \cite{hop71}.
+Sau đó, vào năm 1975, R. E. Tarjan nghiên cứu một biến thể phức tạp hơn
+của cấu trúc \cite{tar75} được đề cập trong nhiều sách giáo khoa
+về thuật toán ngày nay.}.
 
-A \key{union-find structure} maintains
-a collection of sets.
-The sets are disjoint, so no element
-belongs to more than one set.
-Two $O(\log n)$ time operations are supported:
-the \texttt{unite} operation joins two sets,
-and the \texttt{find} operation finds the representative
-of the set that contains a given element\footnote{The structure presented here
-was introduced in 1971 by J. D. Hopcroft and J. D. Ullman \cite{hop71}.
-Later, in 1975, R. E. Tarjan studied a more sophisticated variant
-of the structure \cite{tar75} that is discussed in many algorithm
-textbooks nowadays.}.
+\subsubsection{Cấu trúc}
 
-\subsubsection{Structure}
-
-In a union-find structure, one element in each set
-is the representative of the set,
-and there is a chain from any other element of the
-set to the representative.
-For example, assume that the sets are
-$\{1,4,7\}$, $\{5\}$ and $\{2,3,6,8\}$:
+Trong một cấu trúc các tập không giao nhau, một phần tử trong mỗi tập
+được chọn là đại diện của tập và luôn có một đường đi từ bất kỳ phần tử nào khác của tập
+đến phần tử đại diện.
+Ví dụ, giả sử các tập là
+$\{1,4,7\}$, $\{5\}$ và $\{2,3,6,8\}$:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (0,-1) {$1$};
@@ -435,22 +432,22 @@ $\{1,4,7\}$, $\{5\}$ and $\{2,3,6,8\}$:
 
 \end{tikzpicture}
 \end{center}
-In this case the representatives
-of the sets are 4, 5 and 2.
-We can find the representative of any element
-by following the chain that begins at the element.
-For example, the element 2 is the representative
-for the element 6, because
-we follow the chain $6 \rightarrow 3 \rightarrow 2$.
-Two elements belong to the same set exactly when
-their representatives are the same.
+Trong trường hợp này, các phần tử đại diện
+của các tập là 4, 5 và 2.
+Ta có thể tìm phần tử đại diện của của bất kỳ phần tử nào
+bằng cách đi theo đường đi bắt đầu từ phần tử đó.
+Ví dụ, phần tử 2 là phần tử đại diện 
+của phần tử 6 vì
+ta có thể đi $6 \rightarrow 3 \rightarrow 2$.
+Hai phần tử thuộc cùng một tập khi và chỉ khi
+phần tử đại diện của chúng là như nhau.
 
-Two sets can be joined by connecting the
-representative of one set to the
-representative of the other set.
-For example, the sets
-$\{1,4,7\}$ and $\{2,3,6,8\}$
-can be joined as follows:
+Hai tập có thể được gộp bằng cách nối 
+phần tử đại diện của một tập
+với phần tử đại diện của tập kia.
+Ví dụ, hai tập
+$\{1,4,7\}$ và $\{2,3,6,8\}$
+có thể được gộp như sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (2,-1) {$1$};
@@ -472,46 +469,45 @@ can be joined as follows:
 \end{tikzpicture}
 \end{center}
 
-The resulting set contains the elements
+Tập thu được chứa các phần tử
 $\{1,2,3,4,6,7,8\}$.
-From this on, the element 2 is the representative
-for the entire set and the old representative 4
-points to the element 2.
+Từ đây, phần tử 2 là phần tử đại diện
+của cả tập và phần tử đại diện cũ là 4
+trỏ tới phần tử 2.
 
-The efficiency of the union-find structure depends on
-how the sets are joined.
-It turns out that we can follow a simple strategy:
-always connect the representative of the
-\emph{smaller} set to the representative of the \emph{larger} set
-(or if the sets are of equal size,
-we can make an arbitrary choice).
-Using this strategy, the length of any chain
-will be $O(\log n)$, so we can
-find the representative of any element
-efficiently by following the corresponding chain.
+Độ hiệu quả của cấu trúc dữ liệu các tập không giao nhau phụ thuộc vào
+cách mà các tập được gộp lại.
+Hoá ra ta có thể áp dụng một chiến lược đơn giản như sau:
+luôn nối phần tử đại diện của 
+tập \emph{nhỏ hơn} với phần tử đại diện của tập \emph{lớn hơn}
+(hoặc nếu hai tập có cùng kích thước,
+ta có thể chọn một cách tùy ý).
+Sử dụng chiến lược này, độ dài của bất kỳ đường đi nào
+sẽ là $O(\log n)$, do đó ta có thể
+tìm phần tử đại diện của bất kỳ phần tử nào
+một cách hiệu quả bằng cách đi theo đường đi tương ứng.
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-The union-find structure can be implemented
-using arrays.
-In the following implementation,
-the array \texttt{link} contains for each element
-the next element
-in the chain or the element itself if it is
-a representative,
-and the array \texttt{size} indicates for each representative
-the size of the corresponding set.
+Cấu trúc dữ liệu các tập không giao nhau có thể được cài đặt
+bằng mảng.
+Trong cách cài đặt dưới đây,
+mảng \texttt{link} chứa
+phần tử tiếp theo trong đường đi hoặc chính phần tử đó
+nếu nó là phần tử đại diện,
+và mảng \texttt{size} chứa kích thước của tập
+tương ứng với phần tử đại diện.
 
-Initially, each element belongs to a separate set:
+Ban đầu, mỗi phần tử thuộc một tập riêng biệt:
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) link[i] = i;
 for (int i = 1; i <= n; i++) size[i] = 1;
 \end{lstlisting}
 
-The function \texttt{find} returns
-the representative for an element $x$.
-The representative can be found by following
-the chain that begins at $x$.
+Hàm \texttt{find} trả về 
+phần tử đại diện của phần tử $x$.
+Phần tử đại diện có thể được tìm bằng cách đi theo
+đường đi bắt đầu từ $x$.
 
 \begin{lstlisting}
 int find(int x) {
@@ -520,10 +516,10 @@ int find(int x) {
 }
 \end{lstlisting}
 
-The function \texttt{same} checks
-whether elements $a$ and $b$ belong to the same set.
-This can easily be done by using the
-function \texttt{find}:
+Hàm \texttt{same} kiểm tra xem hai phần tử $a$ và $b$
+có thuộc cùng một tập hay không.
+Điều này có thể được thực hiện dễ dàng bằng cách sử dụng
+hàm \texttt{find}:
 
 \begin{lstlisting}
 bool same(int a, int b) {
@@ -532,12 +528,12 @@ bool same(int a, int b) {
 \end{lstlisting}
 
 \begin{samepage}
-The function \texttt{unite} joins the sets
-that contain elements $a$ and $b$
-(the elements have to be in different sets).
-The function first finds the representatives
-of the sets and then connects the smaller
-set to the larger set.
+Hàm \texttt{unite} gộp hai tập 
+chứa hai phần tử $a$ và $b$
+(hai phần tử phải thuộc hai tập khác nhau).
+Đầu tiên hàm này tìm phần tử đại diện
+của hai tập và sau đó nối tập nhỏ hơn
+vào tập lớn hơn.
 
 \begin{lstlisting}
 void unite(int a, int b) {
@@ -550,14 +546,13 @@ void unite(int a, int b) {
 \end{lstlisting}
 \end{samepage}
 
-The time complexity of the function \texttt{find}
-is $O(\log n)$ assuming that the length of each
-chain is $O(\log n)$.
-In this case, the functions \texttt{same} and \texttt{unite}
-also work in $O(\log n)$ time.
-The function \texttt{unite} makes sure that the
-length of each chain is $O(\log n)$ by connecting
-the smaller set to the larger set.
+Độ phức tạp của hàm \texttt{find} 
+là $O(\log n)$ nếu độ dài của mỗi 
+đường đi là $O(\log n)$.
+Trong trường hợp này, hàm \texttt{same} và \texttt{unite}
+cũng hoạt động trong $O(\log n)$.
+Hàm \texttt{unite} đảm bảo rằng độ dài của mỗi đường đi
+là $O(\log n)$ bằng cách nối tập nhỏ hơn vào tập lớn hơn.
 
 \section{Prim's algorithm}
 

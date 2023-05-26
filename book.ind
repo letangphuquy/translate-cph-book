@@ -73,6 +73,8 @@
   \item Công thức Binet, \hyperpage{15}
   \item Công thức Faulhaber, \hyperpage{11}
   \item Cấp số nhân, \hyperpage{11}
+  \item cấu trúc dữ liệu các tập không giao nhau, 
+		\hyperpage{155}
   \item cực tiểu đoạn tịnh tiến, \hyperpage{89}
 
   \indexspace
@@ -376,7 +378,6 @@
   \indexspace
 
   \item uniform distribution, \hyperpage{246}
-  \item union-find structure, \hyperpage{155}
   \item universal set, \hyperpage{12}
 
   \indexspace
