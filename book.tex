@@ -5,6 +5,12 @@
 \usepackage[vietnamese]{babel}
 % \usepackage[utf8]{vietnam}
 \usepackage{listings}
+\usepackage{minted}
+% \usepackage{courier}
+% \setmonofont
+\setminted{linenos,frame=single,fontfamily=courier}
+\usemintedstyle{perldoc}
+
 \usepackage[table]{xcolor}
 \usepackage{tikz}
 \usepackage{multicol}
@@ -67,6 +73,8 @@
 \titleformat{\subsubsection}
 {\normalfont\large\bfseries\sffamily}{\thesubsection}{1em}{}
 
+\renewcommand{\ttdefault}{cmtt}
+
 \begin{document}
 
 %\selectlanguage{finnish}
@@ -91,8 +99,8 @@
 \include{chapter01_vn}
 \include{chapter02_vn}
 \include{chapter03_vn}
-\include{chapter04}
-\include{chapter05_vn}
+\include{chapter04_vn}
+\include{chapter05}
 \include{chapter06_vn}
 \include{chapter07_vn}
 \include{chapter08_vn}
