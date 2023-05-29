@@ -291,7 +291,6 @@
   \item pre-order, \hyperpage{149}
   \item prefix, \hyperpage{259}
   \item prefix sum array, \hyperpage{92}
-  \item Prim's algorithm, \hyperpage{157}
   \item prime, \hyperpage{211}
   \item prime decomposition, \hyperpage{211}
   \item priority queue, \hyperpage{48}
@@ -358,6 +357,7 @@
   \indexspace
 
   \item thuật toán Kruskal, \hyperpage{152}
+  \item thuật toán Prim, \hyperpage{157}
   \item time complexity, \hyperpage{19}
   \item topological sorting, \hyperpage{161}
   \item transpose, \hyperpage{233}

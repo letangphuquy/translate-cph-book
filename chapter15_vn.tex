@@ -100,7 +100,7 @@ Lưu ý rằng một đồ thị có thể có nhiều
 cây khung nhỏ nhất và lớn nhất,
 vì vậy các cây khung không phải là duy nhất.
 
-Người ta phát hiện ra rằng có vài phương pháp tham lam
+Người ta tìm ra rằng có vài phương pháp tham lam
 có thể được sử dụng để xây dựng cây khung nhỏ nhất và lớn nhất.
 Trong chương này, ta sẽ thảo luận về hai thuật toán 
 mà xử lý 
@@ -554,33 +554,31 @@ cũng hoạt động trong $O(\log n)$.
 Hàm \texttt{unite} đảm bảo rằng độ dài của mỗi đường đi
 là $O(\log n)$ bằng cách nối tập nhỏ hơn vào tập lớn hơn.
 
-\section{Prim's algorithm}
+\section{Thuật toán Prim}
 
-\index{Prim's algorithm}
+\index{thuật toán Prim}
 
-\key{Prim's algorithm}\footnote{The algorithm is
-named after R. C. Prim who published it in 1957 \cite{pri57}.
-However, the same algorithm was discovered already in 1930
-by V. Jarník.} is an alternative method
-for finding a minimum spanning tree.
-The algorithm first adds an arbitrary node
-to the tree.
-After this, the algorithm always chooses
-a minimum-weight edge that
-adds a new node to the tree.
-Finally, all nodes have been added to the tree
-and a minimum spanning tree has been found.
+\key{Thuật toán Prim}\footnote{Thuật toán được 
+đặt theo tên R. C. Prim, người đã công bố thuật toán này vào năm 1957 \cite{pri57}. 
+Tuy nhiên, thuật toán này đã được tìm ra từ năm 1930 
+bởi V. Jarník.} là một phương pháp thay thế 
+để tìm cây khung nhỏ nhất.
+Đầu tiên thuật toán thêm một đỉnh tùy ý 
+vào cây. Sau đó, thuật toán luôn chọn một cạnh có trọng số nhỏ nhất mà 
+có thể thêm một nút mới vào cây. 
+Cuối cùng, tất cả các nút đã được thêm vào cây 
+và một cây khung nhỏ nhất đã được tìm thấy.
 
-Prim's algorithm resembles Dijkstra's algorithm.
-The difference is that Dijkstra's algorithm always
-selects an edge whose distance from the starting
-node is minimum, but Prim's algorithm simply selects
-the minimum weight edge that adds a new node to the tree.
+Thuật toán Prim giống với thuật toán Dijkstra.
+Sự khác biệt duy nhất là thuật toán Dijkstra luôn chọn một cạnh
+có khoảng cách từ đỉnh bắt đầu là nhỏ nhất,
+nhưng thuật toán Prim đơn giản là chọn cạnh có trọng số nhỏ nhất
+mà có thể thêm một đỉnh mới vào cây.
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
-Let us consider how Prim's algorithm works
-in the following graph:
+Hãy xem cách thuật toán Prim hoạt động
+trong đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -602,7 +600,7 @@ in the following graph:
 %\path[draw=red,thick,-,line width=2pt] (5) -- (6);
 \end{tikzpicture}
 \end{center}
-Initially, there are no edges between the nodes:
+Ban đầu, không có cạnh nào giữa các đỉnh:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -621,10 +619,10 @@ Initially, there are no edges between the nodes:
 %\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-An arbitrary node can be the starting node,
-so let us choose node 1.
-First, we add node 2 that is connected by
-an edge of weight 3:
+Một đỉnh tùy ý có thể được chọn là đỉnh bắt đầu,
+vì vậy hãy chọn đỉnh 1.
+Đầu tiên, chúng ta thêm đỉnh 2 được nối với đỉnh 1 bởi
+một cạnh có trọng số là 3:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -643,10 +641,9 @@ an edge of weight 3:
 %\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-
-After this, there are two edges with weight 5,
-so we can add either node 3 or node 5 to the tree.
-Let us add node 3 first:
+Sau đó, có hai cạnh có trọng số là 5,
+vì vậy chúng ta có thể thêm đỉnh 3 hoặc đỉnh 5 vào cây.
+Hãy thêm đỉnh 3 trước:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -667,7 +664,7 @@ Let us add node 3 first:
 \end{center}
 
 \begin{samepage}
-The process continues until all nodes have been included in the tree:
+Quá trình tiếp tục cho đến khi tất cả các đỉnh được bao gồm trong cây:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1.5,2) {$1$};
@@ -688,19 +685,18 @@ The process continues until all nodes have been included in the tree:
 \end{center}
 \end{samepage}
 
-\subsubsection{Implementation}
+\subsubsection{Cài đặt}
 
-Like Dijkstra's algorithm, Prim's algorithm can be
-efficiently implemented using a priority queue.
-The priority queue should contain all nodes
-that can be connected to the current component using
-a single edge, in increasing order of the weights
-of the corresponding edges.
+Giống như thuật toán Dijkstra, thuật toán Prim có thể được
+cài đặt một cách hiệu quả bằng cách sử dụng hàng đợi ưu tiên.
+Hàng đợi ưu tiên chứa tất cả các đỉnh
+nối với thành phần hiện tại bằng
+một cạnh duy nhất, theo thứ tự tăng dần về trọng số
+của các cạnh tương ứng.
 
-The time complexity of Prim's algorithm is
-$O(n + m \log m)$ that equals the time complexity
-of Dijkstra's algorithm.
-In practice, Prim's and Kruskal's algorithms
-are both efficient, and the choice of the algorithm
-is a matter of taste.
-Still, most competitive programmers use Kruskal's algorithm.
+Độ phức tạp của thuật toán Prim là
+$O(n + m \log m)$ bằng với độ phức tạp của thuật toán Dijkstra.
+Trong thực tế, thuật toán Prim và Kruskal đều hiệu quả,
+và việc lựa chọn thuật toán nào là vấn đề
+về sở thích.
+Tuy nhiên, hầu hết mọi người đều dùng thuật toán Kruskal.
