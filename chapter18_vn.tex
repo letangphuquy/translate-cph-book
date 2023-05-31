@@ -79,14 +79,14 @@ Sau đó , bất kì giá trị $\texttt{ancestor}(x,k)$ có thể được tín
 trong độ phức tạp thời gian $O(\log k)$ bằng cách biểu diễn k thành 
 một tổng mà mỗi phần tử trong tổng đều là lũy thừa của 2. 
 
-\section{Subtrees and paths}
+\section{Cây con và đường đi trên cây}
 
-\index{tree traversal array}
+\index{mảng duyệt cây}
 
-A \key{tree traversal array} contains the nodes of a rooted tree
-in the order in which a depth-first search
-from the root node visits them.
-For example, in the tree
+\key{Mảng duyệt cây} chứa các nút của một cây có gốc
+theo thứ tự DFS từ nút gốc thăm tới chúng.
+
+Ví dụ trong cây 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -109,7 +109,7 @@ For example, in the tree
 \path[draw,thick,-] (4) -- (9);
 \end{tikzpicture}
 \end{center}
-a depth-first search proceeds as follows:
+Thao tác DFS được thực hiện như sau :
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -151,7 +151,7 @@ a depth-first search proceeds as follows:
 
 \end{tikzpicture}
 \end{center}
-Hence, the corresponding tree traversal array is as follows:
+Do đó , mảng duyệt cây tương ứng như sau :
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (9,1);
@@ -179,13 +179,12 @@ Hence, the corresponding tree traversal array is as follows:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Subtree queries}
+\subsubsection{Truy vấn cây con}
 
-Each subtree of a tree corresponds to a subarray
-of the tree traversal array such that
-the first element of the subarray is the root node.
-For example, the following subarray contains the
-nodes of the subtree of node $4$:
+Mỗi cây con trong một cây tương ứng với một mảng duyệt
+cây với phần tử thứ nhất của mảng con là nút gốc.
+Ví dụ ,  mảng con sau chứa các nút con của cây con gốc $4$:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (4,0) rectangle (8,1);
@@ -213,20 +212,17 @@ nodes of the subtree of node $4$:
 % \node at (8.5,1.4) {$9$};
 \end{tikzpicture}
 \end{center}
-Using this fact, we can efficiently process queries
-that are related to subtrees of a tree.
-As an example, consider a problem where each node
-is assigned a value, and our task is to support
-the following queries:
+Sử dụng cách duyệt này , ta có thể xử lý truy vấn liên quan
+tới cây con của cây một cách hiệu quả.
+Ví dụ , xét vấn đề khi các nút có trọng số và nhiệm vụ của ta
+là xử lý các truy vấn sau :
 \begin{itemize}
-\item update the value of a node
-\item calculate the sum of values in the subtree of a node
+\item Cập nhật giá trị của một nút
+\item Tính tổng giả trị trong cây con của một nút.
 \end{itemize}
 
-Consider the following tree where the blue numbers
-are the values of the nodes.
-For example, the sum of the subtree of node $4$
-is $3+4+3+1=11$.
+Xét cây sau với số màu xanh là giá trị của các nút tương ứng.
+Ví dụ , tổng của cây con nút $4$ là $3+4+3+1=11$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -261,10 +257,9 @@ is $3+4+3+1=11$.
 \end{tikzpicture}
 \end{center}
 
-The idea is to construct a tree traversal array that contains
-three values for each node: the identifier of the node,
-the size of the subtree, and the value of the node.
-For example, the array for the above tree is as follows:
+Ý tưởng là tạo ra một mảng duyệt cây chứa ba giả trị với mỗi nút : 
+Định danh của nút , độ lớn của cây con , và giá trị của nút. 
+Ví dụ , mảng cho cây trên sẽ như sau :
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -317,11 +312,10 @@ For example, the array for the above tree is as follows:
 \end{tikzpicture}
 \end{center}
 
-Using this array, we can calculate the sum of values
-in any subtree by first finding out the size of the subtree
-and then the values of the corresponding nodes.
-For example, the values in the subtree of node $4$
-can be found as follows:
+Sử dụng mảng này , ta có thể tính toán tổng của các giả trị 
+của bất kỳ cây con nào bằng cách tìm ra độ lớn của cây con đầu tiên và sau đó 
+là giá trị hiện tại của nút tương ứng.
+Ví dụ , giá trị của cây con của nút $4$ c1o thể được tìm như sau :
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -376,14 +370,13 @@ can be found as follows:
 % \node at (8.5,1.4) {$9$};
 \end{tikzpicture}
 \end{center}
+Để trả lời các truy vấn này một cách hiệu quả , 
+nó đủ để lưu các giá trị của nút trên một cây BIT hoặc
+Segment Tree.
+Sau đó , ta có thể đồng thời cập nhật giá trị và tính
+tổng giá trị trong độ phức tạp thời gian là $O(\log n)$,
 
-To answer the queries efficiently,
-it suffices to store the values of the
-nodes in a binary indexed or segment tree.
-After this, we can both update a value
-and calculate the sum of values in $O(\log n)$ time.
-
-\subsubsection{Path queries}
+\subsubsection{Truy vấn đường đi}
 
 Using a tree traversal array, we can also efficiently
 calculate sums of values on
