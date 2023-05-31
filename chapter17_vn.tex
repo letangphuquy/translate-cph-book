@@ -6,13 +6,13 @@ Trong một đồ thị có hướng,
 các cạnh chỉ có thể được duyệt theo một hướng duy nhất,
 cho nên ngay cả khi đồ thị là liên thông,
 điều này không đảm bảo rằng sẽ tồn tại đường đi 
-từ một nút này đến một nút khác.
+từ một đỉnh này đến một đỉnh khác.
 Vì vậy, ta cần định nghĩa một khái niệm mới 
 để cụ thể hóa tính liên thông.
 
 Một đồ thị được gọi là \key{liên thông mạnh}
-nếu tồn tại đường đi từ một nút bất kì 
-đến tất cả các nút còn lại trong đồ thị.
+nếu tồn tại đường đi từ một đỉnh bất kì 
+đến tất cả các đỉnh còn lại trong đồ thị.
 Ví dụ, trong hình sau, đồ thị bên trái
 liên thông mạnh, còn đồ thị bên phải thì không.
 
@@ -41,15 +41,15 @@ liên thông mạnh, còn đồ thị bên phải thì không.
 \end{center}
 
 Đồ thị bên phải không liên thông mạnh, 
-bởi vì, ví dụ, từ nút 2 không có đường đi
-đến nút 1.
+bởi vì, ví dụ, từ đỉnh 2 không có đường đi
+đến đỉnh 1.
 
 \index{thành phần liên thông mạnh}
 \index{đồ thị thành phần liên thông}
 
 Các \key{thành phần liên thông mạnh} của một đồ thị
 chia đồ thị thành các phần liên thông mạnh sao cho mỗi phần
-càng nhiều nút càng tốt.
+càng nhiều đỉnh càng tốt.
 Các thành phần liên thông mạnh tạo thành 
 một \key{đồ thị thành phần liên thông} không chu trình,
 biểu diễn cấu trúc sâu xa của đồ thị gốc.
@@ -147,21 +147,21 @@ là một phương pháp hiệu quả để xác định các thành phần
 liên thông mạnh của một đồ thị có hướng.
 
 Thuật toán thực hiện hai lần tìm kiếm theo chiều sâu (DFS):
-lần tìm kiếm đầu tiên lập một danh sách các nút 
+lần tìm kiếm đầu tiên lập một danh sách các đỉnh 
 dựa trên cấu trúc của đồ thị, và lần tìm kiếm thứ hai 
 xác định các thành phần liên thông mạnh.
 
 \subsubsection{Tìm kiếm lần 1}
 
 Pha đầu tiên trong thuật toán của Kosaraju là 
-lập một danh sách các nút theo thứ tự mà 
+lập một danh sách các đỉnh theo thứ tự mà 
 thuật tìm kiếm theo chiều sâu DFS duyệt chúng.
-Thuật toán duyệt qua các nút và thực hiện DFS
-từ các nút chưa được xử lí.
-Mỗi nút sẽ được thêm vào danh sách sau khi được 
+Thuật toán duyệt qua các đỉnh và thực hiện DFS
+từ các đỉnh chưa được xử lí.
+Mỗi đỉnh sẽ được thêm vào danh sách sau khi được 
 nó đã được xử lí xong.
 
-Trong ví dụ dưới đây, các nút của đồ thị được xử lí 
+Trong ví dụ dưới đây, các đỉnh của đồ thị được xử lí 
 theo thứ tự sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -194,14 +194,14 @@ theo thứ tự sau:
 \end{tikzpicture}
 \end{center}
 
-Kí hiệu $x/y$ có nghĩa là nút bắt đầu 
+Kí hiệu $x/y$ có nghĩa là đỉnh bắt đầu 
 được xử lí tại thời điểm $x$ và hoàn tất 
 tại thời điểm $y$.
 Do đó, danh sách tương ứng được lập như sau:
 
 \begin{tabular}{ll}
 \\
-nút & thời gian xử lí \\
+đỉnh & thời gian xử lí \\
 \hline
 4 & 5 \\
 5 & 6 \\
@@ -252,17 +252,17 @@ trở thành:
 \end{tikzpicture}
 \end{center}
 
-Sau đó, thuật toán duyệt qua danh sách các nút 
+Sau đó, thuật toán duyệt qua danh sách các đỉnh 
 vừa được tạo ra từ lượt DFS đầu tiên, theo thứ tự 
 \emph{ngược lại}.
-Nếu một nút chưa thuộc thành phần liên thông
+Nếu một đỉnh chưa thuộc thành phần liên thông
 nào, thuật toán sẽ tạo một thành phần mới 
-và bắt đầu DFS để thêm tất cả các nút tìm được 
+và bắt đầu DFS để thêm tất cả các đỉnh tìm được 
 trong quá trình duyệt vào thành phần liên thông
 mới.
 
 Trong đồ thị ví dụ, thành phần đầu tiên 
-bắt đầu tại nút 3:
+bắt đầu tại đỉnh 3:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -291,14 +291,14 @@ bắt đầu tại nút 3:
 
 Lưu ý rằng do các cạnh đều được đảo,
 thành phần liên thông được xác định sẽ 
-không lấy ''dư'' nút từ các thành phần khác 
+không lấy ''dư'' đỉnh từ các thành phần khác 
 trong đồ thị.
 
 \begin{samepage}
-Các nút tiếp theo trong danh sách là nút
+Các đỉnh tiếp theo trong danh sách là đỉnh
 7 và 6, tuy nhiên chúng đã được xác định
 vào một thành phần liên thông mạnh, do đó 
-thành phần mới sẽ được duyệt từ nút 1:
+thành phần mới sẽ được duyệt từ đỉnh 1:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -330,7 +330,7 @@ thành phần mới sẽ được duyệt từ nút 1:
 \end{samepage}
 
 \begin{samepage}
-Cuối cùng, thuật toán xử lý nút 5 và 4 để
+Cuối cùng, thuật toán xử lý đỉnh 5 và 4 để
 xác định các thành phần liên thông còn lại.
 
 \begin{center}
@@ -377,7 +377,6 @@ Ngoài ra, còn có một thuật toán nổi tiếng khác \cite{eve75}
 dựa trên quay lui.}
 
 Trong bài toán này, ta được cho một công thức logic
-In this problem, we are given a logical formula
 \[
 (a_1 \lor b_1) \land (a_2 \lor b_2) \land \cdots \land (a_m \lor b_m),
 \]
@@ -424,17 +423,17 @@ Nếu $x_1$ là sai, cả $x_2$ và $\lnot x_2$
 đều phải đúng (bất khả thi). Nếu $x_1$ là đúng,
 cả $x_3$ lẫn $\lnot x_3$ đều phải đúng (bất khả thi).
 
-The 2SAT problem can be represented as a graph
-whose nodes correspond to
-variables $x_i$ and negations $\lnot x_i$,
-and edges determine the connections
-between the variables.
-Each pair $(a_i \lor b_i)$ generates two edges:
-$\lnot a_i \to b_i$ and $\lnot b_i \to a_i$.
-This means that if $a_i$ does not hold,
-$b_i$ must hold, and vice versa.
+Bài toán 2SAT có thể được biểu diễn bằng một đồ thị
+có các đỉnh tương ứng với các biến $x_i$ và các 
+phủ định $\lnot x_i$, và các cạnh thể hiện mối quan
+hệ giữa các biến.
+Mỗi cặp $(a_i \lor b_i)$ tạo thành hai cạnh:
+$\lnot a_i \to b_i$ và $\lnot b_i \to a_i$.
+Điều này cho biết nếu $a_i$ không thỏa mãn,
+thì $b_i$ bắt buộc thỏa, và ngược lại.
 
-The graph for the formula $L_1$ is:
+Đồ thị tương ứng với công thức
+$L_1$ là:
 \\
 \begin{center}
 \begin{tikzpicture}[scale=1.0,minimum size=2pt]
@@ -459,7 +458,7 @@ The graph for the formula $L_1$ is:
 \path[draw,thick,->] (7) -- (5);
 \end{tikzpicture}
 \end{center}
-And the graph for the formula $L_2$ is:
+Và đồ thị cho công thức $L_2$ là:
 \\
 \begin{center}
 \begin{tikzpicture}[scale=1.0,minimum size=2pt]
@@ -481,30 +480,28 @@ And the graph for the formula $L_2$ is:
 \end{tikzpicture}
 \end{center}
 
-The structure of the graph tells us whether
-it is possible to assign the values
-of the variables so
-that the formula is true.
-It turns out that this can be done
-exactly when there are no nodes
-$x_i$ and $\lnot x_i$ such that
-both nodes belong to the
-same strongly connected component.
-If there are such nodes,
-the graph contains
-a path from $x_i$ to $\lnot x_i$
-and also a path from $\lnot x_i$ to $x_i$,
-so both $x_i$ and $\lnot x_i$ should be true
-which is not possible.
+Cấu trúc của đồ thị cho ta biết ta có thể
+gán các giá trị cho các biến để thỏa mãn công thức
+hay không.
+Thật ra, ta luôn có thể xác định 
+được cách gán thỏa mãn khi không tồn tại 
+cặp đỉnh $x_i$ và $\lnot x_i$ nào 
+thuộc cùng một thành phần liên thông
+mạnh.
+Nếu hai đỉnh như vậy tồn tại, 
+đồ thị sẽ chứa một đường đi từ $x_i$
+đến $\lnot x_i$ và một đường đi từ $\lnot x_i$
+đến $x_i$, do đó cả $x_i$ lẫn $\lnot x_i$ 
+bắt buộc phải thỏa mãn, điều này là bất khả thi.
 
-In the graph of the formula $L_1$
-there are no nodes $x_i$ and $\lnot x_i$
-such that both nodes 
-belong to the same strongly connected component,
-so a solution exists.
-In the graph of the formula $L_2$
-all nodes belong to the same strongly connected component,
-so a solution does not exist.
+Trong đồ thị của công thức $L_1$, 
+không có cặp đỉnh $x_i$ và $\lnot x_i$
+nào thuộc cùng một thành phần liên thông mạnh,
+do đó tồn tại lời giải cho công thức.
+Trong đồ thị của công thức $L_2$, 
+tất cả các nút đều nằm trong cùng một thành phần
+liên thông mạnh, do đó không tồn tại lời giải
+cho công thức.
 
 If a solution exists, the values for the variables
 can be found by going through the nodes of the
