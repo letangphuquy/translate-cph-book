@@ -378,20 +378,16 @@ tổng giá trị trong độ phức tạp thời gian là $O(\log n)$,
 
 \subsubsection{Truy vấn đường đi}
 
-Using a tree traversal array, we can also efficiently
-calculate sums of values on
-paths from the root node to any
-node of the tree.
-Consider a problem where our task
-is to support the following queries:
+Sử dụng mảng duyệt cây , ta có thể tính tổng các giá trị
+trên đường đi từ nút  gốc tới bất kì nút nào trong cây một
+cách hiệu quả.
+Xét vấn đề với các truy vấn ta cần phải thực hiện sau:
 \begin{itemize}
-\item change the value of a node
-\item calculate the sum of values on a path from
-the root to a node
+\item thay đổi giá trị của một nút
+\item tính toán tổng giá trị trên một đường đi từ nút gốc tới một nút bất kỳ.
 \end{itemize}
 
-For example, in the following tree,
-the sum of values from the root node to node 7 is
+Ví dụ , với cây như sau  thì tổng giá trị đường đi từ nút gốc tới nút 7 là
 $4+5+5=14$:
 
 \begin{center}
@@ -427,10 +423,10 @@ $4+5+5=14$:
 \end{tikzpicture}
 \end{center}
 
-We can solve this problem like before,
-but now each value in the last row of the array is the sum of values
-on a path from the root to the node.
-For example, the following array corresponds to the above tree:
+Chúng ta có thể giải bài này như cách đã nói , nhưng 
+bây giờ với mỗi giá trị của hàng cuối cùng của mảng là tổng giá trị 
+trên đường đi từ nút gốc tới nút nào đó.
+Ví dụ , mảng sau tương ứng với cây ở trên :
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,1) grid (9,-2);
@@ -471,10 +467,10 @@ For example, the following array corresponds to the above tree:
 \end{tikzpicture}
 \end{center}
 
-When the value of a node increases by $x$,
-the sums of all nodes in its subtree increase by $x$.
-For example, if the value of node 4 increases by 1,
-the array changes as follows:
+Khi giá trị của một nút tăng lên $x$,
+tổng của tất cả các nút trong cây con của nó tăng lên $x$.
+Ví dụ , nếu như giá trị của nút 4 tăng lên 1 , 
+thì mảng sẽ thay đổi như sau :
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -517,27 +513,24 @@ the array changes as follows:
 \end{tikzpicture}
 \end{center}
 
-Thus, to support both the operations,
-we should be able to increase all values
-in a range and retrieve a single value.
-This can be done in $O(\log n)$ time
-using a binary indexed
-or segment tree (see Chapter 9.4).
+Vì vậy , để hỗ trợ cả hai hoạt động ,
+chúng ta có thể tăng tất cả các giá trị trong khoảng
+và truy xuất 1 giá trị duy nhất.Việc này có thể hoàn
+thành trong độ phức tạp thời gian là $O(\log n)$ sử 
+dụng cây chỉ số nhị phân(BIT) hoặc cây phân đoạn(Segment tree) (xem ở Chương 9.4).
 
-\section{Lowest common ancestor}
+\section{Tổ tiên chung nhỏ nhất}
 
 \index{lowest common ancestor}
 
-The \key{lowest common ancestor}
-of two nodes of a rooted tree is the lowest node
-whose subtree contains both the nodes.
-A typical problem is to efficiently process
-queries that ask to find the lowest
-common ancestor of two nodes.
+\key{Tổ tiên chung nhỏ nhất (gần nhất)}
+của 2 nút trong một cây có gốc là nút thấp nhất mà
+cây con của nút đó chứa cả 2 nút đang xét.
+Một vấn đề đặc trưng là để tính toán các truy vấn về tìm
+tổ tiên chung nhỏ nhất của 2 nút bất kỳ một cách hiệu quả.
 
-For example, in the following tree,
-the lowest common ancestor of nodes 5 and 8
-is node 2:
+Ví dụ , trong cây sau , tổ tiên chung nhỏ nhất
+của nút 5 và 8 là nút 2:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -560,26 +553,23 @@ is node 2:
 \path[draw=red,thick,->,line width=2pt] (8) edge [bend right=40] (3);
 \end{tikzpicture}
 \end{center}
+Tiếp theo chúng ta sẽ nói về hai cách hiệu quả để
+tìm tổ tiên chung nhỏ nhất của hai nút. 
 
-Next we will discuss two efficient techniques for
-finding the lowest common ancestor of two nodes.
+\subsubsection{Cách  1}
 
-\subsubsection{Method 1}
+Một cách để xử lý vấn đề này là sử dụng 
+điều mà ta đã biết là có thể tìm tổ tiên thứ $k$ của một nút
+nào đó trong cây một cách hiệu quả.Với điều này , ta chia nhỏ vấn đề
+ban đầu ra thành 2 phần.
 
-One way to solve the problem is to use the fact
-that we can efficiently find the $k$th
-ancestor of any node in the tree.
-Using this, we can divide the problem of
-finding the lowest common ancestor into two parts.
+Chúng ta dùng phương pháp hai con trỏ mà tại điểm bắt đầu hai con trỏ trỏ vào
+2 nút mà chúng ta cần tìm tổ tiên chung nhỏ nhất của nó.
+Đầu tiên , chúng ta di chuyển một trong 2 con trỏ đi lên sao cho 
+hai con trỏ đều chỉ vào hai nút ở cùng tầng.
 
-We use two pointers that initially point to the
-two nodes whose lowest common ancestor we should find.
-First, we move one of the pointers upwards
-so that both pointers point to nodes at the same level.
-
-In the example scenario, we move the second pointer one
-level up so that it points to node 6
-which is at the same level with node 5:
+Trong trường hợp ví dụ , chúng ta di chuyển con trỏ thứ hai lên một tầng để nó
+chỉ vào nút 6 cùng tầng với nút 5:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -603,15 +593,15 @@ which is at the same level with node 5:
 \end{tikzpicture}
 \end{center}
 
-After this, we determine the minimum number of steps
-needed to move both pointers upwards so that
-they will point to the same node.
-The node to which the pointers point after this
-is the lowest common ancestor.
+Sau đó , ta cần định rõ số bước nhỏ nhất cần để 2 con trỏ
+nhảy lên để chúng gặp nhau ở cùng một nút.
+Nút mà cả hai con trỏ
+đều chỉ vào là tổ tiên chung nhỏ nhất.
 
-In the example scenario, it suffices to move both pointers
-one step upwards to node 2,
-which is the lowest common ancestor:
+Trong trường hợp ví dụ , chỉ cần di chuyển cả hai con trỏ là đủ 
+một bước lên tới nút 2,
+đó là tổ tiên chung nhỏ nhất:
+
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -636,12 +626,12 @@ which is the lowest common ancestor:
 \end{tikzpicture}
 \end{center}
 
-Since both parts of the algorithm can be performed in
-$O(\log n)$ time using precomputed information,
-we can find the lowest common ancestor of any two
-nodes in $O(\log n)$ time.
+Vì cả hai phần của thuật toán có thể được tính toán trong độ phức
+tạp thời gian $O(\log n)$ bằng cách tiền xử lý thông tin, chúng ta
+có thể tìm tổ tiên chung nhỏ nhất của bất kỳ cặp nút nào trong thời gian
+$O(\log n)$
 
-\subsubsection{Method 2}
+\subsubsection{Cách 2}
 
 Another way to solve the problem is based on
 a tree traversal array\footnote{This lowest common ancestor algorithm was presented in \cite{ben00}.
