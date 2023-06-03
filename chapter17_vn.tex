@@ -129,41 +129,40 @@ các thành phần liên thông mạnh của đồ thị là:
 Các thành phần liên thông là $A=\{1,2\}$,
 $B=\{3,6,7\}$, $C=\{4\}$ and $D=\{5\}$.
 
-A component graph is an acyclic, directed graph,
-so it is easier to process than the original graph.
-Since the graph does not contain cycles,
-we can always construct a topological sort and
-use dynamic programming techniques like those
-presented in Chapter 16.
+Một đồ thị thành phần liên thông là một đồ thị có hướng,
+không chu trình, khiến việc xử lí dễ dàng hơn đồ thị gốc.
+Do đồ thị không chứa chu trình, ta luôn có thể
+xác định một thứ tự sắp xếp topo, và ứng dụng 
+kĩ thuật quy hoạch động như đã mô tả ở Chương 16.
 
-\section{Kosaraju's algorithm}
+\section{Thuật toán của Kosaraju}
 
-\index{Kosaraju's algorithm}
+\index{thuật toán của Kosaraju}
 
-\key{Kosaraju's algorithm}\footnote{According to \cite{aho83},
-S. R. Kosaraju invented this algorithm in 1978
-but did not publish it. In 1981, the same algorithm was rediscovered
-and published by M. Sharir \cite{sha81}.} is an efficient
-method for finding the strongly connected components
-of a directed graph.
-The algorithm performs two depth-first searches:
-the first search constructs a list of nodes
-according to the structure of the graph,
-and the second search forms the strongly connected components.
+\key{Thuật toán của Kosaraju}\footnote{Theo \cite{aho83},
+S. R. Kosaraju đã phát minh ra thuật toán này vào năm 1978 nhưng 
+không công bố. Đến năm 1981, một thuật toán tương tự 
+đã được tìm ra và công bố bởi M. Sharir \cite{sha81}.} 
+là một phương pháp hiệu quả để xác định các thành phần 
+liên thông mạnh của một đồ thị có hướng.
 
-\subsubsection{Search 1}
+Thuật toán thực hiện hai lần tìm kiếm theo chiều sâu (DFS):
+lần tìm kiếm đầu tiên lập một danh sách các nút 
+dựa trên cấu trúc của đồ thị, và lần tìm kiếm thứ hai 
+xác định các thành phần liên thông mạnh.
 
-The first phase of Kosaraju's algorithm constructs
-a list of nodes in the order in which a
-depth-first search processes them.
-The algorithm goes through the nodes,
-and begins a depth-first search at each 
-unprocessed node.
-Each node will be added to the list
-after it has been processed.
+\subsubsection{Tìm kiếm lần 1}
 
-In the example graph, the nodes are processed
-in the following order:
+Pha đầu tiên trong thuật toán của Kosaraju là 
+lập một danh sách các nút theo thứ tự mà 
+thuật tìm kiếm theo chiều sâu DFS duyệt chúng.
+Thuật toán duyệt qua các nút và thực hiện DFS
+từ các nút chưa được xử lí.
+Mỗi nút sẽ được thêm vào danh sách sau khi được 
+nó đã được xử lí xong.
+
+Trong ví dụ dưới đây, các nút của đồ thị được xử lí 
+theo thứ tự sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
 \node[draw, circle] (1) at (-1,1) {$7$};
@@ -195,14 +194,14 @@ in the following order:
 \end{tikzpicture}
 \end{center}
 
-The notation $x/y$ means that
-processing the node started
-at time $x$ and finished at time $y$.
-Thus, the corresponding list is as follows:
+Kí hiệu $x/y$ có nghĩa là nút bắt đầu 
+được xử lí tại thời điểm $x$ và hoàn tất 
+tại thời điểm $y$.
+Do đó, danh sách tương ứng được lập như sau:
 
 \begin{tabular}{ll}
 \\
-node & processing time \\
+nút & thời gian xử lí \\
 \hline
 4 & 5 \\
 5 & 6 \\
@@ -218,19 +217,18 @@ node & processing time \\
 % the nodes will be processed
 % in reverse order: $[3,7,6,1,2,5,4]$.
 
-\subsubsection{Search 2}
+\subsubsection{Tìm kiếm lần 2}
 
-The second phase of the algorithm
-forms the strongly connected components
-of the graph.
-First, the algorithm reverses every
-edge in the graph.
-This guarantees that during the second search,
-we will always find strongly connected
-components that do not have extra nodes.
+Pha thứ hai của thuật toán sẽ xác định
+các thành phần liên thông mạnh của đồ thị.
+Đầu tiên, thuật toán đảo tất cả các cạnh 
+của đồ thị.
+Điều này đảm bảo trong lượt DFS thứ hai, 
+ta luôn xác định các thành phần 
+liên thông mạnh mà không bị dư đỉnh.
 
-After reversing the edges,
-the example graph is as follows:
+Sau khi đảo các cạnh, đồ thị ví dụ 
+trở thành:
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
 \node[draw, circle] (1) at (-1,1) {$7$};
@@ -254,17 +252,17 @@ the example graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-After this, the algorithm goes through
-the list of nodes created by the first search,
-in \emph{reverse} order.
-If a node does not belong to a component,
-the algorithm creates a new component
-and starts a depth-first search
-that adds all new nodes found during the search
-to the new component.
+Sau đó, thuật toán duyệt qua danh sách các nút 
+vừa được tạo ra từ lượt DFS đầu tiên, theo thứ tự 
+\emph{ngược lại}.
+Nếu một nút chưa thuộc thành phần liên thông
+nào, thuật toán sẽ tạo một thành phần mới 
+và bắt đầu DFS để thêm tất cả các nút tìm được 
+trong quá trình duyệt vào thành phần liên thông
+mới.
 
-In the example graph, the first component
-begins at node 3:
+Trong đồ thị ví dụ, thành phần đầu tiên 
+bắt đầu tại nút 3:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -291,13 +289,16 @@ begins at node 3:
 \end{tikzpicture}
 \end{center}
 
-Note that since all edges are reversed,
-the component does not ''leak'' to other parts in the graph.
+Lưu ý rằng do các cạnh đều được đảo,
+thành phần liên thông được xác định sẽ 
+không lấy ''dư'' nút từ các thành phần khác 
+trong đồ thị.
 
 \begin{samepage}
-The next nodes in the list are nodes 7 and 6,
-but they already belong to a component,
-so the next new component begins at node 1:
+Các nút tiếp theo trong danh sách là nút
+7 và 6, tuy nhiên chúng đã được xác định
+vào một thành phần liên thông mạnh, do đó 
+thành phần mới sẽ được duyệt từ nút 1:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -329,8 +330,8 @@ so the next new component begins at node 1:
 \end{samepage}
 
 \begin{samepage}
-Finally, the algorithm processes nodes 5 and 4
-that create the remaining strongly connected components:
+Cuối cùng, thuật toán xử lý nút 5 và 4 để
+xác định các thành phần liên thông còn lại.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -361,34 +362,35 @@ that create the remaining strongly connected components:
 \end{center}
 \end{samepage}
 
-The time complexity of the algorithm is $O(n+m)$,
-because the algorithm
-performs two depth-first searches.
+Độ phức tạp thời gian của thuật toán là $O(n+m)$,
+vì thuật toán thực hiện hai lần tìm kiếm theo chiều sâu
+(DFS).
 
-\section{2SAT problem}
+\section{Bài toán 2SAT}
 
-\index{2SAT problem}
+\index{bài toán 2SAT}
 
-Strong connectivity is also linked with the
-\key{2SAT problem}\footnote{The algorithm presented here was
-introduced in \cite{asp79}.
-There is also another well-known linear-time algorithm \cite{eve75}
-that is based on backtracking.}.
+Tính liên thông mạnh cũng được ứng dụng trong
+\key{bài toán 2SAT}\footnote{Thuật toán được trình bày ở đây 
+đã được giới thiệu tại \cite{asp79}.
+Ngoài ra, còn có một thuật toán nổi tiếng khác \cite{eve75}
+dựa trên quay lui.}
+
+Trong bài toán này, ta được cho một công thức logic
 In this problem, we are given a logical formula
 \[
 (a_1 \lor b_1) \land (a_2 \lor b_2) \land \cdots \land (a_m \lor b_m),
 \]
-where each $a_i$ and $b_i$ is either a logical variable
+trong đó, $a_i$ và $b_i$ đều là biến logic
 ($x_1,x_2,\ldots,x_n$)
-or a negation of a logical variable
+hoặc phủ định của một biến logic
 ($\lnot x_1, \lnot x_2, \ldots, \lnot x_n$).
-The symbols ''$\land$'' and ''$\lor$'' denote
-logical operators ''and'' and ''or''.
-Our task is to assign each variable a value
-so that the formula is true, or state
-that this is not possible.
+Các kí hiệu ''$\land$'' và ''$\lor$'' thể hiện 
+các toán tử logic ''and'' và ''or''.
+Nhiệm vụ của ta là gán mỗi biến một giá trị sao cho
+công thức đúng hoặc cho biết điều này bất khả thi.
 
-For example, the formula
+Ví dụ, công thức
 \[
 L_1 = (x_2 \lor \lnot x_1) \land
       (\lnot x_1 \lor \lnot x_2) \land
@@ -396,7 +398,7 @@ L_1 = (x_2 \lor \lnot x_1) \land
       (\lnot x_2 \lor \lnot x_3) \land
       (x_1 \lor x_4)
 \]
-is true when the variables are assigned as follows:
+công thức đúng khi các biến được gán như sau:
 
 \[
 \begin{cases}
@@ -407,22 +409,20 @@ x_4 = \textrm{true} \\
 \end{cases}
 \]
 
-However, the formula
+Tuy nhiên, công thức
 \[
 L_2 = (x_1 \lor x_2) \land
       (x_1 \lor \lnot x_2) \land
       (\lnot x_1 \lor x_3) \land
       (\lnot x_1 \lor \lnot x_3)
 \]
-is always false, regardless of how we
-assign the values.
-The reason for this is that we cannot
-choose a value for $x_1$
-without creating a contradiction.
-If $x_1$ is false, both $x_2$ and $\lnot x_2$
-should be true which is impossible,
-and if $x_1$ is true, both $x_3$ and $\lnot x_3$
-should be true which is also impossible.
+luôn sai, cho dù ta có gán như thế nào
+đi nữa.
+Lí do là ta không thể chọn một giá trị
+cho $x_1$ mà không xuất hiện mâu thuẫn.
+Nếu $x_1$ là sai, cả $x_2$ và $\lnot x_2$
+đều phải đúng (bất khả thi). Nếu $x_1$ là đúng,
+cả $x_3$ lẫn $\lnot x_3$ đều phải đúng (bất khả thi).
 
 The 2SAT problem can be represented as a graph
 whose nodes correspond to
