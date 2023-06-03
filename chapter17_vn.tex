@@ -503,22 +503,20 @@ tất cả các nút đều nằm trong cùng một thành phần
 liên thông mạnh, do đó không tồn tại lời giải
 cho công thức.
 
-If a solution exists, the values for the variables
-can be found by going through the nodes of the
-component graph in a reverse topological sort order.
-At each step, we process a component 
-that does not contain edges that lead to an
-unprocessed component.
-If the variables in the component
-have not been assigned values,
-their values will be determined
-according to the values in the component,
-and if they already have values,
-they remain unchanged.
-The process continues until each variable
-has been assigned a value.
+Nếu một lời giải tồn tại, ta có thể tìm giá trị 
+cho các biến bằng cách duyệt các đỉnh của đồ thị 
+thành phần theo thứ tự topo ngược.
+Tại mỗi bước, ta xử lí một thành phần liên thông
+mà không có cung đến một thành phần chưa xét.
+Nếu các biến trong thành phần liên thông
+chưa được gán giá trị, chúng sẽ được xác định
+dựa theo các giá trị trong thành phần liên thông đó,
+và nếu các biến đã được gán trước đó, 
+giá trị của chúng sẽ được giữ nguyên.
+Quá trình xử lí tiếp tục đến khi các biến 
+đều được gán giá trị.
 
-The component graph for the formula $L_1$ is as follows:
+Đồ thị thành phần cho công thức $L_1$ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
 \node[draw, circle] (1) at (0,0) {$A$};
@@ -532,34 +530,35 @@ The component graph for the formula $L_1$ is as follows:
 \end{tikzpicture}
 \end{center}
 
-The components are
+Các thành phần liên thông là
 $A = \{\lnot x_4\}$,
 $B = \{x_1, x_2, \lnot x_3\}$,
-$C = \{\lnot x_1, \lnot x_2, x_3\}$ and
+$C = \{\lnot x_1, \lnot x_2, x_3\}$ và
 $D = \{x_4\}$.
-When constructing the solution,
-we first process the component $D$
-where $x_4$ becomes true.
-After this, we process the component $C$
-where $x_1$ and $x_2$ become false
-and $x_3$ becomes true.
-All variables have been assigned values,
-so the remaining components $A$ and $B$
-do not change the variables.
+Khi dựng lời giải, đầu tiên ta xử lí 
+thành phần liên thông $D$ và gán $x_4$ 
+thành đúng (true). Sau đó, ta xử lí 
+các thành phần liên thông $C$, gán 
+$x_1$ và $x_2$ thành sai (false), và
+$x_3$ thành đúng.
 
-Note that this method works, because the
-graph has a special structure:
-if there are paths from node $x_i$ to node $x_j$
-and from node $x_j$ to node $\lnot x_j$,
-then node $x_i$ never becomes true.
-The reason for this is that there is also
-a path from node $\lnot x_j$ to node $\lnot x_i$,
-and both $x_i$ and $x_j$ become false.
+Toàn bộ các biến đều đã được gán giá trị,
+do đó các thành phần còn lại là $A$ và $B$
+sẽ không thay đổi giá trị các biến.
 
-\index{3SAT problem}
+Lưu ý rằng phương pháp này hoạt động được, 
+bởi vì đồ thị có một cấu trúc đặc biệt:
+nếu tồn tại đường đi từ đỉnh $x_i$ đến đỉnh $x_j$
+và từ đỉnh $x_j$ đến đỉnh $\lnot x_j$, thì 
+đỉnh $x_i$ sẽ không bao giờ đúng.
+Lý do là đồ thị cũng sẽ tồn tại đường đi 
+từ đỉnh $\lnot x_j$ đến đỉnh $\lnot x_i$,
+và cả $x_i$ và $x_j$ sẽ thành sai.
 
-A more difficult problem is the \key{3SAT problem},
-where each part of the formula is of the form
+\index{Bài toán 3SAT}
+
+Một phiên bản khó hơn của bài toán là \key{bài toán 3SAT},
+trong đó các điều kiện trong công thức có dạng 
 $(a_i \lor b_i \lor c_i)$.
-This problem is NP-hard, so no efficient algorithm
-for solving the problem is known.
+Đây là một bài toán NP-khó, do đó không có thuật toán 
+hiệu quả nào được tìm ra.
