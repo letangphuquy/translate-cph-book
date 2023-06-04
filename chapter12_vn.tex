@@ -36,10 +36,10 @@ Chúng ta hãy cũng xem tìm kiếm theo chiều sâu (DFS) thực hiện như 
 \path[draw,thick,-] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-We may begin the search at any node of the graph;
-now we will begin the search at node 1.
 
-The search first proceeds to node 2:
+Chúng ta có thể bắt đầu từ một đỉnh bất kì ở trên đồ thị;chúng ta sẽ bắt đầu từ đỉnh số 1.
+
+Đầu tiên chúng ta tìm thấy đỉnh 2:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -57,7 +57,8 @@ The search first proceeds to node 2:
 \path[draw=red,thick,->,line width=2pt] (1) -- (2);
 \end{tikzpicture}
 \end{center}
-After this, nodes 3 and 5 will be visited:
+
+Sau đó, đỉnh 3 và 5 sẽ được thăm:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -77,12 +78,12 @@ After this, nodes 3 and 5 will be visited:
 \path[draw=red,thick,->,line width=2pt] (3) -- (5);
 \end{tikzpicture}
 \end{center}
-The neighbors of node 5 are 2 and 3,
-but the search has already visited both of them,
-so it is time to return to the previous nodes.
-Also the neighbors of nodes 3 and 2
-have been visited, so we next move
-from node 1 to node 4:
+Đỉnh kề cạnh với đỉnh 5 là đỉnh 2 và 3,
+nhưng cả 2 đỉnh chúng ta đều đã thăm,
+vì vậy chúng ta sẽ quay lại đỉnh mà mình thăm trước đó,
+5 quay lại 3, đỉnh kề với 3 chúng ta cũng đã thăm vì vậy ta lại quay về 2,
+tương tự đỉnh kề 2 cũng đã thăm hết ta quay lại 1, 
+đỉnh 4 kề với 1 chưa được thăm nên ta sẽ đến thăm đỉnh 4:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -100,34 +101,30 @@ from node 1 to node 4:
 \path[draw=red,thick,->,line width=2pt] (1) -- (4);
 \end{tikzpicture}
 \end{center}
-After this, the search terminates because it has visited
-all nodes.
 
-The time complexity of depth-first search is $O(n+m)$
-where $n$ is the number of nodes and $m$ is the
-number of edges,
-because the algorithm processes each node and edge once.
+Sau đó, tìm kiếm kết thúc bởi vì tất cả đỉnh đã được thăm qua.
+Độ phức tạp của thuật toán tìm kiếm chiều sâu (DFS) là $O(n+m)$ , ở đây $n$ là số đỉnh và $m$ là số cạnh của đồ thị,
+bởi vì mỗi đỉnh và mỗi cạnh của đồ thị chỉ duyệt qua một lần.
 
-\subsubsection*{Implementation}
+\subsubsection*{Cài đặt}
 
-Depth-first search can be conveniently
-implemented using recursion.
-The following function \texttt{dfs} begins
-a depth-first search at a given node.
-The function assumes that the graph is
-stored as adjacency lists in an array
+Tìm kiếm theo chiều sâu (DFS) có thể cài đặt đơn giản bằng đệ quy.
+Theo giỏi hàm \texttt{dfs} bắt đầu tìm kiếm theo chiều sâu từ một nút được cho.
+Giả định rằng các cạnh của đồ thị được lưu bằng một mảng danh sách kề
+
 \begin{lstlisting}
 vector<int> adj[N];
 \end{lstlisting}
-and also maintains an array
+và cần duy trì mảng
 \begin{lstlisting}
 bool visited[N];
 \end{lstlisting}
-that keeps track of the visited nodes.
-Initially, each array value is \texttt{false},
-and when the search arrives at node $s$,
-the value of \texttt{visited}[$s$] becomes \texttt{true}.
-The function can be implemented as follows:
+nó sẽ giúp mình đánh dấu các đỉnh nào đã thăm hay chưa.
+
+Ban đầu, mỗi giá trị của mảng là \texttt{false},
+và khi ta đến thăm đỉnh $s$,
+giá trị của \texttt{visited}[$s$] trở thành \texttt{true}.
+Hàm có thể được cài đặt như sau:
 \begin{lstlisting}
 void dfs(int s) {
     if (visited[s]) return;
