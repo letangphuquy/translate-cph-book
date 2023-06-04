@@ -14,19 +14,13 @@ Sự khác nhau của hai thuật toán này là thứ tự thăm các đỉnh
 là một kỹ thuật duyệt đồ thị đơn giản.
 Thuật toán bắt đầu từ một đỉnh trên đồ thị,
 và đi thăm qua tất cả các đỉnh khác mà có thể đến từ đỉnh bắt đầu bằng cách đi qua các cạnh của đồ thị.
+Tìm kiếm theo chiều sâu luôn đi theo một đường đơn trong đồ thị miễn là nó tìm thấy một nút chưa được thăm.
+Sau đó, nó quay trở lại đỉnh trước đó và bắn đầu tìm một đỉnh khác chưa được thăm trên đồ thị. 
+Thuật toán này đánh dấu lại các đỉnh đã đi qua, vì vậy mỗi đỉnh chỉ thăm đúng một lần.
 
-Depth-first search always follows a single
-path in the graph as long as it finds
-new nodes.
-After this, it returns to previous
-nodes and begins to explore other parts of the graph.
-The algorithm keeps track of visited nodes,
-so that it processes each node only once.
+\subsubsection*{Ví dụ}
 
-\subsubsection*{Example}
-
-Let us consider how depth-first search processes
-the following graph:
+Chúng ta hãy cũng xem tìm kiếm theo chiều sâu (DFS) thực hiện như thế nào qua đồ thị sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,5) {$1$};
