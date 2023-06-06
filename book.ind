@@ -31,6 +31,7 @@
   \item bậc, \hyperpage{119}
   \item bậc ra, \hyperpage{119}
   \item bậc vào, \hyperpage{119}
+  \item Bộ ba Pythagore, \hyperpage{220}
   \item bội chung nhỏ nhất, \hyperpage{215}
 
   \indexspace
@@ -38,7 +39,6 @@
   \item Catalan number, \hyperpage{227}
   \item Cayley's formula, \hyperpage{232}
   \item cha, \hyperpage{143}
-  \item Chinese remainder theorem, \hyperpage{219}
   \item chu trình, \hyperpage{118}
   \item closest pair, \hyperpage{299}
   \item cofactor, \hyperpage{237}
@@ -67,6 +67,7 @@
   \item cây nhị phân, \hyperpage{149}
   \item cây phân đoạn, \hyperpage{97}
   \item Công thức Binet, \hyperpage{15}
+  \item Công thức Euclid, \hyperpage{220}
   \item Công thức Faulhaber, \hyperpage{11}
   \item cạnh, \hyperpage{117}
   \item Cấp số nhân, \hyperpage{11}
@@ -85,7 +86,6 @@
   \item determinant, \hyperpage{237}
   \item Dijkstra's algorithm, \hyperpage{136}, \hyperpage{165}
   \item Dilworth's theorem, \hyperpage{207}
-  \item Diophantine equation, \hyperpage{218}
   \item Dirac's theorem, \hyperpage{192}
   \item distance function, \hyperpage{293}
   \item distribution, \hyperpage{248}
@@ -100,19 +100,17 @@
   \indexspace
 
   \item Edmonds–Karp algorithm, \hyperpage{199}
-  \item Euclid's formula, \hyperpage{220}
   \item Euclidean distance, \hyperpage{293}
   \item Euler tour technique, \hyperpage{180}
   \item Eulerian circuit, \hyperpage{188}
   \item Eulerian path, \hyperpage{187}
   \item expected value, \hyperpage{247}
-  \item extended Euclid's algorithm, \hyperpage{218}
 
   \indexspace
 
   \item factor, \hyperpage{211}
   \item Fenwick tree, \hyperpage{94}
-  \item Fibonacci number, \hyperpage{220}, \hyperpage{238}
+  \item Fibonacci number, \hyperpage{238}
   \item flow, \hyperpage{195}
   \item Floyd's algorithm, \hyperpage{168}
   \item Floyd–Warshall algorithm, \hyperpage{139}
@@ -176,7 +174,6 @@
 
   \indexspace
 
-  \item Lagrange's theorem, \hyperpage{220}
   \item Laplacean matrix, \hyperpage{242}
   \item Las Vegas algorithm, \hyperpage{250}
   \item lazy propagation, \hyperpage{276}
@@ -253,6 +250,7 @@
   \item phân tích thừa số nguyên tố, \hyperpage{211}
   \item phép toán modulo, \hyperpage{7}
   \item phương pháp hai con trỏ, \hyperpage{85}
+  \item Phương trình Diophantine, \hyperpage{218}
   \item Phần dư, \hyperpage{7}
   \item Phần phụ, \hyperpage{12}
   \item phần tử nhỏ hơn gần nhất, \hyperpage{87}
@@ -266,7 +264,6 @@
   \item priority queue, \hyperpage{48}
   \item probability, \hyperpage{243}
   \item Prüfer code, \hyperpage{232}
-  \item Pythagorean triple, \hyperpage{220}
 
   \indexspace
 
@@ -317,7 +314,7 @@
   \item sắp xếp nổi bọt, \hyperpage{27}
   \item Sắp xếp trộn, \hyperpage{29}
   \item sắp xếp đếm phân phối, \hyperpage{31}
-  \item Số Fibonacci, \hyperpage{14}
+  \item Số Fibonacci, \hyperpage{14}, \hyperpage{220}
   \item số hoàn hảo, \hyperpage{212}
   \item Số học, \hyperpage{211}
   \item Số nguyên, \hyperpage{6}
@@ -328,6 +325,7 @@
   \indexspace
 
   \item Thuật toán Euclid, \hyperpage{215}
+  \item Thuật toán Euclid mở rộng, \hyperpage{218}
   \item Thuật toán Kadane, \hyperpage{25}
   \item thuật toán Kruskal, \hyperpage{152}
   \item thuật toán Prim, \hyperpage{157}
@@ -371,20 +369,22 @@
   \indexspace
 
   \item Warnsdorf's rule, \hyperpage{194}
-  \item Wilson's theorem, \hyperpage{221}
   \item winning state, \hyperpage{253}
 
   \indexspace
 
   \item Z-algorithm, \hyperpage{266}
   \item Z-array, \hyperpage{266}
-  \item Zeckendorf's theorem, \hyperpage{220}
 
   \indexspace
 
   \item Đường kính, \hyperpage{145}
   \item Định lý Euler, \hyperpage{216}
   \item Định lý Fermat, \hyperpage{216}
+  \item Định lý Lagrange, \hyperpage{220}
+  \item Định lý số dư Trung Quốc, \hyperpage{219}
+  \item Định lý Wilson, \hyperpage{221}
+  \item Định lý Zeckendorf, \hyperpage{220}
   \item đoạn con có tổng lớn nhất, \hyperpage{24}
   \item đoạn tịnh tiến, \hyperpage{89}
   \item đơn đồ thị, \hyperpage{121}

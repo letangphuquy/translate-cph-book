@@ -270,13 +270,13 @@
 \contentsline {subsubsection}{Định lý Fermat và định lý Euler}{216}{lstnumber.-151.7}%
 \contentsline {subsubsection}{Nghịch đảo đồng dư}{217}{lstnumber.-151.7}%
 \contentsline {subsubsection}{Số học của máy tính}{218}{lstnumber.-151.7}%
-\contentsline {section}{\numberline {21.3}Solving equations}{218}{section.21.3}%
-\contentsline {subsubsection}{Chinese remainder theorem}{219}{section.21.3}%
-\contentsline {section}{\numberline {21.4}Other results}{220}{section.21.4}%
-\contentsline {subsubsection}{Lagrange's theorem}{220}{section.21.4}%
-\contentsline {subsubsection}{Zeckendorf's theorem}{220}{section.21.4}%
-\contentsline {subsubsection}{Pythagorean triples}{220}{section.21.4}%
-\contentsline {subsubsection}{Wilson's theorem}{221}{section.21.4}%
+\contentsline {section}{\numberline {21.3}Giải phương trình}{218}{section.21.3}%
+\contentsline {subsubsection}{Định lý số dư Trung Quốc}{219}{section.21.3}%
+\contentsline {section}{\numberline {21.4}Kết quả khác}{220}{section.21.4}%
+\contentsline {subsubsection}{Định lý Lagrange}{220}{section.21.4}%
+\contentsline {subsubsection}{Định lý Zeckendorf}{220}{section.21.4}%
+\contentsline {subsubsection}{Bộ ba Pythagore}{220}{section.21.4}%
+\contentsline {subsubsection}{Định lý Wilson}{221}{section.21.4}%
 \contentsline {chapter}{\numberline {22}Combinatorics}{223}{chapter.22}%
 \contentsline {section}{\numberline {22.1}Binomial coefficients}{224}{section.22.1}%
 \contentsline {subsubsection}{Formula 1}{224}{section.22.1}%

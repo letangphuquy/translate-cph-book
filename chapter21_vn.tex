@@ -500,84 +500,75 @@ unsigned int x = 123456789;
 cout << x*x << "\n"; // 2537071545
 \end{lstlisting}
 
-\section{Solving equations}
+\section{Giải phương trình}
 
-\subsubsection*{Diophantine equations}
+\subsubsection*{Phương trình Diophantine}
 
-\index{Diophantine equation}
+\index{Phương trình Diophantine}
 
-A \key{Diophantine equation}
-%\footnote{Diophantus of Alexandria was a Greek mathematician who lived in the 3th century.}
-is an equation of the form
+\key{Phương trình Diophantine} là
+%\footnote{Diophantus nước Alexandria là một nhà toán học Hy Lạp sống vào thế kỷ 3.}
+phương trình có dạng
 \[ ax + by = c, \]
-where $a$, $b$ and $c$ are constants
-and the values of $x$ and $y$ should be found.
-Each number in the equation has to be an integer.
-For example, one solution for the equation
-$5x+2y=11$ is $x=3$ and $y=-2$.
+trong đó $a$, $b$ và $c$ là các hằng số
+và các giá trị của $x$ và $y$ cần được tìm.
+Mỗi số trong phương trình phải là số nguyên.
+Ví dụ, một nghiệm của phương trình
+$5x+2y=11$ là $x=3$ và $y=-2$.
 
-\index{extended Euclid's algorithm}
+\index{Thuật toán Euclid mở rộng}
 
-We can efficiently solve a Diophantine equation
-by using Euclid's algorithm.
-It turns out that we can extend Euclid's algorithm
-so that it will find numbers $x$ and $y$
-that satisfy the following equation:
-\[
-ax + by = \textrm{gcd}(a,b)
-\]
+Ta có thể giải một Phương trình Diophantine một cách hiệu quả
+bằng cách sử dụng thuật toán Euclid.
+Hóa ra rằng, ta có thể mở rộng thuật toán Euclid
+để nó tìm được các số $x$ và $y$ thỏa mãn
+phương trình sau:
+\[ ax + by = \textrm{gcd}(a,b). \]
 
-A Diophantine equation can be solved if
-$c$ is divisible by
+Một phương trình Diophantine có thể giải được
+nếu $c$ chia hết cho
 $\textrm{gcd}(a,b)$,
-and otherwise it cannot be solved.
+ngược lại thì không.
 
-As an example, let us find numbers $x$ and $y$
-that satisfy the following equation:
-\[
-39x + 15y = 12
-\]
-The equation can be solved, because
-$\textrm{gcd}(39,15)=3$ and $3 \mid 12$.
-When Euclid's algorithm calculates the
-ước chung lớn nhất of 39 and 15,
-it produces the following sequence of function calls:
-\[
-\textrm{gcd}(39,15) = \textrm{gcd}(15,9)
+Ví dụ, hãy tìm các số $x$ và $y$ thỏa mãn phương trình sau:
+\[ 39x + 15y = 12 \]
+Phương trình này có nghiệm vì
+$\textrm{gcd}(39,15)=3$ và $3 \mid 12$.
+Khi thuật toán Euclid tính, nó sẽ tạo ra
+chuỗi các lời gọi hàm sau:
+\[ \textrm{gcd}(39,15) = \textrm{gcd}(15,9)
 = \textrm{gcd}(9,6) = \textrm{gcd}(6,3)
 = \textrm{gcd}(3,0) = 3 \]
-This corresponds to the following equations:
-\[
-\begin{array}{lcl}
+Điều này tương ứng với các phương trình sau:
+\[ \begin{array}{lcl}
 39 - 2 \cdot 15 & = & 9 \\
 15 - 1 \cdot 9 & = & 6 \\
 9 - 1 \cdot 6 & = & 3 \\
-\end{array}
-\]
-Using these equations, we can derive
+\end{array} \]
+
+Từ những phương trình này, ta có thể suy ra
 \[
 39 \cdot 2 + 15 \cdot (-5) = 3
 \]
-and by multiplying this by 4, the result is
+nhân cả hai vế với 4, ta được
 \[
 39 \cdot 8 + 15 \cdot (-20) = 12,
 \]
-so a solution to the equation is
-$x=8$ and $y=-20$.
+vì thế, một nghiệm của phương trình là $x=8$ và $y=-20$.
 
-A solution to a Diophantine equation is not unique,
-because we can form an infinite số lượng solutions
-if we know one solution.
-If a pair $(x,y)$ is a solution, then also all pairs
+Nghiệm của phương trình Diophantine không độc nhất,
+vì ta có thể tạo ra vô số nghiệm
+nếu ta biết một nghiệm.
+Nếu cặp $(x,y)$ là một nghiệm, thì tất cả các cặp
 \[(x+\frac{kb}{\textrm{gcd}(a,b)},y-\frac{ka}{\textrm{gcd}(a,b)})\]
-are solutions, where $k$ is any integer.
+cũng là nghiệm, trong đó $k$ là một số nguyên bất kỳ.
 
-\subsubsection{Chinese remainder theorem}
+\subsubsection{Định lý số dư Trung Quốc}
 
-\index{Chinese remainder theorem}
+\index{Định lý số dư Trung Quốc}
 
-The \key{Chinese remainder theorem} solves
-a group of equations of the form
+\key{Định lý số dư Trung Quốc}  giải
+một hệ phương trình có dạng
 \[
 \begin{array}{lcl}
 x & = & a_1 \bmod m_1 \\
@@ -586,21 +577,26 @@ x & = & a_2 \bmod m_2 \\
 x & = & a_n \bmod m_n \\
 \end{array}
 \]
-where all pairs of $m_1,m_2,\ldots,m_n$ are nguyên tố cùng nhau.
+trong đó $m_1,m_2,\ldots,m_n$ đôi một nguyên tố cùng nhau.
+
+Gọi $x^{-1}_m$ là nghịch đảo của $x$ theo modulo $m$,
+và \[ X_k = \frac{m_1 m_2 \cdots m_n}{m_k}.\]
+Sử dụng các ký hiệu này, một nghiệm của hệ phương trình là
+\[x = a_1 X_1 {X_1}^{-1}_{m_1} + a_2 X_2 {X_2}^{-1}_{m_2} + \cdots + a_n X_n {X_n}^{-1}_{m_n}.\]
+Trong nghiệm này, với mỗi $k=1,2,\ldots,n$,
+\[a_k X_k {X_k}^{-1}_{m_k} \bmod m_k = a_k,\]
+vì
+\[X_k {X_k}^{-1}_{m_k} \bmod m_k = 1.\]
+Vì tất cả các số khác trong tổng đều chia hết cho $m_k$,
+nên chúng không ảnh hưởng đến phần dư,
+và $x \bmod m_k = a_k$.
 
 Let $x^{-1}_m$ be the inverse of $x$ modulo $m$, and
 \[ X_k = \frac{m_1 m_2 \cdots m_n}{m_k}.\]
 Using this notation, a solution to the equations is
 \[x = a_1 X_1 {X_1}^{-1}_{m_1} + a_2 X_2 {X_2}^{-1}_{m_2} + \cdots + a_n X_n {X_n}^{-1}_{m_n}.\]
-In this solution, for each $k=1,2,\ldots,n$,
-\[a_k X_k {X_k}^{-1}_{m_k} \bmod m_k = a_k,\]
-because
-\[X_k {X_k}^{-1}_{m_k} \bmod m_k = 1.\]
-Since all other terms in the sum are divisible by $m_k$,
-they have no effect on the remainder,
-and $x \bmod m_k = a_k$.
 
-For example, a solution for
+Ví dụ, một nghiệm của hệ
 \[
 \begin{array}{lcl}
 x & = & 3 \bmod 5 \\
@@ -608,90 +604,89 @@ x & = & 4 \bmod 7 \\
 x & = & 2 \bmod 3 \\
 \end{array}
 \]
-is
+là
 \[ 3 \cdot 21 \cdot 1 + 4 \cdot 15 \cdot 1 + 2 \cdot 35 \cdot 2 = 263.\]
 
-Once we have found a solution $x$,
-we can create an infinite số lượng other solutions,
-because all numbers of the form
+Một khi ta đã tìm được nghiệm $x$,
+ta có thể tạo ra vô số nghiệm khác,
+vì tất cả các số có dạng
 \[x+m_1 m_2 \cdots m_n\]
-are solutions.
+đều là nghiệm.
 
-\section{Other results}
+\section{Kết quả khác}
 
-\subsubsection{Lagrange's theorem}
+\subsubsection{Định lý Lagrange}
 
-\index{Lagrange's theorem}
+\index{Định lý Lagrange}
 
-\key{Lagrange's theorem}
-%\footnote{J.-L. Lagrange (1736--1813) was an Italian mathematician.}
-states that every positive integer
-can be represented as a sum of four squares, i.e.,
+\key{Định lý Lagrange} 
+%\footnote{J.-L. Lagrange (1736--1813) là một nhà toán học người Ý.}
+phát biểu rằng mọi số nguyên dương
+đều có thể biểu diễn dưới dạng tổng của bốn số bình phương, tức là
 $a^2+b^2+c^2+d^2$.
-For example, the number 123 can be represented
-as the sum $8^2+5^2+5^2+3^2$.
+Ví dụ, số 123 có thể biểu diễn
+dưới dạng tổng $8^2+5^2+5^2+3^2$.
 
-\subsubsection{Zeckendorf's theorem}
+\subsubsection{Định lý Zeckendorf}
 
-\index{Zeckendorf's theorem}
-\index{Fibonacci number}
+\index{Định lý Zeckendorf}
+\index{Số Fibonacci}
 
-\key{Zeckendorf's theorem}
-%\footnote{E. Zeckendorf published the theorem in 1972 \cite{zec72}; however, this was not a new result.}
-states that every
-positive integer has a unique representation
-as a sum of Fibonacci numbers such that
-no two numbers are equal or consecutive
-Fibonacci numbers.
-For example, the number 74 can be represented
-as the sum $55+13+5+1$.
+\key{Định lý Zeckendorf}
+%\footnote{E. Zeckendorf công bố định lý này vào năm 1972 \cite{zec72}; tuy nhiên, đây không phải là một kết quả mới.}
+phát biểu rằng mọi số nguyên dương
+có một biểu diễn duy nhất dưới dạng tổng các số Fibonacci
+sao cho không có hai số nào bằng nhau hoặc là hai số Fibonacci liên tiếp.
+Ví dụ, số 74 có thể biểu diễn
+dưới dạng tổng $55+13+5+1$.
 
-\subsubsection{Pythagorean triples}
 
-\index{Pythagorean triple}
-\index{Euclid's formula}
+\subsubsection{Bộ ba Pythagore}
 
-A \key{Pythagorean triple} is a triple $(a,b,c)$
-that satisfies the Pythagorean theorem
-$a^2+b^2=c^2$, which means that there is a right triangle
-with side lengths $a$, $b$ and $c$.
-For example, $(3,4,5)$ is a Pythagorean triple.
+\index{Bộ ba Pythagore}
+\index{Công thức Euclid}
 
-If $(a,b,c)$ is a Pythagorean triple,
-all triples of the form $(ka,kb,kc)$
-are also Pythagorean triples where $k>1$.
-A Pythagorean triple is \emph{primitive} if
-$a$, $b$ and $c$ are nguyên tố cùng nhau,
-and all Pythagorean triples can be constructed
-from primitive triples using a multiplier $k$.
+\key{Bộ ba Pythagore} là bộ ba số nguyên dương $(a,b,c)$
+thỏa mãn đẳng thức Pythagore
+$a^2+b^2=c^2$, tức là có một tam giác vuông
+có độ dài các cạnh lần lượt là $a$, $b$ và $c$.
+Ví dụ, $(3,4,5)$ là một bộ ba Pythagore.
 
-\key{Euclid's formula} can be used to produce
-all primitive Pythagorean triples.
-Each such triple is of the form
+Nếu $(a,b,c)$ là một bộ ba Pythagore,
+tất cả các bộ ba có dạng $(ka,kb,kc)$
+cũng là bộ ba Pythagore với $k>1$.
+Một bộ ba Pythagore được gọi là \emph{nguyên thủy}
+nếu $a$, $b$ và $c$ nguyên tố cùng nhau,
+và tất cả các bộ ba Pythagore đều có thể tạo ra được
+từ các bộ ba nguyên thủy bằng cách nhân với một hằng số $k$.
+
+\key{Công thức Euclid} có thể được sử dụng để tạo ra
+tất cả các bộ ba Pythagore nguyên thủy.
+Mỗi bộ ba như vậy có dạng
 \[(n^2-m^2,2nm,n^2+m^2),\]
-where $0<m<n$, $n$ and $m$ are nguyên tố cùng nhau
-and at least one of $n$ and $m$ is even.
-For example, when $m=1$ and $n=2$, the formula
-produces the smallest Pythagorean triple
+trong đó $0<m<n$, $n$ và $m$ nguyên tố cùng nhau
+và ít nhất một trong hai số $n$ và $m$ là số chẵn.
+Ví dụ, khi $m=1$ và $n=2$, công thức
+tạo ra bộ ba Pythagore nhỏ nhất
 \[(2^2-1^2,2\cdot2\cdot1,2^2+1^2)=(3,4,5).\]
 
-\subsubsection{Wilson's theorem}
+\subsubsection{Định lý Wilson}
 
-\index{Wilson's theorem}
+\index{Định lý Wilson}
 
-\key{Wilson's theorem}
-%\footnote{J. Wilson (1741--1793) was an English mathematician.}
-states that a number $n$
-is prime exactly when
+\key{Định lý Wilson}
+%\footnote{J. Wilson (1741--1793) là một nhà toán học người Anh.}
+phát biểu rằng một số $n$
+là số nguyên tố khi và chỉ khi
 \[(n-1)! \bmod n = n-1.\]
-For example, the number 11 is prime, because
+Ví dụ, số 11 là số nguyên tố, vì
 \[10! \bmod 11 = 10,\]
-and the number 12 is not prime, because
+và số 12 không phải là số nguyên tố, vì
 \[11! \bmod 12 = 0 \neq 11.\]
 
-Hence, Wilson's theorem can be used to find out
-whether a number is prime. However, in practice, the theorem cannot be
-applied to large values of $n$, because it is difficult
-to calculate values of $(n-1)!$ when $n$ is large.
-
+Vì vậy, định lý Wilson có thể dùng để kiểm tra
+một số có phải là số nguyên tố hay không.
+Tuy nhiên, trong thực tế, định lý này không thể áp dụng
+cho các giá trị $n$ lớn,
+vì tính toán $(n-1)!$ với $n$ lớn là một việc khó khăn.
 
