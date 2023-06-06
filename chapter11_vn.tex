@@ -1,0 +1,753 @@
+\chapter{Đồ thị cơ bản}
+
+Rất nhiều bài toán lập trình có thể được giải bằng
+cách mô hình hóa thành một bài toán đồ thị.
+Một ví dụ điển hình của đồ thị là một mạng lưới
+gồm các đường đi và thành phố trong một quốc gia.
+Đôi lúc, mô hình đồ thị sẽ bị giấu đi và sẽ không dễ
+để nhận ra hướng giải này.
+
+Trong phần này, ta sẽ nói về các thuật toán đồ thị
+và tập trung chủ yếu vào các chủ đề quan trọng 
+trong lập trình thi đấu.
+Ở chương này, ta sẽ đi qua các khái niệm
+liên quan tới đồ thị, 
+và học các cách khác nhau để biểu diễn đồ thị 
+trong các thuật toán.
+
+\section{Các thuật ngữ của đồ thị}
+
+\index{đồ thị}
+\index{đỉnh}
+\index{cạnh}
+
+Một \key{đồ thị} gồm các \key{đỉnh}
+và các \key{cạnh}. Trong cuốn sách này,
+biến $n$ sẽ chỉ số lượng đỉnh
+trong một đồ thị, và biến $m$ chỉ
+số lượng cạnh.
+Các đỉnh sẽ được đánh số
+bằng các số nguyên $1,2,\ldots,n$.
+
+Ví dụ, đồ thị sau gồm có 5 đỉnh và 7 cạnh:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+\index{đường đi}
+
+Một \key{đường đi} sẽ nối từ đỉnh $a$ tới đỉnh $b$
+bằng các cạnh của đồ thị.
+\key{Độ dài} của một đường đi là số 
+cạnh nằm trên đường đi đó. Ví dụ, đồ thị ở trên chứa 
+một đường đi $1 \rightarrow 3 \rightarrow 4 \rightarrow 5$
+có độ dài 3 
+từ đỉnh 1 tới đỉnh 5:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+\index{chu trình}
+
+Một đường đi là \key{chu trình} nếu đỉnh đầu tiên
+trùng với đỉnh cuối cùng. Ví dụ, đồ thị trên chứa
+một chu trình $1 \rightarrow 3 \rightarrow 4 \rightarrow 1$.
+Một đường đi là \key{đường đi đơn} nếu mỗi đỉnh thuộc đường đi
+xuất hiện tối đa 1 lần.
+
+% 
+% \begin{itemize}
+% \item $1 \rightarrow 2 \rightarrow 5$ (length 2)
+% \item $1 \rightarrow 4 \rightarrow 5$ (length 2)
+% \item $1 \rightarrow 2 \rightarrow 4 \rightarrow 5$ (length 3)
+% \item $1 \rightarrow 3 \rightarrow 4 \rightarrow 5$ (length 3)
+% \item $1 \rightarrow 4 \rightarrow 2 \rightarrow 5$ (length 3)
+% \item $1 \rightarrow 3 \rightarrow 4 \rightarrow 2 \rightarrow 5$ (length 4)
+% \end{itemize}
+
+\subsubsection{Tính liên thông}
+
+\index{đồ thị liên thông}
+
+Một đồ thị là \key{liên thông} nếu giữa hai đỉnh bất kỳ
+luôn tồn tại ít nhất một đường đi.
+Ví dụ, đồ thị sau là liên thông:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\end{tikzpicture}
+\end{center}
+
+Đồ thị sau không liên thông
+vì ta không thể đi từ đỉnh 4 tới
+bất kỳ đỉnh nào khác.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (3);
+\end{tikzpicture}
+\end{center}
+
+\index{Thành phần liên thông}
+
+Các phần liên thông của một đồ thị 
+được gọi là các \key{thành phần liên thông}.
+Ví dụ, đồ thị sau chứa 3 thành phần liên thông:
+$\{1,\,2,\,3\}$,
+$\{4,\,5,\,6,\,7\}$ và
+$\{8\}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+
+\node[draw, circle] (6) at (6,1) {$6$};
+\node[draw, circle] (7) at (9,1) {$7$};
+\node[draw, circle] (4) at (6,3) {$4$};
+\node[draw, circle] (5) at (9,3) {$5$};
+
+\node[draw, circle] (8) at (11,2) {$8$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (4) -- (5);
+\path[draw,thick,-] (5) -- (7);
+\path[draw,thick,-] (6) -- (7);
+\path[draw,thick,-] (6) -- (4);
+\end{tikzpicture}
+\end{center}
+
+\index{cây}
+
+Một \key{cây} là một đồ thị liên thông
+gồm $n$ đỉnh và $n-1$ cạnh.
+Tồn tại duy nhất một đường đi giữa hai đỉnh
+bất kỳ của một cây.
+Ví dụ, đồ thị sau đây là một cây:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+%\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (4);
+%\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Hướng của cạnh}
+
+\index{đồ thị có hướng}
+
+Một đồ thị là \key{có hướng}
+nếu ta chỉ có thể đi qua các cạnh theo
+một hướng duy nhất.
+Ví dụ, đồ thị sau là đồ thị có hướng:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (2) -- (4);
+\path[draw,thick,->,>=latex] (2) -- (5);
+\path[draw,thick,->,>=latex] (4) -- (5);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\path[draw,thick,->,>=latex] (3) -- (1);
+\end{tikzpicture}
+\end{center}
+
+Đồ thị trên chứa
+một đường $3 \rightarrow 1 \rightarrow 2 \rightarrow 5$
+từ đỉnh $3$ tới đỉnh $5$,
+nhưng không có đường đi ngược lại
+từ đỉnh $5$ tới đỉnh $3$.
+
+\subsubsection{Trọng số cạnh}
+
+\index{đồ thị có trọng số}
+
+Trong một đồ thị \key{có trọng số}, mỗi cạnh sẽ được gán
+một \key{trọng số}.
+Các trọng số thường được coi như độ dài của cạnh.
+Ví dụ, đồ thị sau đây là đồ thị có trọng số:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:1] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:7] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:6] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:7] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:3] {} (5);
+\end{tikzpicture}
+\end{center}
+
+Độ dài của một đường đi trong đồ thị có trọng số
+là tổng trọng số của các cạnh thuộc đường đi.
+Ví dụ, trong đồ thị trên, 
+độ dài của đường đi
+$1 \rightarrow 2 \rightarrow 5$ là $12$,
+và độ dài của đường đi
+$1 \rightarrow 3 \rightarrow 4 \rightarrow 5$ là $11$.
+Đường đi thứ hai là đường đi \key{ngắn nhất} từ đỉnh $1$ tới đỉnh $5$.
+
+\subsubsection{Đỉnh kề và bậc của đỉnh}
+
+\index{đỉnh kề}
+\index{bậc}
+
+Hai đỉnh được gọi là \key{kề nhau}
+nếu tồn tại một cạnh giữa chúng.
+\key{Bậc} của một đỉnh
+là số lượng đỉnh kề nó.
+Ví dụ, trong đồ thị sau,
+các đỉnh kề của đỉnh 2 là 1, 4, và 5,
+nên bậc của nó là 3.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+%\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Tổng bậc của các đỉnh trong một đồ thị luôn luôn là $2m$,
+trong đó $m$ là số lượng cạnh,
+vì mỗi cạnh
+sẽ tăng bậc của đúng hai đỉnh thêm một.
+Do đó, tổng bậc của các đỉnh sẽ luôn là số chẵn.
+
+\index{đồ thị chính quy}
+\index{đồ thị đầy đủ}
+
+Một đồ thị \key{chính quy} là đồ thị mà
+bậc của các đỉnh giống nhau và bằng một hằng số $d$.
+Mộ đồ thị \key{đầy đủ} là đồ thị mà
+bậc của các đỉnh là $n-1$, hay nói cách khác,
+đồ thị chứa tất cả các cạnh có thể nối được
+giữa các đỉnh.
+
+\index{bậc vào}
+\index{bậc ra}
+
+Trong một đồ thị có hướng, \key{bậc vào}
+của một đỉnh là số lượng cạnh
+đi vào đỉnh đó,
+và \key{bậc ra} của một đỉnh
+là số lượng cạnh đi ra khỏi đỉnh đó.
+Ví dụ, trong đồ thị sau,
+bậc vào của đỉnh 2 là 2,
+còn bậc ra của đỉnh 2 là 1.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (1) -- (3);
+\path[draw,thick,->,>=latex] (1) -- (4);
+\path[draw,thick,->,>=latex] (3) -- (4);
+\path[draw,thick,->,>=latex] (2) -- (4);
+\path[draw,thick,<-,>=latex] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Tô màu}
+
+\index{tô màu}
+\index{đồ thị hai phía}
+
+Một cách \key{tô màu} đồ thị là một cách
+gán cho mỗi đỉnh một màu sao cho
+không có hai đỉnh kề nào có màu giống nhau.
+
+Một đồ thị \key{hai phía} là một đồ thị
+tồn tại cách tô màu với chỉ hai màu.
+Người ta chứng minh được rằng,
+một đồ thị là đồ thị hai phía khi và chỉ khi
+nó không chứa bất kỳ chu trình độ dài lẻ nào.
+Ví dụ, đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$2$};
+\node[draw, circle] (2) at (4,3) {$3$};
+\node[draw, circle] (3) at (1,1) {$5$};
+\node[draw, circle] (4) at (4,1) {$6$};
+\node[draw, circle] (5) at (-2,1) {$4$};
+\node[draw, circle] (6) at (-2,3) {$1$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+\end{tikzpicture}
+\end{center}
+là đồ thị hai phía, và nó có thể được tô màu như sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle, fill=blue!40] (1) at (1,3) {$2$};
+\node[draw, circle, fill=red!40] (2) at (4,3) {$3$};
+\node[draw, circle, fill=red!40] (3) at (1,1) {$5$};
+\node[draw, circle, fill=blue!40] (4) at (4,1) {$6$};
+\node[draw, circle, fill=red!40] (5) at (-2,1) {$4$};
+\node[draw, circle, fill=blue!40] (6) at (-2,3) {$1$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+\end{tikzpicture}
+\end{center}
+Tuy nhiên, đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$2$};
+\node[draw, circle] (2) at (4,3) {$3$};
+\node[draw, circle] (3) at (1,1) {$5$};
+\node[draw, circle] (4) at (4,1) {$6$};
+\node[draw, circle] (5) at (-2,1) {$4$};
+\node[draw, circle] (6) at (-2,3) {$1$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (1) -- (6);
+\end{tikzpicture}
+\end{center}
+không phải đồ thị hai phía, vì ta không thể tô màu 
+chu trình gồm 3 đỉnh sau chỉ bằng hai màu:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$2$};
+\node[draw, circle] (2) at (4,3) {$3$};
+\node[draw, circle] (3) at (1,1) {$5$};
+\node[draw, circle] (4) at (4,1) {$6$};
+\node[draw, circle] (5) at (-2,1) {$4$};
+\node[draw, circle] (6) at (-2,3) {$1$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (1) -- (6);
+
+\path[draw=red,thick,-,line width=2pt] (1) -- (3);
+\path[draw=red,thick,-,line width=2pt] (3) -- (6);
+\path[draw=red,thick,-,line width=2pt] (6) -- (1);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Đơn đồ thị}
+
+\index{đơn đồ thị}
+
+Một \key{đơn đồ thị} là đồ thị mà
+không có cạnh nào có đỉnh bắt đầu và kết thúc trùng nhau,
+và không có nhiều cạnh khác nhau giữa hai đỉnh bất kỳ.
+Thông thường ta sẽ xem như các đồ thị đều là đơn đồ thị.
+Ví dụ, đồ thị sau đây \emph{không phải} đơn đồ thị:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$2$};
+\node[draw, circle] (2) at (4,3) {$3$};
+\node[draw, circle] (3) at (1,1) {$5$};
+\node[draw, circle] (4) at (4,1) {$6$};
+\node[draw, circle] (5) at (-2,1) {$4$};
+\node[draw, circle] (6) at (-2,3) {$1$};
+
+\path[draw,thick,-] (1) edge [bend right=20] (2);
+\path[draw,thick,-] (2) edge [bend right=20] (1);
+%\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+
+\tikzset{every loop/.style={in=135,out=190}}
+\path[draw,thick,-] (5) edge [loop left] (5);
+\end{tikzpicture}
+\end{center}
+
+\section{Biểu diễn đồ thị}
+
+Có rất nhiều cách để biểu diễn đồ thị trong
+các thuật toán.
+Việc lựa chọn cấu trúc dữ liệu nào
+sẽ dựa vào kích cỡ của đồ thị và
+cách thuật toán hoạt động.
+Tiếp theo chúng ta sẽ đi qua 3 cách biểu diễn thông dụng.
+
+\subsubsection{Biểu diễn bằng danh sách kề}
+
+\index{Danh sách kề}
+
+Với cách biểu diễn bằng danh sách kề,
+mỗi đỉnh $x$ trong đồ thị sẽ có một \key{danh sách kề}
+gồm các đỉnh tồn tại cạnh nối từ $x$ tới các đỉnh này.
+Biểu diễn bằng danh sách kề là cách phổ biến nhất
+để biểu diễn đồ thị, và có thể áp dụng cách này để
+cài đặt hiệu quả phần lớn các thuật toán.
+
+Ta có thể lưu trữ các danh sách kề một cách thuận tiện
+bằng cách khai báo một mảng chứa các vector như sau:
+\begin{lstlisting}
+vector<int> adj[N];
+\end{lstlisting}
+
+Hằng số $N$ sẽ được chọn sao cho
+lưu trữ được tất cả các danh sách kề.
+Ví dụ, đồ thị
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (2) -- (3);
+\path[draw,thick,->,>=latex] (2) -- (4);
+\path[draw,thick,->,>=latex] (3) -- (4);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\end{tikzpicture}
+\end{center}
+có thể được lưu trữ như sau:
+\begin{lstlisting}
+adj[1].push_back(2);
+adj[2].push_back(3);
+adj[2].push_back(4);
+adj[3].push_back(4);
+adj[4].push_back(1);
+\end{lstlisting}
+
+Nếu đồ thị là vô hướng, ta có thể lưu trữ tương tự,
+nhưng mỗi cạnh cần phải được thêm theo cả hai hướng.
+
+Với đồ thị có trọng số, cấu trúc dữ liệu của ta có thể
+được biến đổi như sau:
+
+\begin{lstlisting}
+vector<pair<int,int>> adj[N];
+\end{lstlisting}
+
+Ở đây, danh sách kề của đỉnh $a$
+sẽ chứa cặp $(b,w)$ khi có một cạnh từ đỉnh $a$ tới đỉnh $b$
+với trọng số $w$. Ví dụ, đồ thị
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,->,>=latex] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=above:7] {} (3);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=left:6] {} (4);
+\path[draw,thick,->,>=latex] (3) -- node[font=\small,label=right:5] {} (4);
+\path[draw,thick,->,>=latex] (4) -- node[font=\small,label=left:2] {} (1);
+\end{tikzpicture}
+\end{center}
+có thể được lưu trữ như sau:
+\begin{lstlisting}
+adj[1].push_back({2,5});
+adj[2].push_back({3,7});
+adj[2].push_back({4,6});
+adj[3].push_back({4,5});
+adj[4].push_back({1,2});
+\end{lstlisting}
+
+Lợi ích của việc sử dụng danh sách kề đó chính là
+ta có thể tìm các đỉnh kề của đỉnh cho trước một cách hiệu quả.
+Ví dụ, vòng lặp sau đây có thể duyệt qua tất cả các đỉnh kề của
+đỉnh $s$.
+
+\begin{lstlisting}
+for (auto u : adj[s]) {
+    // process node u
+}
+\end{lstlisting}
+
+\subsubsection{Biểu diễn bằng ma trận kề}
+
+\index{ma trận kề}
+
+Một \key{ma trận kề} là một mảng hai chiều
+cho biết đồ thị chứa những cạnh nào.
+Ta có thể thông qua ma trận kề mà kiểm tra sự tồn tại
+của cạnh giữa hai đỉnh một cách hiệu quả.
+Ma trận kề có thể được lưu trữ dưới dạng một mảng
+\begin{lstlisting}
+int adj[N][N];
+\end{lstlisting}
+trong đó mỗi giá trị $\texttt{adj}[a][b]$ cho biết
+đồ thị có chứa cạnh từ
+đỉnh $a$ tới đỉnh $b$ hay không.
+Nếu đồ thị có chứa cạnh này thì
+$\texttt{adj}[a][b]=1$,
+ngược lại $\texttt{adj}[a][b]=0$.
+Ví dụ, đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (2) -- (3);
+\path[draw,thick,->,>=latex] (2) -- (4);
+\path[draw,thick,->,>=latex] (3) -- (4);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\end{tikzpicture}
+\end{center}
+có thể được biểu diễn như sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) grid (4,4);
+\node at (0.5,0.5) {1};
+\node at (1.5,0.5) {0};
+\node at (2.5,0.5) {0};
+\node at (3.5,0.5) {0};
+\node at (0.5,1.5) {0};
+\node at (1.5,1.5) {0};
+\node at (2.5,1.5) {0};
+\node at (3.5,1.5) {1};
+\node at (0.5,2.5) {0};
+\node at (1.5,2.5) {0};
+\node at (2.5,2.5) {1};
+\node at (3.5,2.5) {1};
+\node at (0.5,3.5) {0};
+\node at (1.5,3.5) {1};
+\node at (2.5,3.5) {0};
+\node at (3.5,3.5) {0};
+\node at (-0.5,0.5) {4};
+\node at (-0.5,1.5) {3};
+\node at (-0.5,2.5) {2};
+\node at (-0.5,3.5) {1};
+\node at (0.5,4.5) {1};
+\node at (1.5,4.5) {2};
+\node at (2.5,4.5) {3};
+\node at (3.5,4.5) {4};
+\end{tikzpicture}
+\end{center}
+
+Nếu đồ thị có trọng số, ma trận kề có thể biến đổi
+để có thể lưu trọng số của cạnh nếu cạnh đó tồn tại.
+Bằng cách biểu diễn này, đồ thị
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,->,>=latex] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=above:7] {} (3);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=left:6] {} (4);
+\path[draw,thick,->,>=latex] (3) -- node[font=\small,label=right:5] {} (4);
+\path[draw,thick,->,>=latex] (4) -- node[font=\small,label=left:2] {} (1);
+\end{tikzpicture}
+\end{center}
+\begin{samepage}
+tương đương với ma trận sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) grid (4,4);
+\node at (0.5,0.5) {2};
+\node at (1.5,0.5) {0};
+\node at (2.5,0.5) {0};
+\node at (3.5,0.5) {0};
+\node at (0.5,1.5) {0};
+\node at (1.5,1.5) {0};
+\node at (2.5,1.5) {0};
+\node at (3.5,1.5) {5};
+\node at (0.5,2.5) {0};
+\node at (1.5,2.5) {0};
+\node at (2.5,2.5) {7};
+\node at (3.5,2.5) {6};
+\node at (0.5,3.5) {0};
+\node at (1.5,3.5) {5};
+\node at (2.5,3.5) {0};
+\node at (3.5,3.5) {0};
+\node at (-0.5,0.5) {4};
+\node at (-0.5,1.5) {3};
+\node at (-0.5,2.5) {2};
+\node at (-0.5,3.5) {1};
+\node at (0.5,4.5) {1};
+\node at (1.5,4.5) {2};
+\node at (2.5,4.5) {3};
+\node at (3.5,4.5) {4};
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+Điểm trừ của biểu diễn bằng ma trận kề
+là ma trận sẽ chứa $n^2$ phần tử mà phần lớn 
+trong số đó thường là 0.
+Do đó, cách biểu diễn trên không thể áp dụng
+cho các đồ thị lớn.
+
+\subsubsection{Biểu diễn bằng danh sách cạnh}
+
+\index{danh sách cạnh}
+
+Một \key{danh sách cạnh} sẽ chứa tất cả các cạnh của đồ thị
+theo một thứ tự nào đó.
+Đây là một cách biểu diễn đồ thị tiện lợi cho các thuật toán
+cần duyệt qua tất cả các cạnh của đồ thị và không cần phải tìm
+các cạnh kề một đỉnh nào đó.
+
+Danh sách cạnh có thể được lưu trữ trong một vector
+\begin{lstlisting}
+vector<pair<int,int>> edges;
+\end{lstlisting}
+trong đó mỗi cặp $(a,b)$ cho biết
+tồn tại một cạnh từ đỉnh $a$ tới đỉnh $b$.
+Do đó, đồ thị
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (2) -- (3);
+\path[draw,thick,->,>=latex] (2) -- (4);
+\path[draw,thick,->,>=latex] (3) -- (4);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\end{tikzpicture}
+\end{center}
+có thể được biểu diễn như sau:
+\begin{lstlisting}
+edges.push_back({1,2});
+edges.push_back({2,3});
+edges.push_back({2,4});
+edges.push_back({3,4});
+edges.push_back({4,1});
+\end{lstlisting}
+
+\noindent
+Nếu đồ thị có trọng số, ta có thể biến đổi
+cấu trúc dữ liệu như sau:
+\begin{lstlisting}
+vector<tuple<int,int,int>> edges;
+\end{lstlisting}
+Mỗi phần tử trong danh sách sẽ có dạng $(a,b,w)$,
+tương ứng với tồn tại một cạnh từ đỉnh $a$ tới đỉnh $b$ với trọng số $w$.
+Ví dụ, đồ thị
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (5,3) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,->,>=latex] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=above:7] {} (3);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=left:6] {} (4);
+\path[draw,thick,->,>=latex] (3) -- node[font=\small,label=right:5] {} (4);
+\path[draw,thick,->,>=latex] (4) -- node[font=\small,label=left:2] {} (1);
+\end{tikzpicture}
+\end{center}
+\begin{samepage}
+can be represented as follows\footnote{Trong một số trình dịch cũ, ta phải sử dụng hàm
+\texttt{make\_tuple} thay cho dấu ngoặc nhọn (ví dụ,
+\texttt{make\_tuple(1,2,5)} thay cho \texttt{\{1,2,5\}}).}:
+\begin{lstlisting}
+edges.push_back({1,2,5});
+edges.push_back({2,3,7});
+edges.push_back({2,4,6});
+edges.push_back({3,4,5});
+edges.push_back({4,1,2});
+\end{lstlisting}
+\end{samepage}
