@@ -103,7 +103,6 @@
   \item Euclid's formula, \hyperpage{220}
   \item Euclidean distance, \hyperpage{293}
   \item Euler tour technique, \hyperpage{180}
-  \item Euler's theorem, \hyperpage{216}
   \item Eulerian circuit, \hyperpage{188}
   \item Eulerian path, \hyperpage{187}
   \item expected value, \hyperpage{247}
@@ -113,7 +112,6 @@
 
   \item factor, \hyperpage{211}
   \item Fenwick tree, \hyperpage{94}
-  \item Fermat's theorem, \hyperpage{216}
   \item Fibonacci number, \hyperpage{220}, \hyperpage{238}
   \item flow, \hyperpage{195}
   \item Floyd's algorithm, \hyperpage{168}
@@ -216,8 +214,6 @@
   \item minimum query, \hyperpage{91}
   \item misère game, \hyperpage{256}
   \item Mo's algorithm, \hyperpage{273}
-  \item modular arithmetic, \hyperpage{216}
-  \item modular inverse, \hyperpage{217}
   \item Monte Carlo algorithm, \hyperpage{250}
   \item multinomial coefficient, \hyperpage{226}
   \item Mã hóa Huffman, \hyperpage{69}
@@ -229,6 +225,7 @@
   \item negative cycle, \hyperpage{135}
   \item \texttt{next\_permutation}, \hyperpage{55}
   \item nghịch thế, \hyperpage{28}
+  \item nghịch đảo đồng dư, \hyperpage{217}
   \item nguyên tố cùng nhau, \hyperpage{215}
   \item Ngôn ngữ lập trình, \hyperpage{3}
   \item nim game, \hyperpage{255}
@@ -386,6 +383,8 @@
   \indexspace
 
   \item Đường kính, \hyperpage{145}
+  \item Định lý Euler, \hyperpage{216}
+  \item Định lý Fermat, \hyperpage{216}
   \item đoạn con có tổng lớn nhất, \hyperpage{24}
   \item đoạn tịnh tiến, \hyperpage{89}
   \item đơn đồ thị, \hyperpage{121}
@@ -399,6 +398,7 @@
   \item đồ thị hai phía, \hyperpage{120}
   \item đồ thị liên thông, \hyperpage{118}
   \item đồ thị đầy đủ, \hyperpage{119}
+  \item đồng dư thức, \hyperpage{216}
   \item độ phức tạp bình phương, \hyperpage{22}
   \item độ phức tạp hằng số, \hyperpage{22}
   \item độ phức tạp logarit, \hyperpage{22}

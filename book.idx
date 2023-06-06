@@ -230,10 +230,10 @@
 \indexentry{Thuật toán Euclid|hyperpage}{215}
 \indexentry{nguyên tố cùng nhau|hyperpage}{215}
 \indexentry{Hàm phi Euler|hyperpage}{215}
-\indexentry{modular arithmetic|hyperpage}{216}
-\indexentry{Fermat's theorem|hyperpage}{216}
-\indexentry{Euler's theorem|hyperpage}{216}
-\indexentry{modular inverse|hyperpage}{217}
+\indexentry{đồng dư thức|hyperpage}{216}
+\indexentry{Định lý Fermat|hyperpage}{216}
+\indexentry{Định lý Euler|hyperpage}{216}
+\indexentry{nghịch đảo đồng dư|hyperpage}{217}
 \indexentry{Diophantine equation|hyperpage}{218}
 \indexentry{extended Euclid's algorithm|hyperpage}{218}
 \indexentry{Chinese remainder theorem|hyperpage}{219}

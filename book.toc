@@ -262,15 +262,14 @@
 \contentsline {subsubsection}{Mật độ các số nguyên tố}{212}{section.21.1}%
 \contentsline {subsubsection}{Các giả thuyết}{213}{section.21.1}%
 \contentsline {subsubsection}{Các thuật toán cơ bản}{213}{section.21.1}%
-\contentsline {subsubsection}{Basic algorithms}{213}{section.21.1}%
 \contentsline {subsubsection}{Sàng Eratosthenes}{214}{lstnumber.-148.11}%
 \contentsline {subsubsection}{Thuật toán Euclid}{215}{lstnumber.-149.6}%
 \contentsline {subsubsection}{Phi hàm Euler}{215}{lstnumber.-150.4}%
-\contentsline {section}{\numberline {21.2}Modular arithmetic}{216}{section.21.2}%
-\contentsline {subsubsection}{Modular exponentiation}{216}{section.21.2}%
-\contentsline {subsubsection}{Fermat's theorem and Euler's theorem}{216}{lstnumber.-151.7}%
-\contentsline {subsubsection}{Modular inverse}{217}{lstnumber.-151.7}%
-\contentsline {subsubsection}{Computer arithmetic}{218}{lstnumber.-151.7}%
+\contentsline {section}{\numberline {21.2}Đồng dư thức}{216}{section.21.2}%
+\contentsline {subsubsection}{Lũy thừa đồng dư}{216}{section.21.2}%
+\contentsline {subsubsection}{Định lý Fermat và định lý Euler}{216}{lstnumber.-151.7}%
+\contentsline {subsubsection}{Nghịch đảo đồng dư}{217}{lstnumber.-151.7}%
+\contentsline {subsubsection}{Số học của máy tính}{218}{lstnumber.-151.7}%
 \contentsline {section}{\numberline {21.3}Solving equations}{218}{section.21.3}%
 \contentsline {subsubsection}{Chinese remainder theorem}{219}{section.21.3}%
 \contentsline {section}{\numberline {21.4}Other results}{220}{section.21.4}%
