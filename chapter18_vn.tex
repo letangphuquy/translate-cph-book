@@ -57,7 +57,7 @@ May mắn thay , sử dụng một cách tương đồng với cách đã
 dùng ở Chương 16.3 , thì bất kỳ giá trị $\texttt{ancestor}(x,k)$
 nào cũng được tính toán một cách hiệu quả trong thời gian  $O(\log k)$ 
 sau khi đã tiền xử lý chúng.
-Ý tưởng là tính trước các giả trị  $\texttt{ancestor}(x,k)$
+Ý tưởng là tính trước các giá trị  $\texttt{ancestor}(x,k)$
 với $k \le n$  là lũy thừa của 2.
 Ví dụ , các giá trị cho cây trên như sau :
 
@@ -217,7 +217,7 @@ Ví dụ , xét vấn đề khi các nút có trọng số và nhiệm vụ củ
 là xử lý các truy vấn sau :
 \begin{itemize}
 \item Cập nhật giá trị của một nút.
-\item Tính tổng giả trị trong cây con của một nút.
+\item Tính tổng giá trị trong cây con của một nút.
 \end{itemize}
 
 Xét cây sau với số màu xanh là giá trị của các nút tương ứng.
@@ -370,7 +370,7 @@ Ví dụ , giá trị của cây con của nút $4$ có thể được tìm như
 \end{tikzpicture}
 \end{center}
 Để trả lời các truy vấn này một cách hiệu quả , 
-nó đủ để lưu các giá trị của nút trên một Cây chỉ số nhị phân hoặc
+nó đủ để lưu các giá trị của các nút trên một Cây chỉ số nhị phân hoặc
 Cây phân đoạn.
 Sau đó , ta có thể đồng thời cập nhật giá trị và tính
 tổng giá trị trong độ phức tạp thời gian là $O(\log n)$,
@@ -382,8 +382,8 @@ trên đường đi từ nút  gốc tới bất kì nút nào trong cây một
 cách hiệu quả.
 Xét vấn đề với các truy vấn ta cần phải thực hiện sau:
 \begin{itemize}
-\item thay đổi giá trị của một nút
-\item tính toán tổng giá trị trên một đường đi từ nút gốc tới một nút bất kỳ.
+\item Thay đổi giá trị của một nút.
+\item Tính toán tổng giá trị trên một đường đi từ nút gốc tới một nút bất kỳ.
 \end{itemize}
 
 Ví dụ , với cây như sau  thì tổng giá trị đường đi từ nút gốc tới nút 7 là
@@ -467,7 +467,7 @@ Ví dụ , mảng sau tương ứng với cây ở trên :
 \end{center}
 
 Khi giá trị của một nút tăng lên $x$,
-tổng của tất cả các nút trong cây con của nó tăng lên $x$.
+tổng của tất cả các giá trị của các nút trong cây con của nó tăng lên $x$.
 Ví dụ , nếu như giá trị của nút 4 tăng lên 1 , 
 thì mảng sẽ thay đổi như sau :
 
@@ -630,7 +630,7 @@ tạp thời gian $O(\log n)$ bằng cách tiền xử lý thông tin, chúng ta
 có thể tìm tổ tiên chung nhỏ nhất của bất kỳ cặp nút nào trong thời gian
 $O(\log n)$
 
-\subsubsection{Cách 2}
+\subsubsection{Thuật toán 2}
 
 Một cách khác để giải quyết vấn đề này là dựa vào
 mảng duyệt cây.\footnote{Thuật toán tổ tiên chung thấp nhất này đã được trình bày trong \cite{ben00}.
@@ -674,7 +674,7 @@ Một lần nữa , ý tưởng là duyệt qua các nút bằng DFS :
 \end{center}
 
 Tuy nhiên , chúng ta sử dụng một 
-nảng duyệt cây khác với lúc trước :
+mảng duyệt cây khác với lúc trước :
 ta thêm mỗi nút vào mảng \emph{ngay} 
 khi DFS thăm các nút , và không chỉ là lần đầu tiên thăm.
 Do đó , một nút có $k$ con sẽ xuất hiện $k+1$ lần trong mảng 
@@ -1069,7 +1069,7 @@ cho $\texttt{d}[s]$.
 Tuy nhiên , trước đó , ta \emph{đổi} giá trị của 
 $\texttt{d}[s]$ và $\texttt{d}[u]$ cho nhau nếu
 $\texttt{d}[s]$ nhỏ hơn $\texttt{d}[u]$.Bằng cách này , 
-mỗi giá trị chỉ bị copy với độ phức tạp thời gian $O(\log n)$
+mỗi giá trị chỉ bị sao chép với độ phức tạp thời gian $O(\log n)$
 suốt quá trình duyệt cây, đảm bảo sự hiệu quả của thuật toán.
 
 Để đổi giá trị của hai cấu trúc ánh xạ $a$ và $b$ hiệu quả,
@@ -1106,7 +1106,7 @@ Nếu $y$ đã được thăm , thuật
 toán sẽ thông báo tổ tiên chung nhỏ nhất của $x$ và $y$ 
 là nút có độ cao lớn nhất trong tập hợp của $y$.
 Tiếp đến , sau khi xử lý nút $x$ 
-thuật toán tham gia vào tập hợp của $x$ và cha của nó.
+thuật toán dung hợp tập hợp của $x$ và cha của nó.
 
 
 Ví dụ : giả sử chúng ta muốn tìm tổ tiên chung nhỏ nhất của các cặp nút $(5, 8)$ 
