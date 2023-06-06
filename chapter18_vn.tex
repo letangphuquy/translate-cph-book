@@ -14,16 +14,16 @@ Ví dụ như :
 \item Tổ tiên chung nhỏ nhất của 2 nút là gì?
 \end{itemize}
 
-\section{Tìm nút cha}
+\section{Tìm tổ tiên}
 
-\index{Nút cha}
+\index{Nút tổ tiên}
 
 \key{Tổ tiên} thứ $k$ của nút $x$ trong một cây có gốc
 là nút mà chúng ta sẽ tới nếu ta nhảy $k$
 bước từ nút $x$.
 Gọi $\texttt{ancestor}(x,k)$ là tổ tiên thứ $k$ của nút $x$
 (hoặc $0$ nếu không tồn tại tổ tiên như vậy).
-Láy ví dụ như cây sau :
+Lấy ví dụ như cây sau :
 $\texttt{ancestor}(2,1)=1$ và $\texttt{ancestor}(8,2)=4$.
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -85,8 +85,7 @@ một tổng mà mỗi phần tử trong tổng đều là lũy thừa của 2.
 
 \key{Mảng duyệt cây} chứa các nút của một cây có gốc
 theo thứ tự DFS từ nút gốc thăm tới chúng.
-
-Ví dụ trong cây 
+Ví dụ trong cây:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -181,7 +180,7 @@ Do đó , mảng duyệt cây tương ứng như sau :
 
 \subsubsection{Truy vấn cây con}
 
-Mỗi cây con trong một cây tương ứng với một mảng duyệt
+Mỗi cây con trong một cây tương ứng với một mảng con của mảng duyệt
 cây với phần tử thứ nhất của mảng con là nút gốc.
 Ví dụ ,  mảng con sau chứa các nút con của cây con gốc $4$:
 
@@ -212,12 +211,12 @@ Ví dụ ,  mảng con sau chứa các nút con của cây con gốc $4$:
 % \node at (8.5,1.4) {$9$};
 \end{tikzpicture}
 \end{center}
-Sử dụng cách duyệt này , ta có thể xử lý truy vấn liên quan
+Sử dụng cách này , ta có thể xử lý truy vấn liên quan
 tới cây con của cây một cách hiệu quả.
 Ví dụ , xét vấn đề khi các nút có trọng số và nhiệm vụ của ta
 là xử lý các truy vấn sau :
 \begin{itemize}
-\item Cập nhật giá trị của một nút
+\item Cập nhật giá trị của một nút.
 \item Tính tổng giả trị trong cây con của một nút.
 \end{itemize}
 
@@ -257,8 +256,8 @@ Ví dụ , tổng của cây con nút $4$ là $3+4+3+1=11$.
 \end{tikzpicture}
 \end{center}
 
-Ý tưởng là tạo ra một mảng duyệt cây chứa ba giả trị với mỗi nút : 
-Định danh của nút , độ lớn của cây con , và giá trị của nút. 
+Ý tưởng là tạo ra một mảng duyệt cây chứa ba giá trị với mỗi nút : 
+Định danh của nút(node id) , độ lớn của cây con(subtree size) , và giá trị của nút(node value). 
 Ví dụ , mảng cho cây trên sẽ như sau :
 
 \begin{center}
@@ -312,10 +311,10 @@ Ví dụ , mảng cho cây trên sẽ như sau :
 \end{tikzpicture}
 \end{center}
 
-Sử dụng mảng này , ta có thể tính toán tổng của các giả trị 
+Sử dụng mảng này , ta có thể tính toán tổng của các giá trị 
 của bất kỳ cây con nào bằng cách tìm ra độ lớn của cây con đầu tiên và sau đó 
 là giá trị hiện tại của nút tương ứng.
-Ví dụ , giá trị của cây con của nút $4$ c1o thể được tìm như sau :
+Ví dụ , giá trị của cây con của nút $4$ có thể được tìm như sau :
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -371,8 +370,8 @@ Ví dụ , giá trị của cây con của nút $4$ c1o thể được tìm như
 \end{tikzpicture}
 \end{center}
 Để trả lời các truy vấn này một cách hiệu quả , 
-nó đủ để lưu các giá trị của nút trên một cây BIT hoặc
-Segment Tree.
+nó đủ để lưu các giá trị của nút trên một Cây chỉ số nhị phân hoặc
+Cây phân đoạn.
 Sau đó , ta có thể đồng thời cập nhật giá trị và tính
 tổng giá trị trong độ phức tạp thời gian là $O(\log n)$,
 
@@ -424,8 +423,8 @@ $4+5+5=14$:
 \end{center}
 
 Chúng ta có thể giải bài này như cách đã nói , nhưng 
-bây giờ với mỗi giá trị của hàng cuối cùng của mảng là tổng giá trị 
-trên đường đi từ nút gốc tới nút nào đó.
+bây giờ với mỗi giá trị của hàng cuối cùng của mảng (path sum) là tổng giá trị 
+trên đường đi từ nút gốc tới nút đó.
 Ví dụ , mảng sau tương ứng với cây ở trên :
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -517,7 +516,7 @@ Vì vậy , để hỗ trợ cả hai hoạt động ,
 chúng ta có thể tăng tất cả các giá trị trong khoảng
 và truy xuất 1 giá trị duy nhất.Việc này có thể hoàn
 thành trong độ phức tạp thời gian là $O(\log n)$ sử 
-dụng cây chỉ số nhị phân(BIT) hoặc cây phân đoạn(Segment tree) (xem ở Chương 9.4).
+dụng Cây chỉ số nhị phân hoặc Cây phân đoạn (xem ở Chương 9.4).
 
 \section{Tổ tiên chung nhỏ nhất}
 
@@ -553,10 +552,10 @@ của nút 5 và 8 là nút 2:
 \path[draw=red,thick,->,line width=2pt] (8) edge [bend right=40] (3);
 \end{tikzpicture}
 \end{center}
-Tiếp theo chúng ta sẽ nói về hai cách hiệu quả để
+Tiếp theo chúng ta sẽ nói về thuật toán hiệu quả để
 tìm tổ tiên chung nhỏ nhất của hai nút. 
 
-\subsubsection{Cách  1}
+\subsubsection{Thuật toán 1}
 
 Một cách để xử lý vấn đề này là sử dụng 
 điều mà ta đã biết là có thể tìm tổ tiên thứ $k$ của một nút
@@ -598,8 +597,8 @@ nhảy lên để chúng gặp nhau ở cùng một nút.
 Nút mà cả hai con trỏ
 đều chỉ vào là tổ tiên chung nhỏ nhất.
 
-Trong trường hợp ví dụ , chỉ cần di chuyển cả hai con trỏ là đủ 
-một bước lên tới nút 2,
+Trong trường hợp ví dụ , chỉ cần di chuyển cả hai con trỏ
+một bước là đủ lên tới nút 2,
 đó là tổ tiên chung nhỏ nhất:
 
 
@@ -634,9 +633,9 @@ $O(\log n)$
 \subsubsection{Cách 2}
 
 Một cách khác để giải quyết vấn đề này là dựa vào
-mảng duyệt cây.\footnote{This lowest common ancestor algorithm was presented in \cite{ben00}.
-This technique is sometimes called the \index{Euler tour technique}
-\key{Euler tour technique} \cite{tar84}.}.
+mảng duyệt cây.\footnote{Thuật toán tổ tiên chung thấp nhất này đã được trình bày trong \cite{ben00}.
+Đôi khi được gọi là \index{Euler tour technique}
+\key{Đường đi Euler trên cây} \cite{tar84}.}.
 Một lần nữa , ý tưởng là duyệt qua các nút bằng DFS :
 
 \begin{center}
@@ -676,15 +675,13 @@ Một lần nữa , ý tưởng là duyệt qua các nút bằng DFS :
 
 Tuy nhiên , chúng ta sử dụng một 
 nảng duyệt cây khác với lúc trước :
-ta thêm mỗi nút vào mảng \emph{luôn} 
+ta thêm mỗi nút vào mảng \emph{ngay} 
 khi DFS thăm các nút , và không chỉ là lần đầu tiên thăm.
 Do đó , một nút có $k$ con sẽ xuất hiện $k+1$ lần trong mảng 
 và có tổng cộng là $2n-1$ nút trong mảng.
 
 Chúng ta lưu hai giá trị trong mảng :
-
-We store two values in the array:
-Định danh của nút và độ sâu của nút trong cây.
+Định danh của nút (node id) và độ sâu của nút trong cây(depth).
 Mảng sau sẽ tương ứng với cây trên :
 
 \begin{center}
@@ -833,7 +830,7 @@ trên một đoạn.
 
 Vì mảng là mảng tĩnh , nên ta có thể
 xử lý truy vấn như vậy trong độ phức tạp thời gian $O(1)$
-sau khi tiền xử lý với độ phức tạp thời gian $O(n \logn)$.
+sau khi tiền xử lý với độ phức tạp thời gian $O(n \log n)$.
 
 \subsubsection{Khoảng cách giữa các nút}
 Khoảng cách giữa nút $a$ và $b$
@@ -880,10 +877,10 @@ $\texttt{depth}(5)=3$, $\texttt{depth}(8)=4$ and $\texttt{depth}(2)=2$,
 vậy nên khoảng cách giữa hai nút 5 và 8 là
 $3+4-2\cdot2=3$.
 
-\section{Xử lý Offline}
+\section{Xử lý Ngoại tuyến}
 
 Cho đến giờ , chúng ta đã thảo luận về các thuật toán
-\emph{online} cho truy vấn cây.
+\emph{trực tuyến} cho truy vấn cây.
 
 Các thuật toán này có thể xử lý
 truy vấn lần lượt nên những truy vấn 
@@ -891,16 +888,16 @@ có thể được trả lời trước khi nhận
 truy vấn tiếp theo.
 
 Tuy nhiên , trong nhiều bài tập , cách xử lý
-online là hoàn toàn không cần thiết.
-Trong phần này , chúng ta tập trung vào các thuật toán xử lý \emph{offline}.
+trực tuyến là hoàn toàn không cần thiết.
+Trong phần này , chúng ta tập trung vào các thuật toán xử lý \emph{ngoại tuyến}.
 Các thuật toán này được cho một tập các truy vấn có thể trả lời
 bởi bất kỳ thứ tự nào.
-Xử lý offline thường sẽ dễ cài đặt hơn so với xử lý
-online.
+Xử lý ngoại tuyến thường sẽ dễ cài đặt hơn so với xử lý
+trực tuyến.
 
 \subsubsection{Cấu trúc kết hợp}
 
-Một cách để kiến trúc nên một thuật toán offline 
+Một cách để kiến trúc nên một thuật toán ngoại tuyến 
 là chạy DFS trên cây và duy trì cấu trúc dữ liệu
 trên các nút. Với mỗi nút $s$, ta tạo một cấu trúc dữ liệu
 $\texttt{d}[s]$ dựa trên  các cấu trúc dữ liệu các con của $s$.
@@ -912,7 +909,7 @@ Ta được cho một cây , mỗi nút trên cây có trọng số.
 Việc của ta là phải xử lý truy vấn dưới dạng :
 ''Đếm số nút mang giá trị $x$
 trong cây con của nút $s$''.
-Ví dụ , trong cây sau , câu con của
+Ví dụ , trong cây sau , cây con của
 nút $4$ chứa hai nút có giá trị là 3.
 
 \begin{center}
@@ -948,9 +945,9 @@ nút $4$ chứa hai nút có giá trị là 3.
 \end{tikzpicture}
 \end{center}
 
-Trong bài này , ta có thể dùng cấu trúc map 
+Trong bài này , ta có thể dùng kiểu dữ liệu ánh xạ 
 để trả lời truy vấn.
-Ví dụ ,map của nút 4 và các con của nó 
+Ví dụ ,ánh xạ của nút 4 và các con của nó 
 như sau :
 
 \begin{center}
@@ -1002,21 +999,21 @@ Nếu chúng ta tạo một cấu trúc như vậy cho mỗi nút,
 ta có thể dễ dàng xử lý tất cả các truy vấn ,
 bởi vì ta có thể xử lý được các truy vấn liên quan
 đến một nút ngay lập tức sau khi tạo cho nó
-cấu trúc dữ liệu.Ví dụ , với cấu trúc map cho nút 4
+cấu trúc ánh xạ.Ví dụ , với cấu trúc ánh xạ cho nút 4
 cho ta biết cây con của nó chứa 2 nút có giá trị 3.
 
 Tuy nhiên , nó sẽ rất chậm để tạo
 tất cả các cấu trúc dữ liệu từ đầu.
 Thay vào đó , với mỗi nút $s$ ta sẵn
-tạo một cấu trúc dữ liệu $\texttt{d}[s]$ mà
+tạo một cấu trúc ánh xạ $\texttt{d}[s]$ mà
 chỉ chứa giá trị của $s$. 
 Sau đó , chúng ta đi qua các nút con của $s$ và
 \emph{kết hợp} $\texttt{d}[s]$ với tất cả các cấu trúc
-dữ liệu $\texttt{d}[u]$ mà $u$ là con của $s$.
+ánh xạ $\texttt{d}[u]$ mà $u$ là con của $s$.
 
 
-Ví dụ với cây trên , cấu trúc map cho nút 
-$4$ được tạo bằng cách kết hợp các map sau :
+Ví dụ với cây trên , cấu trúc ánh xạ cho nút 
+$4$ được tạo bằng cách kết hợp các cấu trúc ánh xạ sau :
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1059,9 +1056,9 @@ $4$ được tạo bằng cách kết hợp các map sau :
 
 \end{tikzpicture}
 \end{center}
-Đây là khởi tạo đầu tiên của cấu trúc map cho 
+Đây là khởi tạo đầu tiên của cấu trúc ánh xạ cho 
 nút 4,
-và 3 cái map tương ứng với nút 7,8 và 9.
+và 3 ánh xạ tương ứng với nút 7,8 và 9.
 
 Sự kết hợp ở nút $s$ có thể được xử lý như sau :
 Ta đi qua các nút con của $s$
@@ -1073,9 +1070,9 @@ Tuy nhiên , trước đó , ta \emph{đổi} giá trị của
 $\texttt{d}[s]$ và $\texttt{d}[u]$ cho nhau nếu
 $\texttt{d}[s]$ nhỏ hơn $\texttt{d}[u]$.Bằng cách này , 
 mỗi giá trị chỉ bị copy với độ phức tạp thời gian $O(\log n)$
-suốt quá trình duyệt cây, đảm bảo sự hiệu quả của thực toán.
+suốt quá trình duyệt cây, đảm bảo sự hiệu quả của thuật toán.
 
-Để đổi giá trị của hai cấu trúc dữ liệu $a$ và $b$ hiệu quả,
+Để đổi giá trị của hai cấu trúc ánh xạ $a$ và $b$ hiệu quả,
 ta có thể dùng đoạn code sau :
 \begin{lstlisting}
 swap(a,b);
@@ -1085,9 +1082,9 @@ khi $a$ và $b$ là cấu trúc dữ liệu thư viện chuẩn C++
 
 \subsubsection{Tổ tiên chung nhỏ nhất}
 
-Có một thuật toán tĩnh cho việc xử lý
-tập hợp của các truy vấn liên quan đến tổ tiên chung nhỏ nhất\footnote{This
-algorithm was published by R. E. Tarjan in 1979 \cite{tar79}.}.
+Có một thuật toán ngoại tuyến cho việc xử lý
+tập hợp của các truy vấn liên quan đến tổ tiên chung nhỏ nhất\footnote{Thuật
+toán này được công bố bởi by R. E. Tarjan in 1979 \cite{tar79}.}.
 Thuật toán dựa trên cấu trúc dữ liệu các tập không giao nhau (xem ở Chương 15.2),
 và các lợi ích của thuật toán là nó dễ thực hiện hơn các thuật 
 toán đã bàn ở chương này.
