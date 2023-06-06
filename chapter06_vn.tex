@@ -1,0 +1,623 @@
+\chapter{Giải thuật tham lam}
+
+\index{Giải thuật tham lam}
+
+Một \key{giải thuật tham lam}
+xây dựng lời giải cho bài toán
+bằng cách luôn lựa chọn phương án trông 
+có vẻ tốt nhất hiện tại.
+Một giải thuật tham lam không bao giờ hoàn lại các lựa chọn,
+mà luôn dựng nên lời giải cuối cùng một cách trực tiếp.
+Vì lí do này, các giải thuật tham lam thường rất nhanh.
+
+Điều khó khăn trong việc thiết kế các giải thuật tham lam
+là tìm ra một chiến thuật tham mà
+luôn tạo ra phương án tối ưu cho bài toán.
+Những lựa chọn tối ưu cục bộ trong một thuật toán tham lam
+cũng phải tối ưu toàn cục.
+Việc chứng minh một thuật toán tham đúng thường khá khó.
+
+\section{Bài toán đồng xu}
+
+Ví dụ đầu tiên là bài toán sau:
+Cho trước một tập các đồng xu và nhiệm vụ của ta là
+tạo nên tổng tiền $n$ bằng những đồng xu đó.
+Các đồng xu có giá trị là $\texttt{coins}=\{c_1,c_2,\ldots,c_k\}$,
+và mỗi xu có thể sử dụng bao nhiêu lần tùy ý. 
+Hỏi cần số đồng xu tối thiểu là bao nhiêu?
+
+Ví dụ, nếu các đồng xu là đồng euro (theo đơn vị cent)
+\[\{1,2,5,10,20,50,100,200\}\]
+và $n=520$,
+ta cần ít nhất bốn đồng.
+Phương án tối ưu là dùng các xu
+$200+200+100+20$ có tổng bằng 520.
+
+\subsubsection{Thuật tham}
+
+Một thuật toán tham đơn giản cho bài trên là 
+luôn chọn ra đồng xu lớn nhất có thể,
+cho tới khi đạt được tổng lượng tiền yêu cầu.
+Thuật này đúng trong test mẫu,
+bởi đầu tiên ta sẽ dùng hai đồng 200 cent,
+sau đó là một đồng 100 cent và cuối cùng là một đồng 20 cent.
+Nhưng liệu thuật toán này có luôn đúng?
+
+Hóa ra, nếu các đồng xu là đồng euro,
+thuật toán tham lam \emph{luôn} đúng, tức là,
+nó luôn cho ra phương án dùng ít đồng nhất có thể.
+Tính đúng đắn của thuật toán có thể chứng minh như sau:
+
+Đầu tiên, mỗi đồng xu 1, 5, 10, 50 và 100 xuất hiện
+nhiều nhất một lần trong phương án tối ưu,
+bởi nếu phương án đó tồn tại hai đồng như vậy,
+ta có thể thay chúng bằng một đồng khác và ra được phương án tốt hơn.
+Ví dụ, nếu phương án có chứa 
+các đồng $5+5$, ta có thể thay chúng thành đồng $10$
+
+Tương tự, các đồng 2 và 20 xuất hiện
+tối đa hai lần trong một phương án tối ưu,
+bởi chúng ta có thể thay thế
+các đồng $2+2+2$ thành $5+1$ và
+$20+20+20$ thành $50+10$.
+Hơn nữa, phương án tối ưu không thể chứa
+tổng $2+2+1$ hay $20+20+10$, 
+vì ta có thể thay chúng thành $5$ hoặc $50$.
+
+Bằng những quan sát này,
+ta chứng minh được với mỗi xu $x$,
+không thể tạo ra tổng $x$ hoặc tổng bất kì lớn hơn bằng cách
+chỉ sử dụng những đồng xu nhỏ hơn $x$.
+Ví dụ, nếu $x=100$, tổng tối ưu lớn nhất từ những đồng nhỏ hơn là
+$50+20+20+5+2+2=99$.
+Vì thế, thuật tham: luôn chọn đồng xu lớn nhất cho ra phương án tối ưu.
+
+Ví dụ này cho thấy việc chứng minh thuật tham đúng có thể khó,
+thậm chí khi bản thân thuật tham đó đơn giản.
+
+\subsubsection{Trường hợp tổng quát}
+
+Trong trường hợp tổng quát, tập các đồng xu có thể chứa bất kì đồng nào
+và thuật tham \emph{không} nhất thiết tạo ra lời giải tối ưu.
+
+Chúng ta có thể chứng minh một thuật tham không đúng 
+bằng cách chỉ ra một phản ví dụ
+mà tại đó thuật tham cho kết quả sai.
+Ở bài này ta dễ dàng tìm được một phản ví dụ:
+nếu các đồng xu là $\{1,3,4\}$ và tổng cần tạo là 6,
+thuật tham sẽ đưa ra phương án $4+1+1$ trong khi cách tối ưu là $3+3$
+
+Không thể biết được bài toán đồng xu tổng quát
+có thể giải được bằng một thuật tham bất kì hay không.
+\footnote{Tuy nhiên, việc
+\emph{kiểm tra} trong thời gian đa thức,
+rằng thuật tham trình bày ở chương này đúng với một tập xu cho trước là khả thi \cite{pea05}.} 
+
+Tuy nhiên, khi tới Chương 7 ta sẽ thấy,
+trong vài trường hợp,
+bài toán tổng quát có thể giải được một cách hiệu quả
+bằng một thuật toán quy hoạch động luôn cho ra kết quả đúng.
+
+\section{Xếp lịch}
+
+Nhiều bài toán xếp lịch có thể giải được bằng các thuật toán tham lam.
+Sau đây là một bài toán kinh điển:
+Cho $n$ sự kiện, cùng với thời điểm bắt đầu và kết thúc của chúng,
+hãy lập một lịch trình chứa nhiều sự kiện nhất có thể. 
+Không được chọn ra chỉ một phần của một sự kiện nào đó 
+(mỗi sự kiện được chọn phải nằm trọn trong lịch trình).
+Ví dụ, xét các sự kiện sau:
+
+\begin{center}
+\begin{tabular}{lll}
+sự kiện & thời điểm bắt đầu & thời điểm kết thúc \\
+\hline
+$A$ & 1 & 3 \\
+$B$ & 2 & 5 \\
+$C$ & 3 & 9 \\
+$D$ & 6 & 8 \\
+\end{tabular}
+\end{center}
+
+Trong trường hợp này, số lượng sự kiện tối đa là hai.
+Ví dụ, ta có thể chọn các sự kiện $B$ và $D$ như sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw (2, 0) rectangle (6, -1);
+    \draw[fill=lightgray] (4, -1.5) rectangle (10, -2.5);
+    \draw (6, -3) rectangle (18, -4);
+    \draw[fill=lightgray] (12, -4.5) rectangle (16, -5.5);
+    \node at (2.5,-0.5) {$A$};
+    \node at (4.5,-2) {$B$};
+    \node at (6.5,-3.5) {$C$};
+    \node at (12.5,-5) {$D$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Có thể sáng tạo ra một vài thuật tham khác nhau cho bài này,
+nhưng thuật nào sẽ đúng trong mọi trường hợp?
+
+\subsubsection*{Thuật toán 1}
+
+Ý tưởng đầu tiên là chọn những sự kiện \emph{ngắn} nhất có thể.
+Trong trường hợp ví dụ, thuật này sẽ lựa chọn những sự kiện sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw[fill=lightgray] (2, 0) rectangle (6, -1);
+    \draw (4, -1.5) rectangle (10, -2.5);
+    \draw (6, -3) rectangle (18, -4);
+    \draw[fill=lightgray] (12, -4.5) rectangle (16, -5.5);
+    \node at (2.5,-0.5) {$A$};
+    \node at (4.5,-2) {$B$};
+    \node at (6.5,-3.5) {$C$};
+    \node at (12.5,-5) {$D$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Tuy nhiên, việc lựa chọn những sự kiện ngắn không phải lúc nào cũng là
+một chiến thuật đúng đắn. Ví dụ, thuật trên sẽ sai trong trường hợp sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw (1, 0) rectangle (7, -1);
+    \draw[fill=lightgray] (6, -1.5) rectangle (9, -2.5);
+    \draw (8, -3) rectangle (14, -4);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Nếu chúng ta chọn sự kiện ngắn, ta chỉ có thể chọn một.
+Tuy nhiên, có thể chọn cả hai sự kiện dài.
+
+\subsubsection*{Thuật toán 2}
+
+Ý tưởng khác là luôn lựa chọn sự kiện tiếp theo (nếu có) mà 
+\emph{bắt đầu} càng \emph{sớm} càng tốt.
+Thuật này lựa chọn những sự kiện sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw[fill=lightgray] (2, 0) rectangle (6, -1);
+    \draw (4, -1.5) rectangle (10, -2.5);
+    \draw[fill=lightgray] (6, -3) rectangle (18, -4);
+    \draw (12, -4.5) rectangle (16, -5.5);
+    \node at (2.5,-0.5) {$A$};
+    \node at (4.5,-2) {$B$};
+    \node at (6.5,-3.5) {$C$};
+    \node at (12.5,-5) {$D$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Tuy nhiên, ta cũng có thể tìm một phản ví dụ cho thuật toán này.
+Ví dụ, trương trường hợp sau, thuật trên chỉ chọn một sự kiện.
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw[fill=lightgray] (1, 0) rectangle (14, -1);
+    \draw (3, -1.5) rectangle (7, -2.5);
+    \draw (8, -3) rectangle (12, -4);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Nếu chúng ta lựa chọn sự kiện đầu tiên thì không thể 
+chọn thêm sự kiện nào khác.
+Tuy nhiên, chỉ chọn hai sự kiện còn lại thì được.
+
+\subsubsection*{Thuật toán 3}
+
+Ý tưởng thứ ba là luôn chọn sự kiện tiếp theo (nếu có) mà 
+\emph{kết thúc} càng \emph{sớm} càng tốt.
+Thuật này lựa chọn những sự kiện sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw[fill=lightgray] (2, 0) rectangle (6, -1);
+    \draw (4, -1.5) rectangle (10, -2.5);
+    \draw (6, -3) rectangle (18, -4);
+    \draw[fill=lightgray] (12, -4.5) rectangle (16, -5.5);
+    \node at (2.5,-0.5) {$A$};
+    \node at (4.5,-2) {$B$};
+    \node at (6.5,-3.5) {$C$};
+    \node at (12.5,-5) {$D$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Hóa ra thuật này \emph{luôn luôn} cho ra lời giải tối ưu.
+Lý do là, việc lựa chọn sự kiện kết thúc sớm nhất trước luôn tối ưu.
+Sau đó, chọn sự kiện tiếp theo với chiến thuật như trên cũng tối ưu, v.v.,
+Cứ như vậy cho tới khi không thể chọn thêm sự kiện nào khác.
+
+Một cách để chứng minh thuật toán đúng là
+xét xem nếu ta chọn trước một sự kiện kết thúc trễ hơn
+sự kiện kết thúc sớm nhất thì điều gì sẽ xảy ra.
+Lúc này, số lựa chọn cho sự kiện tiếp theo nhiều nhất cũng chỉ bằng 
+với khi ta chọn sự kiện kết thúc sớm nhất trước.
+Do đó, việc chọn một sự kiện kết thúc trễ hơn không bao giờ cho 
+ra phương án tốt hơn, vì thế thuật tham đúng.
+
+\section{Công việc và thời hạn}
+
+Chúng ta cùng xét bài toán sau: 
+Cho $n$ công việc cùng với thời lượng, và hạn chót.
+Nhiệm vụ của chúng ta là chọn một thứ tự để thực hiện các công việc.
+Với mỗi việc, ta sẽ nhận được $d-x$ điểm với
+$d$ là hạn chót của việc đó
+và $x$ là thời điểm ta hoàn thành nó.
+Tổng số điểm lớn nhất mà ta có thể nhận được là bao nhiêu?
+
+Ví dụ, giả sử có các công việc như sau:
+\begin{center}
+\begin{tabular}{lll}
+việc & thời gian & hạn chót \\
+\hline
+$A$ & 4 & 2 \\
+$B$ & 3 & 5 \\
+$C$ & 2 & 7 \\
+$D$ & 4 & 5 \\
+\end{tabular}
+\end{center}
+
+Trong trường hợp này, một lịch trình thực hiện công việc tối ưu trông như sau:
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw (0, 0) rectangle (4, -1);
+    \draw (4, 0) rectangle (10, -1);
+    \draw (10, 0) rectangle (18, -1);
+    \draw (18, 0) rectangle (26, -1);
+    \node at (0.5,-0.5) {$C$};
+    \node at (4.5,-0.5) {$B$};
+    \node at (10.5,-0.5) {$A$};
+    \node at (18.5,-0.5) {$D$};
+
+    \draw (0,1.5) -- (26,1.5);
+    \foreach \i in {0,2,...,26}
+    {
+        \draw (\i,1.25) -- (\i,1.75);
+    }
+    \footnotesize
+    \node at (0,2.5) {0};
+    \node at (10,2.5) {5};
+    \node at (20,2.5) {10};
+
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Ở phương án trên, $C$ cho ra 5 điểm,
+$B$ cho 0 điểm, $A$ cho $-7$ điểm và $D$ cho $-8$ điểm,
+do đó tổng điểm là $-10$.
+
+Ngạc nhiên thay, lời giải tối ưu cho bài toán 
+không hề phụ thuộc vào hạn chót. Một chiến thuật tham
+đúng đắn chỉ đơn giản là thực hiện các công việc theo thứ tự
+\emph{tăng dần về thời lượng}
+Lý do cho việc này là nếu có lúc nào mà ta thực hiện hai việc 
+liên tiếp nhau, mà việc thứ nhất tốn nhiều thời gian hơn việc thứ hai,
+ta có thể có được phương án tốt hơn nếu đổi chỗ hai việc này.
+Ví dụ, xem lịch trình sau:
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw (0, 0) rectangle (8, -1);
+    \draw (8, 0) rectangle (12, -1);
+    \node at (0.5,-0.5) {$X$};
+    \node at (8.5,-0.5) {$Y$};
+
+\draw [decoration={brace}, decorate, line width=0.3mm] (7.75,-1.5) -- (0.25,-1.5);
+\draw [decoration={brace}, decorate, line width=0.3mm] (11.75,-1.5) -- (8.25,-1.5);
+
+\footnotesize
+\node at (4,-2.5) {$a$};
+\node at (10,-2.5) {$b$};
+
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Ở đây $a>b$, ta đổi chỗ hai việc:
+
+\begin{center}
+\begin{tikzpicture}[scale=.4]
+  \begin{scope}
+    \draw (0, 0) rectangle (4, -1);
+    \draw (4, 0) rectangle (12, -1);
+    \node at (0.5,-0.5) {$Y$};
+    \node at (4.5,-0.5) {$X$};
+
+\draw [decoration={brace}, decorate, line width=0.3mm] (3.75,-1.5) -- (0.25,-1.5);
+\draw [decoration={brace}, decorate, line width=0.3mm] (11.75,-1.5) -- (4.25,-1.5);
+
+\footnotesize
+\node at (2,-2.5) {$b$};
+\node at (8,-2.5) {$a$};
+
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Lúc này $X$ cho ít đi $b$ điểm, và $Y$ cho thêm $a$ điểm,
+vì thế tổng điểm tăng một lượng $a-b > 0$.
+Trong phương án tối ưu, với hai việc liên tiếp bất kì,
+việc ngắn hơn phải làm trước việc lâu hơn.
+Do đó, các công việc phải được thực hiện theo thời lượng tăng dần.
+
+\section{Tối ưu tổng}
+
+Tiếp theo, chúng ta xét bài toán:
+Cho $n$ số $a_1,a_2,\ldots,a_n$
+nhiệm vụ của ta là tìm một giá trị $x$
+để tổng \[|a_1-x|^c+|a_2-x|^c+\cdots+|a_n-x|^c.\]
+đạt cực tiểu. 
+Chúng ta tập trung vào hai trường hợp $c = 1$ và $c = 2$
+
+\subsubsection{Trường hợp $c=1$}
+
+Trong trường hợp này, cần tối thiểu hóa tổng
+\[|a_1-x|+|a_2-x|+\cdots+|a_n-x|.\]
+Ví dụ, nếu các số là $[1,2,9,2,6]$,
+phương án tốt nhất là chọn $x = 2$, cho ra tổng
+\[
+|1-2|+|2-2|+|9-2|+|2-2|+|6-2|=12.
+\]
+Tổng quát, lựa chọn tốt nhất cho $x$ chính là 
+\textit{trung vị} của các số, là số chính giữa sau khi sắp xếp.
+Ví dụ, dãy số $[1,2,9,2,6]$ sau khi sắp xếp sẽ thành $[1,2,2,6,9]$,
+do đó trung vị là 2.
+
+Trung vị là lựa chọn tối ưu, bởi nếu
+$x$ bé hơn trung vị, có thể làm tổng nhỏ hơn bằng cách tăng $x$,
+và nếu $x$ lớn hơn trung vị,
+tổng có thể trở nên nhỏ hơn bằng cách giảm $x$.
+Vì thế, phương án tối ưu là chọn $x$ bằng với trung vị.
+Nếu $n$ chẵn và có hai trung vị, thì cả hai số đó 
+và mọi giá trị nằm giữa chúng đều là lựa chọn tối ưu.
+
+\subsubsection{Trường hợp $c=2$}
+
+Trong trường hợp này, cần tối thiểu hóa tổng 
+\[(a_1-x)^2+(a_2-x)^2+\cdots+(a_n-x)^2.\]
+Ví dụ, nếu các số là $[1,2,9,2,6]$,
+phương án tối ưu là chọn $x=4$, cho ra tổng
+\[
+(1-4)^2+(2-4)^2+(9-4)^2+(2-4)^2+(6-4)^2=46.
+\]
+Tổng quát, lựa chọn tốt nhất cho $x$ chính là
+\emph{trung bình cộng} của dãy.
+Trong ví dụ trên, trung bình cộng là $(1+2+9+2+6)/5=4$.
+Kết quả này có thể rút ra được bằng cách viết lại tổng như sau:
+\[
+nx^2 - 2x(a_1+a_2+\cdots+a_n) + (a_1^2+a_2^2+\cdots+a_n^2)
+\]
+Phần cuối không phụ thuộc vào $x$, do đó ta có thể phớt lờ nó.
+Phần còn lại tạo thành hàm $nx^2-2xs$ 
+trong đó $s=a_1+a_2+\cdots+a_n$.
+Đây là một đường cong parabol hướng lên, 
+với nghiệm $x=0$ và $x=2s/n$,
+và giá trị tối thiểu chính là trung bình cộng
+của các nghiệm $x=s/n$, tức là,
+trung bình cộng của các số $a_1,a_2,\ldots,a_n$.
+
+\section{Nén dữ liệu}
+
+\index{Nén dữ liệu}
+\index{Mã hóa nhị phân}
+\index{Từ khóa}
+
+Trong \key{Mã hóa nhị phân} (Binary code), ta gán cho mỗi 
+kí tự trong xâu một \key{từ khóa} (codeword) bao gồm các bit.
+Chúng ta có thể \emph{nén} xâu theo mã hóa nhị phân
+bằng cách thay thế mỗi kí tự bởi từ khóa tương ứng.
+Ví dụ, bảng mã nhị phân này gán các từ khóa cho các kí tự như sau
+\texttt{A}–\texttt{D}:
+\begin{center}
+\begin{tabular}{rr}
+kí tự & từ khóa \\
+\hline
+\texttt{A} & 00 \\
+\texttt{B} & 01 \\
+\texttt{C} & 10 \\
+\texttt{D} & 11 \\
+\end{tabular}
+\end{center}
+Đây là bảng mã với \key{độ dài hằng}, 
+nghĩa là độ dài của mỗi từ khóa là như nhau.
+Ví dụ, chúng ta có thể nén xâu
+\texttt{AABACDACA} như sau:
+\[00\,00\,01\,00\,10\,11\,00\,10\,00\]
+Dùng cách này, độ dài của xâu nén là 18 bit.
+Tuy nhiên, chúng ta có thể nén xâu hiệu quả hơn
+nếu sử dụng bảng mã \key{độ dài biến thiên},
+trong đó, các từ khóa có thể có độ dài khác nhau.
+Do đó, ta có thể gán những từ khóa ngắn cho
+những kí tự xuất hiện thường xuyên và
+từ khóa dài cho những kí tự ít xuất hiện.
+Hóa ra, một bảng mã \key{tối ưu} cho xâu trên
+trông như sau:
+\begin{center}
+\begin{tabular}{rr}
+kí tự & từ khóa \\
+\hline
+\texttt{A} & 0 \\
+\texttt{B} & 110 \\
+\texttt{C} & 10 \\
+\texttt{D} & 111 \\
+\end{tabular}
+\end{center}
+Một bảng mã tối ưu sẽ cho ra xâu nén ngắn nhất có thể.
+Trong trường hợp này, xâu được nén theo cách trên là
+\[0\,0\,110\,0\,10\,111\,0\,10\,0,\]
+chỉ có 15 bit cần dùng thay vì 18 bit.
+Nhờ vào bảng mã tốt hơn, ta có thể tiết kiệm 
+được 3 bit trong xâu nén.
+Yêu cầu: không có từ khóa nào là tiền tố của từ khóa khác.
+Ví dụ, một bảng mã không được phép 
+chứa đồng thời các từ khóa 10 và 1011.
+Lí do là ta muốn đảm bảo sinh được
+xâu gốc từ xâu nén.
+Nếu có một từ khóa là tiền tố của từ khóa khác,
+việc này không phải lúc nào cũng khả thi.
+Ví dụ, bảng mã sau là \emph{không} hợp lệ:
+\begin{center}
+\begin{tabular}{rr}
+kí tự & từ khóa \\
+\hline
+\texttt{A} & 10 \\
+\texttt{B} & 11 \\
+\texttt{C} & 1011 \\
+\texttt{D} & 111 \\
+\end{tabular}
+\end{center}
+Sử dụng bảng mã này, ta không thể biết được xâu nén 1011
+tương ứng với xâu \texttt{AB} hay xâu \texttt{C}.
+
+\index{Mã hóa Huffman}
+
+\subsubsection{Mã hóa Huffman}
+
+\key{Mã hóa Huffman}\footnote{D. A. Huffman phát hiện phương pháp này
+khi giải một bài tập trong giáo trình đại học
+và công bố thuật toán vào năm 1952 \cite{huf52}.} là một thuật toán tham lam
+, dựng nên một cách mã hóa tối ưu để nén một xâu cho trước.
+Thuật toán xây dựng một cây nhị phân dựa trên
+tần suất của các kí tự trong xâu,
+và từ khóa của mỗi kí tự có thể đọc được bằng cách
+lần theo đường đi từ gốc tới nút tương ứng.
+Đi sang trái tương ứng với bit 0, đi sang phải tương ứng với bit 1
+
+Ban đầu, mỗi kí tự trong xâu được biểu diễn bởi một nút
+mà trọng số của nó chính là số lần xuất hiện của kí tự đó trong xâu.
+Sau đó, tại mỗi bước, hai nút với trọng số nhỏ nhất được gộp lại 
+bằng cách tạo ra một nút mới có trọng số bằng tổng trọng số của hai nút ban đầu.
+Quá trình tiếp diễn cho tới khi toàn bộ đỉnh đã được kết hợp.
+
+Tiếp đến, ta sẽ xem thử mã hóa Huffman tạo ra 
+bảng mã tối ưu cho xâu \texttt{AABACDACA} như thế nào.
+Ban đầu, có bốn nút tương ứng với các kí tự của xâu:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$5$};
+\node[draw, circle] (2) at (2,0) {$1$};
+\node[draw, circle] (3) at (4,0) {$2$};
+\node[draw, circle] (4) at (6,0) {$1$};
+
+\node[color=blue] at (0,-0.75) {\texttt{A}};
+\node[color=blue] at (2,-0.75) {\texttt{B}};
+\node[color=blue] at (4,-0.75) {\texttt{C}};
+\node[color=blue] at (6,-0.75) {\texttt{D}};
+
+%\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+Nút tượng trưng cho kí tự \texttt{A}
+có trọng số 5 bởi kí tự \texttt{A}
+xuất hiện 5 lần trong xâu. Những trọng số khác
+được tính tương tự.
+Bước đầu tiên là gộp hai nút ứng với các kí tự
+\texttt{B} và \texttt{D}, đều có trọng số 1.
+Kết quả:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$5$};
+\node[draw, circle] (3) at (2,0) {$2$};
+\node[draw, circle] (2) at (4,0) {$1$};
+\node[draw, circle] (4) at (6,0) {$1$};
+\node[draw, circle] (5) at (5,1) {$2$};
+
+\node[color=blue] at (0,-0.75) {\texttt{A}};
+\node[color=blue] at (2,-0.75) {\texttt{C}};
+\node[color=blue] at (4,-0.75) {\texttt{B}};
+\node[color=blue] at (6,-0.75) {\texttt{D}};
+
+\node at (4.3,0.7) {0};
+\node at (5.7,0.7) {1};
+
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+Sau đó, các nút với trọng số 2 được gộp lại:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,0) {$5$};
+\node[draw, circle] (3) at (3,1) {$2$};
+\node[draw, circle] (2) at (4,0) {$1$};
+\node[draw, circle] (4) at (6,0) {$1$};
+\node[draw, circle] (5) at (5,1) {$2$};
+\node[draw, circle] (6) at (4,2) {$4$};
+
+\node[color=blue] at (1,-0.75) {\texttt{A}};
+\node[color=blue] at (3,1-0.75) {\texttt{C}};
+\node[color=blue] at (4,-0.75) {\texttt{B}};
+\node[color=blue] at (6,-0.75) {\texttt{D}};
+
+\node at (4.3,0.7) {0};
+\node at (5.7,0.7) {1};
+\node at (3.3,1.7) {0};
+\node at (4.7,1.7) {1};
+
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+\end{tikzpicture}
+\end{center}
+Cuối cùng, hai nút còn lại được gộp:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (2,2) {$5$};
+\node[draw, circle] (3) at (3,1) {$2$};
+\node[draw, circle] (2) at (4,0) {$1$};
+\node[draw, circle] (4) at (6,0) {$1$};
+\node[draw, circle] (5) at (5,1) {$2$};
+\node[draw, circle] (6) at (4,2) {$4$};
+\node[draw, circle] (7) at (3,3) {$9$};
+
+\node[color=blue] at (2,2-0.75) {\texttt{A}};
+\node[color=blue] at (3,1-0.75) {\texttt{C}};
+\node[color=blue] at (4,-0.75) {\texttt{B}};
+\node[color=blue] at (6,-0.75) {\texttt{D}};
+
+\node at (4.3,0.7) {0};
+\node at (5.7,0.7) {1};
+\node at (3.3,1.7) {0};
+\node at (4.7,1.7) {1};
+\node at (2.3,2.7) {0};
+\node at (3.7,2.7) {1};
+
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (1) -- (7);
+\path[draw,thick,-] (6) -- (7);
+\end{tikzpicture}
+\end{center}
+
+Bây giờ mọi nút đều ở trong cây, bảng mã đã hoàn tất.
+Ta có thể đọc được những từ khóa sau từ cây đã dựng:
+
+\begin{center}
+\begin{tabular}{rr}
+kí tự & từ khóa \\
+\hline
+\texttt{A} & 0 \\
+\texttt{B} & 110 \\
+\texttt{C} & 10 \\
+\texttt{D} & 111 \\
+\end{tabular}
+\end{center}

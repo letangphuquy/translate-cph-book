@@ -2,23 +2,23 @@
 
 \index{sắp xếp}
 
-\key{sắp xếp}
+\key{Sắp xếp}
 là một thuật toán cơ bản và được áp dụng rất rộng rãi.
 Rất nhiều thuật toán áp dụng thuật toán sắp xếp
 bởi dữ liệu sau khi được sắp xếp theo một trật tự
 cụ thể thì có thể được xử lý một cách dễ dàng hơn.
 
 Ví dụ, bài toán ''kiểm tra mảng có chứa hai phần tử
-trùng nhau không?'' có thể dễ dàng giải được nhờ thuật toán sắp xếp.
+trùng nhau không?'' có thể giải được dễ dàng nhờ thuật toán sắp xếp.
 Nếu mảng có chứa hai phần tử trùng nhau,
 chúng chắc chắn sẽ nằm liền kề nhau sau khi sắp xếp,
 từ đó có thể dễ dàng được tìm ra.
 Tương tự, bài toán ''tìm phần tử xuất hiện nhiều lần nhất
 trong một mảng?'' cũng có thể giải bằng cách trên.
 
-Có rất nhiều thuật toán sắp xếp, và tất cả đều là
-những các ví dụ về cách áp dụng nhiều kỹ thuật thiết kế
-thuật toán khác nhau.
+Có rất nhiều thuật toán sắp xếp, và là minh họa cụ thể cho
+việc áp dụng nhiều hướng giải quyết khác nhau cho cùng một
+bài toán
 Thuật toán sắp xếp tổng quát có độ phức tạp thời gian
 là $O(n \log n)$,
 và có nhiều thuật toán áp dụng thuật toán sắp xếp cũng
@@ -76,7 +76,7 @@ là \key{sắp xếp nổi bọt}. Các phần tử sẽ
 ''nổi bọt'' dựa vào giá trị của chúng.
 
 Sắp xếp nổi bọt bao gồm $n$ lượt.
-Vào mỗi lượt, thuật toán sẽ duyệt qua
+Ở mỗi lượt, thuật toán sẽ duyệt qua
 các phần tử của mảng.
 Mỗi khi tìm thấy hai phần tử liên tiếp không đúng trật tự,
 thuật toán sẽ hoán đổi vị trí của chúng.
@@ -181,19 +181,19 @@ các phần tử như sau:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Nghịch thế}
+\subsubsection{Cặp nghịch thế}
 
 \index{nghịch thế}
 
 Sắp xếp nổi bọt là một ví dụ của một
-thuật toán sắp xếp luôn hoán đổi vị trí
-các phần tử trong mảng.
+thuật toán sắp xếp phụ thuộc vào việc
+hoán đổi vị trí các phần tử trong mảng.
 Cần lưu ý rằng, độ phức tạp thời gian
 của thuật toán trên \emph{luôn luôn}
 tối thiểu là $O(n^2)$, vì trong trường hợp xấu nhất,
 ta sẽ cần tới $O(n^2)$ lần hoán đổi để sắp xếp lại mảng.
 
-Một khái niệm hữu ích liên quan tới
+Một khái niệm quan trọng liên quan tới
 các thuật toán sắp xếp là \key{cặp nghịch thế}:
 một cặp phần tử trong mảng
 $(\texttt{array}[a],\texttt{array}[b])$ mà
@@ -226,7 +226,7 @@ khi mảng được sắp xếp giảm dần.
 thứ tự sẽ làm số cặp nghịch thế của mảng giảm đi 1.
 Vì vậy, nếu một thuật toán sắp xếp chỉ đổi chỗ 
 hai phần tử liên tiếp và mỗi lần đổi chỗ xóa đi
-nhiều nhất là một cặp nghịch thế, do đó độ phức tạp
+nhiều nhất là một cặp nghịch thế thì độ phức tạp
 thời gian của thuật toán sẽ ít nhất là $O(n^2)$.
 
 \subsubsection{Các thuật toán $O(n \log n)$}
@@ -255,8 +255,8 @@ Sắp xếp trộn là một thuật toán hiệu quả, bởi
 nó chia đôi mảng con ở từng bước.
 Phép đệ quy sẽ gồm $O(\log n)$ tầng,
 và xử lý mỗi tầng trong $O(n)$.
-Ta có thể trộn mảng con \texttt{array}$[a \ldots k]$ và \texttt{array}$[k+1 \ldots b]$
-trong thời gian tuyến tính, vì chúng đã được sắp xếp.
+Sở dĩ ta có thể trộn mảng con \texttt{array}$[a \ldots k]$ và \texttt{array}$[k+1 \ldots b]$
+trong thời gian tuyến tính là nhờ chúng đã được sắp xếp.
 
 Ví dụ, ta sắp xếp mảng sau:
 \begin{center}
@@ -393,6 +393,7 @@ Từ đó, ta có thể tính xấp xỉ tổng trên là
 vì vậy chiều cao của cây và số bước tối thiểu
 của một thuật toán sắp xếp trong trường hợp
 xấu nhất sẽ không nhỏ hơn $n \log n$.
+\newpage
 
 \subsubsection{Sắp xếp đếm phân phối}
 
@@ -411,7 +412,6 @@ trong đó thứ tự các phần tử chính là giá trị của
 các phần tử của mảng gốc.
 Thuật toán sẽ duyệt qua mảng gốc và đếm xem
 mỗi giá trị sẽ xuất hiện bao nhiêu lần.
-\newpage
 
 Ví dụ, mảng sau:
 \begin{center}
@@ -459,8 +459,8 @@ Ví dụ, giá trị ở vị trí 3 trong mảng nhớ là 2,
 vì giá trị 3 đã xuất hiện 2 lần trong mảng gốc.
 
 Việc xây dựng mảng nhớ được thực hiện trong thời gian $O(n)$.
-Sau đó, mảng đã được sắp xếp có thể được tạo trong thời gian $O(n)$
-bởi số lần xuất hiện của các giá trị có thể được lấy từ mảng nhớ.
+Sau đó, ta có thể tạo một mảng mới là mảng ban đầu
+nhưng đã được sắp xếp trong thời gian $O(n)$.
 Vì vậy, tổng độ phức tạp thời gian của sắp xếp đếm phân phối
 là $O(n)$.
 
@@ -504,18 +504,17 @@ sort(v.rbegin(),v.rend());
 \end{lstlisting}
 Một mảng thông thường có thể được sắp xếp như sau:
 \begin{lstlisting}
-int n = 7; // kích thước mảng
+int n = 7; // kich thuoc mang
 int a[] = {4,2,5,3,5,8,3};
 sort(a,a+n);
 \end{lstlisting}
 \newpage
-Code sau sẽ sắp xếp xâu ký tự \texttt{s}:
+Code sau sẽ sắp xếp xâu \texttt{s}:
 \begin{lstlisting}
 string s = "monkey";
 sort(s.begin(), s.end());
 \end{lstlisting}
-Sắp xếp một xâu ký tự tức là các ký tự của xâu
-sẽ được sắp xếp.
+Sắp xếp một xâu tức là sắp xếp các ký tự của xâu đó.
 Ví dụ, xâu ''monkey'' sẽ được sắp xếp thành ''ekmnoy''.
 
 \subsubsection{Toán tử so sánh}
@@ -531,15 +530,15 @@ hai phần tử nào đấy.
 Phần lớn kiểu dữ liệu của C++ đều có toán tử so sánh
 được xây dựng sẵn, và các phần tử của những kiểu dữ liệu này
 có thể được sắp xếp một cách tự động.
-Ví dụ, kiểu số sẽ được sắp xếp dựa trên giá trị của chúng
+Ví dụ, kiểu số nguyên sẽ được sắp xếp dựa trên giá trị của chúng
 và các xâu được sắp xếp theo thứ tự từ điển.
 
 \index{pair@\texttt{pair}}
 
-Kiểu dữ liệu (\texttt{pair}) khi được so sánh sẽ ưu tiên giá trị 
-(\texttt{first}) trước.
-Tuy nhiên, nếu (\texttt{first}) của hai (\texttt{pair}) là bằng nhau,
-chúng sẽ được so sánh dựa vào giá trị (\texttt{second}).
+Kiểu dữ liệu \texttt{pair} khi được so sánh sẽ ưu tiên giá trị 
+\texttt{first} trước.
+Tuy nhiên, nếu \texttt{first} của hai \texttt{pair} là bằng nhau,
+chúng sẽ được so sánh dựa vào giá trị \texttt{second}.
 \begin{lstlisting}
 vector<pair<int,int>> v;
 v.push_back({1,5});
@@ -547,15 +546,15 @@ v.push_back({2,3});
 v.push_back({1,2});
 sort(v.begin(), v.end());
 \end{lstlisting}
-Thứ tự của các (\texttt{pair}) sau khi sắp xếp là
+Thứ tự của các \texttt{pair} sau khi sắp xếp là
 $(1,2)$, $(1,5)$ and $(2,3)$.
 
 \index{tuple@\texttt{tuple}}
 
-Tương tự, các (\texttt{tuple}) được sắp xếp ưu tiên
-giá trị thứ nhất, sau đó xét giá trị thứ hai,...
+Tương tự, các \texttt{tuple} được sắp xếp ưu tiên
+giá trị thứ nhất, sau đó đến giá trị thứ hai,...
 \footnote{Lưu ý rằng ở một số trình biên dịch cũ,
-hàm \texttt{make\_tuple} phải dùng để tạo một (\texttt{tuple}) thay vì 
+hàm \texttt{make\_tuple} phải dùng để tạo một \texttt{tuple} thay vì 
 dấu ngoặc nhọn  (ví dụ, \texttt{make\_tuple(2,1,4)} thay vì \texttt{\{2,1,4\}}).}
 \begin{lstlisting}
 vector<tuple<int,int,int>> v;
@@ -564,7 +563,7 @@ v.push_back({1,5,3});
 v.push_back({2,1,3});
 sort(v.begin(), v.end());
 \end{lstlisting}
-Sau khi sắp xếp, thứ tự các (\texttt{tuple}) sẽ là
+Sau khi sắp xếp, thứ tự các \texttt{tuple} sẽ là
 $(1,5,3)$, $(2,1,3)$ and $(2,1,4)$.
 
 \subsubsection{Kiểu dữ liệu do người dùng định nghĩa}
@@ -577,11 +576,6 @@ có tham số là một phần tử khác cùng kiểu dữ liệu.
 Toán tử này cần trả \texttt{true} nếu phần tử
 nhỏ hơn phần tử tham số và \texttt{false} nếu ngược lại.
 
-For example, the following struct \texttt{P}
-contains the x and y coordinates of a point.
-The comparison operator is defined so that
-the points are sorted primarily by the x coordinate
-and secondarily by the y coordinate.
 Ví dụ, kiểu dữ liệu \texttt{P} sau
 chứa tọa độ x và y của một điểm.
 Toán tử so sánh được định nghĩa sao cho
@@ -641,7 +635,7 @@ vì trong trường hợp xấu nhất, cần phải duyệt qua tất
 cả phần tử của mảng.
 Nếu các phần tử không được sắp xếp theo thứ tự cụ thể nào,
 đây chính là cách làm tốt nhất, vì không có bất kỳ thông tin
-nào cho ta biết giá trị $x$ sẽ ở chỗ nào trong mảng.
+nào cho ta biết giá trị $x$ sẽ ở đâu trong mảng.
 
 Tuy nhiên, nếu mảng được \emph{sắp xếp} thì
 câu chuyện sẽ hoàn toàn khác.
@@ -675,7 +669,7 @@ int a = 0, b = n-1;
 while (a <= b) {
     int k = (a+b)/2;
     if (array[k] == x) {
-        // tìm thấy x ở vị trí k
+        // tim thay x o vi tri k
     }
     if (array[k] > x) b = k-1;
     else a = k+1;
@@ -686,7 +680,6 @@ Trong cách cài đặt này, phạm vi đang xét là $a \ldots b$,
 và ban đầu phạm vi là $0 \ldots n-1$.
 Thuật toán sẽ thu nhỏ phạm vi đi một nửa ở từng bước,
 nên độ phức tạp thời gian là $O(\log n)$.
-
 \subsubsection{Cách 2}
 
 Một cách cài đặt khác của tìm kiếm nhị phân
@@ -694,18 +687,12 @@ là duyệt qua các phần tử của mảng một cách hiệu quả.
 Ý tưởng ở đây là ta sẽ nhảy từ từ và giảm dần
 tốc độ khi ta tiến tới gần vị trí cần tìm.
 
-The search goes through the array from left to
-right, and the initial jump length is $n/2$.
-At each step, the jump length will be halved:
-first $n/4$, then $n/8$, $n/16$, etc., until
-finally the length is 1.
-After the jumps, either the target element has
-been found or we know that it does not appear in the array.
 Thuật toán sẽ duyệt qua mảng từ trái sang phải,
 với bước nhảy ban đầu là $n/2$.
 Ở mỗi bước, bước nhảy sẽ được giảm đi một nửa:
 đầu tiên là $n/4$, sau đó $n/8$, $n/16$, vv.
 Thuật toán sẽ dừng khi bước nhảy trở về 1.
+\newpage
 
 Cài đặt thuật toán trên như sau:
 \begin{lstlisting}
@@ -714,7 +701,7 @@ for (int b = n/2; b >= 1; b /= 2) {
     while (k+b < n && array[k+b] <= x) k += b;
 }
 if (array[k] == x) {
-    // tìm thấy x ở vị trí k
+    // tim thay x o vi tri k
 }
 \end{lstlisting}
 
@@ -746,7 +733,7 @@ phần tử giá trị $x$ không.
 \begin{lstlisting}
 auto k = lower_bound(array,array+n,x)-array;
 if (k < n && array[k] == x) {
-    // tìm thấy x ở vị trí k
+    // tim thay x o vi tri k
 }
 \end{lstlisting}
 
@@ -807,12 +794,6 @@ Bước nhảy đầu tiên độ dài $z$ cần phải
 đủ lớn, lấy ví dụ như một giá trị nào đấy
 mà ta biết chắc $\texttt{ok}(z)$ là \texttt{true}.
 
-The algorithm calls the function \texttt{ok}
-$O(\log z)$ times, so the total time complexity
-depends on the function \texttt{ok}.
-For example, if the function works in $O(n)$ time,
-the total time complexity is $O(n \log z)$.
-
 Thuật toán sẽ gọi hàm \texttt{ok}
 $O(\log z)$ lần, nên tổng độ phức tạp thời gian
 sẽ phụ thuộc vào hàm \texttt{ok}.
@@ -821,13 +802,10 @@ thời gian sẽ là $O(n \log z)$.
 
 \subsubsection{Tìm giá trị lớn nhất}
 
-Binary search can also be used to find
-the maximum value for a function that is
-first increasing and then decreasing.
-Our task is to find a position $k$ such that
 Ta cũng có thể sử dụng tìm kiếm nhị phân để tìm
 giá trị lớn nhất của một hàm mà tăng dần ban đầu
 và sau đó giảm dần.
+Ta cần tìm một vị trí $k$ thỏa mãn
 
 \begin{itemize}
 \item
@@ -836,7 +814,6 @@ $f(x)<f(x+1)$ khi $x<k$, và
 $f(x)>f(x+1)$ khi $x \ge k$.
 \end{itemize}
 
-The following code implements the search: 
 Ta sẽ áp dụng tìm kiếm nhị phân
 để tìm giá trị $x$ lớn nhất mà
 $f(x)<f(x+1)$..

@@ -30,29 +30,29 @@
 \indexentry{Công thức Binet|hyperpage}{15}
 \indexentry{logarithm|hyperpage}{15}
 \indexentry{logarithm-tự-nhiên|hyperpage}{15}
-\indexentry{time complexity|hyperpage}{19}
-\indexentry{complexity classes|hyperpage}{22}
-\indexentry{constant-time algorithm|hyperpage}{22}
-\indexentry{logarithmic algorithm|hyperpage}{22}
-\indexentry{linear algorithm|hyperpage}{22}
-\indexentry{quadratic algorithm|hyperpage}{22}
-\indexentry{cubic algorithm|hyperpage}{22}
-\indexentry{polynomial algorithm|hyperpage}{23}
-\indexentry{NP-hard problem|hyperpage}{23}
-\indexentry{constant factor|hyperpage}{23}
-\indexentry{maximum subarray sum|hyperpage}{24}
-\indexentry{Kadane's algorithm|hyperpage}{25}
-\indexentry{sorting|hyperpage}{27}
-\indexentry{bubble sort|hyperpage}{27}
-\indexentry{inversion|hyperpage}{28}
-\indexentry{merge sort|hyperpage}{29}
-\indexentry{counting sort|hyperpage}{30}
-\indexentry{sort@\texttt{sort}|hyperpage}{32}
-\indexentry{comparison operator|hyperpage}{33}
+\indexentry{độ phức tạp thời gian|hyperpage}{19}
+\indexentry{các loại độ phức tạp|hyperpage}{22}
+\indexentry{độ phức tạp hằng số|hyperpage}{22}
+\indexentry{độ phức tạp logarit|hyperpage}{22}
+\indexentry{độ phức tạp tuyến tính|hyperpage}{22}
+\indexentry{độ phức tạp bình phương|hyperpage}{22}
+\indexentry{độ phức tạp lập phương|hyperpage}{23}
+\indexentry{độ phức tạp đa thức|hyperpage}{23}
+\indexentry{bài toán NP-khó|hyperpage}{23}
+\indexentry{Hằng số|hyperpage}{24}
+\indexentry{đoạn con có tổng lớn nhất|hyperpage}{24}
+\indexentry{Thuật toán Kadane|hyperpage}{25}
+\indexentry{sắp xếp|hyperpage}{27}
+\indexentry{sắp xếp nổi bọt|hyperpage}{27}
+\indexentry{nghịch thế|hyperpage}{28}
+\indexentry{Sắp xếp trộn|hyperpage}{29}
+\indexentry{sắp xếp đếm phân phối|hyperpage}{31}
+\indexentry{sắp xếp@\texttt{sắp xếp}|hyperpage}{31}
+\indexentry{toán tử so sánh|hyperpage}{33}
 \indexentry{pair@\texttt{pair}|hyperpage}{33}
 \indexentry{tuple@\texttt{tuple}|hyperpage}{33}
-\indexentry{comparison function|hyperpage}{34}
-\indexentry{binary search|hyperpage}{34}
+\indexentry{hàm so sánh|hyperpage}{34}
+\indexentry{tìm kiếm nhị phân|hyperpage}{34}
 \indexentry{data structure|hyperpage}{39}
 \indexentry{dynamic array|hyperpage}{39}
 \indexentry{vector|hyperpage}{39}
@@ -60,32 +60,32 @@
 \indexentry{set|hyperpage}{41}
 \indexentry{map|hyperpage}{42}
 \indexentry{iterator|hyperpage}{43}
-\indexentry{sort@\texttt{sort}|hyperpage}{43}
-\indexentry{reverse@\texttt{reverse}|hyperpage}{43}
-\indexentry{random\_shuffle@\texttt{random\_shuffle}|hyperpage}{43}
+\indexentry{sort@\texttt{sort}|hyperpage}{44}
+\indexentry{reverse@\texttt{reverse}|hyperpage}{44}
+\indexentry{random\_shuffle@\texttt{random\_shuffle}|hyperpage}{44}
 \indexentry{bitset|hyperpage}{46}
 \indexentry{deque|hyperpage}{47}
-\indexentry{stack|hyperpage}{47}
+\indexentry{stack|hyperpage}{48}
 \indexentry{queue|hyperpage}{48}
 \indexentry{priority queue|hyperpage}{48}
 \indexentry{heap|hyperpage}{48}
-\indexentry{subset|hyperpage}{53}
-\indexentry{permutation|hyperpage}{55}
+\indexentry{Tập hơn con|hyperpage}{53}
+\indexentry{hoán vị|hyperpage}{55}
 \indexentry{next\_permutation@\texttt{next\_permutation}|hyperpage}{55}
-\indexentry{backtracking|hyperpage}{56}
-\indexentry{queen problem|hyperpage}{56}
-\indexentry{meet in the middle|hyperpage}{61}
-\indexentry{greedy algorithm|hyperpage}{63}
-\indexentry{data compression|hyperpage}{68}
-\indexentry{binary code|hyperpage}{68}
-\indexentry{codeword|hyperpage}{68}
-\indexentry{Huffman coding|hyperpage}{69}
-\indexentry{dynamic programming|hyperpage}{71}
-\indexentry{memoization|hyperpage}{73}
-\indexentry{longest increasing subsequence|hyperpage}{76}
-\indexentry{knapsack|hyperpage}{79}
-\indexentry{edit distance|hyperpage}{80}
-\indexentry{Levenshtein distance|hyperpage}{80}
+\indexentry{quay lui|hyperpage}{56}
+\indexentry{bài toán con hậu|hyperpage}{56}
+\indexentry{duyệt phân tập|hyperpage}{61}
+\indexentry{Giải thuật tham lam|hyperpage}{63}
+\indexentry{Nén dữ liệu|hyperpage}{68}
+\indexentry{Mã hóa nhị phân|hyperpage}{68}
+\indexentry{Từ khóa|hyperpage}{68}
+\indexentry{Mã hóa Huffman|hyperpage}{69}
+\indexentry{Quy hoạch động|hyperpage}{71}
+\indexentry{Bảng nhớ|hyperpage}{73}
+\indexentry{dãy con tăng dài nhất|hyperpage}{76}
+\indexentry{Cái túi|hyperpage}{78}
+\indexentry{khoảng cách chỉnh sửa|hyperpage}{80}
+\indexentry{khoảng cách Levenshtein|hyperpage}{80}
 \indexentry{phân tích khấu trừ|hyperpage}{85}
 \indexentry{phương pháp hai con trỏ|hyperpage}{85}
 \indexentry{bài toán 2SUM|hyperpage}{86}
@@ -97,20 +97,20 @@
 \indexentry{sum query|hyperpage}{91}
 \indexentry{minimum query|hyperpage}{91}
 \indexentry{maximum query|hyperpage}{91}
-\indexentry{prefix sum array|hyperpage}{92}
-\indexentry{sparse table|hyperpage}{93}
-\indexentry{binary indexed tree|hyperpage}{94}
+\indexentry{mảng tổng tiền tố|hyperpage}{92}
+\indexentry{bảng thưa|hyperpage}{93}
+\indexentry{cây chỉ số nhị phân|hyperpage}{94}
 \indexentry{Fenwick tree|hyperpage}{94}
-\indexentry{segment tree|hyperpage}{97}
-\indexentry{index compression|hyperpage}{101}
-\indexentry{difference array|hyperpage}{102}
-\indexentry{bit representation|hyperpage}{103}
-\indexentry{and operation|hyperpage}{104}
-\indexentry{or operation|hyperpage}{105}
-\indexentry{xor operation|hyperpage}{105}
-\indexentry{not operation|hyperpage}{105}
-\indexentry{bit shift|hyperpage}{105}
-\indexentry{Hamming distance|hyperpage}{108}
+\indexentry{cây phân đoạn|hyperpage}{97}
+\indexentry{nén chỉ số|hyperpage}{101}
+\indexentry{dãy chênh lệch|hyperpage}{102}
+\indexentry{biểu diễn bit|hyperpage}{103}
+\indexentry{toán tử and|hyperpage}{104}
+\indexentry{toán tử or|hyperpage}{105}
+\indexentry{toán tử xor|hyperpage}{105}
+\indexentry{toán tử not|hyperpage}{105}
+\indexentry{Dịch chuyển bit|hyperpage}{105}
+\indexentry{khoảng cách Hamming|hyperpage}{108}
 \indexentry{graph|hyperpage}{117}
 \indexentry{node|hyperpage}{117}
 \indexentry{edge|hyperpage}{117}
@@ -133,7 +133,7 @@
 \indexentry{adjacency list|hyperpage}{121}
 \indexentry{adjacency matrix|hyperpage}{122}
 \indexentry{edge list|hyperpage}{123}
-\indexentry{depth-first search|hyperpage}{125}
+\indexentry{Tìm kiếm theo chiều sâu (DFS)|hyperpage}{125}
 \indexentry{breadth-first search|hyperpage}{127}
 \indexentry{connected graph|hyperpage}{129}
 \indexentry{cycle|hyperpage}{130}
@@ -144,15 +144,15 @@
 \indexentry{SPFA algorithm|hyperpage}{136}
 \indexentry{Dijkstra's algorithm|hyperpage}{136}
 \indexentry{Floyd–Warshall algorithm|hyperpage}{139}
-\indexentry{tree|hyperpage}{143}
-\indexentry{leaf|hyperpage}{143}
-\indexentry{root|hyperpage}{143}
-\indexentry{rooted tree|hyperpage}{143}
-\indexentry{child|hyperpage}{143}
-\indexentry{parent|hyperpage}{143}
-\indexentry{subtree|hyperpage}{143}
-\indexentry{diameter|hyperpage}{145}
-\indexentry{binary tree|hyperpage}{149}
+\indexentry{cây|hyperpage}{143}
+\indexentry{lá|hyperpage}{143}
+\indexentry{gốc|hyperpage}{143}
+\indexentry{cây có gốc|hyperpage}{143}
+\indexentry{con|hyperpage}{143}
+\indexentry{cha|hyperpage}{143}
+\indexentry{cây con|hyperpage}{144}
+\indexentry{Đường kính|hyperpage}{145}
+\indexentry{cây nhị phân|hyperpage}{149}
 \indexentry{pre-order|hyperpage}{149}
 \indexentry{in-order|hyperpage}{149}
 \indexentry{post-order|hyperpage}{149}
@@ -304,7 +304,7 @@
 \indexentry{prefix|hyperpage}{259}
 \indexentry{suffix|hyperpage}{259}
 \indexentry{rotation|hyperpage}{259}
-\indexentry{period|hyperpage}{260}
+\indexentry{period|hyperpage}{259}
 \indexentry{border|hyperpage}{260}
 \indexentry{lexicographical order|hyperpage}{260}
 \indexentry{trie|hyperpage}{260}

@@ -1,0 +1,564 @@
+\chapter{Tính liên thông mạnh}
+
+\index{đồ thị liên thông mạnh}
+
+Trong một đồ thị có hướng,
+các cạnh chỉ có thể được duyệt theo một hướng duy nhất,
+cho nên ngay cả khi đồ thị là liên thông,
+điều này không đảm bảo rằng sẽ tồn tại đường đi 
+từ một đỉnh này đến một đỉnh khác.
+Vì vậy, ta cần định nghĩa một khái niệm mới 
+để cụ thể hóa tính liên thông.
+
+Một đồ thị được gọi là \key{liên thông mạnh}
+nếu tồn tại đường đi từ một đỉnh bất kì 
+đến tất cả các đỉnh còn lại trong đồ thị.
+Ví dụ, trong hình sau, đồ thị bên trái
+liên thông mạnh, còn đồ thị bên phải thì không.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,1) {$1$};
+\node[draw, circle] (2) at (3,1) {$2$};
+\node[draw, circle] (3) at (1,-1) {$3$};
+\node[draw, circle] (4) at (3,-1) {$4$};
+
+\path[draw,thick,->] (1) -- (2);
+\path[draw,thick,->] (2) -- (4);
+\path[draw,thick,->] (4) -- (3);
+\path[draw,thick,->] (3) -- (1);
+
+\node[draw, circle] (1b) at (6,1) {$1$};
+\node[draw, circle] (2b) at (8,1) {$2$};
+\node[draw, circle] (3b) at (6,-1) {$3$};
+\node[draw, circle] (4b) at (8,-1) {$4$};
+
+\path[draw,thick,->] (1b) -- (2b);
+\path[draw,thick,->] (2b) -- (4b);
+\path[draw,thick,->] (4b) -- (3b);
+\path[draw,thick,->] (1b) -- (3b);
+\end{tikzpicture}
+\end{center}
+
+Đồ thị bên phải không liên thông mạnh, 
+bởi vì, ví dụ, từ đỉnh 2 không có đường đi
+đến đỉnh 1.
+
+\index{thành phần liên thông mạnh}
+\index{đồ thị thành phần liên thông}
+
+Các \key{thành phần liên thông mạnh} của một đồ thị
+chia đồ thị thành các phần liên thông mạnh sao cho mỗi phần
+càng nhiều đỉnh càng tốt.
+Các thành phần liên thông mạnh tạo thành 
+một \key{đồ thị thành phần liên thông} không chu trình,
+biểu diễn cấu trúc sâu xa của đồ thị gốc.
+The \key{strongly connected components}
+of a graph divide the graph into strongly connected
+parts that are as large as possible.
+The strongly connected components form an
+acyclic \key{component graph} that represents
+the deep structure of the original graph.
+
+Ví dụ, với đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9,label distance=-2mm]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\path[draw,thick,->] (2) -- (1);
+\path[draw,thick,->] (1) -- (3);
+\path[draw,thick,->] (3) -- (2);
+\path[draw,thick,->] (2) -- (4);
+\path[draw,thick,->] (3) -- (5);
+\path[draw,thick,->] (4) edge [bend left] (6);
+\path[draw,thick,->] (6) edge [bend left] (4);
+\path[draw,thick,->] (4) -- (5);
+\path[draw,thick,->] (5) -- (7);
+\path[draw,thick,->] (6) -- (7);
+\end{tikzpicture}
+\end{center}
+các thành phần liên thông mạnh của đồ thị là:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\path[draw,thick,->] (2) -- (1);
+\path[draw,thick,->] (1) -- (3);
+\path[draw,thick,->] (3) -- (2);
+\path[draw,thick,->] (2) -- (4);
+\path[draw,thick,->] (3) -- (5);
+\path[draw,thick,->] (4) edge [bend left] (6);
+\path[draw,thick,->] (6) edge [bend left] (4);
+\path[draw,thick,->] (4) -- (5);
+\path[draw,thick,->] (5) -- (7);
+\path[draw,thick,->] (6) -- (7);
+
+\draw [red,thick,dashed,line width=2pt] (-0.5,2.5) rectangle (-3.5,-0.5);
+\draw [red,thick,dashed,line width=2pt] (-4.5,2.5) rectangle (-7.5,1.5);
+\draw [red,thick,dashed,line width=2pt] (-4.5,0.5) rectangle (-5.5,-0.5);
+\draw [red,thick,dashed,line width=2pt] (-6.5,0.5) rectangle (-7.5,-0.5);
+\end{tikzpicture}
+\end{center}
+Đồ thị thành phần liên thông tương ứng như sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (-3,1) {$B$};
+\node[draw, circle] (2) at (-6,2) {$A$};
+\node[draw, circle] (3) at (-5,0) {$D$};
+\node[draw, circle] (4) at (-7,0) {$C$};
+
+\path[draw,thick,->] (1) -- (2);
+\path[draw,thick,->] (1) -- (3);
+\path[draw,thick,->] (2) -- (3);
+\path[draw,thick,->] (2) -- (4);
+\path[draw,thick,->] (3) -- (4);
+\end{tikzpicture}
+\end{center}
+Các thành phần liên thông là $A=\{1,2\}$,
+$B=\{3,6,7\}$, $C=\{4\}$ and $D=\{5\}$.
+
+Một đồ thị thành phần liên thông là một đồ thị có hướng,
+không chu trình, khiến việc xử lí dễ dàng hơn đồ thị gốc.
+Do đồ thị không chứa chu trình, ta luôn có thể
+xác định một thứ tự sắp xếp topo, và ứng dụng 
+kĩ thuật quy hoạch động như đã mô tả ở Chương 16.
+
+\section{Thuật toán của Kosaraju}
+
+\index{thuật toán của Kosaraju}
+
+\key{Thuật toán của Kosaraju}\footnote{Theo \cite{aho83},
+S. R. Kosaraju đã phát minh ra thuật toán này vào năm 1978 nhưng 
+không công bố. Đến năm 1981, một thuật toán tương tự 
+đã được tìm ra và công bố bởi M. Sharir \cite{sha81}.} 
+là một phương pháp hiệu quả để xác định các thành phần 
+liên thông mạnh của một đồ thị có hướng.
+
+Thuật toán thực hiện hai lần tìm kiếm theo chiều sâu (DFS):
+lần tìm kiếm đầu tiên lập một danh sách các đỉnh 
+dựa trên cấu trúc của đồ thị, và lần tìm kiếm thứ hai 
+xác định các thành phần liên thông mạnh.
+
+\subsubsection{Tìm kiếm lần 1}
+
+Pha đầu tiên trong thuật toán của Kosaraju là 
+lập một danh sách các đỉnh theo thứ tự mà 
+thuật tìm kiếm theo chiều sâu DFS duyệt chúng.
+Thuật toán duyệt qua các đỉnh và thực hiện DFS
+từ các đỉnh chưa được xử lí.
+Mỗi đỉnh sẽ được thêm vào danh sách sau khi được 
+nó đã được xử lí xong.
+
+Trong ví dụ dưới đây, các đỉnh của đồ thị được xử lí 
+theo thứ tự sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9,label distance=-2mm]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\node at (-7,2.75) {$1/8$};
+\node at (-5,2.75) {$2/7$};
+\node at (-3,2.75) {$9/14$};
+\node at (-7,-0.75) {$4/5$};
+\node at (-5,-0.75) {$3/6$};
+\node at (-3,-0.75) {$11/12$};
+\node at (-1,1.75) {$10/13$};
+
+\path[draw,thick,->] (2) -- (1);
+\path[draw,thick,->] (1) -- (3);
+\path[draw,thick,->] (3) -- (2);
+\path[draw,thick,->] (2) -- (4);
+\path[draw,thick,->] (3) -- (5);
+\path[draw,thick,->] (4) edge [bend left] (6);
+\path[draw,thick,->] (6) edge [bend left] (4);
+\path[draw,thick,->] (4) -- (5);
+\path[draw,thick,->] (5) -- (7);
+\path[draw,thick,->] (6) -- (7);
+\end{tikzpicture}
+\end{center}
+
+Kí hiệu $x/y$ có nghĩa là đỉnh bắt đầu 
+được xử lí tại thời điểm $x$ và hoàn tất 
+tại thời điểm $y$.
+Do đó, danh sách tương ứng được lập như sau:
+
+\begin{tabular}{ll}
+\\
+đỉnh & thời gian xử lí \\
+\hline
+4 & 5 \\
+5 & 6 \\
+2 & 7 \\
+1 & 8 \\
+6 & 12 \\
+7 & 13 \\
+3 & 14 \\
+\\
+\end{tabular}
+% 
+% In the second phase of the algorithm,
+% the nodes will be processed
+% in reverse order: $[3,7,6,1,2,5,4]$.
+
+\subsubsection{Tìm kiếm lần 2}
+
+Pha thứ hai của thuật toán sẽ xác định
+các thành phần liên thông mạnh của đồ thị.
+Đầu tiên, thuật toán đảo tất cả các cạnh 
+của đồ thị.
+Điều này đảm bảo trong lượt DFS thứ hai, 
+ta luôn xác định các thành phần 
+liên thông mạnh mà không bị dư đỉnh.
+
+Sau khi đảo các cạnh, đồ thị ví dụ 
+trở thành:
+\begin{center}
+\begin{tikzpicture}[scale=0.9,label distance=-2mm]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\path[draw,thick,<-] (2) -- (1);
+\path[draw,thick,<-] (1) -- (3);
+\path[draw,thick,<-] (3) -- (2);
+\path[draw,thick,<-] (2) -- (4);
+\path[draw,thick,<-] (3) -- (5);
+\path[draw,thick,<-] (4) edge [bend left] (6);
+\path[draw,thick,<-] (6) edge [bend left] (4);
+\path[draw,thick,<-] (4) -- (5);
+\path[draw,thick,<-] (5) -- (7);
+\path[draw,thick,<-] (6) -- (7);
+\end{tikzpicture}
+\end{center}
+
+Sau đó, thuật toán duyệt qua danh sách các đỉnh 
+vừa được tạo ra từ lượt DFS đầu tiên, theo thứ tự 
+\emph{ngược lại}.
+Nếu một đỉnh chưa thuộc thành phần liên thông
+nào, thuật toán sẽ tạo một thành phần mới 
+và bắt đầu DFS để thêm tất cả các đỉnh tìm được 
+trong quá trình duyệt vào thành phần liên thông
+mới.
+
+Trong đồ thị ví dụ, thành phần đầu tiên 
+bắt đầu tại đỉnh 3:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,label distance=-2mm]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\path[draw,thick,<-] (2) -- (1);
+\path[draw,thick,<-] (1) -- (3);
+\path[draw,thick,<-] (3) -- (2);
+\path[draw,thick,<-] (2) -- (4);
+\path[draw,thick,<-] (3) -- (5);
+\path[draw,thick,<-] (4) edge [bend left] (6);
+\path[draw,thick,<-] (6) edge [bend left] (4);
+\path[draw,thick,<-] (4) -- (5);
+\path[draw,thick,<-] (5) -- (7);
+\path[draw,thick,<-] (6) -- (7);
+
+\draw [red,thick,dashed,line width=2pt] (-0.5,2.5) rectangle (-3.5,-0.5);
+\end{tikzpicture}
+\end{center}
+
+Lưu ý rằng do các cạnh đều được đảo,
+thành phần liên thông được xác định sẽ 
+không lấy ''dư'' đỉnh từ các thành phần khác 
+trong đồ thị.
+
+\begin{samepage}
+Các đỉnh tiếp theo trong danh sách là đỉnh
+7 và 6, tuy nhiên chúng đã được xác định
+vào một thành phần liên thông mạnh, do đó 
+thành phần mới sẽ được duyệt từ đỉnh 1:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,label distance=-2mm]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\path[draw,thick,<-] (2) -- (1);
+\path[draw,thick,<-] (1) -- (3);
+\path[draw,thick,<-] (3) -- (2);
+\path[draw,thick,<-] (2) -- (4);
+\path[draw,thick,<-] (3) -- (5);
+\path[draw,thick,<-] (4) edge [bend left] (6);
+\path[draw,thick,<-] (6) edge [bend left] (4);
+\path[draw,thick,<-] (4) -- (5);
+\path[draw,thick,<-] (5) -- (7);
+\path[draw,thick,<-] (6) -- (7);
+
+\draw [red,thick,dashed,line width=2pt] (-0.5,2.5) rectangle (-3.5,-0.5);
+\draw [red,thick,dashed,line width=2pt] (-4.5,2.5) rectangle (-7.5,1.5);
+%\draw [red,thick,dashed,line width=2pt] (-4.5,0.5) rectangle (-5.5,-0.5);
+%\draw [red,thick,dashed,line width=2pt] (-6.5,0.5) rectangle (-7.5,-0.5);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+\begin{samepage}
+Cuối cùng, thuật toán xử lý đỉnh 5 và 4 để
+xác định các thành phần liên thông còn lại.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9,label distance=-2mm]
+\node[draw, circle] (1) at (-1,1) {$7$};
+\node[draw, circle] (2) at (-3,2) {$3$};
+\node[draw, circle] (4) at (-5,2) {$2$};
+\node[draw, circle] (6) at (-7,2) {$1$};
+\node[draw, circle] (3) at (-3,0) {$6$};
+\node[draw, circle] (5) at (-5,0) {$5$};
+\node[draw, circle] (7) at (-7,0) {$4$};
+
+\path[draw,thick,<-] (2) -- (1);
+\path[draw,thick,<-] (1) -- (3);
+\path[draw,thick,<-] (3) -- (2);
+\path[draw,thick,<-] (2) -- (4);
+\path[draw,thick,<-] (3) -- (5);
+\path[draw,thick,<-] (4) edge [bend left] (6);
+\path[draw,thick,<-] (6) edge [bend left] (4);
+\path[draw,thick,<-] (4) -- (5);
+\path[draw,thick,<-] (5) -- (7);
+\path[draw,thick,<-] (6) -- (7);
+
+\draw [red,thick,dashed,line width=2pt] (-0.5,2.5) rectangle (-3.5,-0.5);
+\draw [red,thick,dashed,line width=2pt] (-4.5,2.5) rectangle (-7.5,1.5);
+\draw [red,thick,dashed,line width=2pt] (-4.5,0.5) rectangle (-5.5,-0.5);
+\draw [red,thick,dashed,line width=2pt] (-6.5,0.5) rectangle (-7.5,-0.5);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+Độ phức tạp thời gian của thuật toán là $O(n+m)$,
+vì thuật toán thực hiện hai lần tìm kiếm theo chiều sâu
+(DFS).
+
+\section{Bài toán 2SAT}
+
+\index{bài toán 2SAT}
+
+Tính liên thông mạnh cũng được ứng dụng trong
+\key{bài toán 2SAT}\footnote{Thuật toán được trình bày ở đây 
+đã được giới thiệu tại \cite{asp79}.
+Ngoài ra, còn có một thuật toán nổi tiếng khác \cite{eve75}
+dựa trên quay lui.}
+
+Trong bài toán này, ta được cho một công thức logic
+\[
+(a_1 \lor b_1) \land (a_2 \lor b_2) \land \cdots \land (a_m \lor b_m),
+\]
+trong đó, $a_i$ và $b_i$ đều là biến logic
+($x_1,x_2,\ldots,x_n$)
+hoặc phủ định của một biến logic
+($\lnot x_1, \lnot x_2, \ldots, \lnot x_n$).
+Các kí hiệu ''$\land$'' và ''$\lor$'' thể hiện 
+các toán tử logic ''and'' và ''or''.
+Nhiệm vụ của ta là gán mỗi biến một giá trị sao cho
+công thức đúng hoặc cho biết điều này bất khả thi.
+
+Ví dụ, công thức
+\[
+L_1 = (x_2 \lor \lnot x_1) \land
+      (\lnot x_1 \lor \lnot x_2) \land
+      (x_1 \lor x_3) \land
+      (\lnot x_2 \lor \lnot x_3) \land
+      (x_1 \lor x_4)
+\]
+công thức đúng khi các biến được gán như sau:
+
+\[
+\begin{cases}
+x_1 = \textrm{false} \\
+x_2 = \textrm{false} \\
+x_3 = \textrm{true} \\
+x_4 = \textrm{true} \\
+\end{cases}
+\]
+
+Tuy nhiên, công thức
+\[
+L_2 = (x_1 \lor x_2) \land
+      (x_1 \lor \lnot x_2) \land
+      (\lnot x_1 \lor x_3) \land
+      (\lnot x_1 \lor \lnot x_3)
+\]
+luôn sai, cho dù ta có gán như thế nào
+đi nữa.
+Lí do là ta không thể chọn một giá trị
+cho $x_1$ mà không xuất hiện mâu thuẫn.
+Nếu $x_1$ là sai, cả $x_2$ và $\lnot x_2$
+đều phải đúng (bất khả thi). Nếu $x_1$ là đúng,
+cả $x_3$ lẫn $\lnot x_3$ đều phải đúng (bất khả thi).
+
+Bài toán 2SAT có thể được biểu diễn bằng một đồ thị
+có các đỉnh tương ứng với các biến $x_i$ và các 
+phủ định $\lnot x_i$, và các cạnh thể hiện mối quan
+hệ giữa các biến.
+Mỗi cặp $(a_i \lor b_i)$ tạo thành hai cạnh:
+$\lnot a_i \to b_i$ và $\lnot b_i \to a_i$.
+Điều này cho biết nếu $a_i$ không thỏa mãn,
+thì $b_i$ bắt buộc thỏa, và ngược lại.
+
+Đồ thị tương ứng với công thức
+$L_1$ là:
+\\
+\begin{center}
+\begin{tikzpicture}[scale=1.0,minimum size=2pt]
+\node[draw, circle, inner sep=1.3pt] (1) at (1,2) {$\lnot x_3$};
+\node[draw, circle] (2) at (3,2) {$x_2$};
+\node[draw, circle, inner sep=1.3pt] (3) at (1,0) {$\lnot x_4$};
+\node[draw, circle] (4) at (3,0) {$x_1$};
+\node[draw, circle, inner sep=1.3pt] (5) at (5,2) {$\lnot x_1$};
+\node[draw, circle] (6) at (7,2) {$x_4$};
+\node[draw, circle, inner sep=1.3pt] (7) at (5,0) {$\lnot x_2$};
+\node[draw, circle] (8) at (7,0) {$x_3$};
+ 
+\path[draw,thick,->] (1) -- (4);
+\path[draw,thick,->] (4) -- (2);
+\path[draw,thick,->] (2) -- (1);
+\path[draw,thick,->] (3) -- (4);
+\path[draw,thick,->] (2) -- (5);
+\path[draw,thick,->] (4) -- (7);
+\path[draw,thick,->] (5) -- (6);
+\path[draw,thick,->] (5) -- (8);
+\path[draw,thick,->] (8) -- (7);
+\path[draw,thick,->] (7) -- (5);
+\end{tikzpicture}
+\end{center}
+Và đồ thị cho công thức $L_2$ là:
+\\
+\begin{center}
+\begin{tikzpicture}[scale=1.0,minimum size=2pt]
+\node[draw, circle] (1) at (1,2) {$x_3$};
+\node[draw, circle] (2) at (3,2) {$x_2$};
+\node[draw, circle, inner sep=1.3pt] (3) at (5,2) {$\lnot x_2$};
+\node[draw, circle, inner sep=1.3pt] (4) at (7,2) {$\lnot x_3$};
+\node[draw, circle, inner sep=1.3pt] (5) at (4,3.5) {$\lnot x_1$};
+\node[draw, circle] (6) at (4,0.5) {$x_1$};
+
+\path[draw,thick,->] (1) -- (5);
+\path[draw,thick,->] (4) -- (5);
+\path[draw,thick,->] (6) -- (1);
+\path[draw,thick,->] (6) -- (4);
+\path[draw,thick,->] (5) -- (2);
+\path[draw,thick,->] (5) -- (3);
+\path[draw,thick,->] (2) -- (6);
+\path[draw,thick,->] (3) -- (6);
+\end{tikzpicture}
+\end{center}
+
+Cấu trúc của đồ thị cho ta biết ta có thể
+gán các giá trị cho các biến để thỏa mãn công thức
+hay không.
+Thật ra, ta luôn có thể xác định 
+được cách gán thỏa mãn khi không tồn tại 
+cặp đỉnh $x_i$ và $\lnot x_i$ nào 
+thuộc cùng một thành phần liên thông
+mạnh.
+Nếu hai đỉnh như vậy tồn tại, 
+đồ thị sẽ chứa một đường đi từ $x_i$
+đến $\lnot x_i$ và một đường đi từ $\lnot x_i$
+đến $x_i$, do đó cả $x_i$ lẫn $\lnot x_i$ 
+bắt buộc phải thỏa mãn, điều này là bất khả thi.
+
+Trong đồ thị của công thức $L_1$, 
+không có cặp đỉnh $x_i$ và $\lnot x_i$
+nào thuộc cùng một thành phần liên thông mạnh,
+do đó tồn tại lời giải cho công thức.
+Trong đồ thị của công thức $L_2$, 
+tất cả các nút đều nằm trong cùng một thành phần
+liên thông mạnh, do đó không tồn tại lời giải
+cho công thức.
+
+Nếu một lời giải tồn tại, ta có thể tìm giá trị 
+cho các biến bằng cách duyệt các đỉnh của đồ thị 
+thành phần theo thứ tự topo ngược.
+Tại mỗi bước, ta xử lí một thành phần liên thông
+mà không có cung đến một thành phần chưa xét.
+Nếu các biến trong thành phần liên thông
+chưa được gán giá trị, chúng sẽ được xác định
+dựa theo các giá trị trong thành phần liên thông đó,
+và nếu các biến đã được gán trước đó, 
+giá trị của chúng sẽ được giữ nguyên.
+Quá trình xử lí tiếp tục đến khi các biến 
+đều được gán giá trị.
+
+Đồ thị thành phần cho công thức $L_1$ như sau:
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+\node[draw, circle] (1) at (0,0) {$A$};
+\node[draw, circle] (2) at (2,0) {$B$};
+\node[draw, circle] (3) at (4,0) {$C$};
+\node[draw, circle] (4) at (6,0) {$D$};
+
+\path[draw,thick,->] (1) -- (2);
+\path[draw,thick,->] (2) -- (3);
+\path[draw,thick,->] (3) -- (4);
+\end{tikzpicture}
+\end{center}
+
+Các thành phần liên thông là
+$A = \{\lnot x_4\}$,
+$B = \{x_1, x_2, \lnot x_3\}$,
+$C = \{\lnot x_1, \lnot x_2, x_3\}$ và
+$D = \{x_4\}$.
+Khi dựng lời giải, đầu tiên ta xử lí 
+thành phần liên thông $D$ và gán $x_4$ 
+thành đúng (true). Sau đó, ta xử lí 
+các thành phần liên thông $C$, gán 
+$x_1$ và $x_2$ thành sai (false), và
+$x_3$ thành đúng.
+
+Toàn bộ các biến đều đã được gán giá trị,
+do đó các thành phần còn lại là $A$ và $B$
+sẽ không thay đổi giá trị các biến.
+
+Lưu ý rằng phương pháp này hoạt động được, 
+bởi vì đồ thị có một cấu trúc đặc biệt:
+nếu tồn tại đường đi từ đỉnh $x_i$ đến đỉnh $x_j$
+và từ đỉnh $x_j$ đến đỉnh $\lnot x_j$, thì 
+đỉnh $x_i$ sẽ không bao giờ đúng.
+Lý do là đồ thị cũng sẽ tồn tại đường đi 
+từ đỉnh $\lnot x_j$ đến đỉnh $\lnot x_i$,
+và cả $x_i$ và $x_j$ sẽ thành sai.
+
+\index{Bài toán 3SAT}
+
+Một phiên bản khó hơn của bài toán là \key{bài toán 3SAT},
+trong đó các điều kiện trong công thức có dạng 
+$(a_i \lor b_i \lor c_i)$.
+Đây là một bài toán NP-khó, do đó không có thuật toán 
+hiệu quả nào được tìm ra.

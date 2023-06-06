@@ -2,9 +2,15 @@
 
 %\includeonly{chapter04,list}
 
-%\usepackage[vietnam]{babel}
-\usepackage[utf8]{vietnam}
+\usepackage[vietnamese]{babel}
+% \usepackage[utf8]{vietnam}
 \usepackage{listings}
+\usepackage{minted}
+% \usepackage{courier}
+% \setmonofont
+\setminted{linenos,frame=single,fontfamily=courier}
+\usemintedstyle{perldoc}
+
 \usepackage[table]{xcolor}
 \usepackage{tikz}
 \usepackage{multicol}
@@ -67,6 +73,8 @@
 \titleformat{\subsubsection}
 {\normalfont\large\bfseries\sffamily}{\thesubsection}{1em}{}
 
+\renewcommand{\ttdefault}{cmtt}
+
 \begin{document}
 
 %\selectlanguage{finnish}
@@ -89,20 +97,20 @@
 
 \part{Basic techniques}
 \include{chapter01_vn}
-\include{chapter02}
-\include{chapter03}
-\include{chapter04}
-\include{chapter05}
-\include{chapter06}
-\include{chapter07}
+\include{chapter02_vn}
+\include{chapter03_vn}
+\include{chapter04_vn}
+\include{chapter05_vn}
+\include{chapter06_vn}
+\include{chapter07_vn}
 \include{chapter08_vn}
-\include{chapter09}
-\include{chapter10}
+\include{chapter09_vn}
+\include{chapter10_vn}
 \part{Graph algorithms}
 \include{chapter11}
-\include{chapter12}
+\include{chapter12_vn}
 \include{chapter13}
-\include{chapter14}
+\include{chapter14_vn}
 \include{chapter15_vn}
 \include{chapter16}
 \include{chapter17}
