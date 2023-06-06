@@ -12,8 +12,8 @@ Tuy nhiên, đôi khi một cách phân tích đơn giản
 không đưa ra một bức tranh chân thực về độ hiệu quả của thuật toán.
 
 \key{Phân tích khấu trừ} có thể được dùng để phân tích
-những thuật toán có chứa các phép tính có độ phức tạp về thời gian khác nhau.
-Ý tưởng là ước lượng tổng thời gian được sử dụng để 
+những thuật toán có chứa các thao tác có độ phức tạp không cố định.
+Ý tưởng là ước lượng tổng thời gian dùng để thực hiện 
 tất cả các phép tính như vậy trong 
 quá trình thực hiện thuật toán, thay vì tập trung 
 vào các phép tính riêng lẻ.
@@ -24,19 +24,19 @@ vào các phép tính riêng lẻ.
 
 Trong \key{phương pháp hai con trỏ},
 hai con trỏ được dùng để
-duyệt qua các giá trị mảng.
+duyệt qua các phần tử của mảng.
 Cả hai con trỏ chỉ có thể di chuyển theo một hướng,
 điều này đảm bảo rằng thuật toán hoạt động hiệu quả.
-Tiếp theo ta sẽ thảo luận hai bài toán có thể được giải quyết bằng cách 
+Tiếp theo ta sẽ thảo luận hai bài toán có thể giải được bằng cách 
 sử dụng phương pháp hai con trỏ.
 
 \subsubsection{Tổng mảng con}
 
 Ở ví dụ đầu tiên,
-xét một bài toán mà chúng ta
+xét một bài toán mà ta
 được cho một mảng gồm $n$ số nguyên dương
 và một tổng đích $x$,
-và chúng ta muốn tìm một mảng con có tổng là $x$
+và ta muốn tìm một mảng con có tổng là $x$
 hoặc thông báo rằng không có mảng con nào như vậy.
 
 Ví dụ, mảng
@@ -71,15 +71,15 @@ chứa một mảng con có tổng là 8:
 \end{tikzpicture}
 \end{center}
 
-Bài toán này có thể được giải quyết trong
-$O(n)$ thời gian bằng cách sử dụng phương pháp hai con trỏ.
+Bài toán này có thể được giải trong
+$O(n)$ bằng cách sử dụng phương pháp hai con trỏ.
 Ý tưởng là duy trì các con trỏ mà trỏ đến
 giá trị đầu vào cuối của một mảng con.
-Ở mỗi lượt, con trỏ trái di chuyển một bước
-sang phải, và con trỏ phải di chuyển sang phải
-cho đến khi tổng mảng con tối đa là $x$.
-Nếu tổng đúng bằng $x$,
-một lời giải đã được tìm thấy.
+Ở mỗi lượt, con trỏ đầu di chuyển một bước
+sang phải, và con trỏ cuối di chuyển sang phải
+chừng nào mà tổng mảng con vẫn không vượt quá $x$.
+Nếu tổng đúng bằng $x$
+thì mảng con được tìm thấy.
 
 Ví dụ, xét mảng sau
 và một tổng đích $x=8$:
@@ -119,9 +119,9 @@ Mảng con ban đầu chứa các giá trị 1, 3 và 2 có tổng là 6:
 \end{tikzpicture}
 \end{center}
 
-Sau đó, con trỏ trái di chuyển một bước sang phải.
-Con trỏ phải không di chuyển, bởi vì nếu ngược lại thì
-tổng mảng con sẽ vượt quá $x$.
+Sau đó, con trỏ đầu di chuyển một bước sang phải.
+Con trỏ cuối không di chuyển, bởi vì nếu ngược lại thì
+tổng mảng con sẽ vượt quá $x$ ($3+2+5>8$).
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -142,8 +142,8 @@ tổng mảng con sẽ vượt quá $x$.
 \end{tikzpicture}
 \end{center}
 
-Lần nữa, con trỏ trái di chuyển một bước sang phải
-và lần này con trỏ phải di chuyển ba
+Lần nữa, con trỏ đầu di chuyển một bước sang phải
+và lần này con trỏ cuối di chuyển hai
 bước sang phải.
 Tổng mảng con là $2+5+1=8$, vì vậy một mảng con
 có tổng là $x$ đã được tìm thấy.
@@ -168,37 +168,37 @@ có tổng là $x$ đã được tìm thấy.
 \end{center}
 
 Thời gian chạy của một thuật toán phụ thuộc vào
-số lượng bước mà con trỏ phải di chuyển.
+số lượng bước mà con trỏ cuối di chuyển.
 Mặc dù không có giới hạn trên về số lượng bước mà
 con trỏ có thể di chuyển trong một lượt \emph{duy nhất}.
-Chúng ta biết rằng con trỏ di chuyển \emph{tổng cộng} 
-$O(n)$ bước trong thuật toán,
+Nhưng ta biết rằng con trỏ di chuyển \emph{tổng cộng} 
+$O(n)$ bước trong thuật toán
 bởi vì nó chỉ di chuyển sang phải.
 
-Vì cả con trỏ trái và phải
+Vì cả con trỏ đầu và cuối
 di chuyển $O(n)$ bước trong thuật toán
-nên thuật toán hoạt động trong $O(n)$ thời gian.
+nên thuật toán hoạt động trong $O(n)$.
 
 \subsubsection{Bài toán 2SUM}
 
 \index{bài toán 2SUM}
 
-Một bài toán khác có thể được giải quyết bằng cách sử dụng
+Một bài toán khác có thể được giải bằng cách sử dụng
 phương pháp hai con trỏ là bài toán sau,
-cón được biết đến với \key{bài toán 2SUM}:
+còn được biết với tên là \key{bài toán 2SUM}:
 cho một mảng gồm $n$ số và một tổng đích $x$, tìm 
-hai giá trị mảng sao cho tổng của chúng là $x$
+hai phần tử của mảng sao cho tổng của chúng là $x$
 hoặc thông báo rằng chúng không tồn tại.
 
-Để giải quyết bài toán, đầu tiên chúng ta
-sắp xếp các giá trị mảng theo thứ tự tăng dần.
-Sau đó, chúng ta duyệt qua mảng bằng 
+Để giải bài toán, đầu tiên ta
+sắp xếp các phần tử của mảng theo thứ tự tăng dần.
+Sau đó, ta duyệt qua mảng bằng 
 hai con trỏ.
-Con trỏ trái bắt đầu tại giá trị đầu tiên
+Con trỏ đầu bắt đầu tại giá trị đầu tiên
 và di chuyển một bước sang phải trong mỗi lượt.
-Con trỏ phải bắt đầu tại giá trị cuối cùng
+Con trỏ cuối bắt đầu tại giá trị cuối cùng
 và luôn luôn di chuyển sang trái cho đến khi tổng của
-giá trị trái và phải tối đa là $x$.
+hai giá trị không vượt quá $x$.
 Nếu tổng đúng bằng $x$ thì
 một lời giải đã được tìm thấy.
 
@@ -244,8 +244,8 @@ nhỏ hơn $x$.
 \end{tikzpicture}
 \end{center}
 
-Sau đó con trỏ trái di chuyển một bước sang phải.
-Con trỏ phải di chuyển ba bước sang trái,
+Sau đó con trỏ đầu di chuyển một bước sang phải.
+Con trỏ cuối di chuyển ba bước sang trái,
 và tổng trở thành $4+7=11$.
 
 \begin{center}
@@ -268,8 +268,9 @@ và tổng trở thành $4+7=11$.
 \end{tikzpicture}
 \end{center}
 
-Sau đó, con trỏ trái di chuyển một bước sang phải lần nữa.
-Con trỏ phải không di chuyển và một lời giải $5 + 7 = 12$ đã được tìm thấy.
+Sau đó, con trỏ đầu di chuyển một bước sang phải.
+Con trỏ cuối không di chuyển và tổng trở thành $5+7=12$.
+Lúc này, lời giải đã được tìm thấy.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -293,58 +294,59 @@ Con trỏ phải không di chuyển và một lời giải $5 + 7 = 12$ đã đ�
 
 Thời gian chạy của thuật toán là
 $O(n \log n)$, bởi vì đầu tiên nó sắp xếp
-mảng trong $O(n \log n)$ thời gian
+mảng trong $O(n \log n)$
 và sau đó cả hai con trỏ di chuyển $O(n)$ bước.
 
-Lưu ý rằng có thể giải quyết bài toán
+Lưu ý rằng có thể giải bài toán
 theo một cách khác trong $O(n \log n)$ thời gian bằng cách sử dụng tìm kiếm nhị phân.
-Trong một giải pháp như vậy, chúng ta duyệt qua mảng 
-và đối với mỗi giá trị mảng, chúng ta cố gắng tìm 
-một giá trị khác mà mang lại tổng $x$.
-Điều này có thể được làm bằng cách thực hiện $n$ lần tìm kiếm nhị phân,
-mỗi lần trong số đó mất $O(\log n)$ thời gian.
+Trong cách giải này, ta duyệt qua mảng 
+và đối với mỗi phần tử của mảng, ta cố gắng tìm 
+một phần tử khác mà tổng là $x$.
+Ta có thể thực hiện $n$ lần tìm kiếm nhị phân,
+mỗi lần mất $O(\log n)$.
 
 \index{Bài toán 3SUM}
 Một bài toán khó hơn là
-\key{bài toán 3SUM} mà yêu cầu
-tìm \emph{ba} giá trị mảng
+\key{bài toán 3SUM}, bài toán yêu cầu
+tìm \emph{ba} phần tử của mảng
 có tổng là $x$.
 Sử dụng ý tưởng của thuật toán trên,
-bài toán này có thể được giải quyết trong $O(n^2)$ thời gian\footnote{Trong một thời gian dài,
-người ta cho rằng việc giải quyết bài toán 3SUM hiệu quả hơn trong $O(n^2)$ thời gian
+bài toán này có thể được giải trong $O(n^2)$ \footnote{Trong một thời gian dài,
+người ta cho rằng việc giải bài toán 3SUM nhanh hơn $O(n^2)$ 
 là không thể.
-Tuy nhiên, trong 2014, nó hoá ra là \cite{gro14} rằng đây không phải là một vấn đề nữa.}. Bạn có thấy làm thế nào không?
+Tuy nhiên, năm 2014, người ta phát hiện ra \cite{gro14} rằng điều này không còn đúng nữa.}. Bạn biết cách làm không?
 
 \section{Phần tử nhỏ hơn gần nhất}
 
 \index{phần tử nhỏ hơn gần nhất}
 
 Phân tích khấu trừ thường được dùng để
-ước lượng số lượng phép tính
-được thực hiện trong một cấu trúc dữ liệu.
+ước lượng số lượng thao tác
+trên một cấu trúc dữ liệu nào đó.
 Các phép tính có thể được phân phối không đồng đều vì vậy
 hầu hết các phép tính xuất hiện trong một 
-giai đoạn nhất định của thuật toán, nhưng tổng
-số lượng phép tính bị giới hạn.
+giai đoạn nhất định của thuật toán mà
+số lượng thao tác bị giới hạn.
 
 Ví dụ, xét bài toán
 tìm \key{phần tử nhỏ hơn gần nhất}
-với mỗi phần tử mảng, tức là,
-phần tử nhỏ hơn đầu tiên mà đứng trước phần tử đó
+với mỗi phần tử của mảng, tức là,
+phần tử đầu tiên nhỏ hơn mà đứng trước phần tử đó
 trong mảng.
 Có thể không tồn tại phần tử nào như vậy,
-trong trường hợp đó thuật toán sẽ thông báo điều này.
-Tiếp theo chúng ta sẽ xem bài toán có thể được
-giải quyết hiệu quả bằng cách sử dụng cấu trúc ngăn xếp.
+trong trường hợp đó thuật toán sẽ phải thông báo điều này.
+Tiếp theo ta sẽ xem cách mà bài toán có thể được
+giải hiệu quả bằng cấu trúc ngăn xếp.
 
-Chúng ta duyệt qua mảng từ trái qua phải
-và duy trì một ngăn xếp gồm các phần tử mảng.
-Tại mỗi vị trí mảng, chúng ta loại bỏ phần tử ở đỉnh khỏi ngăn xếp
-cho đến khi nó nhỏ hơn phần tử hiện tại.
-Sau đó, chúng ta thông báo rằng phần tử ở đỉnh là
+Ta duyệt qua mảng từ trái qua phải
+và duy trì một ngăn xếp gồm các phần tử của mảng.
+Tại mỗi vị trí mảng, ta loại bỏ các phần tử khỏi đỉnh ngăn xếp 
+cho đến khi phần tử đỉnh nhỏ hơn phần tử hiện tại 
+hoặc khi ngăn xếp đã rỗng.
+Sau đó, ta thông báo rằng phần tử ở đỉnh là
 phần tử nhỏ hơn gần nhất của phần tử hiện tại
-hoặc không có phần tử nào như vậy nếu ngăn xếp rỗng.
-Cuối cùng, chúng ta thêm phần tử hiện tại vào ngăn xếp.
+hoặc không có phần tử nào nếu ngăn xếp rỗng.
+Cuối cùng, ta thêm phần tử hiện tại vào ngăn xếp.
 
 Ví dụ, xét mảng sau:
 \begin{center}
@@ -394,7 +396,7 @@ và phần tử nhỏ hơn gần nhất của 3 là 1.
 \end{tikzpicture}
 \end{center}
 
-Phần tử tiếp theo 2 nhỏ hơn hai 
+Phần tử tiếp theo là 2 nhỏ hơn hai 
 phần tử ở đỉnh của ngăn xếp.
 Vì vậy, các phần tử 3 và 4 bị loại bỏ khỏi ngăn xếp
 và sau đó, phần tử 2 được thêm vào ngăn xếp.
@@ -485,8 +487,8 @@ và các phần tử 3 và 4 được thêm vào ngăn xếp:
 \end{tikzpicture}
 \end{center}
 
-Cuối cùng, mọi phần tử trừ 1 bị loại bỏ
-khỏi ngăn xếp và phần tử cuối cùng 2
+Cuối cùng, mọi phần tử trừ phần tử 1 bị loại bỏ
+khỏi ngăn xếp và phần tử cuối cùng phần tử 2
 được thêm vào ngăn xếp:
 
 \begin{center}
@@ -514,50 +516,49 @@ khỏi ngăn xếp và phần tử cuối cùng 2
 \end{center}
 
 Độ hiệu quả của thuật toán phụ thuộc vào
-tổng số lượng phép tỉnh trên ngăn xếp.
+tổng số lượng thao tác trên ngăn xếp.
 Nếu phần tử hiện tại lớn hơn
 phần tử ở đỉnh trong ngăn xếp, nó được
-thêm trực tiếp vào ngăn xếp, điều này thì hiệu quả.
+thêm trực tiếp vào ngăn xếp, điều này được cho là hiệu quả.
 Tuy nhiên, đôi khi ngăn xếp có thể chứa vài
 phần tử lớn hơn và phải mất thời gian để loại bỏ chúng.
 Tuy vậy, mỗi phần tử được thêm \emph{đúng một lần} vào ngăn xếp
-và bị loại bỏ \emph{tối đa một lần} khỏi ngăn xếp.
-Vì vậy, mỗi phần tử tạo ra $O(1)$ phép tỉnh trên ngăn xếp
-và thuật toán hoạt động trong $O(n)$ thời gian.
+và bị loại bỏ \emph{không quá một lần} khỏi ngăn xếp.
+Vì vậy, mỗi phần tử tạo ra $O(1)$ thao tác trên ngăn xếp
+và thuật toán hoạt động trong $O(n)$.
 
-\section{Đoạn tịnh tiến nhỏ nhất}
+\section{Cực tiểu đoạn tịnh tiến}
 
 \index{đoạn tịnh tiến}
-\index{đoạn tịnh tiến nhỏ nhất}
+\index{cực tiểu đoạn tịnh tiến}
 
 Một \key{đoạn tịnh tiến} là một mảng con có kích thước không đổi
 di chuyển từ trái sang phải trong mảng.
 Tại mỗi vị trí đoạn,
-chúng ta muốn tính toán một số thông tin về các phần tử nằm trong đoạn.
-Trong phần này, chúng ta tập trung vào bài toán
-về việc duy trì \key{đoạn tịnh tiến nhỏ nhất},
+ta muốn tính toán một số thông tin về các phần tử nằm trong đoạn.
+Trong phần này, ta tập trung vào bài toán
+về việc duy trì \key{cực tiểu đoạn tịnh tiến},
 nghĩa là
-chúng ta sẽ thông báo giá trị nhỏ nhất nằm trong mỗi đoạn.
+ta sẽ thông báo giá trị nhỏ nhất nằm trong mỗi đoạn.
 
-Đoạn tịnh tiến nhỏ nhất có thể được tính toán
-bằng cách sử dụng một ý tưởng tương tự mà chúng ta đã dùng để tính toán
+Cực tiểu đoạn tịnh tiến có thể được tính toán
+bằng cách sử dụng một ý tưởng tương tự mà ta đã dùng để tính toán
 các phần tử nhỏ hơn gần nhất.
-Chúng ta duy trì một hàng đợi
+Ta duy trì một hàng đợi
 mà trong đó mỗi phần tử lớn hơn phần tử đứng trước
 và phần tử đầu tiên
 luôn luôn tương ứng với phần tử nhỏ nhất nằm trong đoạn.
-Sau mỗi đoạn di chuyển,
-chúng ta loại bỏ các phần tử khỏi cuối hàng đợi
-cho đến khi phần tử cuối của hàng đợi
-nhỏ hơn phần tử của đoạn mới
-hoặc hàng đợi trở nên rỗng.
-Chúng ta cũng loại bỏ phần tử đầu tiên của hàng đợi
+Sau mỗi bước di chuyển,
+ta loại bỏ các phần tử khỏi cuối hàng đợi
+cho đến khi phần tử cuối
+nhỏ hơn phần tử mới
+hoặc khi hàng đợi rỗng.
+Ta cũng loại bỏ phần tử đầu tiên của hàng đợi
 nếu nó không nằm trong đoạn nữa.
-Cuối cùng, chúng ta thêm phần tử của đoạn mới
+Cuối cùng, ta thêm phần tử mới
 vào cuối hàng đợi.
 
 Ví dụ, xét mảng sau:
-
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -634,7 +635,7 @@ Giá trị nhỏ nhất vẫn là 1.
 
 Sau đó, đoạn di chuyển lần nữa
 và phần tử nhỏ nhất 1
-không thuộc về đoạn nữa.
+không nằm trong đoạn nữa.
 Vì vậy, nó bị loại bỏ khỏi hàng đợi và
 giá trị nhỏ nhất bây giờ là 3. Đồng thời phần tử mới 4
 được thêm vào hàng đợi.
@@ -686,7 +687,7 @@ và nó sẽ chỉ chứa phần tử 1:
 \end{tikzpicture}
 \end{center}
 
-Cuối cùng, đoạn đến vị trí cuối cùng của nó.
+Cuối cùng, đoạn di chuyển đến vị trí cuối cùng.
 Phần tử 2 được thêm vào hàng đợi,
 nhưng giá trị nhỏ nhất nằm trong đoạn
 vẫn là 1.
@@ -714,9 +715,9 @@ vẫn là 1.
 \end{tikzpicture}
 \end{center}
 
-Bởi vì mỗi phần tử mảng
-được thêm vào hàng đợi chính xác một lần vài
-bị loại bỏ khỏi hàng đợi tối đa một lần
-nên thuật toán hoạt động trong $O(n)$ thời gian.
+Bởi vì mỗi phần tử của mảng
+được thêm vào hàng đợi chính xác một lần và
+bị loại bỏ khỏi hàng đợi không quá một lần
+nên thuật toán hoạt động trong $O(n)$.
 
 
