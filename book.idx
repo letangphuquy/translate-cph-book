@@ -212,133 +212,134 @@
 \indexentry{path cover|hyperpage}{205}
 \indexentry{Dilworth's theorem|hyperpage}{207}
 \indexentry{antichain|hyperpage}{207}
-\indexentry{number theory|hyperpage}{211}
-\indexentry{divisibility|hyperpage}{211}
+\indexentry{Số học|hyperpage}{211}
+\indexentry{tính chia hết|hyperpage}{211}
+\indexentry{ước số|hyperpage}{211}
 \indexentry{factor|hyperpage}{211}
 \indexentry{divisor|hyperpage}{211}
-\indexentry{prime|hyperpage}{211}
-\indexentry{prime decomposition|hyperpage}{211}
-\indexentry{perfect number|hyperpage}{212}
-\indexentry{Goldbach's conjecture|hyperpage}{213}
-\indexentry{twin prime|hyperpage}{213}
-\indexentry{Legendre's conjecture|hyperpage}{213}
-\indexentry{sieve of Eratosthenes|hyperpage}{214}
-\indexentry{harmonic sum|hyperpage}{214}
-\indexentry{greatest common divisor|hyperpage}{214}
-\indexentry{least common multiple|hyperpage}{214}
-\indexentry{Euclid's algorithm|hyperpage}{214}
-\indexentry{coprime|hyperpage}{215}
-\indexentry{Euler's totient function|hyperpage}{215}
-\indexentry{modular arithmetic|hyperpage}{215}
+\indexentry{số nguyên tố|hyperpage}{211}
+\indexentry{phân tích thừa số nguyên tố|hyperpage}{211}
+\indexentry{số hoàn hảo|hyperpage}{212}
+\indexentry{Giả thuyết Goldbach|hyperpage}{213}
+\indexentry{Số nguyên tố sinh đôi|hyperpage}{213}
+\indexentry{Giả thuyết Legendre|hyperpage}{213}
+\indexentry{sàng Eratosthenes|hyperpage}{214}
+\indexentry{tổng hòa hợp|hyperpage}{214}
+\indexentry{ước chung lớn nhất|hyperpage}{215}
+\indexentry{bội chung nhỏ nhất|hyperpage}{215}
+\indexentry{Thuật toán Euclid|hyperpage}{215}
+\indexentry{nguyên tố cùng nhau|hyperpage}{215}
+\indexentry{Hàm phi Euler|hyperpage}{215}
+\indexentry{modular arithmetic|hyperpage}{216}
 \indexentry{Fermat's theorem|hyperpage}{216}
 \indexentry{Euler's theorem|hyperpage}{216}
 \indexentry{modular inverse|hyperpage}{217}
 \indexentry{Diophantine equation|hyperpage}{218}
 \indexentry{extended Euclid's algorithm|hyperpage}{218}
 \indexentry{Chinese remainder theorem|hyperpage}{219}
-\indexentry{Lagrange's theorem|hyperpage}{219}
+\indexentry{Lagrange's theorem|hyperpage}{220}
 \indexentry{Zeckendorf's theorem|hyperpage}{220}
 \indexentry{Fibonacci number|hyperpage}{220}
 \indexentry{Pythagorean triple|hyperpage}{220}
 \indexentry{Euclid's formula|hyperpage}{220}
-\indexentry{Wilson's theorem|hyperpage}{220}
-\indexentry{combinatorics|hyperpage}{221}
-\indexentry{binomial coefficient|hyperpage}{222}
-\indexentry{Pascal's triangle|hyperpage}{223}
-\indexentry{multinomial coefficient|hyperpage}{224}
-\indexentry{Catalan number|hyperpage}{225}
-\indexentry{parenthesis expression|hyperpage}{225}
-\indexentry{inclusion-exclusion|hyperpage}{227}
-\indexentry{derangement|hyperpage}{228}
-\indexentry{Burnside's lemma|hyperpage}{229}
-\indexentry{Cayley's formula|hyperpage}{230}
-\indexentry{Prüfer code|hyperpage}{230}
-\indexentry{matrix|hyperpage}{233}
-\indexentry{vector|hyperpage}{233}
-\indexentry{transpose|hyperpage}{233}
-\indexentry{square matrix|hyperpage}{233}
-\indexentry{matrix multiplication|hyperpage}{234}
-\indexentry{identity matrix|hyperpage}{234}
-\indexentry{matrix power|hyperpage}{235}
-\indexentry{determinant|hyperpage}{235}
-\indexentry{cofactor|hyperpage}{235}
-\indexentry{inverse matrix|hyperpage}{236}
-\indexentry{linear recurrence|hyperpage}{236}
-\indexentry{Fibonacci number|hyperpage}{236}
-\indexentry{Kirchhoff's theorem|hyperpage}{239}
-\indexentry{spanning tree|hyperpage}{239}
-\indexentry{Laplacean matrix|hyperpage}{240}
-\indexentry{probability|hyperpage}{241}
-\indexentry{conditional probability|hyperpage}{244}
-\indexentry{independence|hyperpage}{244}
-\indexentry{random variable|hyperpage}{245}
-\indexentry{expected value|hyperpage}{245}
-\indexentry{distribution|hyperpage}{246}
-\indexentry{uniform distribution|hyperpage}{246}
-\indexentry{binomial distribution|hyperpage}{246}
-\indexentry{geometric distribution|hyperpage}{246}
-\indexentry{Markov chain|hyperpage}{247}
-\indexentry{randomized algorithm|hyperpage}{248}
-\indexentry{Monte Carlo algorithm|hyperpage}{248}
-\indexentry{Las Vegas algorithm|hyperpage}{248}
-\indexentry{order statistic|hyperpage}{248}
-\indexentry{quicksort|hyperpage}{248}
-\indexentry{quickselect|hyperpage}{248}
-\indexentry{matrix multiplication|hyperpage}{249}
-\indexentry{coloring|hyperpage}{249}
-\indexentry{Freivalds' algoritm|hyperpage}{249}
-\indexentry{winning state|hyperpage}{251}
-\indexentry{losing state|hyperpage}{251}
-\indexentry{nim game|hyperpage}{253}
-\indexentry{nim sum|hyperpage}{253}
-\indexentry{misère game|hyperpage}{254}
-\indexentry{Sprague–Grundy theorem|hyperpage}{254}
-\indexentry{Grundy number|hyperpage}{255}
-\indexentry{mex function|hyperpage}{255}
-\indexentry{Grundy's game|hyperpage}{257}
-\indexentry{pattern matching|hyperpage}{259}
-\indexentry{string|hyperpage}{259}
-\indexentry{alphabet|hyperpage}{259}
-\indexentry{substring|hyperpage}{259}
-\indexentry{subsequence|hyperpage}{259}
-\indexentry{prefix|hyperpage}{259}
-\indexentry{suffix|hyperpage}{259}
-\indexentry{rotation|hyperpage}{259}
-\indexentry{period|hyperpage}{259}
-\indexentry{border|hyperpage}{260}
-\indexentry{lexicographical order|hyperpage}{260}
-\indexentry{trie|hyperpage}{260}
-\indexentry{hashing|hyperpage}{261}
-\indexentry{string hashing|hyperpage}{261}
-\indexentry{hash value|hyperpage}{261}
-\indexentry{polynomial hashing|hyperpage}{261}
-\indexentry{collision|hyperpage}{262}
-\indexentry{birthday paradox|hyperpage}{263}
-\indexentry{Z-algorithm|hyperpage}{264}
-\indexentry{Z-array|hyperpage}{264}
-\indexentry{square root algorithm|hyperpage}{267}
-\indexentry{Mo's algorithm|hyperpage}{271}
-\indexentry{segment tree|hyperpage}{273}
-\indexentry{lazy propagation|hyperpage}{274}
-\indexentry{lazy segment tree|hyperpage}{274}
-\indexentry{dynamic segment tree|hyperpage}{277}
-\indexentry{sparse segment tree|hyperpage}{277}
-\indexentry{persistent segment tree|hyperpage}{278}
-\indexentry{two-dimensional segment tree|hyperpage}{280}
-\indexentry{geometry|hyperpage}{283}
-\indexentry{Heron's formula|hyperpage}{283}
-\indexentry{complex number|hyperpage}{284}
-\indexentry{point|hyperpage}{284}
-\indexentry{vector|hyperpage}{284}
-\indexentry{complex@\texttt{complex}|hyperpage}{284}
-\indexentry{cross product|hyperpage}{286}
-\indexentry{line segment intersection|hyperpage}{287}
-\indexentry{shoelace formula|hyperpage}{289}
-\indexentry{Pick's theorem|hyperpage}{290}
-\indexentry{distance function|hyperpage}{291}
-\indexentry{Euclidean distance|hyperpage}{291}
-\indexentry{Manhattan distance|hyperpage}{291}
-\indexentry{sweep line|hyperpage}{295}
-\indexentry{intersection point|hyperpage}{296}
-\indexentry{closest pair|hyperpage}{297}
-\indexentry{Andrew's algorithm|hyperpage}{299}
+\indexentry{Wilson's theorem|hyperpage}{221}
+\indexentry{combinatorics|hyperpage}{223}
+\indexentry{binomial coefficient|hyperpage}{224}
+\indexentry{Pascal's triangle|hyperpage}{225}
+\indexentry{multinomial coefficient|hyperpage}{226}
+\indexentry{Catalan number|hyperpage}{227}
+\indexentry{parenthesis expression|hyperpage}{227}
+\indexentry{inclusion-exclusion|hyperpage}{229}
+\indexentry{derangement|hyperpage}{230}
+\indexentry{Burnside's lemma|hyperpage}{231}
+\indexentry{Cayley's formula|hyperpage}{232}
+\indexentry{Prüfer code|hyperpage}{232}
+\indexentry{matrix|hyperpage}{235}
+\indexentry{vector|hyperpage}{235}
+\indexentry{transpose|hyperpage}{235}
+\indexentry{square matrix|hyperpage}{235}
+\indexentry{matrix multiplication|hyperpage}{236}
+\indexentry{identity matrix|hyperpage}{236}
+\indexentry{matrix power|hyperpage}{237}
+\indexentry{determinant|hyperpage}{237}
+\indexentry{cofactor|hyperpage}{237}
+\indexentry{inverse matrix|hyperpage}{238}
+\indexentry{linear recurrence|hyperpage}{238}
+\indexentry{Fibonacci number|hyperpage}{238}
+\indexentry{Kirchhoff's theorem|hyperpage}{241}
+\indexentry{spanning tree|hyperpage}{241}
+\indexentry{Laplacean matrix|hyperpage}{242}
+\indexentry{probability|hyperpage}{243}
+\indexentry{conditional probability|hyperpage}{246}
+\indexentry{independence|hyperpage}{246}
+\indexentry{random variable|hyperpage}{247}
+\indexentry{expected value|hyperpage}{247}
+\indexentry{distribution|hyperpage}{248}
+\indexentry{uniform distribution|hyperpage}{248}
+\indexentry{binomial distribution|hyperpage}{248}
+\indexentry{geometric distribution|hyperpage}{248}
+\indexentry{Markov chain|hyperpage}{249}
+\indexentry{randomized algorithm|hyperpage}{250}
+\indexentry{Monte Carlo algorithm|hyperpage}{250}
+\indexentry{Las Vegas algorithm|hyperpage}{250}
+\indexentry{order statistic|hyperpage}{250}
+\indexentry{quicksort|hyperpage}{250}
+\indexentry{quickselect|hyperpage}{250}
+\indexentry{matrix multiplication|hyperpage}{251}
+\indexentry{coloring|hyperpage}{251}
+\indexentry{Freivalds' algoritm|hyperpage}{251}
+\indexentry{winning state|hyperpage}{253}
+\indexentry{losing state|hyperpage}{253}
+\indexentry{nim game|hyperpage}{255}
+\indexentry{nim sum|hyperpage}{255}
+\indexentry{misère game|hyperpage}{256}
+\indexentry{Sprague–Grundy theorem|hyperpage}{256}
+\indexentry{Grundy number|hyperpage}{257}
+\indexentry{mex function|hyperpage}{257}
+\indexentry{Grundy's game|hyperpage}{259}
+\indexentry{pattern matching|hyperpage}{261}
+\indexentry{string|hyperpage}{261}
+\indexentry{alphabet|hyperpage}{261}
+\indexentry{substring|hyperpage}{261}
+\indexentry{subsequence|hyperpage}{261}
+\indexentry{prefix|hyperpage}{261}
+\indexentry{suffix|hyperpage}{261}
+\indexentry{rotation|hyperpage}{261}
+\indexentry{period|hyperpage}{261}
+\indexentry{border|hyperpage}{262}
+\indexentry{lexicographical order|hyperpage}{262}
+\indexentry{trie|hyperpage}{262}
+\indexentry{hashing|hyperpage}{263}
+\indexentry{string hashing|hyperpage}{263}
+\indexentry{hash value|hyperpage}{263}
+\indexentry{polynomial hashing|hyperpage}{263}
+\indexentry{collision|hyperpage}{264}
+\indexentry{birthday paradox|hyperpage}{265}
+\indexentry{Z-algorithm|hyperpage}{266}
+\indexentry{Z-array|hyperpage}{266}
+\indexentry{square root algorithm|hyperpage}{269}
+\indexentry{Mo's algorithm|hyperpage}{273}
+\indexentry{segment tree|hyperpage}{275}
+\indexentry{lazy propagation|hyperpage}{276}
+\indexentry{lazy segment tree|hyperpage}{276}
+\indexentry{dynamic segment tree|hyperpage}{279}
+\indexentry{sparse segment tree|hyperpage}{279}
+\indexentry{persistent segment tree|hyperpage}{280}
+\indexentry{two-dimensional segment tree|hyperpage}{282}
+\indexentry{geometry|hyperpage}{285}
+\indexentry{Heron's formula|hyperpage}{285}
+\indexentry{complex number|hyperpage}{286}
+\indexentry{point|hyperpage}{286}
+\indexentry{vector|hyperpage}{286}
+\indexentry{complex@\texttt{complex}|hyperpage}{286}
+\indexentry{cross product|hyperpage}{288}
+\indexentry{line segment intersection|hyperpage}{289}
+\indexentry{shoelace formula|hyperpage}{291}
+\indexentry{Pick's theorem|hyperpage}{292}
+\indexentry{distance function|hyperpage}{293}
+\indexentry{Euclidean distance|hyperpage}{293}
+\indexentry{Manhattan distance|hyperpage}{293}
+\indexentry{sweep line|hyperpage}{297}
+\indexentry{intersection point|hyperpage}{298}
+\indexentry{closest pair|hyperpage}{299}
+\indexentry{Andrew's algorithm|hyperpage}{301}

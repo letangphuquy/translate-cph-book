@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.10) (preloaded format=pdflatex 2022.12.21)  6 JUN 2023 10:26
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.10) (preloaded format=pdflatex 2022.12.21)  6 JUN 2023 20:04
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1223,7 +1223,7 @@ Package: ragged2e 2021/12/15 v3.1 ragged2e Package
 File: l3backend-pdftex.def 2022-09-28 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count381
 \l__pdf_internal_box=\box126
-) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
+) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21_vn.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
 \openout1 = `book.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
@@ -1685,188 +1685,188 @@ Overfull \hbox (1.41595pt too wide) detected at line 260
  []
 
 [5]
-Overfull \hbox (1.41595pt too wide) detected at line 268
- []\T5/unc/m/n/12 215
+Overfull \hbox (1.41595pt too wide) detected at line 269
+ []\T5/unc/m/n/12 216
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 273
+Overfull \hbox (1.41595pt too wide) detected at line 274
  []\T5/unc/m/n/12 218
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 275
- []\T5/unc/m/n/12 219
+Overfull \hbox (1.41595pt too wide) detected at line 276
+ []\T5/unc/m/n/12 220
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 281
- []\T5/unc/m/n/12 222
+Overfull \hbox (1.41595pt too wide) detected at line 282
+ []\T5/unc/m/n/12 224
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 287
- []\T5/unc/m/n/12 225
- []
-
-
-Overfull \hbox (1.41595pt too wide) detected at line 292
+Overfull \hbox (1.41595pt too wide) detected at line 288
  []\T5/unc/m/n/12 227
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 294
+Overfull \hbox (1.41595pt too wide) detected at line 293
  []\T5/unc/m/n/12 229
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 295
- []\T5/unc/m/n/12 230
+ []\T5/unc/m/n/12 231
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 298
- []\T5/unc/m/n/12 233
+Overfull \hbox (1.41595pt too wide) detected at line 296
+ []\T5/unc/m/n/12 232
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 302
- []\T5/unc/m/n/12 236
+Overfull \hbox (1.41595pt too wide) detected at line 299
+ []\T5/unc/m/n/12 235
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 305
+Overfull \hbox (1.41595pt too wide) detected at line 303
  []\T5/unc/m/n/12 238
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 310
- []\T5/unc/m/n/12 241
+Overfull \hbox (1.41595pt too wide) detected at line 306
+ []\T5/unc/m/n/12 240
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 311
- []\T5/unc/m/n/12 242
+ []\T5/unc/m/n/12 243
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 316
- []\T5/unc/m/n/12 245
+Overfull \hbox (1.41595pt too wide) detected at line 312
+ []\T5/unc/m/n/12 244
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 319
+Overfull \hbox (1.41595pt too wide) detected at line 317
  []\T5/unc/m/n/12 247
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 320
- []\T5/unc/m/n/12 248
+ []\T5/unc/m/n/12 249
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 325
- []\T5/unc/m/n/12 251
+Overfull \hbox (1.41595pt too wide) detected at line 321
+ []\T5/unc/m/n/12 250
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 328
+Overfull \hbox (1.41595pt too wide) detected at line 326
  []\T5/unc/m/n/12 253
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 331
- []\T5/unc/m/n/12 254
+Overfull \hbox (1.41595pt too wide) detected at line 329
+ []\T5/unc/m/n/12 255
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 336
- []\T5/unc/m/n/12 259
+Overfull \hbox (1.41595pt too wide) detected at line 332
+ []\T5/unc/m/n/12 256
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 337
- []\T5/unc/m/n/12 260
- []
-
-
-Overfull \hbox (1.41595pt too wide) detected at line 338
  []\T5/unc/m/n/12 261
  []
 
 
+Overfull \hbox (1.41595pt too wide) detected at line 338
+ []\T5/unc/m/n/12 262
+ []
+
+
 Overfull \hbox (1.41595pt too wide) detected at line 339
- []\T5/unc/m/n/12 264
+ []\T5/unc/m/n/12 263
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 343
- []\T5/unc/m/n/12 268
+Overfull \hbox (1.41595pt too wide) detected at line 340
+ []\T5/unc/m/n/12 266
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 346
+Overfull \hbox (1.41595pt too wide) detected at line 344
  []\T5/unc/m/n/12 270
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 349
- []\T5/unc/m/n/12 271
+Overfull \hbox (1.41595pt too wide) detected at line 347
+ []\T5/unc/m/n/12 272
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 351
- []\T5/unc/m/n/12 274
+Overfull \hbox (1.41595pt too wide) detected at line 350
+ []\T5/unc/m/n/12 273
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 354
- []\T5/unc/m/n/12 277
+Overfull \hbox (1.41595pt too wide) detected at line 352
+ []\T5/unc/m/n/12 276
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 357
+Overfull \hbox (1.41595pt too wide) detected at line 355
  []\T5/unc/m/n/12 279
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 358
- []\T5/unc/m/n/12 280
+ []\T5/unc/m/n/12 281
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 359
+ []\T5/unc/m/n/12 282
  []
 
 [6]
-Overfull \hbox (1.41595pt too wide) detected at line 360
- []\T5/unc/m/n/12 284
- []
-
-
 Overfull \hbox (1.41595pt too wide) detected at line 361
  []\T5/unc/m/n/12 286
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 366
- []\T5/unc/m/n/12 289
+Overfull \hbox (1.41595pt too wide) detected at line 362
+ []\T5/unc/m/n/12 288
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 368
+Overfull \hbox (1.41595pt too wide) detected at line 367
  []\T5/unc/m/n/12 291
  []
 
 
-Overfull \hbox (1.41595pt too wide) detected at line 371
- []\T5/unc/m/n/12 296
+Overfull \hbox (1.41595pt too wide) detected at line 369
+ []\T5/unc/m/n/12 293
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 372
- []\T5/unc/m/n/12 297
+ []\T5/unc/m/n/12 298
  []
 
 
 Overfull \hbox (1.41595pt too wide) detected at line 373
- []\T5/unc/m/n/12 298
+ []\T5/unc/m/n/12 299
+ []
+
+
+Overfull \hbox (1.41595pt too wide) detected at line 374
+ []\T5/unc/m/n/12 300
  []
 
 )
@@ -2492,34 +2492,34 @@ Package microtype Info: Loading generic protrusion settings for font family
 
 
 ] [209] [210]
-\openout2 = `chapter21.aux'.
+\openout2 = `chapter21_vn.aux'.
 
- (chapter21.tex
+ (chapter21_vn.tex
 Ch\uhorn \ohorn ng 21.
 [211
 
 
-] [212] [213] [214] [215] [216] [217] [218] [219]) [220]
+] [212] [213] [214] [215] [216] [217] [218] [219] [220]) [221]
 \openout2 = `chapter22.aux'.
 
- (chapter22.tex
-Ch\uhorn \ohorn ng 22.
-[221
+ (chapter22.tex [222
 
 
 
 
 ]
+Ch\uhorn \ohorn ng 22.
+[223]
 
 Package amsmath Warning: Foreign command \atopwithdelims;
 (amsmath)                \frac or \genfrac should be used instead
 (amsmath)                 on input line 77.
 
-[222]
+[224]
 Missing character: There is no 0 in font nullfont!
 Missing character: There is no . in font nullfont!
 Missing character: There is no 9 in font nullfont!
-[223] [224] [225] [226]
+[225] [226] [227] [228]
 LaTeX Font Info:    Font shape `T5/fnc/m/n' in size <8> not available
 (Font)              Font shape `T5/unc/m/n' tried instead on input line 592.
 
@@ -2528,98 +2528,98 @@ Package microtype Warning: I cannot find a protrusion list for font
 (microtype)                `T5/unc/m/n/8'. Switching off
 (microtype)                protrusion for this font on input line 592.
 
-[227] [228] [229] [230]) [231]
+[229] [230] [231] [232]) [233]
 \openout2 = `chapter23.aux'.
 
- (chapter23.tex [232
+ (chapter23.tex [234
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 23.
-[233] [234] [235]
+[235] [236] [237]
 Overfull \hbox (26.64886pt too wide) in paragraph at lines 426--432
 \T5/unc/m/n/12 (-20) A \T5/unc/b/n/12 lin-ear re-cur-rence \T5/unc/m/n/12 (-20) is a func-tion $\FML/fncmi/m/it/12 f\T1/fnc/m/n/12 (-20) (\FML/fncmi/m/it/12 n\T1/fnc/m/n/12 (-20) )$ \T5/unc/m/n/12 (-20) whose ini-tial val-ues are $\FML/fncmi/m/it/12 f\T1/fnc/m/n/12 (-20) (0)\FML/fncmi/m/it/12 ; f\T1/fnc/m/n/12 (-20) (1)\FML/fncmi/m/it/12 ; [] ; f\T1/fnc/m/n/12 (-20) (\FML/fncmi/m/it/12 k \FMS/fncm/m/n/12 ^^@
  []
 
-[236] [237] [238] [239]) [240]
+[238] [239] [240] [241]) [242]
 \openout2 = `chapter24.aux'.
 
  (chapter24.tex
 Ch\uhorn \ohorn ng 24.
-[241
+[243
 
 
 
 
-] [242] [243] [244] [245] [246] [247] [248] [249]) [250]
+] [244] [245] [246] [247] [248] [249] [250] [251]) [252]
 \openout2 = `chapter25.aux'.
 
  (chapter25.tex
 Ch\uhorn \ohorn ng 25.
-[251
+[253
 
 
 
 
-] [252] [253] [254] [255] [256]) [257]
+] [254] [255] [256] [257] [258]) [259]
 \openout2 = `chapter26.aux'.
 
- (chapter26.tex [258
+ (chapter26.tex [260
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 26.
-[259] [260] [261] [262] [263] [264] [265]) [266]
+[261] [262] [263] [264] [265] [266] [267]) [268]
 \openout2 = `chapter27.aux'.
 
  (chapter27.tex
 Ch\uhorn \ohorn ng 27.
-[267
+[269
 
 
 
 
-] [268] [269] [270] [271]) [272]
+] [270] [271] [272] [273]) [274]
 \openout2 = `chapter28.aux'.
 
  (chapter28.tex
 Ch\uhorn \ohorn ng 28.
-[273
+[275
 
 
 
 
-] [274] [275] [276] [277] [278] [279]
+] [276] [277] [278] [279] [280] [281]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [280]) [281]
+ [282]) [283]
 \openout2 = `chapter29.aux'.
 
- (chapter29.tex [282
+ (chapter29.tex [284
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 29.
-[283] [284] [285] [286] [287] [288] [289] [290] [291] [292]) [293]
+[285] [286] [287] [288] [289] [290] [291] [292] [293] [294]) [295]
 \openout2 = `chapter30.aux'.
 
- (chapter30.tex [294
+ (chapter30.tex [296
 
 
 
 
 ]
 Ch\uhorn \ohorn ng 30.
-[295] [296] [297] [298])
+[297] [298] [299] [300])
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [299] [300]
+ [301] [302]
 \openout2 = `list.aux'.
 
  (list.tex
@@ -2627,19 +2627,25 @@ Underfull \hbox (badness 3635) in paragraph at lines 62--64
 []\T5/unc/m/n/12 (+20) Codeforces: On ''Mo's al-go-rithm'', []$\T5/cmtt/m/n/12 http : / / codeforces . com / blog /
  []
 
-[301
+[303
 
 
 
 
 
-] [302] [303] [304]) [305] [306
+] [304] [305] [306]) [307] [308
 
 
 
-] (book.ind [307
+] (book.ind [309
 
-] [308] [309] [310]) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
+] [310] [311]
+Overfull \vbox (3.16968pt too high) has occurred while \output is active []
+
+
+Overfull \vbox (11.66968pt too high) has occurred while \output is active []
+
+ [312]) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21_vn.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -2647,22 +2653,22 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `book.out' has not changed.
-(rerunfilecheck)             Checksum: 65F70609A4C1D6376F309D02369176CB;22807.
+(rerunfilecheck)             Checksum: AFAF98D65773ADCBCF532280FF97B28B;22828.
 runsystem(del book.pyg)...executed.
 
  ) 
 Here is how much of TeX's memory you used:
- 40789 strings out of 475385
- 775346 string characters out of 2776906
+ 40791 strings out of 475385
+ 775446 string characters out of 2776906
  1258326 words of memory out of 3000000
  59260 multiletter control sequences out of 15000+600000
  609342 words of font info for 385 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  100i,18n,104p,1032b,2028s stack positions out of 10000i,1000n,20000p,200000b,80000s
 {C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}{C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc}<C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/skaknew/SkakNew-Figurine.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-bb.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mcl.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mex.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mlit.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-ms.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrb8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncb8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncr8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncr8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncri8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncri8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt12.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt9.pfb>
-Output written on book.pdf (320 pages, 1729951 bytes).
+Output written on book.pdf (322 pages, 1732501 bytes).
 PDF statistics:
- 4049 PDF objects out of 4296 (max. 8388607)
- 1515 named destinations out of 1728 (max. 500000)
+ 4058 PDF objects out of 4296 (max. 8388607)
+ 1517 named destinations out of 1728 (max. 500000)
  50909 words of extra memory for PDF output out of 51595 (max. 10000000)
 

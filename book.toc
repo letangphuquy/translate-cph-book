@@ -256,120 +256,121 @@
 \contentsline {subsubsection}{General path cover}{206}{section.20.4}%
 \contentsline {subsubsection}{Dilworth's theorem}{207}{section.20.4}%
 \contentsline {part}{III\hspace {1em}Advanced topics}{209}{part.3}%
-\contentsline {chapter}{\numberline {21}Number theory}{211}{chapter.21}%
-\contentsline {section}{\numberline {21.1}Primes and factors}{211}{section.21.1}%
-\contentsline {subsubsection}{Number of primes}{212}{section.21.1}%
-\contentsline {subsubsection}{Density of primes}{212}{section.21.1}%
-\contentsline {subsubsection}{Conjectures}{213}{section.21.1}%
+\contentsline {chapter}{\numberline {21}Số học}{211}{chapter.21}%
+\contentsline {section}{\numberline {21.1}Số nguyên tố và Ước số}{211}{section.21.1}%
+\contentsline {subsubsection}{Số lượng số nguyên tố}{212}{section.21.1}%
+\contentsline {subsubsection}{Mật độ các số nguyên tố}{212}{section.21.1}%
+\contentsline {subsubsection}{Các giả thuyết}{213}{section.21.1}%
+\contentsline {subsubsection}{Các thuật toán cơ bản}{213}{section.21.1}%
 \contentsline {subsubsection}{Basic algorithms}{213}{section.21.1}%
-\contentsline {subsubsection}{Sieve of Eratosthenes}{214}{lstnumber.-148.11}%
-\contentsline {subsubsection}{Euclid's algorithm}{214}{lstnumber.-149.6}%
-\contentsline {subsubsection}{Euler's totient function}{215}{lstnumber.-150.4}%
-\contentsline {section}{\numberline {21.2}Modular arithmetic}{215}{section.21.2}%
+\contentsline {subsubsection}{Sàng Eratosthenes}{214}{lstnumber.-148.11}%
+\contentsline {subsubsection}{Thuật toán Euclid}{215}{lstnumber.-149.6}%
+\contentsline {subsubsection}{Phi hàm Euler}{215}{lstnumber.-150.4}%
+\contentsline {section}{\numberline {21.2}Modular arithmetic}{216}{section.21.2}%
 \contentsline {subsubsection}{Modular exponentiation}{216}{section.21.2}%
 \contentsline {subsubsection}{Fermat's theorem and Euler's theorem}{216}{lstnumber.-151.7}%
 \contentsline {subsubsection}{Modular inverse}{217}{lstnumber.-151.7}%
-\contentsline {subsubsection}{Computer arithmetic}{217}{lstnumber.-151.7}%
+\contentsline {subsubsection}{Computer arithmetic}{218}{lstnumber.-151.7}%
 \contentsline {section}{\numberline {21.3}Solving equations}{218}{section.21.3}%
 \contentsline {subsubsection}{Chinese remainder theorem}{219}{section.21.3}%
-\contentsline {section}{\numberline {21.4}Other results}{219}{section.21.4}%
-\contentsline {subsubsection}{Lagrange's theorem}{219}{section.21.4}%
+\contentsline {section}{\numberline {21.4}Other results}{220}{section.21.4}%
+\contentsline {subsubsection}{Lagrange's theorem}{220}{section.21.4}%
 \contentsline {subsubsection}{Zeckendorf's theorem}{220}{section.21.4}%
 \contentsline {subsubsection}{Pythagorean triples}{220}{section.21.4}%
-\contentsline {subsubsection}{Wilson's theorem}{220}{section.21.4}%
-\contentsline {chapter}{\numberline {22}Combinatorics}{221}{chapter.22}%
-\contentsline {section}{\numberline {22.1}Binomial coefficients}{222}{section.22.1}%
-\contentsline {subsubsection}{Formula 1}{222}{section.22.1}%
-\contentsline {subsubsection}{Formula 2}{222}{section.22.1}%
-\contentsline {subsubsection}{Properties}{223}{section.22.1}%
-\contentsline {subsubsection}{Boxes and balls}{223}{section.22.1}%
-\contentsline {subsubsection}{Multinomial coefficients}{224}{section.22.1}%
-\contentsline {section}{\numberline {22.2}Catalan numbers}{225}{section.22.2}%
-\contentsline {subsubsection}{Parenthesis expressions}{225}{section.22.2}%
-\contentsline {subsubsection}{Formula 1}{225}{section.22.2}%
-\contentsline {subsubsection}{Formula 2}{226}{section.22.2}%
-\contentsline {subsubsection}{Counting trees}{226}{section.22.2}%
-\contentsline {section}{\numberline {22.3}Inclusion-exclusion}{227}{section.22.3}%
-\contentsline {subsubsection}{Derangements}{228}{section.22.3}%
-\contentsline {section}{\numberline {22.4}Burnside's lemma}{229}{section.22.4}%
-\contentsline {section}{\numberline {22.5}Cayley's formula}{230}{section.22.5}%
-\contentsline {subsubsection}{Prüfer code}{230}{section.22.5}%
-\contentsline {chapter}{\numberline {23}Matrices}{233}{chapter.23}%
-\contentsline {section}{\numberline {23.1}Operations}{233}{section.23.1}%
-\contentsline {subsubsection}{Matrix multiplication}{234}{section.23.1}%
-\contentsline {subsubsection}{Matrix power}{235}{section.23.1}%
-\contentsline {subsubsection}{Determinant}{235}{section.23.1}%
-\contentsline {section}{\numberline {23.2}Linear recurrences}{236}{section.23.2}%
-\contentsline {subsubsection}{Fibonacci numbers}{236}{section.23.2}%
-\contentsline {subsubsection}{General case}{237}{section.23.2}%
-\contentsline {section}{\numberline {23.3}Graphs and matrices}{238}{section.23.3}%
-\contentsline {subsubsection}{Counting paths}{238}{section.23.3}%
-\contentsline {subsubsection}{Shortest paths}{238}{section.23.3}%
-\contentsline {subsubsection}{Kirchhoff's theorem}{239}{section.23.3}%
-\contentsline {chapter}{\numberline {24}Probability}{241}{chapter.24}%
-\contentsline {section}{\numberline {24.1}Calculation}{241}{section.24.1}%
-\contentsline {section}{\numberline {24.2}Events}{242}{section.24.2}%
-\contentsline {subsubsection}{Complement}{243}{section.24.2}%
-\contentsline {subsubsection}{Union}{243}{section.24.2}%
-\contentsline {subsubsection}{Conditional probability}{244}{section.24.2}%
-\contentsline {subsubsection}{Intersection}{244}{section.24.2}%
-\contentsline {section}{\numberline {24.3}Random variables}{245}{section.24.3}%
-\contentsline {subsubsection}{Expected value}{245}{section.24.3}%
-\contentsline {subsubsection}{Distributions}{246}{section.24.3}%
-\contentsline {section}{\numberline {24.4}Markov chains}{247}{section.24.4}%
-\contentsline {section}{\numberline {24.5}Randomized algorithms}{248}{section.24.5}%
-\contentsline {subsubsection}{Order statistics}{248}{section.24.5}%
-\contentsline {subsubsection}{Verifying matrix multiplication}{249}{section.24.5}%
-\contentsline {subsubsection}{Graph coloring}{249}{section.24.5}%
-\contentsline {chapter}{\numberline {25}Game theory}{251}{chapter.25}%
-\contentsline {section}{\numberline {25.1}Game states}{251}{section.25.1}%
-\contentsline {subsubsection}{Winning and losing states}{251}{section.25.1}%
-\contentsline {subsubsection}{State graph}{252}{section.25.1}%
-\contentsline {section}{\numberline {25.2}Nim game}{253}{section.25.2}%
-\contentsline {subsubsection}{Analysis}{253}{section.25.2}%
-\contentsline {subsubsection}{Misère game}{254}{section.25.2}%
-\contentsline {section}{\numberline {25.3}Sprague–Grundy theorem}{254}{section.25.3}%
-\contentsline {subsubsection}{Grundy numbers}{255}{section.25.3}%
-\contentsline {subsubsection}{Subgames}{256}{section.25.3}%
-\contentsline {subsubsection}{Grundy's game}{257}{section.25.3}%
-\contentsline {chapter}{\numberline {26}String algorithms}{259}{chapter.26}%
-\contentsline {section}{\numberline {26.1}String terminology}{259}{section.26.1}%
-\contentsline {section}{\numberline {26.2}Trie structure}{260}{section.26.2}%
-\contentsline {section}{\numberline {26.3}String hashing}{261}{section.26.3}%
-\contentsline {section}{\numberline {26.4}Z-algorithm}{264}{section.26.4}%
-\contentsline {subsubsection}{Using the Z-array}{266}{section.26.4}%
-\contentsline {subsubsection}{Implementation}{266}{section.26.4}%
-\contentsline {chapter}{\numberline {27}Square root algorithms}{267}{chapter.27}%
-\contentsline {section}{\numberline {27.1}Combining algorithms}{268}{section.27.1}%
-\contentsline {subsubsection}{Case processing}{268}{section.27.1}%
-\contentsline {subsubsection}{Batch processing}{269}{section.27.1}%
-\contentsline {section}{\numberline {27.2}Integer partitions}{270}{section.27.2}%
-\contentsline {subsubsection}{Knapsack}{270}{section.27.2}%
-\contentsline {subsubsection}{String construction}{271}{section.27.2}%
-\contentsline {section}{\numberline {27.3}Mo's algorithm}{271}{section.27.3}%
-\contentsline {chapter}{\numberline {28}Segment trees revisited}{273}{chapter.28}%
-\contentsline {section}{\numberline {28.1}Lazy propagation}{274}{section.28.1}%
-\contentsline {subsubsection}{Lazy segment trees}{275}{section.28.1}%
-\contentsline {subsubsection}{Polynomial updates}{276}{section.28.1}%
-\contentsline {section}{\numberline {28.2}Dynamic trees}{277}{section.28.2}%
-\contentsline {subsubsection}{Sparse segment trees}{277}{lstnumber.-159.4}%
-\contentsline {subsubsection}{Persistent segment trees}{278}{lstnumber.-159.4}%
-\contentsline {section}{\numberline {28.3}Data structures}{279}{section.28.3}%
-\contentsline {section}{\numberline {28.4}Two-dimensionality}{280}{section.28.4}%
-\contentsline {chapter}{\numberline {29}Geometry}{283}{chapter.29}%
-\contentsline {section}{\numberline {29.1}Complex numbers}{284}{section.29.1}%
-\contentsline {section}{\numberline {29.2}Points and lines}{286}{section.29.2}%
-\contentsline {subsubsection}{Point location}{286}{lstnumber.-165.3}%
-\contentsline {subsubsection}{Line segment intersection}{287}{lstnumber.-165.3}%
-\contentsline {subsubsection}{Point distance from a line}{288}{lstnumber.-165.3}%
-\contentsline {subsubsection}{Point inside a polygon}{288}{lstnumber.-165.3}%
-\contentsline {section}{\numberline {29.3}Polygon area}{289}{section.29.3}%
-\contentsline {subsubsection}{Pick's theorem}{290}{section.29.3}%
-\contentsline {section}{\numberline {29.4}Distance functions}{291}{section.29.4}%
-\contentsline {subsubsection}{Rotating coordinates}{291}{section.29.4}%
-\contentsline {chapter}{\numberline {30}Sweep line algorithms}{295}{chapter.30}%
-\contentsline {section}{\numberline {30.1}Intersection points}{296}{section.30.1}%
-\contentsline {section}{\numberline {30.2}Closest pair problem}{297}{section.30.2}%
-\contentsline {section}{\numberline {30.3}Convex hull problem}{298}{section.30.3}%
-\contentsline {chapter}{Bibliography}{301}{section*.3}%
-\contentsline {chapter}{Ch\h {i} m\d {u}c}{307}{chapter*.5}%
+\contentsline {subsubsection}{Wilson's theorem}{221}{section.21.4}%
+\contentsline {chapter}{\numberline {22}Combinatorics}{223}{chapter.22}%
+\contentsline {section}{\numberline {22.1}Binomial coefficients}{224}{section.22.1}%
+\contentsline {subsubsection}{Formula 1}{224}{section.22.1}%
+\contentsline {subsubsection}{Formula 2}{224}{section.22.1}%
+\contentsline {subsubsection}{Properties}{225}{section.22.1}%
+\contentsline {subsubsection}{Boxes and balls}{225}{section.22.1}%
+\contentsline {subsubsection}{Multinomial coefficients}{226}{section.22.1}%
+\contentsline {section}{\numberline {22.2}Catalan numbers}{227}{section.22.2}%
+\contentsline {subsubsection}{Parenthesis expressions}{227}{section.22.2}%
+\contentsline {subsubsection}{Formula 1}{227}{section.22.2}%
+\contentsline {subsubsection}{Formula 2}{228}{section.22.2}%
+\contentsline {subsubsection}{Counting trees}{228}{section.22.2}%
+\contentsline {section}{\numberline {22.3}Inclusion-exclusion}{229}{section.22.3}%
+\contentsline {subsubsection}{Derangements}{230}{section.22.3}%
+\contentsline {section}{\numberline {22.4}Burnside's lemma}{231}{section.22.4}%
+\contentsline {section}{\numberline {22.5}Cayley's formula}{232}{section.22.5}%
+\contentsline {subsubsection}{Prüfer code}{232}{section.22.5}%
+\contentsline {chapter}{\numberline {23}Matrices}{235}{chapter.23}%
+\contentsline {section}{\numberline {23.1}Operations}{235}{section.23.1}%
+\contentsline {subsubsection}{Matrix multiplication}{236}{section.23.1}%
+\contentsline {subsubsection}{Matrix power}{237}{section.23.1}%
+\contentsline {subsubsection}{Determinant}{237}{section.23.1}%
+\contentsline {section}{\numberline {23.2}Linear recurrences}{238}{section.23.2}%
+\contentsline {subsubsection}{Fibonacci numbers}{238}{section.23.2}%
+\contentsline {subsubsection}{General case}{239}{section.23.2}%
+\contentsline {section}{\numberline {23.3}Graphs and matrices}{240}{section.23.3}%
+\contentsline {subsubsection}{Counting paths}{240}{section.23.3}%
+\contentsline {subsubsection}{Shortest paths}{240}{section.23.3}%
+\contentsline {subsubsection}{Kirchhoff's theorem}{241}{section.23.3}%
+\contentsline {chapter}{\numberline {24}Probability}{243}{chapter.24}%
+\contentsline {section}{\numberline {24.1}Calculation}{243}{section.24.1}%
+\contentsline {section}{\numberline {24.2}Events}{244}{section.24.2}%
+\contentsline {subsubsection}{Complement}{245}{section.24.2}%
+\contentsline {subsubsection}{Union}{245}{section.24.2}%
+\contentsline {subsubsection}{Conditional probability}{246}{section.24.2}%
+\contentsline {subsubsection}{Intersection}{246}{section.24.2}%
+\contentsline {section}{\numberline {24.3}Random variables}{247}{section.24.3}%
+\contentsline {subsubsection}{Expected value}{247}{section.24.3}%
+\contentsline {subsubsection}{Distributions}{248}{section.24.3}%
+\contentsline {section}{\numberline {24.4}Markov chains}{249}{section.24.4}%
+\contentsline {section}{\numberline {24.5}Randomized algorithms}{250}{section.24.5}%
+\contentsline {subsubsection}{Order statistics}{250}{section.24.5}%
+\contentsline {subsubsection}{Verifying matrix multiplication}{251}{section.24.5}%
+\contentsline {subsubsection}{Graph coloring}{251}{section.24.5}%
+\contentsline {chapter}{\numberline {25}Game theory}{253}{chapter.25}%
+\contentsline {section}{\numberline {25.1}Game states}{253}{section.25.1}%
+\contentsline {subsubsection}{Winning and losing states}{253}{section.25.1}%
+\contentsline {subsubsection}{State graph}{254}{section.25.1}%
+\contentsline {section}{\numberline {25.2}Nim game}{255}{section.25.2}%
+\contentsline {subsubsection}{Analysis}{255}{section.25.2}%
+\contentsline {subsubsection}{Misère game}{256}{section.25.2}%
+\contentsline {section}{\numberline {25.3}Sprague–Grundy theorem}{256}{section.25.3}%
+\contentsline {subsubsection}{Grundy numbers}{257}{section.25.3}%
+\contentsline {subsubsection}{Subgames}{258}{section.25.3}%
+\contentsline {subsubsection}{Grundy's game}{259}{section.25.3}%
+\contentsline {chapter}{\numberline {26}String algorithms}{261}{chapter.26}%
+\contentsline {section}{\numberline {26.1}String terminology}{261}{section.26.1}%
+\contentsline {section}{\numberline {26.2}Trie structure}{262}{section.26.2}%
+\contentsline {section}{\numberline {26.3}String hashing}{263}{section.26.3}%
+\contentsline {section}{\numberline {26.4}Z-algorithm}{266}{section.26.4}%
+\contentsline {subsubsection}{Using the Z-array}{268}{section.26.4}%
+\contentsline {subsubsection}{Implementation}{268}{section.26.4}%
+\contentsline {chapter}{\numberline {27}Square root algorithms}{269}{chapter.27}%
+\contentsline {section}{\numberline {27.1}Combining algorithms}{270}{section.27.1}%
+\contentsline {subsubsection}{Case processing}{270}{section.27.1}%
+\contentsline {subsubsection}{Batch processing}{271}{section.27.1}%
+\contentsline {section}{\numberline {27.2}Integer partitions}{272}{section.27.2}%
+\contentsline {subsubsection}{Knapsack}{272}{section.27.2}%
+\contentsline {subsubsection}{String construction}{273}{section.27.2}%
+\contentsline {section}{\numberline {27.3}Mo's algorithm}{273}{section.27.3}%
+\contentsline {chapter}{\numberline {28}Segment trees revisited}{275}{chapter.28}%
+\contentsline {section}{\numberline {28.1}Lazy propagation}{276}{section.28.1}%
+\contentsline {subsubsection}{Lazy segment trees}{277}{section.28.1}%
+\contentsline {subsubsection}{Polynomial updates}{278}{section.28.1}%
+\contentsline {section}{\numberline {28.2}Dynamic trees}{279}{section.28.2}%
+\contentsline {subsubsection}{Sparse segment trees}{279}{lstnumber.-159.4}%
+\contentsline {subsubsection}{Persistent segment trees}{280}{lstnumber.-159.4}%
+\contentsline {section}{\numberline {28.3}Data structures}{281}{section.28.3}%
+\contentsline {section}{\numberline {28.4}Two-dimensionality}{282}{section.28.4}%
+\contentsline {chapter}{\numberline {29}Geometry}{285}{chapter.29}%
+\contentsline {section}{\numberline {29.1}Complex numbers}{286}{section.29.1}%
+\contentsline {section}{\numberline {29.2}Points and lines}{288}{section.29.2}%
+\contentsline {subsubsection}{Point location}{288}{lstnumber.-165.3}%
+\contentsline {subsubsection}{Line segment intersection}{289}{lstnumber.-165.3}%
+\contentsline {subsubsection}{Point distance from a line}{290}{lstnumber.-165.3}%
+\contentsline {subsubsection}{Point inside a polygon}{290}{lstnumber.-165.3}%
+\contentsline {section}{\numberline {29.3}Polygon area}{291}{section.29.3}%
+\contentsline {subsubsection}{Pick's theorem}{292}{section.29.3}%
+\contentsline {section}{\numberline {29.4}Distance functions}{293}{section.29.4}%
+\contentsline {subsubsection}{Rotating coordinates}{293}{section.29.4}%
+\contentsline {chapter}{\numberline {30}Sweep line algorithms}{297}{chapter.30}%
+\contentsline {section}{\numberline {30.1}Intersection points}{298}{section.30.1}%
+\contentsline {section}{\numberline {30.2}Closest pair problem}{299}{section.30.2}%
+\contentsline {section}{\numberline {30.3}Convex hull problem}{300}{section.30.3}%
+\contentsline {chapter}{Bibliography}{303}{section*.3}%
+\contentsline {chapter}{Ch\h {i} m\d {u}c}{309}{chapter*.5}%
