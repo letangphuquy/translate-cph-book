@@ -514,30 +514,25 @@ Hàm trên chỉ ra sự tồn tại của đường đi Hamilton đi qua các
 Dễ thấy rằng ta có thể thực hiện cách này trong độ phức tạp
  $O(2^n n^2)$.
 
-\section{De Bruijn sequences}
+\section{Dãy De Bruijn}
 
-\index{De Bruijn sequence}
+\index{Dãy De Bruijn}
 
-A \key{De Bruijn sequence}
-is a string that contains
-every string of length $n$
-exactly once as a substring, for a fixed
-alphabet of $k$ characters.
-The length of such a string is 
-$k^n+n-1$ characters.
-For example, when $n=3$ and $k=2$,
-an example of a De Bruijn sequence is
-\[0001011100.\]
-The substrings of this string are all
-combinations of three bits:
+\key{Dãy De Bruijn}
+là một dãy ký tự bao gồm mọi xâu độ dài $n$, mỗi xâu
+ xuất hiện đúng một lần dưới dạng một xâu con, với một
+ bảng chữ cái được cố định bởi $k$ ký tự.
+Độ dài của một xâu như vậy là $k^n+n-2$ ký tự.
+Ví dụ, với $n=3$ và $k=2$, một dãy De Bruijn tương ứng
+ là \[0001011100.\]
+Các xâu con của dãy này là mọi tổ hợp của ba phần tử:
 000, 001, 010, 011, 100, 101, 110 and 111.
 
-It turns out that each De Bruijn sequence
-corresponds to an Eulerian path in a graph.
-The idea is to construct a graph where
-each node contains a string of $n-1$ characters
-and each edge adds one character to the string.
-The following graph corresponds to the above scenario:
+Thực tế là mỗi dãy De Bruijn tương ứng với một đường đi
+ Euler trong đồ thị. Ý tưởng chính là ta phải tạo ra một đồ
+ thị mà mỗi đỉnh chứa một xâu gồm $n-1$ ký tự và mỗi cạnh
+ sẽ thêm một ký tự vào xâu.
+ Đồ thị dưới đây tương ứng với trường hợp được nêu trên:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -559,27 +554,27 @@ The following graph corresponds to the above scenario:
 \end{tikzpicture}
 \end{center}
 
-An Eulerian path in this graph corresponds to a string
-that contains all strings of length $n$.
-The string contains the characters of the starting node
-and all characters of the edges.
-The starting node has $n-1$ characters
-and there are $k^n$ characters in the edges,
-so the length of the string is $k^n+n-1$.
+Mỗi đường đi Euler trên đồ thị này tương ứng với một dãy
+ De Bruijn, dãy bao gồm các ký tự của đỉnh xuất phát và
+ ký tự của các cạnh. Có $n-1$ ký tự trên đỉnh xuất phát
+ và có $k^n$ ký tự trên các cạnh, vì vậy xâu tìm được có
+ tất cả $k^n+n-1$ ký tự.
 
-\section{Knight's tours}
+\section{Mã đi tuần}
 
-\index{knight's tour}
+\index{Mã đi tuần}
 
-A \key{knight's tour} is a sequence of moves
-of a knight on an $n \times n$ chessboard
-following the rules of chess such that the knight
-visits each square exactly once.
-A knight's tour is called a \emph{closed} tour
-if the knight finally returns to the starting square and
-otherwise it is called an \emph{open} tour.
+\key{Mã đi tuần} hay \key{hành trình của quân mã} 
+ là một dãy di chuyển của quân mã trên một bàn cờ
+ vua $n \times n$, nó phải di chuyển theo quy tắc của cờ vua
+ để đi qua mọi ô trên bàn cờ, mỗi ô được thăm đúng một lần.
+ Một hành trình của quân mã được xem là một hành
+ trình \emph{đóng} nếu con mã kết thúc tại chính ô mà nó
+ khởi đầu. Nếu không thì nó được gọi là một hành
+ trình \emph{mở}.
 
-For example, here is an open knight's tour on a $5 \times 5$ board:
+Ví dụ dưới đây là một hành trình mở của quân mã trên bàn cờ
+ $5 \times 5$:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -612,34 +607,35 @@ For example, here is an open knight's tour on a $5 \times 5$ board:
 \end{tikzpicture}
 \end{center}
 
-A knight's tour corresponds to a Hamiltonian path in a graph
-whose nodes represent the squares of the board,
-and two nodes are connected with an edge if a knight
-can move between the squares according to the rules of chess.
+Một hành trình của quân mã tương ứng với một đường đi Hamilton
+ trong đồ thị mà mỗi đỉnh đại diện cho một ô trên bảng và hai
+ đỉnh được nối với nhau bằng một cạnh nếu một quân mã có thể
+ di chuyển được giữa hai ô theo luật cờ vua.
 
-A natural way to construct a knight's tour is to use backtracking.
-The search can be made more efficient by using
-\emph{heuristics} that attempt to guide the knight so that
-a complete tour will be found quickly.
+Một cách tự nhiên để xây dựng một hành trình cho quân mã là
+ sử dụng quay lui. Việc tìm kiếm có thể được thực hiện hiệu
+ quả hơn bằng cách sử dụng \emph{heuristics} cố gắng hướng
+ dẫn quân mã sao cho một hành trình hoàn chỉnh sẽ được tìm
+ thấy nhanh nhất.
 
-\subsubsection{Warnsdorf's rule}
+\subsubsection{Giải thuật Warnsdorf}
 
 \index{heuristic}
-\index{Warnsdorf's rule}
+\index{Giải thuật Warnsdorf}
 
-\key{Warnsdorf's rule} is a simple and effective heuristic
-for finding a knight's tour\footnote{This heuristic was proposed
-in Warnsdorf's book \cite{war23} in 1823. There are
-also polynomial algorithms for finding knight's tours
-\cite{par97}, but they are more complicated.}.
-Using the rule, it is possible to efficiently construct a tour
-even on a large board.
-The idea is to always move the knight so that it ends up
-in a square where the number of possible moves is as
-\emph{small} as possible.
+\key{Giải thuật Warnsdorf} là một giải thuật heuristic
+ đơn giản và hiệu quả trong việc tìm kiếm một hành trình của
+ quân mã \footnote{Giải thuật heuristic này đã được đề xuất
+ trong cuốn sách của Warnsdorf \cite{war23} vào năm 1823. Ngoài ra
+ có một số thuật toán đa thức khác để tìm hành trình của quân mã
+ \cite{par97}, nhưng chúng phức tạp hơn.}.
+ Nếu tuân theo quy tắc, ta có thể dễ dàng tạo ra một hành trình cho
+ quân mã ngay cả trên một bàn cờ lớn.
+ Ý tưởng là ta luôn di chuyển quân mã để nó kết thúc ở ô vuông
+ trong đó số lượng nước di chuyển hợp lệ càng \emph{nhỏ} càng tốt.
 
-For example, in the following situation, there are five
-possible squares to which the knight can move (squares $a \ldots e$):
+Ví dụ, trong trường hợp dưới đây, có năm ô mà quân mã có thể di
+ chuyển đến (các ô $a \ldots e$):
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (5,5);
@@ -652,9 +648,7 @@ possible squares to which the knight can move (squares $a \ldots e$):
 \node at (3.5,1.5) {$d$};
 \end{tikzpicture}
 \end{center}
-In this situation, Warnsdorf's rule moves the knight to square $a$,
-because after this choice, there is only a single possible move.
-The other choices would move the knight to squares where
-there would be three moves available.
-
-
+Trong trường hợp này, giải thuật Warnsdorf di chuyển quân mã đến ô $a$, 
+ vì sau lượt di chuyển này, chỉ có một nước đi duy nhất có thể.
+ Những lựa chọn khác sẽ đưa quân mã đến những ô vuông mà có ba
+ cách di chuyển hợp lệ.
