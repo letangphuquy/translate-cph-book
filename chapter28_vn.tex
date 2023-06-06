@@ -196,20 +196,20 @@ tạo ra một cây có thể hỗ trợ cả hai loại cập nhật cùng mộ
 
 \subsubsection{Cây phân đoạn lười biếng}
 
-Let us consider an example where our goal is to
-construct a segment tree that supports
-two operations: increasing each value in
-$[a,b]$ by a constant and calculating the sum of
-values in $[a,b]$.
+Xét vị dụ mà mục tiêu đặt ra là tạo ra một cây phân đoạn
+có thể hỗ trợ cả hai thao tác : tăng từng giá trị trong đoạn $[a,b]$
+lên một hằng số và tính tổng của các giá trị trong 
+đoạn $[a,b]$.
 
-We will construct a tree where each node
-has two values $s/z$:
-$s$ denotes the sum of values in the range,
-and $z$ denotes the value of a lazy update,
-which means that all values in the range
-should be increased by $z$.
-In the following tree, $z=0$ in all nodes,
-so there are no ongoing lazy updates.
+Chúng ta sẽ dựng một cây có mỗi nút chứa 
+hai giá trị $s/z$:
+$s$ biểu diễn tổng của các giá trị trong đoạn ,
+và $z$ biểu diễn các giá trị của một cập nhật lười ,
+nghĩa là các giá trị trong đoạn 
+sẽ được tăng lên $z$.
+Trong cây sau , $z=0$ trong tất cả các nút , 
+nên không có cập nhật lười.
+
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (16,1);
@@ -282,19 +282,18 @@ so there are no ongoing lazy updates.
 \end{tikzpicture}
 \end{center}
 
-When the elements in $[a,b]$ are increased by $u$,
-we walk from the root towards the leaves
-and modify the nodes of the tree as follows:
-If the range $[x,y]$ of a node is
-completely inside $[a,b]$,
-we increase the $z$ value of the node by $u$ and stop.
-If $[x,y]$ only partially belongs to $[a,b]$,
-we increase the $s$ value of the node by $hu$,
-where $h$ is the size of the intersection of $[a,b]$
-and $[x,y]$, and continue our walk recursively in the tree.
+Khi mà các phần tử trong đoạn $[a,b]$ được tăng lên $u$ 
+ta đi từ nút gốc tới các nút lá 
+và biến đổi các nút trong cây như sau :
+Nếu đoạn $[x,y]$ của nút nằm hoàn toàn 
+trong đoạn $[a,b]$, 
+ta tăng giá giá trị $z$ của nút lên $hu$, 
+với $h$ là độ dài đoạn giao nhau của đoạn $[a,b]$
+và đoạn $[x,y]$ , và tiếp tục như thế một cách đệ quy trên cây.
 
-For example, the following picture shows the tree after
-increasing the elements in $[a,b]$ by 2:
+Ví dụ, hình sau biểu diễn một cây sau khi
+đã tăng các phần tử trong đoạn $[a,b]$ lên 2:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=gray!50] (5,0) rectangle (6,1);
