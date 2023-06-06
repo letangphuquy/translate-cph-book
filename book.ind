@@ -40,6 +40,7 @@
   \item Cayley's formula, \hyperpage{232}
   \item cha, \hyperpage{143}
   \item chu trình, \hyperpage{118}
+  \item Chu trình Euler, \hyperpage{188}
   \item closest pair, \hyperpage{299}
   \item cofactor, \hyperpage{237}
   \item collision, \hyperpage{264}
@@ -80,13 +81,11 @@
   \item danh sách cạnh, \hyperpage{123}
   \item Danh sách kề, \hyperpage{121}
   \item data structure, \hyperpage{39}
-  \item De Bruijn sequence, \hyperpage{192}
   \item deque, \hyperpage{47}
   \item derangement, \hyperpage{230}
   \item determinant, \hyperpage{237}
   \item Dijkstra's algorithm, \hyperpage{136}, \hyperpage{165}
   \item Dilworth's theorem, \hyperpage{207}
-  \item Dirac's theorem, \hyperpage{192}
   \item distance function, \hyperpage{293}
   \item distribution, \hyperpage{248}
   \item divisor, \hyperpage{211}
@@ -95,6 +94,7 @@
   \item dynamic segment tree, \hyperpage{279}
   \item dãy chênh lệch, \hyperpage{102}
   \item dãy con tăng dài nhất, \hyperpage{76}
+  \item Dãy De Bruijn, \hyperpage{192}
   \item Dịch chuyển bit, \hyperpage{105}
 
   \indexspace
@@ -102,8 +102,6 @@
   \item Edmonds–Karp algorithm, \hyperpage{199}
   \item Euclidean distance, \hyperpage{293}
   \item Euler tour technique, \hyperpage{180}
-  \item Eulerian circuit, \hyperpage{188}
-  \item Eulerian path, \hyperpage{187}
   \item expected value, \hyperpage{247}
 
   \indexspace
@@ -127,6 +125,7 @@
   \item Giả thuyết Goldbach, \hyperpage{213}
   \item Giả thuyết Legendre, \hyperpage{213}
   \item Giải thuật tham lam, \hyperpage{63}
+  \item Giải thuật Warnsdorf, \hyperpage{194}
   \item Grundy number, \hyperpage{257}
   \item Grundy's game, \hyperpage{259}
   \item gốc, \hyperpage{143}
@@ -135,13 +134,11 @@
 
   \item Hall's theorem, \hyperpage{203}
   \item Hamiltonian circuit, \hyperpage{191}
-  \item Hamiltonian path, \hyperpage{191}
   \item hash value, \hyperpage{263}
   \item hashing, \hyperpage{263}
   \item heap, \hyperpage{48}
   \item Heron's formula, \hyperpage{285}
   \item heuristic, \hyperpage{194}
-  \item Hierholzer's algorithm, \hyperpage{189}
   \item hoán vị, \hyperpage{55}
   \item Hàm phi Euler, \hyperpage{215}
   \item hàm so sánh, \hyperpage{34}
@@ -167,7 +164,6 @@
   \item khoảng cách Levenshtein, \hyperpage{80}
   \item Khác biệt - difference, \hyperpage{12}
   \item Kirchhoff's theorem, \hyperpage{241}
-  \item knight's tour, \hyperpage{193}
   \item Kosaraju's algorithm, \hyperpage{170}
   \item Kőnig's theorem, \hyperpage{204}
   \item Kết hợp - union, \hyperpage{12}
@@ -215,6 +211,7 @@
   \item multinomial coefficient, \hyperpage{226}
   \item Mã hóa Huffman, \hyperpage{69}
   \item Mã hóa nhị phân, \hyperpage{68}
+  \item Mã đi tuần, \hyperpage{193}
   \item mảng tổng tiền tố, \hyperpage{92}
 
   \indexspace
@@ -234,7 +231,6 @@
   \indexspace
 
   \item order statistic, \hyperpage{250}
-  \item Ore's theorem, \hyperpage{192}
 
   \indexspace
 
@@ -326,6 +322,7 @@
 
   \item Thuật toán Euclid, \hyperpage{215}
   \item Thuật toán Euclid mở rộng, \hyperpage{218}
+  \item Thuật toán Hierholzer, \hyperpage{189}
   \item Thuật toán Kadane, \hyperpage{25}
   \item thuật toán Kruskal, \hyperpage{152}
   \item thuật toán Prim, \hyperpage{157}
@@ -368,7 +365,6 @@
 
   \indexspace
 
-  \item Warnsdorf's rule, \hyperpage{194}
   \item winning state, \hyperpage{253}
 
   \indexspace
@@ -379,9 +375,13 @@
   \indexspace
 
   \item Đường kính, \hyperpage{145}
+  \item Đường đi Euler, \hyperpage{187}
+  \item Đường đi Hamilton, \hyperpage{191}
+  \item Định lý Dirac, \hyperpage{192}
   \item Định lý Euler, \hyperpage{216}
   \item Định lý Fermat, \hyperpage{216}
   \item Định lý Lagrange, \hyperpage{220}
+  \item Định lý Ore, \hyperpage{192}
   \item Định lý số dư Trung Quốc, \hyperpage{219}
   \item Định lý Wilson, \hyperpage{221}
   \item Định lý Zeckendorf, \hyperpage{220}

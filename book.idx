@@ -181,17 +181,17 @@
 \indexentry{tree traversal array|hyperpage}{176}
 \indexentry{lowest common ancestor|hyperpage}{179}
 \indexentry{Euler tour technique|hyperpage}{180}
-\indexentry{Eulerian path|hyperpage}{187}
-\indexentry{Eulerian circuit|hyperpage}{188}
-\indexentry{Hierholzer's algorithm|hyperpage}{189}
-\indexentry{Hamiltonian path|hyperpage}{191}
+\indexentry{Đường đi Euler|hyperpage}{187}
+\indexentry{Chu trình Euler|hyperpage}{188}
+\indexentry{Thuật toán Hierholzer|hyperpage}{189}
+\indexentry{Đường đi Hamilton|hyperpage}{191}
 \indexentry{Hamiltonian circuit|hyperpage}{191}
-\indexentry{Dirac's theorem|hyperpage}{192}
-\indexentry{Ore's theorem|hyperpage}{192}
-\indexentry{De Bruijn sequence|hyperpage}{192}
-\indexentry{knight's tour|hyperpage}{193}
+\indexentry{Định lý Dirac|hyperpage}{192}
+\indexentry{Định lý Ore|hyperpage}{192}
+\indexentry{Dãy De Bruijn|hyperpage}{192}
+\indexentry{Mã đi tuần|hyperpage}{193}
 \indexentry{heuristic|hyperpage}{194}
-\indexentry{Warnsdorf's rule|hyperpage}{194}
+\indexentry{Giải thuật Warnsdorf|hyperpage}{194}
 \indexentry{flow|hyperpage}{195}
 \indexentry{maximum flow|hyperpage}{195}
 \indexentry{cut|hyperpage}{196}

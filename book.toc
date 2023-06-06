@@ -226,17 +226,17 @@
 \contentsline {section}{\numberline {18.4}Offline algorithms}{182}{section.18.4}%
 \contentsline {subsubsection}{Merging data structures}{182}{section.18.4}%
 \contentsline {subsubsection}{Lowest common ancestors}{184}{lstnumber.-146.1}%
-\contentsline {chapter}{\numberline {19}Paths and circuits}{187}{chapter.19}%
-\contentsline {section}{\numberline {19.1}Eulerian paths}{187}{section.19.1}%
-\contentsline {subsubsection}{Existence}{188}{section.19.1}%
-\contentsline {subsubsection}{Hierholzer's algorithm}{189}{section.19.1}%
-\contentsline {subsubsection}{Example}{190}{section.19.1}%
-\contentsline {section}{\numberline {19.2}Hamiltonian paths}{191}{section.19.2}%
-\contentsline {subsubsection}{Existence}{192}{section.19.2}%
-\contentsline {subsubsection}{Construction}{192}{section.19.2}%
-\contentsline {section}{\numberline {19.3}De Bruijn sequences}{192}{section.19.3}%
-\contentsline {section}{\numberline {19.4}Knight's tours}{193}{section.19.4}%
-\contentsline {subsubsection}{Warnsdorf's rule}{194}{section.19.4}%
+\contentsline {chapter}{\numberline {19}Đường đi và chu trình}{187}{chapter.19}%
+\contentsline {section}{\numberline {19.1}Đường đi Euler}{187}{section.19.1}%
+\contentsline {subsubsection}{Sự tồn tại}{188}{section.19.1}%
+\contentsline {subsubsection}{Thuật toán Hierholzer}{189}{section.19.1}%
+\contentsline {subsubsection}{Ví dụ}{190}{section.19.1}%
+\contentsline {section}{\numberline {19.2}Đường đi Hamilton}{191}{section.19.2}%
+\contentsline {subsubsection}{Sự tồn tại}{192}{section.19.2}%
+\contentsline {subsubsection}{Cách xây dựng}{192}{section.19.2}%
+\contentsline {section}{\numberline {19.3}Dãy De Bruijn}{192}{section.19.3}%
+\contentsline {section}{\numberline {19.4}Mã đi tuần}{193}{section.19.4}%
+\contentsline {subsubsection}{Giải thuật Warnsdorf}{194}{section.19.4}%
 \contentsline {chapter}{\numberline {20}Flows and cuts}{195}{chapter.20}%
 \contentsline {subsubsection}{Maximum flow}{195}{chapter.20}%
 \contentsline {subsubsection}{Minimum cut}{196}{chapter.20}%

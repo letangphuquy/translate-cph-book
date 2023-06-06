@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.10) (preloaded format=pdflatex 2022.12.21)  6 JUN 2023 23:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (MiKTeX 22.10) (preloaded format=pdflatex 2022.12.21)  6 JUN 2023 23:41
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1223,7 +1223,7 @@ Package: ragged2e 2021/12/15 v3.1 ragged2e Package
 File: l3backend-pdftex.def 2022-09-28 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count381
 \l__pdf_internal_box=\box126
-) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21_vn.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
+) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19_vn.aux) (chapter20.aux) (chapter21_vn.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
 \openout1 = `book.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 78.
@@ -2440,9 +2440,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 1406) has occurred while \output is active []
 
  [184]) [185]
-\openout2 = `chapter19.aux'.
+\openout2 = `chapter19_vn.aux'.
 
- (chapter19.tex [186
+ (chapter19_vn.tex [186
 
 
 
@@ -2645,7 +2645,7 @@ Overfull \vbox (3.16968pt too high) has occurred while \output is active []
 
 Overfull \vbox (11.66968pt too high) has occurred while \output is active []
 
- [312]) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19.aux) (chapter20.aux) (chapter21_vn.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
+ [312]) (book.aux (preface.aux) (chapter01_vn.aux) (chapter02_vn.aux) (chapter03_vn.aux) (chapter04_vn.aux) (chapter05_vn.aux) (chapter06_vn.aux) (chapter07_vn.aux) (chapter08_vn.aux) (chapter09_vn.aux) (chapter10_vn.aux) (chapter11_vn.aux) (chapter12_vn.aux) (chapter13.aux) (chapter14_vn.aux) (chapter15_vn.aux) (chapter16.aux) (chapter17.aux) (chapter18.aux) (chapter19_vn.aux) (chapter20.aux) (chapter21_vn.aux) (chapter22.aux) (chapter23.aux) (chapter24.aux) (chapter25.aux) (chapter26.aux) (chapter27.aux) (chapter28.aux) (chapter29.aux) (chapter30.aux) (list.aux))
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
@@ -2653,20 +2653,20 @@ LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `book.out' has not changed.
-(rerunfilecheck)             Checksum: 070CB4CF9E8A9DE228BB016D7B709567;22835.
+(rerunfilecheck)             Checksum: 2497BA799F71C4BE2F75BF9B0D65BF91;22869.
 runsystem(del book.pyg)...executed.
 
  ) 
 Here is how much of TeX's memory you used:
  40793 strings out of 475385
- 775482 string characters out of 2776906
+ 775566 string characters out of 2776906
  1258326 words of memory out of 3000000
  59262 multiletter control sequences out of 15000+600000
  609342 words of font info for 385 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  100i,18n,104p,1032b,2028s stack positions out of 10000i,1000n,20000p,200000b,80000s
 {C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}{C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/vntex/t5.enc}<C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/skaknew/SkakNew-Figurine.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmssbx10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-bb.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mcl.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mex.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-mlit.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/fourier/fourier-ms.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrb8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/ucrr8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncb8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncr8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncr8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/urw/ncntrsbk/uncri8a.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/urwvn/uncri8v.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnssbx10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt10.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt12.pfb><C:/Users/letan/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt9.pfb>
-Output written on book.pdf (322 pages, 1733038 bytes).
+Output written on book.pdf (322 pages, 1734242 bytes).
 PDF statistics:
  4058 PDF objects out of 4296 (max. 8388607)
  1517 named destinations out of 1728 (max. 500000)
