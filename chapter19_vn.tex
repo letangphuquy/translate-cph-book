@@ -1,0 +1,660 @@
+\chapter{Đường đi và chu trình}
+
+Chương này tập trung vào hai loại đường đi trong đồ thị:
+\begin{itemize}
+\item \key{đường đi Euler} là đường đi qua tất cả các
+ cạnh, mỗi cạnh đúng một lần.
+\item \key{đường đi Hamilton} là đường đi qua tất cả các đỉnh,
+ mỗi đỉnh đúng một lần.
+\end{itemize}
+
+Thoạt nhìn thì đường đi Euler và Hamilton có khái niệm tương
+ tự nhau, tuy nhiên các bài toán liên quan đến chúng lại
+ rất khác nhau. 
+Trên thực tế, có một quy tắc đơn giản để xác định xem một đồ
+ thị có tồn tại đường đi Euler hay không. Và cũng có một
+ thuật toán để tìm ra một đường đi Euler nếu nó tồn tại.
+Ngược lại, việc kiểm tra sự tồn tại của một đường đi
+ Hamilton là một bài toán NP-khó, và chưa có thuật toán nào
+ có thể giải quyết được nó một cách hiệu quả.
+
+\section{Đường đi Euler}
+
+\index{Đường đi Euler}
+
+Một \key{Đường đi Euler}\footnote{L. Euler từng nghiên cứu
+ những đường đi như vậy vào năm 1736, khi ông giải bài
+ toán 7 cây cầu ở Königsberg nổi tiếng.
+Đây cũng là sự ra đời của lý thuyết đồ thị.} là một đường đi qua mọi
+ cạnh trên đồ thị, mỗi cạnh đúng một lần. 
+Ví dụ, đồ thị 
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+có một đường đi Euler từ đỉnh 2 đến đỉnh 5:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:1.}] {} (1);
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]left:2.}] {} (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- node[font=\small,label={[red]south:3.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]left:4.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:5.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]south:6.}] {} (5);
+\end{tikzpicture}
+\end{center}
+\index{Chu trình Euler}
+một \key{chu trình Euler}
+là một đường đi Euler có bắt đầu và kết thúc tại cùng một đỉnh.
+Ví dụ, đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (4);
+\end{tikzpicture}
+\end{center}
+có một chu trình Euler bắt đầu và kết thúc tại đỉnh 1:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (4);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]left:1.}] {} (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- node[font=\small,label={[red]south:2.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]right:3.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]south:4.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]north:5.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:6.}] {} (1);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Sự tồn tại}
+Sự tồn tại của đường đi và chu trình Euler phụ thuộc vào
+bậc của các đỉnh trong đồ thị.
+Đầu tiên, một đồ thị vô hướng tồn tại đường đi Euler khi tất
+ cả các cạnh của đồ thị đều thuộc cùng một thành phần liên
+ thông và
+\begin{itemize}
+\item bậc của mọi đỉnh đều chẵn \emph{hoặc}
+\item bậc của đúng hai đỉnh là lẻ,
+và bậc của tất cả các đỉnh khác đều chẵn.
+\end{itemize}
+Trong trường hợp đầu tiên, mỗi đường đi Euler cũng là một chu
+ trình Euler. Trong trường hợp thứ hai, hai đỉnh có bậc lẻ chính
+ là hai đỉnh bắt đầu và kết thúc của các đường đi Euler, và mỗi
+ đường đi Euler cũng không phải là chu trình Euler.
+\begin{samepage}
+Ví dụ, trong đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+các đỉnh 1, 3 và 4 có bậc là 2, đỉnh 2 và 5 có bậc là 3.
+Có chính xác hai đỉnh có bậc lẻ, vì vậy có một đường đi Euler
+ giữa hai đỉnh 2 và 5, nhưng đồ thị trên không chứa chu trình
+ Euler nào.
+
+Trong đồ thị có hướng, ta quan tâm đến các bán bậc ra và
+ bán bậc vào của các đỉnh. Một đồ thị có hướng chứa đường đi
+ Euler khi tất cả các cạnh đều thuộc cùng một thành phần liên
+ thông và
+\begin{itemize}
+\item với mọi đỉnh, bán bậc ra bằng bán bậc vào \emph{hoặc}
+\item có một đỉnh có bán bậc vào lớn hơn bán bậc ra 1, 
+có một đỉnh khác có bán bậc vào nhỏ hơn bán bậc ra 1, và với mọi
+ đỉnh khác thì bán bậc ra đúng bằng bán bậc vào.
+\end{itemize}
+
+Trong trường hợp đầu tiên, mỗi đường đi Euler cũng là một
+ chu trình Euler. Trong trường hợp thứ hai, đồ thị tồn tại
+ đường đi Euler bắt đầu từ đỉnh có bán bậc ra lớn hơn
+ và kết thúc tại đỉnh có bán bậc vào lớn hơn.
+
+Ví dụ, trong đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (2) -- (3);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\path[draw,thick,->,>=latex] (3) -- (5);
+\path[draw,thick,->,>=latex] (2) -- (5);
+\path[draw,thick,->,>=latex] (5) -- (4);
+\end{tikzpicture}
+\end{center}
+các đỉnh 1, 3 và 4 đều có bán bậc vào là 1 và bán bậc ra là 1,
+đỉnh 2 có bán bậc vào là 1 và bán bậc ra là 2,
+và đỉnh 5 có bán bậc vào là 2 và bán bậc ra là 1.
+Vì vậy, đồ thị trên tồn tại một đường đi Euler từ đỉnh 2 đến
+ đỉnh 5:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:1.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]south:2.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]south:3.}] {} (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- node[font=\small,label={[red]left:4.}] {} (1);
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]north:5.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]left:6.}] {} (5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Thuật toán Hierholzer}
+
+\index{Thuật toán Hierholzer}
+
+\key{Thuật toán Hierholzer}\footnote{Thuật toán đã được công bố
+ vào năm 1873, sau khi ông mất.\cite{hie73}.} là một phương
+ pháp hiệu quả để xây dựng một chu trình Euler.
+Thuật toán gồm nhiều bước, mỗi bước sẽ thêm một số cạnh mới
+ vào chu trình. Giả thiết rằng đồ thị có chứa chu trình Euler,
+ nếu không thuật toán Hierholzer không thể tìm được nó.
+
+Trước tiên, thuật toán sẽ xây dựng một chu trình chứa một số
+ (không nhất thiết là tất cả) cạnh của đồ thị. Sau đó, thuật
+ toán mở rộng chu trình đã tạo từng bước một bằng cách thêm
+ những chu trình phụ vào nó.
+ Quá trình này được lặp lại cho đến khi tất cả cạnh đã được
+ thêm vào chu trình.
+
+Thuật toán Hierholzer mở rộng chu trình bằng cách tìm một
+ đỉnh $x$ thuộc chu trình nhưng có một cạnh ra chưa được thêm
+ vào chu trình. Thuật toán sẽ xây dựng một đường đi mới chỉ gồm
+ những cạnh chưa thuộc chu trình mà xuất phát từ đỉnh $x$.
+ Sau đó, đường đi sẽ tự trở về đỉnh $x$ và sẽ tạo ra một chu
+ trình phụ.
+
+Nếu đồ thị chỉ tồn tại đường đi Euler,
+ ta vẫn có thể sử dụng thuật toán Hierholzer 
+ để tìm nó bằng cách thêm một cạnh vào đồ thị
+ và loại bỏ cạnh đó sau khi tạo được chu trình.
+Ví dụ, trong đồ thị vô hướng, ta thêm vào
+ cạnh nối giữa hai đỉnh có bậc lẻ của đồ thị.
+
+Tiếp theo chúng ta sẽ tìm hiểu cách mà thuật toán Hierholzer
+ tạo ra một chu trình Euler trong đồ thị vô hướng.
+
+\subsubsection{Ví dụ}
+
+\begin{samepage}
+Xét đồ thị sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (3,5) {$1$};
+\node[draw, circle] (2) at (1,3) {$2$};
+\node[draw, circle] (3) at (3,3) {$3$};
+\node[draw, circle] (4) at (5,3) {$4$};
+\node[draw, circle] (5) at (1,1) {$5$};
+\node[draw, circle] (6) at (3,1) {$6$};
+\node[draw, circle] (7) at (5,1) {$7$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (6) -- (7);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+\begin{samepage}
+Giả sử thuật toán ban đầu tạo ra một chu trình xuất phát
+ từ đỉnh 1.
+ Dễ thấy 
+$1 \rightarrow 2 \rightarrow 3 \rightarrow 1$
+là một chu trình như vậy:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (3,5) {$1$};
+\node[draw, circle] (2) at (1,3) {$2$};
+\node[draw, circle] (3) at (3,3) {$3$};
+\node[draw, circle] (4) at (5,3) {$4$};
+\node[draw, circle] (5) at (1,1) {$5$};
+\node[draw, circle] (6) at (3,1) {$6$};
+\node[draw, circle] (7) at (5,1) {$7$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (6) -- (7);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]north:1.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:2.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]east:3.}] {} (1);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+Sau đó, thuật toán sẽ thêm chu trình phụ
+$2 \rightarrow 5 \rightarrow 6 \rightarrow 2$
+vào:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (3,5) {$1$};
+\node[draw, circle] (2) at (1,3) {$2$};
+\node[draw, circle] (3) at (3,3) {$3$};
+\node[draw, circle] (4) at (5,3) {$4$};
+\node[draw, circle] (5) at (1,1) {$5$};
+\node[draw, circle] (6) at (3,1) {$6$};
+\node[draw, circle] (7) at (5,1) {$7$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (6) -- (7);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]north:1.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]west:2.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]south:3.}] {} (6);
+\path[draw=red,thick,->,line width=2pt] (6) -- node[font=\small,label={[red]north:4.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:5.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]east:6.}] {} (1);
+\end{tikzpicture}
+\end{center}
+Cuối cùng, thuật toán sẽ thêm chu trình phụ
+$6 \rightarrow 3 \rightarrow 4 \rightarrow 7 \rightarrow 6$
+vào:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (3,5) {$1$};
+\node[draw, circle] (2) at (1,3) {$2$};
+\node[draw, circle] (3) at (3,3) {$3$};
+\node[draw, circle] (4) at (5,3) {$4$};
+\node[draw, circle] (5) at (1,1) {$5$};
+\node[draw, circle] (6) at (3,1) {$6$};
+\node[draw, circle] (7) at (5,1) {$7$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (5) -- (6);
+\path[draw,thick,-] (6) -- (7);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]north:1.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]west:2.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]south:3.}] {} (6);
+\path[draw=red,thick,->,line width=2pt] (6) -- node[font=\small,label={[red]east:4.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]north:5.}] {} (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- node[font=\small,label={[red]east:6.}] {} (7);
+\path[draw=red,thick,->,line width=2pt] (7) -- node[font=\small,label={[red]south:7.}] {} (6);
+\path[draw=red,thick,->,line width=2pt] (6) -- node[font=\small,label={[red]right:8.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:9.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]east:10.}] {} (1);
+\end{tikzpicture}
+\end{center}
+Đến đây thì chu trình được tạo đã bao gồm tất cả các cạnh của
+ đồ thị, vì vậy ta đã thành công tạo ra một chu trình Euler.
+
+\section{Đường đi Hamilton}
+
+\index{Đường đi Hamilton}
+
+\key{Đường đi Hamilton}
+%\footnote{W. R. Hamilton (1805--1865) was an Irish mathematician.}
+là một đường đi qua tất cả các đỉnh, mỗi đỉnh được
+ thăm đúng một lần.
+Ví dụ, đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+chứa một đường đi Hamilton từ đỉnh 1 đến đỉnh 3:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]left:1.}] {} (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- node[font=\small,label={[red]south:2.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]left:3.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:4.}] {} (3);
+\end{tikzpicture}
+\end{center}
+
+\index{Hamiltonian circuit}
+
+Nếu một đường đi Hamilton xuất phát và kết thúc tại một
+ đỉnh thì nó được gọi là một \key{chu trình Hamilton}.
+Đồ thị dưới đây cũng có một chu trình Hamilton bắt đầu và
+ kết thúc tại đỉnh 1:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,5) {$1$};
+\node[draw, circle] (2) at (3,5) {$2$};
+\node[draw, circle] (3) at (5,4) {$3$};
+\node[draw, circle] (4) at (1,3) {$4$};
+\node[draw, circle] (5) at (3,3) {$5$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (2) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (5);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (4) -- (5);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- node[font=\small,label={[red]north:1.}] {} (2);
+\path[draw=red,thick,->,line width=2pt] (2) -- node[font=\small,label={[red]north:2.}] {} (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- node[font=\small,label={[red]south:3.}] {} (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- node[font=\small,label={[red]south:4.}] {} (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- node[font=\small,label={[red]left:5.}] {} (1);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Sự tồn tại}
+
+Không có phương pháp tối ưu nào được biết đến để kiểm
+ tra một đồ thị có chứa đường đi Hamilton hay không, và
+ đây là một bài toán NP-khó.
+Tuy nhiên, trong một số trường hợp đặc biệt, ta có thể chắc
+ chắn rằng một đồ thị chứa đường đi Hamilton.
+
+Một nhận xét đơn giản rằng với đồ thị đầy đủ, tức là có một
+ cạnh giữa mọi cặp đỉnh, đồ thị đó cũng chứa một đường đi
+ Hamilton. 
+Thêm nữa, ta cũng đã đạt được một số kết luận chắc chắn hơn:
+
+\begin{itemize}
+\item
+\index{Định lý Dirac}
+\key{Định lý Dirac}: %\cite{dir52}
+Nếu mỗi đỉnh có bậc tối thiểu là $n/2$, đồ thị chứa một đường
+ đi Hamilton.
+\item
+\index{Định lý Ore}
+\key{Định lý Ore}: %\cite{ore60}
+Nếu tổng bậc của mỗi cặp đỉnh không kề nhau của đồ thị 
+ không bé hơn $n$, đồ thị chứa một đường đi Hamilton.
+\end{itemize}
+
+Một đặc điểm chung của hai định lý trên và những kết luận
+ khác là chúng bảo đảm sự tồn tại của đường đi Hamilton nếu
+ đồ thị có \emph{một lượng lớn} cạnh.
+Điều này là có lý, vì đồ thị chứa càng nhiều cạnh thì khả năng
+ để tạo ra một đường đi Hamilton là càng lớn.
+
+\subsubsection{Cách xây dựng}
+
+Vì không có cách tối ưu nào để kiểm tra sự tồn tại của đường
+ đi Hamilton, rõ ràng rằng không có phương pháp nào có thể xây dựng
+ được đường đi Hamilton một cách hiệu quả, vì nếu có thì ta chỉ
+ việc cố xây dựng một đường đi Hamilton và kiểm tra xem nó có
+ tồn tại hay không.
+
+Một cách đơn giản để tìm một đường đi Hamilton là sử dụng
+ thuật toán quay lui xét hết mọi cách có thể để xây dựng Một
+ đường đi. Độ phức tạp về thời gian của một thuật toán như vậy
+ ít nhất là $O(n!)$, Vì có tất cả $n!$ cách khác nhau để chọn
+ thứ tự của $n$ đỉnh.
+
+Một giải pháp tối ưu hơn là dựa vào quy hoạch động
+(xem Chương 10.5).
+Ý tưởng chính là tính giá trị của hàm $\texttt{possible}(S,x)$,
+Với $S$ là một tập đỉnh và $x$
+là một đỉnh thuộc $S$.
+Hàm trên chỉ ra sự tồn tại của đường đi Hamilton đi qua các
+ đỉnh thuộc tập $S$ và kết thúc tại đỉnh $x$.
+Dễ thấy rằng ta có thể thực hiện cách này trong độ phức tạp
+ $O(2^n n^2)$.
+
+\section{De Bruijn sequences}
+
+\index{De Bruijn sequence}
+
+A \key{De Bruijn sequence}
+is a string that contains
+every string of length $n$
+exactly once as a substring, for a fixed
+alphabet of $k$ characters.
+The length of such a string is 
+$k^n+n-1$ characters.
+For example, when $n=3$ and $k=2$,
+an example of a De Bruijn sequence is
+\[0001011100.\]
+The substrings of this string are all
+combinations of three bits:
+000, 001, 010, 011, 100, 101, 110 and 111.
+
+It turns out that each De Bruijn sequence
+corresponds to an Eulerian path in a graph.
+The idea is to construct a graph where
+each node contains a string of $n-1$ characters
+and each edge adds one character to the string.
+The following graph corresponds to the above scenario:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\node[draw, circle] (00) at (-3,0) {00};
+\node[draw, circle] (11) at (3,0) {11};
+\node[draw, circle] (01) at (0,2) {01};
+\node[draw, circle] (10) at (0,-2) {10};
+
+\path[draw,thick,->] (00) edge [bend left=20] node[font=\small,label=1] {} (01);
+\path[draw,thick,->] (01) edge [bend left=20] node[font=\small,label=1] {} (11);
+\path[draw,thick,->] (11) edge [bend left=20] node[font=\small,label=below:0] {} (10);
+\path[draw,thick,->] (10) edge [bend left=20] node[font=\small,label=below:0] {} (00);
+
+\path[draw,thick,->] (01) edge [bend left=30] node[font=\small,label=right:0] {} (10);
+\path[draw,thick,->] (10) edge [bend left=30] node[font=\small,label=left:1] {} (01);
+
+\path[draw,thick,-] (00) edge [loop left] node[font=\small,label=below:0] {} (00);
+\path[draw,thick,-] (11) edge [loop right] node[font=\small,label=below:1] {} (11);
+\end{tikzpicture}
+\end{center}
+
+An Eulerian path in this graph corresponds to a string
+that contains all strings of length $n$.
+The string contains the characters of the starting node
+and all characters of the edges.
+The starting node has $n-1$ characters
+and there are $k^n$ characters in the edges,
+so the length of the string is $k^n+n-1$.
+
+\section{Knight's tours}
+
+\index{knight's tour}
+
+A \key{knight's tour} is a sequence of moves
+of a knight on an $n \times n$ chessboard
+following the rules of chess such that the knight
+visits each square exactly once.
+A knight's tour is called a \emph{closed} tour
+if the knight finally returns to the starting square and
+otherwise it is called an \emph{open} tour.
+
+For example, here is an open knight's tour on a $5 \times 5$ board:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) grid (5,5);
+\node at (0.5,4.5) {$1$};
+\node at (1.5,4.5) {$4$};
+\node at (2.5,4.5) {$11$};
+\node at (3.5,4.5) {$16$};
+\node at (4.5,4.5) {$25$};
+\node at (0.5,3.5) {$12$};
+\node at (1.5,3.5) {$17$};
+\node at (2.5,3.5) {$2$};
+\node at (3.5,3.5) {$5$};
+\node at (4.5,3.5) {$10$};
+\node at (0.5,2.5) {$3$};
+\node at (1.5,2.5) {$20$};
+\node at (2.5,2.5) {$7$};
+\node at (3.5,2.5) {$24$};
+\node at (4.5,2.5) {$15$};
+\node at (0.5,1.5) {$18$};
+\node at (1.5,1.5) {$13$};
+\node at (2.5,1.5) {$22$};
+\node at (3.5,1.5) {$9$};
+\node at (4.5,1.5) {$6$};
+\node at (0.5,0.5) {$21$};
+\node at (1.5,0.5) {$8$};
+\node at (2.5,0.5) {$19$};
+\node at (3.5,0.5) {$14$};
+\node at (4.5,0.5) {$23$};
+\end{tikzpicture}
+\end{center}
+
+A knight's tour corresponds to a Hamiltonian path in a graph
+whose nodes represent the squares of the board,
+and two nodes are connected with an edge if a knight
+can move between the squares according to the rules of chess.
+
+A natural way to construct a knight's tour is to use backtracking.
+The search can be made more efficient by using
+\emph{heuristics} that attempt to guide the knight so that
+a complete tour will be found quickly.
+
+\subsubsection{Warnsdorf's rule}
+
+\index{heuristic}
+\index{Warnsdorf's rule}
+
+\key{Warnsdorf's rule} is a simple and effective heuristic
+for finding a knight's tour\footnote{This heuristic was proposed
+in Warnsdorf's book \cite{war23} in 1823. There are
+also polynomial algorithms for finding knight's tours
+\cite{par97}, but they are more complicated.}.
+Using the rule, it is possible to efficiently construct a tour
+even on a large board.
+The idea is to always move the knight so that it ends up
+in a square where the number of possible moves is as
+\emph{small} as possible.
+
+For example, in the following situation, there are five
+possible squares to which the knight can move (squares $a \ldots e$):
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) grid (5,5);
+\node at (0.5,4.5) {$1$};
+\node at (2.5,3.5) {$2$};
+\node at (4.5,4.5) {$a$};
+\node at (0.5,2.5) {$b$};
+\node at (4.5,2.5) {$e$};
+\node at (1.5,1.5) {$c$};
+\node at (3.5,1.5) {$d$};
+\end{tikzpicture}
+\end{center}
+In this situation, Warnsdorf's rule moves the knight to square $a$,
+because after this choice, there is only a single possible move.
+The other choices would move the knight to squares where
+there would be three moves available.
+
+
