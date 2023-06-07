@@ -1,0 +1,787 @@
+\chapter{Geometry}
+
+\index{geometry}
+
+Trong những bài toán về hình học,
+thường sẽ rất khó để tìm
+được cách giải quyết bài toán 
+một cách dễ dàng và không
+sinh ra nhiều trường hợp đặc biệt.
+
+Ví dụ, xét một bài toán khi chúng ta được cho
+bốn đỉnh của một tứ giác,
+(một đa giác có bốn đỉnh),
+và chúng ta cần tính diện tích của nó.
+Để minh họa, xét một đa giác như hình dưới đây:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+
+\draw[fill] (6,2) circle [radius=0.1];
+\draw[fill] (5,6) circle [radius=0.1];
+\draw[fill] (2,5) circle [radius=0.1];
+\draw[fill] (1,1) circle [radius=0.1];
+\draw[thick] (6,2) -- (5,6) -- (2,5) -- (1,1) -- (6,2);
+\end{tikzpicture}
+\end{center}
+Một cách để tiếp cận vấn đề 
+là chia đôi tứ giác thành 
+hai tam giác bằng một 
+đoạn thẳng nối giữa hai
+đỉnh đối nhau:
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+
+\draw[fill] (6,2) circle [radius=0.1];
+\draw[fill] (5,6) circle [radius=0.1];
+\draw[fill] (2,5) circle [radius=0.1];
+\draw[fill] (1,1) circle [radius=0.1];
+
+\draw[thick] (6,2) -- (5,6) -- (2,5) -- (1,1) -- (6,2);
+\draw[dashed,thick] (2,5) -- (6,2);
+\end{tikzpicture}
+\end{center}
+Sau đó, kết quả chính là tổng diện tích
+của hai tam giác.
+Diện tích của tam giác có thể tính
+bằng nhiều cách,
+ví dụ, sử dụng \key{Công thức Heron}
+%\footnote{Heron of Alexandria (c. 10--70) was a Greek mathematician.}
+\[ \sqrt{s (s-a) (s-b) (s-c)},\]
+trong đó $a$, $b$ và $c$ là độ dài
+các cạnh của tam giác và
+$s=(a+b+c)/2$.
+\index{Công thức Heron}
+
+Đó là một cách để giải quyết bài toán,
+tuy nhiên có một vấn đề:
+làm sao để chia tứ giác thành hai tam giác?
+Trong vài trường hợp, chúng ta không thể 
+chỉ cần chọn hai đỉnh đối nhau.
+Ví dụ, trong tình huống dưới đây,
+đoạn thẳng được chọn \emph{nằm ngoài} tứ giác:
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+
+\draw[fill] (6,2) circle [radius=0.1];
+\draw[fill] (3,2) circle [radius=0.1];
+\draw[fill] (2,5) circle [radius=0.1];
+\draw[fill] (1,1) circle [radius=0.1];
+\draw[thick] (6,2) -- (3,2) -- (2,5) -- (1,1) -- (6,2);
+
+\draw[dashed,thick] (2,5) -- (6,2);
+\end{tikzpicture}
+\end{center}
+Tuy nhiên, một cách vẽ đoạn thẳng khác lại đúng:
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+
+\draw[fill] (6,2) circle [radius=0.1];
+\draw[fill] (3,2) circle [radius=0.1];
+\draw[fill] (2,5) circle [radius=0.1];
+\draw[fill] (1,1) circle [radius=0.1];
+\draw[thick] (6,2) -- (3,2) -- (2,5) -- (1,1) -- (6,2);
+
+\draw[dashed,thick] (3,2) -- (1,1);
+\end{tikzpicture}
+\end{center}
+Sẽ rất dễ dàng cho con người để biết rằng 
+chọn đoạn thẳng sẽ chính xác, 
+tuy nhiên điều đó là tương đối khó
+cho máy tính.
+                           
+Tuy nhiên, chúng ta có thể giải quyết 
+vấn đề bằng cách sử dụng một phương pháp
+khác hiệu quả hơn cho các lập trình viên.
+Cụ thể, có một công thức chung
+\[x_1y_2-x_2y_1+x_2y_3-x_3y_2+x_3y_4-x_4y_3+x_4y_1-x_1y_4,\]
+có thể tính được diện tích của một tứ giác 
+có các đỉnh là 
+$(x_1,y_1)$,
+$(x_2,y_2)$,
+$(x_3,y_3)$ và
+$(x_4,y_4)$.
+Công thức này dễ dàng cài đặt, không có
+trường hợp đặc biệt, và chúng ta có thể áp dụng nó cho
+\emph{tất cả} đa giác.
+
+\section{Số phức}
+
+\index{số phức}
+\index{điểm}
+\index{vector}
+
+\key{Số phức} là số có thể viết dưới dạng $x+y i$,
+với $i = \sqrt{-1}$ là một \key{đơn vị ảo}.
+Một cách giải thích hình học của một số
+phức là nó biểu diễn cho một điểm $(x,y)$ trong một
+không gian hai chiều
+hoặc một vector từ gốc tọa dộ đến điểm $(x,y)$.
+
+Ví dụ, $4+2i$ tương ứng với điểm và vector sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+
+\draw[->,thick] (-5,0)--(5,0);
+\draw[->,thick] (0,-5)--(0,5);
+
+\draw[fill] (4,2) circle [radius=0.1];
+\draw[->,thick] (0,0)--(4-0.1,2-0.1);
+
+\node at (4,2.8) {$(4,2)$};
+\end{tikzpicture}
+\end{center}
+
+\index{complex@\texttt{complex}}
+
+Lớp số phức C++ \texttt{complex} sẽ hữu
+dụng khi giải bài tập về hình học.
+Sử dụng lớp \texttt{complex} chúng ta có thể
+biểu diễn điểm và vectors dưới dạng số phức, và lớp đó
+cũng chứa nhiều công cụ hữu ích trong hình học.
+
+Trong đoạn mã sau, \texttt{C} biểu diễn cho tọa độ
+và \texttt{P} biểu diễn cho điểm hoặc vector.
+Thêm vào đó, đoạn mã định nghĩa macros \texttt{X} và \texttt{Y}
+có thể được dùng để biểu diễn cho tọa độ x và y.
+
+\begin{lstlisting}
+typedef long long C;
+typedef complex<C> P;
+#define X real()
+#define Y imag()
+\end{lstlisting}
+
+Ví dụ, đoạn mã sau khai báo điểm $p=(4,2)$
+và in ra toạn độ x và y của nó:
+
+\begin{lstlisting}
+P p = {4,2};
+cout << p.X << " " << p.Y << "\n"; // 4 2
+\end{lstlisting}
+
+Đoạn mã sau khai báo hai vectors $v=(3,1)$ và $u=(2,2)$,
+sau đó tính tổng $s=v+u$.
+
+\begin{lstlisting}
+P v = {3,1};
+P u = {2,2};
+P s = v+u;
+cout << s.X << " " << s.Y << "\n"; // 5 3
+\end{lstlisting}
+
+Trong thực tế,
+những kiểu tọa độ hợp lí thường là
+\texttt{long long} (số nguyên) hoặc \texttt{long double}
+(số thực).
+Sẽ khá hiệu quả nếu sử dụng kiểu số nguyên khi có thể,
+vì tính toán với số nguyên sẽ chính xác.
+Nếu cần thiết phải dùng số thực,
+lỗi chính xác khi tính toán cần được xem xét đến
+khi so sánh các số.
+Một cách an toàn để kiểm tra $a$ và $b$ có bằng
+nhau không là so sánh $|a-b|<\epsilon$,
+với $\epsilon$ là một số rất nhỏ (ví dụ, $\epsilon=10^{-9}$).
+
+\subsubsection*{Hàm}
+
+Trong ví dụ sau đây, kiểu dữ liệu của tọa độ là
+\texttt{long double}.
+
+Hàm $\texttt{abs}(v)$ tính độ dài
+$|v|$ của vector $v=(x,y)$
+sử dụng công thức $\sqrt{x^2+y^2}$.
+Hàm này cũng có thể được dùng
+để tính khoảng cách giữa 2 điểm
+$(x_1,y_1)$ và $(x_2,y_2)$,
+bởi vì khoảng cách của chúng
+bằng với độ dài vector $(x_2-x_1,y_2-y_1)$.
+
+Đoạn mã sau tính khoảng cách giữa
+hai điểm $(4,2)$ và $(3,-1)$:
+\begin{lstlisting}
+P a = {4,2};
+P b = {3,-1};
+cout << abs(b-a) << "\n"; // 3.16228
+\end{lstlisting}
+
+Hàm $\texttt{arg}(v)$ tính góc được tạo bởi
+vector $v=(x,y)$ và trục x.
+Hàm trả về giá trị góc dưới dạng radians,
+với $r$ radians bằng $180 r/\pi$ độ.
+Góc của vector hướng về bên phải là 0,
+và góc giảm dần theo chiều kim đồng hồ và tăng
+dần ngược chiều kim đồng hồ.
+
+Hàm $\texttt{polar}(s,a)$ xây dựng một vector chiều dài s
+và tạo với trục x một góc $a$.
+Một vector có thể quay một góc $a$
+bằng cách nhân nó với một vector độ dài 1 và có góc $a$.
+
+Đoạn mã sau tính góc của vector $(4,2)$, 
+xoay nó $1/2$ radians
+theo ngược chiều kim đồng hồ, 
+và sau đó tính góc lại 1 lần nữa:
+
+\begin{lstlisting}
+P v = {4,2};
+cout << arg(v) << "\n"; // 0.463648
+v *= polar(1.0,0.5);
+cout << arg(v) << "\n"; // 0.963648
+\end{lstlisting}
+
+\section{Điểm và đường}
+
+\index{tích chéo}
+
+\key{tích chéo} $a \times b$ của hai vectors
+$a=(x_1,y_1)$ và $b=(x_2,y_2)$ có thể được tính
+theo công thức $x_1 y_2 - x_2 y_1$.
+Tích chéo cho chúng ta biết liệu $b$
+rẽ trái (giá trị dương), không rẽ (bằng không)
+hay rẽ phải (giá trị âm)
+khi nó được đặt ngay sau $a$.
+
+Hình dưới đây minh họa các trường hợp trên:
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+
+\draw[->,thick] (0,0)--(4,2);
+\draw[->,thick] (4,2)--(4+1,2+2);
+
+\node at (2.5,0.5) {$a$};
+\node at (5,2.5) {$b$};
+
+\node at (3,-2) {$a \times b = 6$};
+
+\draw[->,thick] (8+0,0)--(8+4,2);
+\draw[->,thick] (8+4,2)--(8+4+2,2+1);
+
+\node at (8+2.5,0.5) {$a$};
+\node at (8+5,1.5) {$b$};
+
+\node at (8+3,-2) {$a \times b = 0$};
+
+\draw[->,thick] (16+0,0)--(16+4,2);
+\draw[->,thick] (16+4,2)--(16+4+2,2-1);
+
+\node at (16+2.5,0.5) {$a$};
+\node at (16+5,2.5) {$b$};
+
+\node at (16+3,-2) {$a \times b = -8$};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+Ví dụ, trong trường hợp đầu tiên,
+$a=(4,2)$ và $b=(1,2)$.
+đoạn mã sau tính tích chéo, sử dụng lớp \texttt{complex}:
+
+\begin{lstlisting}
+P a = {4,2};
+P b = {1,2};
+C p = (conj(a)*b).Y; // 6
+\end{lstlisting}
+
+Đoạn mã trên hoạt động, bởi vì
+hàm \texttt{conj} lấy được tọa độ y của vector,
+và khi hai vectors $(x_1,-y_1)$ và $(x_2,y_2)$
+nhân lại với nhau, tọa độ y của kết quả là
+$x_1 y_2 - x_2 y_1$.
+
+\subsubsection{Vị trí điểm}
+
+TÍch chéo có thể kiểm tra xe một điểm nằm bên trái hay bên
+phải của một đường thẳng.
+Giả sử đường thẳng đi qua hai điểm
+$s_1$ và $s_2$, chúng ta đang nhìn từ $s_1$
+đến $s_2$ và điểm cần xác định là $p$.
+
+Ví dụ, như trong hình sau,
+$p$ nằm bên trái của đường thẳng:
+\begin{center}
+\begin{tikzpicture}[scale=0.45]
+\draw[dashed,thick,->] (0,-3)--(12,6);
+\draw[fill] (4,0) circle [radius=0.1];
+\draw[fill] (8,3) circle [radius=0.1];
+\draw[fill] (5,3) circle [radius=0.1];
+\node at (4,-1) {$s_1$};
+\node at (8,2) {$s_2$};
+\node at (5,4) {$p$};
+\end{tikzpicture}
+\end{center}
+
+Tích chéo $(p-s_1) \times (p-s_2)$
+cho chúng ta biết vị trí điểm $p$.
+Nếu tích chéo là dương,
+$p$ nằm bên trái,
+và nếu tích chéo là âm,
+$p$ nằm bên phải,
+Cuối cùng, nếu tích chéo bằng không,
+các điểm $s_1$, $s_2$ và $p$ cùng nằm trên một đường thẳng.
+
+\subsubsection{Giao điểm của đoạn thẳng}
+
+\index{giao điểm của đoạn thẳng}
+
+Tiếp theo chúng ta xem xét vấn đề kiểm tra 
+xem liệu hai đoạn thẳng
+$ab$ và $cd$ có cắt nhau không. 
+Những trường hợp có thể xảy ra là:
+
+\textit{Case 1:}
+Các đoạn thẳng nằm trên cùng một dòng
+và chúng chồng lên nhau.
+Trong trường hợp này, có vô số
+giao điểm.
+Ví dụ, trong hình ảnh sau đây,
+tất cả các điểm giữa $c$ và $b$ đều là
+giao điểm:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (1.5,1.5)--(6,3);
+\draw (0,1)--(4.5,2.5);
+\draw[fill] (0,1) circle [radius=0.05];
+\node at (0,0.5) {$a$};
+\draw[fill] (1.5,1.5) circle [radius=0.05];
+\node at (6,2.5) {$d$};
+\draw[fill] (4.5,2.5) circle [radius=0.05];
+\node at (1.5,1) {$c$};
+\draw[fill] (6,3) circle [radius=0.05];
+\node at (4.5,2) {$b$};
+\end{tikzpicture}
+\end{center}
+
+Trong trường hợp này, chúng ta có thể sử dụng tích chéo để
+kiểm tra xem tất cả các điểm có nằm trên cùng một đường thẳng không.
+Sau đó, chúng ta có thể sắp xếp các điểm và kiểm tra
+các đoạn thẳng có chồng lên nhau hay không.
+
+\textit{Case 2:}
+Các đoạn thẳng có một đỉnh chung
+và đó là giao điểm duy nhất.
+Ví dụ, trong hình ảnh sau đây,
+giao điểm là $b=c$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,0)--(4,2);
+\draw (4,2)--(6,1);
+\draw[fill] (0,0) circle [radius=0.05];
+\draw[fill] (4,2) circle [radius=0.05];
+\draw[fill] (6,1) circle [radius=0.05];
+
+\node at (0,0.5) {$a$};
+\node at (4,2.5) {$b=c$};
+\node at (6,1.5) {$d$};
+\end{tikzpicture}
+\end{center}
+
+Trường hợp này rất dễ kiểm tra, bởi vì
+chỉ có bốn khả năng
+đối với giao điểm:
+$a=c$, $a=d$, $b=c$ và $b=d$
+
+\textit{Case 3:}
+Có đúng một giao điểm
+đó không phải là đỉnh của bất kỳ đoạn thẳng nào.
+Trong hình dưới đây, điểm $p$
+là giao điểm:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw (0,1)--(6,3);
+\draw (2,4)--(4,0);
+\draw[fill] (0,1) circle [radius=0.05];
+\node at (0,0.5) {$c$};
+\draw[fill] (6,3) circle [radius=0.05];
+\node at (6,2.5) {$d$};
+\draw[fill] (2,4) circle [radius=0.05];
+\node at (1.5,3.5) {$a$};
+\draw[fill] (4,0) circle [radius=0.05];
+\node at (4,-0.4) {$b$};
+\draw[fill] (3,2) circle [radius=0.05];
+\node at (3,1.5) {$p$};
+\end{tikzpicture}
+\end{center}
+
+Trong trường hợp này, các đoạn thẳng giao nhau
+khi cả hai điểm $c$ và $d$ nằm trên
+hai phía khác nhau của đường thẳng
+đi qua $a$ và $b$,
+và hai điểm $a$ và $b$ nằm trên hai phía
+khác nhau của đường thẳng đi qua $c$ và $d$.
+Chúng ta có thể sử dụng tích chéo để kiểm tra trường hợp này.
+
+\subsubsection{Khoảng cách từ điểm đến đường thẳng}
+
+Một tính năng khác của tích chéo là có thể tính diện tích
+của một tam giác sử dụng công thức
+\[\frac{| (a-c) \times (b-c) |}{2},\]
+với $a$, $b$ và $c$ là ba đỉnh của tam giác.
+Sử dụng điều này, ta có thể rút ra được công thức tính
+ngắn nhấn giữa một điểm và một đường thẳng.
+Ví dụ, trong hình dưới đây $d$ là
+khoảng cách ngắn nhất giữa điểm $p$ và đường thẳng
+được xác định bởi các điểm $s_1$ và $s_2$:
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw (-2,-1)--(6,3);
+\draw[dashed] (1,4)--(2.40,1.2);
+\node at (0,-0.5) {$s_1$};
+\node at (4,1.5) {$s_2$};
+\node at (0.5,4) {$p$};
+\node at (2,2.7) {$d$};
+\draw[fill] (0,0) circle [radius=0.05];
+\draw[fill] (4,2) circle [radius=0.05];
+\draw[fill] (1,4) circle [radius=0.05];
+\end{tikzpicture}
+\end{center}
+
+Diện tích của tam giác tạo bởi các điểm
+$s_1$, $s_2$ và $p$ có thể được tính bằng hai cách:
+chúng là 
+$\frac{1}{2} |s_2-s_1| d$ và
+$\frac{1}{2} ((s_1-p) \times (s_2-p))$.
+Vì vậy, khoảng cách ngắn nhất là
+\[ d = \frac{(s_1-p) \times (s_2-p)}{|s_2-s_1|} .\]
+
+\subsubsection{Điểm nằm trong đa giác}
+
+Bây giờ chúng ta hãy xem xét vấn đề
+kiểm tra xem một điểm nằm bên trong hay bên ngoài
+một đa giác.
+Ví dụ, trong hình dưới đây, điểm $a$
+nằm bên trong đa giác và điểm $b$ nằm bên ngoài
+đa giác.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+%\draw (0,0)--(2,-2)--(3,1)--(5,1)--(2,3)--(1,2)--(-1,2)--(1,4)--(-2,4)--(-2,1)--(-3,3)--(-4,0)--(0,0);
+\draw (0,0)--(2,2)--(5,1)--(2,3)--(1,2)--(-1,2)--(1,4)--(-2,4)--(-2,1)--(-3,3)--(-4,0)--(0,0);
+
+\draw[fill] (-3,1) circle [radius=0.05];
+\node at (-3,0.5) {$a$};
+\draw[fill] (1,3) circle [radius=0.05];
+\node at (1,2.5) {$b$};
+\end{tikzpicture}
+\end{center}
+
+Một cách hiệu quả để giải quyết bài toán
+là cho một \emph{tia} từ điểm đó đến một hướng bất kì
+và đếm số lần nó chạm vào biên của đa giác
+Nếu số đó là lẻ, 
+điểm đó nằm trong đa giác,
+còn nếu số đó là chẵn, thì
+điểm đó nằm ngoài đa giác
+
+\begin{samepage}
+Ví dụ, chúng ta có thể kẻ các tia sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.75]
+\draw (0,0)--(2,2)--(5,1)--(2,3)--(1,2)--(-1,2)--(1,4)--(-2,4)--(-2,1)--(-3,3)--(-4,0)--(0,0);
+
+\draw[fill] (-3,1) circle [radius=0.05];
+\node at (-3,0.5) {$a$};
+\draw[fill] (1,3) circle [radius=0.05];
+\node at (1,2.5) {$b$};
+
+\draw[dashed,->] (-3,1)--(-6,0);
+\draw[dashed,->] (-3,1)--(0,5);
+
+\draw[dashed,->] (1,3)--(3.5,0);
+\draw[dashed,->] (1,3)--(3,4);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+Các tia từ $a$ chạm 1 và 3 lần
+vào biên của đa giác,
+vì vậy $a$ nằm trong đa giác.
+Tương ứng, các tia từ $b$
+chạm vào 0 và 2 lần biên của đa giác,
+vì vậy $b$ nằm ngoài đa giác.
+
+\section{Diện tích đa giác}
+
+Công thức chung để tính diện tích
+của một đa giác, chúng ta thường gọi nó là \key{công thức shoelace},
+nó như sau: \index{công thức shoelace}
+\[\frac{1}{2} |\sum_{i=1}^{n-1} (p_i \times p_{i+1})| =
+\frac{1}{2} |\sum_{i=1}^{n-1} (x_i y_{i+1} - x_{i+1} y_i)|, \]
+Ở đây các điểm
+$p_1=(x_1,y_1)$, $p_2=(x_2,y_2)$, $\ldots$, $p_n=(x_n,y_n)$
+theo thứ tự
+$p_i$ và $p_{i+1}$ là các đình kề nhau của đa giác,
+và đỉnh đầu tiên và cuối cùng là giống nhau
+, nói cách khác, $p_1=p_n$.
+
+Ví dụ, diện tích của đa giác
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\filldraw (4,1.4) circle (2pt);
+\filldraw (7,3.4) circle (2pt);
+\filldraw (5,5.4) circle (2pt);
+\filldraw (2,4.4) circle (2pt);
+\filldraw (4,3.4) circle (2pt);
+\node (1) at (4,1) {(4,1)};
+\node (2) at (7.2,3) {(7,3)};
+\node (3) at (5,5.8) {(5,5)};
+\node (4) at (2,4) {(2,4)};
+\node (5) at (3.5,3) {(4,3)};
+\path[draw] (4,1.4) -- (7,3.4) -- (5,5.4) -- (2,4.4) -- (4,3.4) -- (4,1.4);
+\end{tikzpicture}
+\end{center}
+là
+\[\frac{|(2\cdot5-5\cdot4)+(5\cdot3-7\cdot5)+(7\cdot1-4\cdot3)+(4\cdot3-4\cdot1)+(4\cdot4-2\cdot3)|}{2} = 17/2.\]
+
+Ý tưởng của công thức là đi qua hình thang
+có cạnh là một cạnh của đa giác,
+và một cạnh khác nằm trên đường nằm ngang $y=0$.
+Ví dụ:
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\path[draw,fill=lightgray] (5,5.4) -- (7,3.4) -- (7,0) -- (5,0) -- (5,5.4);
+\filldraw (4,1.4) circle (2pt);
+\filldraw (7,3.4) circle (2pt);
+\filldraw (5,5.4) circle (2pt);
+\filldraw (2,4.4) circle (2pt);
+\filldraw (4,3.4) circle (2pt);
+\node (1) at (4,1) {(4,1)};
+\node (2) at (7.2,3) {(7,3)};
+\node (3) at (5,5.8) {(5,5)};
+\node (4) at (2,4) {(2,4)};
+\node (5) at (3.5,3) {(4,3)};
+\path[draw] (4,1.4) -- (7,3.4) -- (5,5.4) -- (2,4.4) -- (4,3.4) -- (4,1.4);
+\draw (0,0) -- (10,0);
+\end{tikzpicture}
+\end{center}
+Diện tích của hình thang là
+\[(x_{i+1}-x_{i}) \frac{y_i+y_{i+1}}{2},\]
+với các đỉnh của đa giác là $p_i$ và $p_{i+1}$.
+Nếu $x_{i+1}>x_{i}$, diện tích là dương,
+và nếu $x_{i+1}<x_{i}$, diện tích là âm.
+
+Diện tích của đa giác là tổng diện tích của
+tất cả các hình thang như vậy, ta có công thức
+\[|\sum_{i=1}^{n-1} (x_{i+1}-x_{i}) \frac{y_i+y_{i+1}}{2}| =
+\frac{1}{2} |\sum_{i=1}^{n-1} (x_i y_{i+1} - x_{i+1} y_i)|.\]
+
+Lưu ý rằng ta phải lấy giá trị tuyệt đối của kết quả,
+bởi vì giá trị của tổng có thể dương hoặc âm,
+tùy thuộc vào việc chúng ta đi theo chiều kim đồng hồ hay ngược chiều kim đồng hồ
+dọc theo biên của đa giác.
+
+\subsubsection{Định lý Pick}
+
+\index{định lý Pick}
+
+\key{Định lý Pick} cho ta một cách khác để tính toán
+diện tích của một đa giác với điều kiện là tất cả các đỉnh
+của đa giác có tọa độ nguyên.
+Dựa theo định lý Pick, diện tích của đa giác là
+\[ a + b/2 -1,\]
+trong đó $a$ là số điểm nguyên bên trong đa giác
+và $b$ là số điểm nguyên trên các cạnh biên của đa giác.
+
+Ví dụ, diện tích của đa giác:
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\filldraw (4,1.4) circle (2pt);
+\filldraw (7,3.4) circle (2pt);
+\filldraw (5,5.4) circle (2pt);
+\filldraw (2,4.4) circle (2pt);
+\filldraw (4,3.4) circle (2pt);
+\node (1) at (4,1) {(4,1)};
+\node (2) at (7.2,3) {(7,3)};
+\node (3) at (5,5.8) {(5,5)};
+\node (4) at (2,4) {(2,4)};
+\node (5) at (3.5,3) {(4,3)};
+\path[draw] (4,1.4) -- (7,3.4) -- (5,5.4) -- (2,4.4) -- (4,3.4) -- (4,1.4);
+
+\filldraw (2,4.4) circle (2pt);
+\filldraw (3,4.4) circle (2pt);
+\filldraw (4,4.4) circle (2pt);
+\filldraw (5,4.4) circle (2pt);
+\filldraw (6,4.4) circle (2pt);
+
+\filldraw (4,3.4) circle (2pt);
+\filldraw (5,3.4) circle (2pt);
+\filldraw (6,3.4) circle (2pt);
+\filldraw (7,3.4) circle (2pt);
+
+\filldraw (4,2.4) circle (2pt);
+\filldraw (5,2.4) circle (2pt);
+\end{tikzpicture}
+\end{center}
+là $6+7/2-1=17/2$.
+
+\section{Hàm khoảng cách}
+
+\index{Hàm khoảng cách}
+\index{khoảng cách Euclidean}
+\index{khoảng cách Manhattan}
+
+\key{Hàm khoảng cách} được định nghĩa là khoảng cách
+giữa hai điểm.
+Hàm khoảng cách thường thấy giữa hai điểm là
+\key{khoảng cách Euclidean} tính khoảng cách
+giữa hai điểm $(x_1,y_1)$ và $(x_2,y_2)$ là
+\[\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.\]
+Một khoảng cách khác là 
+\key{khoảng cách Manhattan}
+tính khoảng cách giữa hai điểm
+$(x_1,y_1)$ và $(x_2,y_2)$ là
+\[|x_1-x_2|+|y_1-y_2|.\]
+\begin{samepage}
+Ví dụ, xét hình sau đây:
+\begin{center}
+\begin{tikzpicture}
+
+\draw[fill] (2,1) circle [radius=0.05];
+\draw[fill] (5,2) circle [radius=0.05];
+
+\node at (2,0.5) {$(2,1)$};
+\node at (5,1.5) {$(5,2)$};
+
+\draw[dashed] (2,1) -- (5,2);
+
+\draw[fill] (5+2,1) circle [radius=0.05];
+\draw[fill] (5+5,2) circle [radius=0.05];
+
+\node at (5+2,0.5) {$(2,1)$};
+\node at (5+5,1.5) {$(5,2)$};
+
+\draw[dashed] (5+2,1) -- (5+2,2);
+\draw[dashed] (5+2,2) -- (5+5,2);
+
+\node at (3.5,-0.5) {khoảng cách Euclidean};
+\node at (5+3.5,-0.5) {khoảng cách Manhattan};
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+Khoảng cách Euclidean giữa hai điểm là
+\[\sqrt{(5-2)^2+(2-1)^2}=\sqrt{10}\]
+và khoảng cách Manhattan là
+\[|5-2|+|2-1|=4.\]
+Hình ảnh sau đây cho thấy các điểm nằm có 
+khoảng cách nhỏ hơn hoặc bằng 1
+so với điểm trung tâm, sử dụng khoảng cách Euclidean và Manhattan:
+\begin{center}
+\begin{tikzpicture}
+
+\draw[fill=gray!20] (0,0) circle [radius=1];
+\draw[fill] (0,0) circle [radius=0.05];
+
+\node at (0,-1.5) {khoảng cách Euclidean};
+
+\draw[fill=gray!20] (5+0,1) -- (5-1,0) -- (5+0,-1) -- (5+1,0) -- (5+0,1);
+\draw[fill] (5,0) circle [radius=0.05];
+\node at (5,-1.5) {khoảng cách Manhattan};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Xoay tọa độ}
+
+Một số vấn đề sẽ dễ giải quyết hơn nếu
+sử dụng khoảng cách Manhattan thay vì khoảng cách Euclide.
+Ví dụ, xét một bài toán trong đó có
+$n$ điểm trong mặt phẳng hai chiều
+và nhiệm vụ của chúng ta là tính khoảng cách Manhattan lớn nhất
+khoảng cách giữa hai điểm bất kỳ.
+
+Ví dụ, chúng ta có tập điểm sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[color=gray] (-1,-1) grid (4,4);
+
+\filldraw (0,2) circle (2.5pt);
+\filldraw (3,3) circle (2.5pt);
+\filldraw (1,0) circle (2.5pt);
+\filldraw (3,1) circle (2.5pt);
+
+\node at (0,1.5) {$A$};
+\node at (3,2.5) {$C$};
+\node at (1,-0.5) {$B$};
+\node at (3,0.5) {$D$};
+\end{tikzpicture}
+\end{center}
+Khoảng cách Manhattan lớn nhất là 5
+giữa hai điểm $B$ và $C$:
+\begin{center}
+\begin{tikzpicture}[scale=0.65]
+\draw[color=gray] (-1,-1) grid (4,4);
+
+\filldraw (0,2) circle (2.5pt);
+\filldraw (3,3) circle (2.5pt);
+\filldraw (1,0) circle (2.5pt);
+\filldraw (3,1) circle (2.5pt);
+
+\node at (0,1.5) {$A$};
+\node at (3,2.5) {$C$};
+\node at (1,-0.5) {$B$};
+\node at (3,0.5) {$D$};
+
+\path[draw=red,thick,line width=2pt] (1,0) -- (1,3) -- (3,3);
+\end{tikzpicture}
+\end{center}
+
+Một kỹ thuật hữu ích liên quan đến khoảng cách Manhattan
+là xoay tất cả các tọa độ 45 độ sao cho
+từ điểm $(x,y)$ trở thành $(x+y,y-x)$.
+Ví dụ, sau khi xoay các điểm trên,
+ta có hình sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[color=gray] (0,-3) grid (7,3);
+
+\filldraw (2,2) circle (2.5pt);
+\filldraw (6,0) circle (2.5pt);
+\filldraw (1,-1) circle (2.5pt);
+\filldraw (4,-2) circle (2.5pt);
+
+\node at (2,1.5) {$A$};
+\node at (6,-0.5) {$C$};
+\node at (1,-1.5) {$B$};
+\node at (4,-2.5) {$D$};
+\end{tikzpicture}
+\end{center}
+Và khoảng cách tối đa như sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\draw[color=gray] (0,-3) grid (7,3);
+
+\filldraw (2,2) circle (2.5pt);
+\filldraw (6,0) circle (2.5pt);
+\filldraw (1,-1) circle (2.5pt);
+\filldraw (4,-2) circle (2.5pt);
+
+\node at (2,1.5) {$A$};
+\node at (6,-0.5) {$C$};
+\node at (1,-1.5) {$B$};
+\node at (4,-2.5) {$D$};
+
+\path[draw=red,thick,line width=2pt] (1,-1) -- (4,2) -- (6,0);
+\end{tikzpicture}
+\end{center}
+
+Xét hai điểm $p_1=(x_1,y_1)$ và $p_2=(x_2,y_2)$ xoay
+khi xoay tọa độ thành $p'_1=(x'_1,y'_1)$ và $p'_2=(x'_2,y'_2)$.
+Bây giờ ta có hai cách để tính khoảng cách Manhattan
+giữa $p_1$ và $p_2$:
+\[|x_1-x_2|+|y_1-y_2| = \max(|x'_1-x'_2|,|y'_1-y'_2|)\]
+
+Ví dụ: nếu $p_1=(1,0)$ và $p_2=(3,3)$,
+sau khi xoay trở thành $p'_1=(1,-1)$ và $p'_2=(6,0)$
+và khoảng cách Manhattan là
+\[|1-3|+|0-3| = \max(|1-6|,|-1-0|) = 5.\]
+
+Xoay tọa độ cho ta một cách dễ hơn để tính khoảng cách
+Manhattan, bởi vì ta có thể tính toán x và y riêng biệt.
+Để tối đa hóa khoảng cách Manhattan giữa hai điểm,
+chúng ta nên tìm hai điểm sau khi xoay có
+\[\max(|x'_1-x'_2|,|y'_1-y'_2|).\] là lớn nhất.
+
+Chúng ta có thể làm điều này một cách dễ dàng, vì có thể
+tính riêng biệt x và y sau đó lấy kết quả lớn nhất.
