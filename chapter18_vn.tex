@@ -1,0 +1,1196 @@
+\chapter{Truy vấn trên cây}
+
+\index{Truy vấn trên cây}
+
+Trong chương này , ta sẽ nói về 
+các cấu trúc dữ liệu để xử lý truy
+vấn trên các cây con và các đường đi của một cây có gốc.
+Ví dụ như :
+
+\begin{itemize}
+\item Tổ tiên thứ $k$ của 1 nút là gì?
+\item Tổng giá trị của 1 cây con ?
+\item Tổng trọng số (giá trị) đường đi giữa 2 nút?
+\item Tổ tiên chung nhỏ nhất của 2 nút là gì?
+\end{itemize}
+
+\section{Tìm tổ tiên}
+
+\index{Nút tổ tiên}
+
+\key{Tổ tiên} thứ $k$ của nút $x$ trong một cây có gốc
+là nút mà chúng ta sẽ tới nếu ta nhảy $k$
+bước từ nút $x$.
+Gọi $\texttt{ancestor}(x,k)$ là tổ tiên thứ $k$ của nút $x$
+(hoặc $0$ nếu không tồn tại tổ tiên như vậy).
+Lấy ví dụ như cây sau :
+$\texttt{ancestor}(2,1)=1$ và $\texttt{ancestor}(8,2)=4$.
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$2$};
+\node[draw, circle] (3) at (-2,1) {$4$};
+\node[draw, circle] (4) at (0,1) {$5$};
+\node[draw, circle] (5) at (2,-1) {$6$};
+\node[draw, circle] (6) at (-3,-1) {$3$};
+\node[draw, circle] (7) at (-1,-1) {$7$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\path[draw=red,thick,->,line width=2pt] (8) edge [bend left] (3);
+\path[draw=red,thick,->,line width=2pt] (2) edge [bend right] (1);
+\end{tikzpicture}
+\end{center}
+
+Một cách dễ hiểu để tính bất kì giá trị $\texttt{ancestor}(x,k)$ nào
+là nhảy lần lượt một dãy k bước trên cây.Dẫu sao , độ phức tạp của 
+phương pháp này là $O(k)$ , là một độ phức tạp khá chậm bởi vì một cây 
+có $n$ nút sẽ có 1 chuỗi dài $n$ nút.
+
+May mắn thay , sử dụng một cách tương đồng với cách đã 
+dùng ở Chương 16.3 , thì bất kỳ giá trị $\texttt{ancestor}(x,k)$
+nào cũng được tính toán một cách hiệu quả trong thời gian  $O(\log k)$ 
+sau khi đã tiền xử lý chúng.
+Ý tưởng là tính trước các giá trị  $\texttt{ancestor}(x,k)$
+với $k \le n$  là lũy thừa của 2.
+Ví dụ , các giá trị cho cây trên như sau :
+
+\begin{center}
+\begin{tabular}{r|rrrrrrrrr}
+$x$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+$\texttt{ancestor}(x,1)$ & 0 & 1 & 4 & 1 & 1 & 2 & 4 & 7 \\
+$\texttt{ancestor}(x,2)$ & 0 & 0 & 1 & 0 & 0 & 1 & 1 & 4 \\
+$\texttt{ancestor}(x,4)$ & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+$\cdots$ \\
+\end{tabular}
+\end{center}
+
+
+Quá trình tiền xử lý mất độ phức tạp là $O(n \log n)$ 
+vì có $O(\log n)$ giá trị cần được tính với mỗi nút.
+Sau đó , bất kì giá trị $\texttt{ancestor}(x,k)$ có thể được tính
+trong độ phức tạp thời gian $O(\log k)$ bằng cách biểu diễn k thành 
+một tổng mà mỗi phần tử trong tổng đều là lũy thừa của 2. 
+
+\section{Cây con và đường đi trên cây}
+
+\index{mảng duyệt cây}
+
+\key{Mảng duyệt cây} chứa các nút của một cây có gốc
+theo thứ tự DFS từ nút gốc thăm tới chúng.
+Ví dụ trong cây:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (-3,1) {$2$};
+\node[draw, circle] (3) at (-1,1) {$3$};
+\node[draw, circle] (4) at (1,1) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (-3,-1) {$6$};
+\node[draw, circle] (7) at (-0.5,-1) {$7$};
+\node[draw, circle] (8) at (1,-1) {$8$};
+\node[draw, circle] (9) at (2.5,-1) {$9$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (1) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (4) -- (8);
+\path[draw,thick,-] (4) -- (9);
+\end{tikzpicture}
+\end{center}
+Thao tác DFS được thực hiện như sau :
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (-3,1) {$2$};
+\node[draw, circle] (3) at (-1,1) {$3$};
+\node[draw, circle] (4) at (1,1) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (-3,-1) {$6$};
+\node[draw, circle] (7) at (-0.5,-1) {$7$};
+\node[draw, circle] (8) at (1,-1) {$8$};
+\node[draw, circle] (9) at (2.5,-1) {$9$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (1) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (4) -- (8);
+\path[draw,thick,-] (4) -- (9);
+
+
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (2);
+\path[draw=red,thick,->,line width=2pt] (2) edge [bend right=15] (6);
+\path[draw=red,thick,->,line width=2pt] (6) edge [bend right=15] (2);
+\path[draw=red,thick,->,line width=2pt] (2) edge [bend right=15] (1);
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (3);
+\path[draw=red,thick,->,line width=2pt] (3) edge [bend right=15] (1);
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (4);
+\path[draw=red,thick,->,line width=2pt] (4) edge [bend right=15] (7);
+\path[draw=red,thick,->,line width=2pt] (7) edge [bend right=15] (4);
+\path[draw=red,thick,->,line width=2pt] (4) edge [bend right=15] (8);
+\path[draw=red,thick,->,line width=2pt] (8) edge [bend right=15] (4);
+\path[draw=red,thick,->,line width=2pt] (4) edge [bend right=15] (9);
+\path[draw=red,thick,->,line width=2pt] (9) edge [bend right=15] (4);
+\path[draw=red,thick,->,line width=2pt] (4) edge [bend right=15] (1);
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (5);
+\path[draw=red,thick,->,line width=2pt] (5) edge [bend right=15] (1);
+
+\end{tikzpicture}
+\end{center}
+Do đó , mảng duyệt cây tương ứng như sau :
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) grid (9,1);
+
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$6$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$4$};
+\node at (5.5,0.5) {$7$};
+\node at (6.5,0.5) {$8$};
+\node at (7.5,0.5) {$9$};
+\node at (8.5,0.5) {$5$};
+% 
+% \footnotesize
+% \node at (0.5,1.4) {$1$};
+% \node at (1.5,1.4) {$2$};
+% \node at (2.5,1.4) {$3$};
+% \node at (3.5,1.4) {$4$};
+% \node at (4.5,1.4) {$5$};
+% \node at (5.5,1.4) {$6$};
+% \node at (6.5,1.4) {$7$};
+% \node at (7.5,1.4) {$8$};
+% \node at (8.5,1.4) {$9$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Truy vấn cây con}
+
+Mỗi cây con trong một cây tương ứng với một mảng con của mảng duyệt
+cây với phần tử thứ nhất của mảng con là nút gốc.
+Ví dụ ,  mảng con sau chứa các nút con của cây con gốc $4$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\fill[color=lightgray] (4,0) rectangle (8,1);
+\draw (0,0) grid (9,1);
+
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$6$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$4$};
+\node at (5.5,0.5) {$7$};
+\node at (6.5,0.5) {$8$};
+\node at (7.5,0.5) {$9$};
+\node at (8.5,0.5) {$5$};
+% 
+% \footnotesize
+% \node at (0.5,1.4) {$1$};
+% \node at (1.5,1.4) {$2$};
+% \node at (2.5,1.4) {$3$};
+% \node at (3.5,1.4) {$4$};
+% \node at (4.5,1.4) {$5$};
+% \node at (5.5,1.4) {$6$};
+% \node at (6.5,1.4) {$7$};
+% \node at (7.5,1.4) {$8$};
+% \node at (8.5,1.4) {$9$};
+\end{tikzpicture}
+\end{center}
+Sử dụng cách này , ta có thể xử lý truy vấn liên quan
+tới cây con của cây một cách hiệu quả.
+Ví dụ , xét vấn đề khi các nút có trọng số và nhiệm vụ của ta
+là xử lý các truy vấn sau :
+\begin{itemize}
+\item Cập nhật giá trị của một nút.
+\item Tính tổng giá trị trong cây con của một nút.
+\end{itemize}
+
+Xét cây sau với số màu xanh là giá trị của các nút tương ứng.
+Ví dụ , tổng của cây con nút $4$ là $3+4+3+1=11$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (-3,1) {$2$};
+\node[draw, circle] (3) at (-1,1) {$3$};
+\node[draw, circle] (4) at (1,1) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (-3,-1) {$6$};
+\node[draw, circle] (7) at (-0.5,-1) {$7$};
+\node[draw, circle] (8) at (1,-1) {$8$};
+\node[draw, circle] (9) at (2.5,-1) {$9$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (1) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (4) -- (8);
+\path[draw,thick,-] (4) -- (9);
+
+\node[color=blue] at (0,3+0.65) {2};
+\node[color=blue] at (-3-0.65,1) {3};
+\node[color=blue] at (-1-0.65,1) {5};
+\node[color=blue] at (1+0.65,1) {3};
+\node[color=blue] at (3+0.65,1) {1};
+\node[color=blue] at (-3,-1-0.65) {4};
+\node[color=blue] at (-0.5,-1-0.65) {4};
+\node[color=blue] at (1,-1-0.65) {3};
+\node[color=blue] at (2.5,-1-0.65) {1};
+\end{tikzpicture}
+\end{center}
+
+Ý tưởng là tạo ra một mảng duyệt cây chứa ba giá trị với mỗi nút : 
+Định danh của nút(node id) , độ lớn của cây con(subtree size) , và giá trị của nút(node value). 
+Ví dụ , mảng cho cây trên sẽ như sau :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,1) grid (9,-2);
+
+\node[left] at (-1,0.5) {node id};
+\node[left] at (-1,-0.5) {subtree size};
+\node[left] at (-1,-1.5) {node value};
+
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$6$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$4$};
+\node at (5.5,0.5) {$7$};
+\node at (6.5,0.5) {$8$};
+\node at (7.5,0.5) {$9$};
+\node at (8.5,0.5) {$5$};
+
+\node at (0.5,-0.5) {$9$};
+\node at (1.5,-0.5) {$2$};
+\node at (2.5,-0.5) {$1$};
+\node at (3.5,-0.5) {$1$};
+\node at (4.5,-0.5) {$4$};
+\node at (5.5,-0.5) {$1$};
+\node at (6.5,-0.5) {$1$};
+\node at (7.5,-0.5) {$1$};
+\node at (8.5,-0.5) {$1$};
+
+\node at (0.5,-1.5) {$2$};
+\node at (1.5,-1.5) {$3$};
+\node at (2.5,-1.5) {$4$};
+\node at (3.5,-1.5) {$5$};
+\node at (4.5,-1.5) {$3$};
+\node at (5.5,-1.5) {$4$};
+\node at (6.5,-1.5) {$3$};
+\node at (7.5,-1.5) {$1$};
+\node at (8.5,-1.5) {$1$};
+% 
+% \footnotesize
+% \node at (0.5,1.4) {$1$};
+% \node at (1.5,1.4) {$2$};
+% \node at (2.5,1.4) {$3$};
+% \node at (3.5,1.4) {$4$};
+% \node at (4.5,1.4) {$5$};
+% \node at (5.5,1.4) {$6$};
+% \node at (6.5,1.4) {$7$};
+% \node at (7.5,1.4) {$8$};
+% \node at (8.5,1.4) {$9$};
+\end{tikzpicture}
+\end{center}
+
+Sử dụng mảng này , ta có thể tính toán tổng của các giá trị 
+của bất kỳ cây con nào bằng cách tìm ra độ lớn của cây con đầu tiên và sau đó 
+là giá trị hiện tại của nút tương ứng.
+Ví dụ , giá trị của cây con của nút $4$ có thể được tìm như sau :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\fill[color=lightgray] (4,1) rectangle (5,0);
+\fill[color=lightgray] (4,0) rectangle (5,-1);
+\fill[color=lightgray] (4,-1) rectangle (8,-2);
+\draw (0,1) grid (9,-2);
+
+\node[left] at (-1,0.5) {node id};
+\node[left] at (-1,-0.5) {subtree size};
+\node[left] at (-1,-1.5) {node value};
+
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$6$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$4$};
+\node at (5.5,0.5) {$7$};
+\node at (6.5,0.5) {$8$};
+\node at (7.5,0.5) {$9$};
+\node at (8.5,0.5) {$5$};
+
+\node at (0.5,-0.5) {$9$};
+\node at (1.5,-0.5) {$2$};
+\node at (2.5,-0.5) {$1$};
+\node at (3.5,-0.5) {$1$};
+\node at (4.5,-0.5) {$4$};
+\node at (5.5,-0.5) {$1$};
+\node at (6.5,-0.5) {$1$};
+\node at (7.5,-0.5) {$1$};
+\node at (8.5,-0.5) {$1$};
+
+\node at (0.5,-1.5) {$2$};
+\node at (1.5,-1.5) {$3$};
+\node at (2.5,-1.5) {$4$};
+\node at (3.5,-1.5) {$5$};
+\node at (4.5,-1.5) {$3$};
+\node at (5.5,-1.5) {$4$};
+\node at (6.5,-1.5) {$3$};
+\node at (7.5,-1.5) {$1$};
+\node at (8.5,-1.5) {$1$};
+% 
+% \footnotesize
+% \node at (0.5,1.4) {$1$};
+% \node at (1.5,1.4) {$2$};
+% \node at (2.5,1.4) {$3$};
+% \node at (3.5,1.4) {$4$};
+% \node at (4.5,1.4) {$5$};
+% \node at (5.5,1.4) {$6$};
+% \node at (6.5,1.4) {$7$};
+% \node at (7.5,1.4) {$8$};
+% \node at (8.5,1.4) {$9$};
+\end{tikzpicture}
+\end{center}
+Để trả lời các truy vấn này một cách hiệu quả , 
+nó đủ để lưu các giá trị của các nút trên một Cây chỉ số nhị phân hoặc
+Cây phân đoạn.
+Sau đó , ta có thể đồng thời cập nhật giá trị và tính
+tổng giá trị trong độ phức tạp thời gian là $O(\log n)$,
+
+\subsubsection{Truy vấn đường đi}
+
+Sử dụng mảng duyệt cây , ta có thể tính tổng các giá trị
+trên đường đi từ nút  gốc tới bất kì nút nào trong cây một
+cách hiệu quả.
+Xét vấn đề với các truy vấn ta cần phải thực hiện sau:
+\begin{itemize}
+\item Thay đổi giá trị của một nút.
+\item Tính toán tổng giá trị trên một đường đi từ nút gốc tới một nút bất kỳ.
+\end{itemize}
+
+Ví dụ , với cây như sau  thì tổng giá trị đường đi từ nút gốc tới nút 7 là
+$4+5+5=14$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (-3,1) {$2$};
+\node[draw, circle] (3) at (-1,1) {$3$};
+\node[draw, circle] (4) at (1,1) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (-3,-1) {$6$};
+\node[draw, circle] (7) at (-0.5,-1) {$7$};
+\node[draw, circle] (8) at (1,-1) {$8$};
+\node[draw, circle] (9) at (2.5,-1) {$9$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (1) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (4) -- (8);
+\path[draw,thick,-] (4) -- (9);
+
+\node[color=blue] at (0,3+0.65) {4};
+\node[color=blue] at (-3-0.65,1) {5};
+\node[color=blue] at (-1-0.65,1) {3};
+\node[color=blue] at (1+0.65,1) {5};
+\node[color=blue] at (3+0.65,1) {2};
+\node[color=blue] at (-3,-1-0.65) {3};
+\node[color=blue] at (-0.5,-1-0.65) {5};
+\node[color=blue] at (1,-1-0.65) {3};
+\node[color=blue] at (2.5,-1-0.65) {1};
+\end{tikzpicture}
+\end{center}
+
+Chúng ta có thể giải bài này như cách đã nói , nhưng 
+bây giờ với mỗi giá trị của hàng cuối cùng của mảng (path sum) là tổng giá trị 
+trên đường đi từ nút gốc tới nút đó.
+Ví dụ , mảng sau tương ứng với cây ở trên :
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,1) grid (9,-2);
+
+\node[left] at (-1,0.5) {node id};
+\node[left] at (-1,-0.5) {subtree size};
+\node[left] at (-1,-1.5) {path sum};
+
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$6$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$4$};
+\node at (5.5,0.5) {$7$};
+\node at (6.5,0.5) {$8$};
+\node at (7.5,0.5) {$9$};
+\node at (8.5,0.5) {$5$};
+
+\node at (0.5,-0.5) {$9$};
+\node at (1.5,-0.5) {$2$};
+\node at (2.5,-0.5) {$1$};
+\node at (3.5,-0.5) {$1$};
+\node at (4.5,-0.5) {$4$};
+\node at (5.5,-0.5) {$1$};
+\node at (6.5,-0.5) {$1$};
+\node at (7.5,-0.5) {$1$};
+\node at (8.5,-0.5) {$1$};
+
+\node at (0.5,-1.5) {$4$};
+\node at (1.5,-1.5) {$9$};
+\node at (2.5,-1.5) {$12$};
+\node at (3.5,-1.5) {$7$};
+\node at (4.5,-1.5) {$9$};
+\node at (5.5,-1.5) {$14$};
+\node at (6.5,-1.5) {$12$};
+\node at (7.5,-1.5) {$10$};
+\node at (8.5,-1.5) {$6$};
+\end{tikzpicture}
+\end{center}
+
+Khi giá trị của một nút tăng lên $x$,
+tổng của tất cả các giá trị của các nút trong cây con của nó tăng lên $x$.
+Ví dụ , nếu như giá trị của nút 4 tăng lên 1 , 
+thì mảng sẽ thay đổi như sau :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\fill[color=lightgray] (4,-1) rectangle (8,-2);
+\draw (0,1) grid (9,-2);
+
+\node[left] at (-1,0.5) {node id};
+\node[left] at (-1,-0.5) {subtree size};
+\node[left] at (-1,-1.5) {path sum};
+
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$6$};
+\node at (3.5,0.5) {$3$};
+\node at (4.5,0.5) {$4$};
+\node at (5.5,0.5) {$7$};
+\node at (6.5,0.5) {$8$};
+\node at (7.5,0.5) {$9$};
+\node at (8.5,0.5) {$5$};
+
+\node at (0.5,-0.5) {$9$};
+\node at (1.5,-0.5) {$2$};
+\node at (2.5,-0.5) {$1$};
+\node at (3.5,-0.5) {$1$};
+\node at (4.5,-0.5) {$4$};
+\node at (5.5,-0.5) {$1$};
+\node at (6.5,-0.5) {$1$};
+\node at (7.5,-0.5) {$1$};
+\node at (8.5,-0.5) {$1$};
+
+\node at (0.5,-1.5) {$4$};
+\node at (1.5,-1.5) {$9$};
+\node at (2.5,-1.5) {$12$};
+\node at (3.5,-1.5) {$7$};
+\node at (4.5,-1.5) {$10$};
+\node at (5.5,-1.5) {$15$};
+\node at (6.5,-1.5) {$13$};
+\node at (7.5,-1.5) {$11$};
+\node at (8.5,-1.5) {$6$};
+\end{tikzpicture}
+\end{center}
+
+Vì vậy , để hỗ trợ cả hai hoạt động ,
+chúng ta có thể tăng tất cả các giá trị trong khoảng
+và truy xuất 1 giá trị duy nhất.Việc này có thể hoàn
+thành trong độ phức tạp thời gian là $O(\log n)$ sử 
+dụng Cây chỉ số nhị phân hoặc Cây phân đoạn (xem ở Chương 9.4).
+
+\section{Tổ tiên chung nhỏ nhất}
+
+\index{lowest common ancestor}
+
+\key{Tổ tiên chung nhỏ nhất (gần nhất)}
+của 2 nút trong một cây có gốc là nút thấp nhất mà
+cây con của nút đó chứa cả 2 nút đang xét.
+Một vấn đề đặc trưng là để tính toán các truy vấn về tìm
+tổ tiên chung nhỏ nhất của 2 nút bất kỳ một cách hiệu quả.
+
+Ví dụ , trong cây sau , tổ tiên chung nhỏ nhất
+của nút 5 và 8 là nút 2:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle, fill=lightgray] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\node[draw, circle, fill=lightgray] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\path[draw=red,thick,->,line width=2pt] (6) edge [bend left] (3);
+\path[draw=red,thick,->,line width=2pt] (8) edge [bend right=40] (3);
+\end{tikzpicture}
+\end{center}
+Tiếp theo chúng ta sẽ nói về thuật toán hiệu quả để
+tìm tổ tiên chung nhỏ nhất của hai nút. 
+
+\subsubsection{Thuật toán 1}
+
+Một cách để xử lý vấn đề này là sử dụng 
+điều mà ta đã biết là có thể tìm tổ tiên thứ $k$ của một nút
+nào đó trong cây một cách hiệu quả.Với điều này , ta chia nhỏ vấn đề
+ban đầu ra thành 2 phần.
+
+Chúng ta dùng phương pháp hai con trỏ mà tại điểm bắt đầu hai con trỏ trỏ vào
+2 nút mà chúng ta cần tìm tổ tiên chung nhỏ nhất của nó.
+Đầu tiên , chúng ta di chuyển một trong 2 con trỏ đi lên sao cho 
+hai con trỏ đều chỉ vào hai nút ở cùng tầng.
+
+Trong trường hợp ví dụ , chúng ta di chuyển con trỏ thứ hai lên một tầng để nó
+chỉ vào nút 6 cùng tầng với nút 5:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle,fill=lightgray] (6) at (-3,-1) {$5$};
+\node[draw, circle,fill=lightgray] (7) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\path[draw=red,thick,->,line width=2pt] (8) edge [bend right] (7);
+\end{tikzpicture}
+\end{center}
+
+Sau đó , ta cần định rõ số bước nhỏ nhất cần để 2 con trỏ
+nhảy lên để chúng gặp nhau ở cùng một nút.
+Nút mà cả hai con trỏ
+đều chỉ vào là tổ tiên chung nhỏ nhất.
+
+Trong trường hợp ví dụ , chỉ cần di chuyển cả hai con trỏ
+một bước là đủ lên tới nút 2,
+đó là tổ tiên chung nhỏ nhất:
+
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle,fill=lightgray] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\path[draw=red,thick,->,line width=2pt] (6) edge [bend left] (3);
+\path[draw=red,thick,->,line width=2pt] (7) edge [bend right] (3);
+\end{tikzpicture}
+\end{center}
+
+Vì cả hai phần của thuật toán có thể được tính toán trong độ phức
+tạp thời gian $O(\log n)$ bằng cách tiền xử lý thông tin, chúng ta
+có thể tìm tổ tiên chung nhỏ nhất của bất kỳ cặp nút nào trong thời gian
+$O(\log n)$
+
+\subsubsection{Thuật toán 2}
+
+Một cách khác để giải quyết vấn đề này là dựa vào
+mảng duyệt cây.\footnote{Thuật toán tổ tiên chung thấp nhất này đã được trình bày trong \cite{ben00}.
+Đôi khi được gọi là \index{Euler tour technique}
+\key{Đường đi Euler trên cây} \cite{tar84}.}.
+Một lần nữa , ý tưởng là duyệt qua các nút bằng DFS :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (3);
+\path[draw=red,thick,->,line width=2pt] (3) edge [bend right=15] (6);
+\path[draw=red,thick,->,line width=2pt] (6) edge [bend right=15] (3);
+\path[draw=red,thick,->,line width=2pt] (3) edge [bend right=15] (7);
+\path[draw=red,thick,->,line width=2pt] (7) edge [bend right=15] (8);
+\path[draw=red,thick,->,line width=2pt] (8) edge [bend right=15] (7);
+\path[draw=red,thick,->,line width=2pt] (7) edge [bend right=15] (3);
+\path[draw=red,thick,->,line width=2pt] (3) edge [bend right=15] (1);
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (4);
+\path[draw=red,thick,->,line width=2pt] (4) edge [bend right=15] (1);
+\path[draw=red,thick,->,line width=2pt] (1) edge [bend right=15] (2);
+\path[draw=red,thick,->,line width=2pt] (2) edge [bend right=15] (5);
+\path[draw=red,thick,->,line width=2pt] (5) edge [bend right=15] (2);
+\path[draw=red,thick,->,line width=2pt] (2) edge [bend right=15] (1);
+\end{tikzpicture}
+\end{center}
+
+Tuy nhiên , chúng ta sử dụng một 
+mảng duyệt cây khác với lúc trước :
+ta thêm mỗi nút vào mảng \emph{ngay} 
+khi DFS thăm các nút , và không chỉ là lần đầu tiên thăm.
+Do đó , một nút có $k$ con sẽ xuất hiện $k+1$ lần trong mảng 
+và có tổng cộng là $2n-1$ nút trong mảng.
+
+Chúng ta lưu hai giá trị trong mảng :
+Định danh của nút (node id) và độ sâu của nút trong cây(depth).
+Mảng sau sẽ tương ứng với cây trên :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+
+\node[left] at (-1,1.5) {node id};
+\node[left] at (-1,0.5) {depth};
+
+\draw (0,1) grid (15,2);
+\node at (0.5,1.5) {$1$};
+\node at (1.5,1.5) {$2$};
+\node at (2.5,1.5) {$5$};
+\node at (3.5,1.5) {$2$};
+\node at (4.5,1.5) {$6$};
+\node at (5.5,1.5) {$8$};
+\node at (6.5,1.5) {$6$};
+\node at (7.5,1.5) {$2$};
+\node at (8.5,1.5) {$1$};
+\node at (9.5,1.5) {$3$};
+\node at (10.5,1.5) {$1$};
+\node at (11.5,1.5) {$4$};
+\node at (12.5,1.5) {$7$};
+\node at (13.5,1.5) {$4$};
+\node at (14.5,1.5) {$1$};
+
+\draw (0,0) grid (15,1);
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$3$};
+\node at (3.5,0.5) {$2$};
+\node at (4.5,0.5) {$3$};
+\node at (5.5,0.5) {$4$};
+\node at (6.5,0.5) {$3$};
+\node at (7.5,0.5) {$2$};
+\node at (8.5,0.5) {$1$};
+\node at (9.5,0.5) {$2$};
+\node at (10.5,0.5) {$1$};
+\node at (11.5,0.5) {$2$};
+\node at (12.5,0.5) {$3$};
+\node at (13.5,0.5) {$2$};
+\node at (14.5,0.5) {$1$};
+
+\footnotesize
+\node at (0.5,2.5) {$0$};
+\node at (1.5,2.5) {$1$};
+\node at (2.5,2.5) {$2$};
+\node at (3.5,2.5) {$3$};
+\node at (4.5,2.5) {$4$};
+\node at (5.5,2.5) {$5$};
+\node at (6.5,2.5) {$6$};
+\node at (7.5,2.5) {$7$};
+\node at (8.5,2.5) {$8$};
+\node at (9.5,2.5) {$9$};
+\node at (10.5,2.5) {$10$};
+\node at (11.5,2.5) {$11$};
+\node at (12.5,2.5) {$12$};
+\node at (13.5,2.5) {$13$};
+\node at (14.5,2.5) {$14$};
+\end{tikzpicture}
+\end{center}
+
+Bây giờ chúng ta có thể tìm tổ tiên chung nhỏ nhất
+của nút $a$ và $b$ bằng cách tìm nút với độ sâu \emph{nhỏ nhất}
+giữa 2 nút $a$ và $b$ trong mảng.
+Ví dụ như , tổ tiên chung nhỏ nhất của nút $5$ và $8$ 
+có thể được tìm như sau :
+
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+
+\node[left] at (-1,1.5) {node id};
+\node[left] at (-1,0.5) {depth};
+
+\fill[color=lightgray] (2,1) rectangle (3,2);
+\fill[color=lightgray] (5,1) rectangle (6,2);
+\fill[color=lightgray] (2,0) rectangle (6,1);
+
+\node at (3.5,-0.5) {$\uparrow$};
+
+\draw (0,1) grid (15,2);
+\node at (0.5,1.5) {$1$};
+\node at (1.5,1.5) {$2$};
+\node at (2.5,1.5) {$5$};
+\node at (3.5,1.5) {$2$};
+\node at (4.5,1.5) {$6$};
+\node at (5.5,1.5) {$8$};
+\node at (6.5,1.5) {$6$};
+\node at (7.5,1.5) {$2$};
+\node at (8.5,1.5) {$1$};
+\node at (9.5,1.5) {$3$};
+\node at (10.5,1.5) {$1$};
+\node at (11.5,1.5) {$4$};
+\node at (12.5,1.5) {$7$};
+\node at (13.5,1.5) {$4$};
+\node at (14.5,1.5) {$1$};
+
+
+\draw (0,0) grid (15,1);
+\node at (0.5,0.5) {$1$};
+\node at (1.5,0.5) {$2$};
+\node at (2.5,0.5) {$3$};
+\node at (3.5,0.5) {$2$};
+\node at (4.5,0.5) {$3$};
+\node at (5.5,0.5) {$4$};
+\node at (6.5,0.5) {$3$};
+\node at (7.5,0.5) {$2$};
+\node at (8.5,0.5) {$1$};
+\node at (9.5,0.5) {$2$};
+\node at (10.5,0.5) {$1$};
+\node at (11.5,0.5) {$2$};
+\node at (12.5,0.5) {$3$};
+\node at (13.5,0.5) {$2$};
+\node at (14.5,0.5) {$1$};
+
+\footnotesize
+\node at (0.5,2.5) {$0$};
+\node at (1.5,2.5) {$1$};
+\node at (2.5,2.5) {$2$};
+\node at (3.5,2.5) {$3$};
+\node at (4.5,2.5) {$4$};
+\node at (5.5,2.5) {$5$};
+\node at (6.5,2.5) {$6$};
+\node at (7.5,2.5) {$7$};
+\node at (8.5,2.5) {$8$};
+\node at (9.5,2.5) {$9$};
+\node at (10.5,2.5) {$10$};
+\node at (11.5,2.5) {$11$};
+\node at (12.5,2.5) {$12$};
+\node at (13.5,2.5) {$13$};
+\node at (14.5,2.5) {$14$};
+\end{tikzpicture}
+\end{center}
+
+Nút 5 ở vị trí 2 , nút 8 ở vị trí 5 ,
+và nút với độ sâu nhỏ nhất giữa
+hai vị trí $2 \ldots 5$ là nút 2 ở vị trí 3
+với độ sâu là 2.
+Vì vậy , tổ tiên chung nhỏ nhất của nút 5 và 8 là nút 2.
+
+
+
+Vì thế, để tìm tổ tiên chung nhỏ nhất
+của hai nút thì cần phải tìm cực tiểu
+trên một đoạn.
+
+Vì mảng là mảng tĩnh , nên ta có thể
+xử lý truy vấn như vậy trong độ phức tạp thời gian $O(1)$
+sau khi tiền xử lý với độ phức tạp thời gian $O(n \log n)$.
+
+\subsubsection{Khoảng cách giữa các nút}
+Khoảng cách giữa nút $a$ và $b$
+bằng độ dài đường đi từ nút $a$ tới $b$.
+Nó làm cho việc  tính toán 
+khoảng cách giữa các nút trở thành tìm
+tổ tiên chung gần nhất của chúng.
+
+Đầu tiên , chúng ta chọn gốc cây tùy ý.
+Sau đó , khoảng cách từ nút $a$ tới $b$
+có thể được tính bằng công thức
+\[\texttt{depth}(a)+\texttt{depth}(b)-2 \cdot \texttt{depth}(c),\]
+với $c$ là tổ tiên chung nhỏ nhất của $a$ và $b$ và
+$\texttt{depth}(s)$ biểu diễn độ sâu của nút $s$.
+Ví dụ , xét khoảng cách của hai nút 5 và 8 sau : 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\path[draw=red,thick,-,line width=2pt] (8) -- node[font=\small] {} (7);
+\path[draw=red,thick,-,line width=2pt] (7) -- node[font=\small] {} (3);
+\path[draw=red,thick,-,line width=2pt] (6) -- node[font=\small] {} (3);
+\end{tikzpicture}
+\end{center}
+
+Tổ tiên chung nhỏ nhất của nút 5 và 8 là nút 2.
+Độ sâu của các nút là 
+$\texttt{depth}(5)=3$, $\texttt{depth}(8)=4$ and $\texttt{depth}(2)=2$,
+vậy nên khoảng cách giữa hai nút 5 và 8 là
+$3+4-2\cdot2=3$.
+
+\section{Xử lý Ngoại tuyến}
+
+Cho đến giờ , chúng ta đã thảo luận về các thuật toán
+\emph{trực tuyến} cho truy vấn cây.
+Các thuật toán này có thể xử lý các
+truy vấn lần lượt nên những truy vấn 
+có thể được trả lời trước khi nhận 
+truy vấn tiếp theo.
+
+Tuy nhiên , trong nhiều bài tập , cách xử lý
+trực tuyến là hoàn toàn không cần thiết.
+Trong phần này , chúng ta tập trung vào các thuật toán xử lý \emph{ngoại tuyến}.
+Các thuật toán này được cho một tập các truy vấn có thể trả lời
+bởi bất kỳ thứ tự nào.
+Xử lý ngoại tuyến thường sẽ dễ cài đặt hơn so với xử lý
+trực tuyến.
+
+\subsubsection{Cấu trúc kết hợp}
+
+Một cách để kiến trúc nên một thuật toán ngoại tuyến 
+là chạy DFS trên cây và duy trì cấu trúc dữ liệu
+trên các nút. Với mỗi nút $s$, ta tạo một cấu trúc dữ liệu
+$\texttt{d}[s]$ dựa trên  các cấu trúc dữ liệu các con của $s$.
+Sau đó , dùng cấu trúc dữ liệu này , các truy vấn
+liên quan tới $s$ sẽ được xử lý.
+
+Ví dụ , xét vấn đề sau :
+Ta được cho một cây , mỗi nút trên cây có trọng số.
+Việc của ta là phải xử lý truy vấn dưới dạng :
+''Đếm số nút mang giá trị $x$
+trong cây con của nút $s$''.
+Ví dụ , trong cây sau , cây con của
+nút $4$ chứa hai nút có giá trị là 3.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (-3,1) {$2$};
+\node[draw, circle] (3) at (-1,1) {$3$};
+\node[draw, circle] (4) at (1,1) {$4$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (-3,-1) {$6$};
+\node[draw, circle] (7) at (-0.5,-1) {$7$};
+\node[draw, circle] (8) at (1,-1) {$8$};
+\node[draw, circle] (9) at (2.5,-1) {$9$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (1) -- (5);
+\path[draw,thick,-] (2) -- (6);
+\path[draw,thick,-] (4) -- (7);
+\path[draw,thick,-] (4) -- (8);
+\path[draw,thick,-] (4) -- (9);
+
+\node[color=blue] at (0,3+0.65) {2};
+\node[color=blue] at (-3-0.65,1) {3};
+\node[color=blue] at (-1-0.65,1) {5};
+\node[color=blue] at (1+0.65,1) {3};
+\node[color=blue] at (3+0.65,1) {1};
+\node[color=blue] at (-3,-1-0.65) {4};
+\node[color=blue] at (-0.5,-1-0.65) {4};
+\node[color=blue] at (1,-1-0.65) {3};
+\node[color=blue] at (2.5,-1-0.65) {1};
+\end{tikzpicture}
+\end{center}
+
+Trong bài này , ta có thể dùng kiểu dữ liệu ánh xạ 
+để trả lời truy vấn.
+Ví dụ ,ánh xạ của nút 4 và các con của nó 
+như sau :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+
+\node[draw, rectangle] (a) at (4,5.5)
+{
+\footnotesize
+\begin{tabular}{rrr}
+4 \\
+\hline
+1 \\
+\end{tabular}};
+
+\node[draw, rectangle] (b) at (8,5.5)
+{
+\footnotesize
+\begin{tabular}{rrr}
+3 \\
+\hline
+1 \\
+\end{tabular}};
+
+
+\node[draw, rectangle] (c) at (12,5.5)
+{
+\footnotesize
+\begin{tabular}{rr}
+1 \\
+\hline
+1 \\
+\end{tabular}};
+
+\node[draw, rectangle] (d) at (8,8.5)
+{
+\footnotesize
+\begin{tabular}{rrr}
+1 & 3 & 4 \\
+\hline
+1 & 2 & 1 \\
+\end{tabular}};
+\path[draw,thick,-] (a) -- (d);
+\path[draw,thick,-] (b) -- (d);
+\path[draw,thick,-] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+
+Nếu chúng ta tạo một cấu trúc như vậy cho mỗi nút, 
+ta có thể dễ dàng xử lý tất cả các truy vấn ,
+bởi vì ta có thể xử lý được các truy vấn liên quan
+đến một nút ngay lập tức sau khi tạo cho nó
+cấu trúc ánh xạ.Ví dụ , với cấu trúc ánh xạ cho nút 4
+cho ta biết cây con của nó chứa 2 nút có giá trị 3.
+
+Tuy nhiên , nó sẽ rất chậm để tạo
+tất cả các cấu trúc dữ liệu từ đầu.
+Thay vào đó , với mỗi nút $s$ ta sẵn
+tạo một cấu trúc ánh xạ $\texttt{d}[s]$ mà
+chỉ chứa giá trị của $s$. 
+Sau đó , chúng ta đi qua các nút con của $s$ và
+\emph{kết hợp} $\texttt{d}[s]$ với tất cả các cấu trúc
+ánh xạ $\texttt{d}[u]$ mà $u$ là con của $s$.
+
+
+Ví dụ với cây trên , cấu trúc ánh xạ cho nút 
+$4$ được tạo bằng cách kết hợp các cấu trúc ánh xạ sau :
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+
+\node[draw, rectangle] (a) at (4,5.5)
+{
+\footnotesize
+\begin{tabular}{rrr}
+4 \\
+\hline
+1 \\
+\end{tabular}};
+
+\node[draw, rectangle] (b) at (7,5.5)
+{
+\footnotesize
+\begin{tabular}{rrr}
+3 \\
+\hline
+1 \\
+\end{tabular}};
+
+\node[draw, rectangle] (c) at (10,5.5)
+{
+\footnotesize
+\begin{tabular}{rr}
+1 \\
+\hline
+1 \\
+\end{tabular}};
+
+\node[draw, rectangle] (d) at (1,5.5)
+{
+\footnotesize
+\begin{tabular}{rr}
+3 \\
+\hline
+1 \\
+\end{tabular}};
+
+\end{tikzpicture}
+\end{center}
+Đây là khởi tạo đầu tiên của cấu trúc ánh xạ cho 
+nút 4,
+và 3 ánh xạ tương ứng với nút 7,8 và 9.
+
+Sự kết hợp ở nút $s$ có thể được xử lý như sau :
+Ta đi qua các nút con của $s$
+và ở các nút con $u$ kết hợp $\texttt{d}[s]$
+với $\texttt{d}[u]$.
+Chúng ta luôn sao chép các giá trị từ $\texttt{d}[u]$
+cho $\texttt{d}[s]$.
+Tuy nhiên , trước đó , ta \emph{đổi} giá trị của 
+$\texttt{d}[s]$ và $\texttt{d}[u]$ cho nhau nếu
+$\texttt{d}[s]$ nhỏ hơn $\texttt{d}[u]$.Bằng cách này , 
+mỗi giá trị chỉ bị sao chép với độ phức tạp thời gian $O(\log n)$
+suốt quá trình duyệt cây, đảm bảo sự hiệu quả của thuật toán.
+
+Để đổi giá trị của hai cấu trúc ánh xạ $a$ và $b$ hiệu quả,
+ta có thể dùng đoạn code sau :
+\begin{lstlisting}
+swap(a,b);
+\end{lstlisting}
+Nó được đảm bảo rằng đoạn mã trên hoạt động trong thời gian không đổi
+khi $a$ và $b$ là cấu trúc dữ liệu thư viện chuẩn C++
+
+\subsubsection{Tổ tiên chung nhỏ nhất}
+
+Có một thuật toán ngoại tuyến cho việc xử lý
+tập hợp của các truy vấn liên quan đến tổ tiên chung nhỏ nhất\footnote{Thuật
+toán này được công bố bởi by R. E. Tarjan in 1979 \cite{tar79}.}.
+Thuật toán dựa trên cấu trúc dữ liệu các tập không giao nhau (xem ở Chương 15.2),
+và các lợi ích của thuật toán là nó dễ thực hiện hơn các thuật 
+toán đã bàn ở chương này.
+
+Thuật toán được đưa ra dưới dạng đầu vào là một tập hợp các cặp nút ,
+và nó xác định cho mỗi cặp như vậy 
+tổ tiên chung nhỏ nhất của các nút.
+Thuật toán thực hiện duyệt cây theo chiều sâu và duy trì 
+các tập nút thuộc về một tập hợp riêng biệt.
+Ban đầu , mỗi nút chỉ thuộc về một tập riêng biệt.
+Đối với mỗi bộ , ta cũng lưu trữ nút cao nhất của cây
+thuộc về tập hợp đó.
+
+
+Khi mà thuật toán thăm nút $x$, 
+nó đi qua tất cả các nút $y$ mà tổ tiên chung 
+nhỏ nhất của $x$ và $y$ phải được tìm thấy.
+Nếu $y$ đã được thăm , thuật 
+toán sẽ thông báo tổ tiên chung nhỏ nhất của $x$ và $y$ 
+là nút có độ cao lớn nhất trong tập hợp của $y$.
+Tiếp đến , sau khi xử lý nút $x$ 
+thuật toán dung hợp tập hợp của $x$ và cha của nó.
+
+
+Ví dụ : giả sử chúng ta muốn tìm tổ tiên chung nhỏ nhất của các cặp nút $(5, 8)$ 
+và $(2,7)$ trong cây sau :
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\node[draw, circle] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle] (6) at (-3,-1) {$5$};
+\node[draw, circle] (7) at (-1,-1) {$6$};
+\node[draw, circle] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+\end{tikzpicture}
+\end{center}
+
+Trong các cây sau , nút màu xám thể hiện các nút đã thăm
+và các nút nét đứt thuộc về cùng một tập hợp.
+Khi thuật toán thăm nút 8 , nó biết rằng nút 5 đã được thăm và
+nút cao nhất trong tập hợp của nó là 2. Vì vậy , tổ tiên con chung
+nhỏ nhất của nút 5 và 8 là  2:
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\node[draw, circle, fill=lightgray] (1) at (0,3) {$1$};
+\node[draw, circle] (2) at (2,1) {$4$};
+\node[draw, circle, fill=lightgray] (3) at (-2,1) {$2$};
+\node[draw, circle] (4) at (0,1) {$3$};
+\node[draw, circle] (5) at (2,-1) {$7$};
+\node[draw, circle, fill=lightgray] (6) at (-3,-1) {$5$};
+\node[draw, circle, fill=lightgray] (7) at (-1,-1) {$6$};
+\node[draw, circle, fill=gray] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\draw [red,thick,dashed,line width=2pt,rotate around={-28:(-2,0)}] (-2.9,1.5) rectangle (-1.9,-2);
+
+
+\draw [red,thick,dashed,line width=2pt] (-1.5,-0.5) rectangle (-0.5,-1.5);
+\draw [red,thick,dashed,line width=2pt] (-1.5,-2.5) rectangle (-0.5,-3.5);
+
+\draw [red,thick,dashed,line width=2pt] (0.5,3.5) rectangle (-0.5,2.5);
+\draw [red,thick,dashed,line width=2pt] (0.5,1.5) rectangle (-0.5,0.5);
+\draw [red,thick,dashed,line width=2pt] (2.5,1.5) rectangle (1.5,0.5);
+\draw [red,thick,dashed,line width=2pt] (2.5,-0.5) rectangle (1.5,-1.5);
+\end{tikzpicture}
+\end{center}
+
+Sau đó , khi ta thăm nút 7 ,
+thuật toán  xác định rằng tổ 
+tiên chung nhỏ nhất của nút 2 và 7 là 1:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\node[draw, circle, fill=lightgray] (1) at (0,3) {$1$};
+\node[draw, circle, fill=lightgray] (2) at (2,1) {$4$};
+\node[draw, circle, fill=lightgray] (3) at (-2,1) {$2$};
+\node[draw, circle, fill=lightgray] (4) at (0,1) {$3$};
+\node[draw, circle, fill=gray] (5) at (2,-1) {$7$};
+\node[draw, circle, fill=lightgray] (6) at (-3,-1) {$5$};
+\node[draw, circle, fill=lightgray] (7) at (-1,-1) {$6$};
+\node[draw, circle, fill=lightgray] (8) at (-1,-3) {$8$};
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\path[draw,thick,-] (3) -- (6);
+\path[draw,thick,-] (3) -- (7);
+\path[draw,thick,-] (7) -- (8);
+
+\draw [red,thick,dashed,line width=2pt] (0.5,3.5) rectangle (-3.5,-3.5);
+\draw [red,thick,dashed,line width=2pt] (2.5,1.5) rectangle (1.5,0.5);
+\draw [red,thick,dashed,line width=2pt] (2.5,-0.5) rectangle (1.5,-1.5);
+
+\end{tikzpicture}
+\end{center}
