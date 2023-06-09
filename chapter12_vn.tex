@@ -88,7 +88,7 @@ tương tự đỉnh kề 2 cũng đã thăm hết ta quay lại 1,
 \node[draw, circle,fill=lightgray] (2) at (3,5) {$2$};
 \node[draw, circle,fill=lightgray] (3) at (5,4) {$3$};
 \node[draw, circle,fill=lightgray] (4) at (1,3) {$4$};
-\node[draw, circle,fill=lightgray] (5) at (3,3) {$5$};
+\node[draw, circle,fill=lixghtgray] (5) at (3,3) {$5$};
 
 \path[draw,thick,-] (1) -- (2);
 \path[draw,thick,-] (2) -- (3);
@@ -286,7 +286,7 @@ int distance[N];
 
 Hàng đợi \texttt{q}
 chứa các nút chưa được xử lý,
-khoảng cách của các đỉnh trong hàn đợi với đỉnh bắt đầu sẽ xếp tăng dần.
+khoảng cách của các đỉnh trong hàng đợi với đỉnh bắt đầu sẽ xếp tăng dần.
 Đỉnh mới luôn luôn được thêm vào cuối của hàng đợi, và đỉnh đầu tiền của hàng đợi
 sẽ là đỉnh tiếp theo được thăm.
 Mảng \texttt{visited} cho biết các đỉnh đã được thăm hay chưa,
@@ -313,9 +313,7 @@ while (!q.empty()) {
 
 \section{Ứng dụng}
 
-Sử dụng các thuật toán duyệt đồ thị,
-Using the graph traversal algorithms,
-chúng ta có thể kiểm tra nhiều tính chất của đồ thị.
+Sử dụng các thuật toán duyệt đồ thị, chúng ta có thể kiểm tra nhiều tính chất của đồ thị.
 Thông thường,chúng ta sử dụng hai thuật toán tìm kiếm theo chiều sâu (DFS) và tìm kiếm theo chiều rông (BFS),
 Nhưng thực tế, tìm kiếm theo chiều sâu (DFS) 
 được sử dụng nhiều hơn, bởi vì nó dễ cài đặt hơn.
