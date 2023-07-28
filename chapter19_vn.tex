@@ -70,7 +70,7 @@ có một đường đi Euler từ đỉnh 2 đến đỉnh 5:
 \end{center}
 \index{Chu trình Euler}
 một \key{chu trình Euler}
-là một đường đi Euler có bắt đầu và kết thúc tại cùng một đỉnh.
+là một đường đi Euler bắt đầu và kết thúc tại cùng một đỉnh.
 Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -125,9 +125,10 @@ bậc của các đỉnh trong đồ thị.
 và bậc của tất cả các đỉnh khác đều chẵn.
 \end{itemize}
 Trong trường hợp đầu tiên, mỗi đường đi Euler cũng là một chu
- trình Euler. Trong trường hợp thứ hai, hai đỉnh có bậc lẻ chính
- là hai đỉnh bắt đầu và kết thúc của các đường đi Euler, và mỗi
- đường đi Euler cũng không phải là chu trình Euler.
+ trình Euler. Trong trường hợp thứ hai, hai đỉnh có bậc lẻ chính là 
+ hai đỉnh bắt đầu và kết thúc của các đường đi Euler, 
+ đường đi này không phải là chu trình như trường hợp 1.
+
 \begin{samepage}
 Ví dụ, trong đồ thị
 \begin{center}
@@ -158,9 +159,9 @@ Trong đồ thị có hướng, ta quan tâm đến các bán bậc ra và
  thông và
 \begin{itemize}
 \item với mọi đỉnh, bán bậc ra bằng bán bậc vào \emph{hoặc}
-\item có một đỉnh có bán bậc vào lớn hơn bán bậc ra 1, 
-có một đỉnh khác có bán bậc vào nhỏ hơn bán bậc ra 1, và với mọi
- đỉnh khác thì bán bậc ra đúng bằng bán bậc vào.
+\item có một đỉnh có bán bậc vào lớn hơn bán bậc ra một đơn vị, 
+ và một đỉnh khác có bán bậc vào nhỏ hơn bán bậc ra một đơn vị, 
+ trong mọi đỉnh còn lại thì bán bậc ra đúng bằng bán bậc vào
 \end{itemize}
 
 Trong trường hợp đầu tiên, mỗi đường đi Euler cũng là một
@@ -219,7 +220,7 @@ Vì vậy, đồ thị trên tồn tại một đường đi Euler từ đỉnh 
 \index{Thuật toán Hierholzer}
 
 \key{Thuật toán Hierholzer}\footnote{Thuật toán đã được công bố
- vào năm 1873, sau khi ông mất.\cite{hie73}.} là một phương
+ vào năm 1873, sau khi Hierholzer mất.\cite{hie73}.} là một phương
  pháp hiệu quả để xây dựng một chu trình Euler.
 Thuật toán gồm nhiều bước, mỗi bước sẽ thêm một số cạnh mới
  vào chu trình. Giả thiết rằng đồ thị có chứa chu trình Euler,
@@ -233,10 +234,10 @@ Trước tiên, thuật toán sẽ xây dựng một chu trình chứa một s�
  thêm vào chu trình.
 
 Thuật toán Hierholzer mở rộng chu trình bằng cách tìm một
- đỉnh $x$ thuộc chu trình nhưng có một cạnh ra chưa được thêm
+ đỉnh $x$ thuộc chu trình nhưng có một cạnh hướng ra chưa được thêm
  vào chu trình. Thuật toán sẽ xây dựng một đường đi mới chỉ gồm
  những cạnh chưa thuộc chu trình mà xuất phát từ đỉnh $x$.
- Sau đó, đường đi sẽ tự trở về đỉnh $x$ và sẽ tạo ra một chu
+ Sớm muộn gì, đường đi cũng sẽ tự trở về đỉnh $x$ và sẽ tạo ra một chu
  trình phụ.
 
 Nếu đồ thị chỉ tồn tại đường đi Euler,
@@ -246,8 +247,8 @@ Nếu đồ thị chỉ tồn tại đường đi Euler,
 Ví dụ, trong đồ thị vô hướng, ta thêm vào
  cạnh nối giữa hai đỉnh có bậc lẻ của đồ thị.
 
-Tiếp theo chúng ta sẽ tìm hiểu cách mà thuật toán Hierholzer
- tạo ra một chu trình Euler trong đồ thị vô hướng.
+Tiếp theo chúng ta sẽ cùng xem quá trình 
+dựng nên một chu trình Euler trong đồ thị vô hướng của thuật toán Hierholzer.
 
 \subsubsection{Ví dụ}
 
@@ -460,16 +461,15 @@ Nếu một đường đi Hamilton xuất phát và kết thúc tại một
 
 \subsubsection{Sự tồn tại}
 
-Không có phương pháp tối ưu nào được biết đến để kiểm
- tra một đồ thị có chứa đường đi Hamilton hay không, và
+Ta chưa biết đến phương pháp nào hiệu quả 
+để kiểm tra một đồ thị có chứa đường đi Hamilton hay không, và
  đây là một bài toán NP-khó.
 Tuy nhiên, trong một số trường hợp đặc biệt, ta có thể chắc
  chắn rằng một đồ thị chứa đường đi Hamilton.
 
-Một nhận xét đơn giản rằng với đồ thị đầy đủ, tức là có một
- cạnh giữa mọi cặp đỉnh, đồ thị đó cũng chứa một đường đi
- Hamilton. 
-Thêm nữa, ta cũng đã đạt được một số kết luận chắc chắn hơn:
+Có một nhận xét đơn giản rằng nếu một đồ thị là đầy đủ, tức có một
+ cạnh giữa mọi cặp đỉnh, thì nó chứa một đường đi Hamilton. 
+ Hơn nữa, người ta cũng đã chứng minh được một số định lý "mạnh" hơn:
 
 \begin{itemize}
 \item
@@ -492,11 +492,11 @@ Một đặc điểm chung của hai định lý trên và những kết luận
 
 \subsubsection{Cách xây dựng}
 
-Vì không có cách tối ưu nào để kiểm tra sự tồn tại của đường
- đi Hamilton, rõ ràng rằng không có phương pháp nào có thể xây dựng
- được đường đi Hamilton một cách hiệu quả, vì nếu có thì ta chỉ
- việc cố xây dựng một đường đi Hamilton và kiểm tra xem nó có
- tồn tại hay không.
+Vì không có cách nào hiệu quả để kiểm tra sự tồn tại của đường
+ đi Hamilton, rõ ràng không có phương pháp nào có thể xây dựng
+ được đường đi Hamilton một cách hiệu quả, bởi nếu có thì ta chỉ
+ việc thử xây dựng một đường đi Hamilton và thấy được nó có
+ tồn tại hay không (nếu không dựng được đường đi nào thì chứng tỏ là không tồn tại).
 
 Một cách đơn giản để tìm một đường đi Hamilton là sử dụng
  thuật toán quay lui xét hết mọi cách có thể để xây dựng Một
@@ -506,11 +506,11 @@ Một cách đơn giản để tìm một đường đi Hamilton là sử dụng
 
 Một giải pháp tối ưu hơn là dựa vào quy hoạch động
 (xem Chương 10.5).
-Ý tưởng chính là tính giá trị của hàm $\texttt{possible}(S,x)$,
+Ý tưởng là tính giá trị của hàm $\texttt{possible}(S,x)$,
 Với $S$ là một tập đỉnh và $x$
 là một đỉnh thuộc $S$.
-Hàm trên chỉ ra sự tồn tại của đường đi Hamilton đi qua các
- đỉnh thuộc tập $S$ và kết thúc tại đỉnh $x$.
+Hàm này cho biết liệu có tồn tại một đường đi Hamilton 
+đi qua các đỉnh thuộc tập $S$ và kết thúc tại đỉnh $x$ không.
 Dễ thấy rằng ta có thể thực hiện cách này trong độ phức tạp
  $O(2^n n^2)$.
 
@@ -521,15 +521,15 @@ Dễ thấy rằng ta có thể thực hiện cách này trong độ phức tạ
 \key{Dãy De Bruijn}
 là một dãy ký tự bao gồm mọi xâu độ dài $n$, mỗi xâu
  xuất hiện đúng một lần dưới dạng một xâu con, với một
- bảng chữ cái được cố định bởi $k$ ký tự.
-Độ dài của một xâu như vậy là $k^n+n-2$ ký tự.
+ bảng chữ cái cố định gồm $k$ ký tự.
+Độ dài của một xâu như vậy là $k^n+n-1$ ký tự.
 Ví dụ, với $n=3$ và $k=2$, một dãy De Bruijn tương ứng
  là \[0001011100.\]
 Các xâu con của dãy này là mọi tổ hợp của ba phần tử:
 000, 001, 010, 011, 100, 101, 110 and 111.
 
 Thực tế là mỗi dãy De Bruijn tương ứng với một đường đi
- Euler trong đồ thị. Ý tưởng chính là ta phải tạo ra một đồ
+ Euler trong đồ thị. Ý tưởng là ta phải tạo ra một đồ
  thị mà mỗi đỉnh chứa một xâu gồm $n-1$ ký tự và mỗi cạnh
  sẽ thêm một ký tự vào xâu.
  Đồ thị dưới đây tương ứng với trường hợp được nêu trên:
@@ -564,12 +564,13 @@ Mỗi đường đi Euler trên đồ thị này tương ứng với một dãy
 
 \index{Mã đi tuần}
 
-\key{Mã đi tuần} hay \key{hành trình của quân mã} 
- là một dãy di chuyển của quân mã trên một bàn cờ
- vua $n \times n$, nó phải di chuyển theo quy tắc của cờ vua
- để đi qua mọi ô trên bàn cờ, mỗi ô được thăm đúng một lần.
- Một hành trình của quân mã được xem là một hành
- trình \emph{đóng} nếu con mã kết thúc tại chính ô mà nó
+\key{Mã đi tuần} là một chuỗi các nước đi
+của quân mã trên một bàn cờ
+$n \times n$ theo luật cờ vua, sao cho
+ mỗi ô được thăm đúng một lần.
+ Có thể hiểu đây là "Hành trình của quân mã". 
+ Hành trình này được gọi là 
+ \emph{đóng} nếu quân mã kết thúc tại chính ô mà nó
  khởi đầu. Nếu không thì nó được gọi là một hành
  trình \emph{mở}.
 
@@ -609,14 +610,13 @@ Ví dụ dưới đây là một hành trình mở của quân mã trên bàn c�
 
 Một hành trình của quân mã tương ứng với một đường đi Hamilton
  trong đồ thị mà mỗi đỉnh đại diện cho một ô trên bảng và hai
- đỉnh được nối với nhau bằng một cạnh nếu một quân mã có thể
+ đỉnh được nối với nhau bằng một cạnh nếu quân mã có thể
  di chuyển được giữa hai ô theo luật cờ vua.
 
 Một cách tự nhiên để xây dựng một hành trình cho quân mã là
  sử dụng quay lui. Việc tìm kiếm có thể được thực hiện hiệu
- quả hơn bằng cách sử dụng \emph{heuristics} cố gắng hướng
- dẫn quân mã sao cho một hành trình hoàn chỉnh sẽ được tìm
- thấy nhanh nhất.
+ quả hơn bằng cách sử dụng \emph{heuristics} thử hướng
+ quân mã đi sao cho tìm thấy được một hành trình hoàn chỉnh nhanh nhất.
 
 \subsubsection{Giải thuật Warnsdorf}
 
@@ -624,15 +624,15 @@ Một cách tự nhiên để xây dựng một hành trình cho quân mã là
 \index{Giải thuật Warnsdorf}
 
 \key{Giải thuật Warnsdorf} là một giải thuật heuristic
- đơn giản và hiệu quả trong việc tìm kiếm một hành trình của
+ đơn giản và hiệu quả trong việc tìm kiếm hành trình của
  quân mã \footnote{Giải thuật heuristic này đã được đề xuất
  trong cuốn sách của Warnsdorf \cite{war23} vào năm 1823. Ngoài ra
  có một số thuật toán đa thức khác để tìm hành trình của quân mã
  \cite{par97}, nhưng chúng phức tạp hơn.}.
  Nếu tuân theo quy tắc, ta có thể dễ dàng tạo ra một hành trình cho
  quân mã ngay cả trên một bàn cờ lớn.
- Ý tưởng là ta luôn di chuyển quân mã để nó kết thúc ở ô vuông
- trong đó số lượng nước di chuyển hợp lệ càng \emph{nhỏ} càng tốt.
+ Ý tưởng là ta luôn di chuyển quân mã sao cho nó đi vào ô 
+ có số lượng nước đi hợp lệ vào lượt tiếp theo nhỏ nhất có thể.
 
 Ví dụ, trong trường hợp dưới đây, có năm ô mà quân mã có thể di
  chuyển đến (các ô $a \ldots e$):
