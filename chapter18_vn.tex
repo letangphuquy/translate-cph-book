@@ -75,7 +75,7 @@ Quá trình tiền xử lý mất độ phức tạp là $O(n \log n)$
 vì có $O(\log n)$ giá trị cần được tính với mỗi nút.
 Sau đó, bất kì giá trị $\texttt{ancestor}(x,k)$ nào cũng có thể tính được
 trong độ phức tạp thời gian $O(\log k)$ bằng cách biểu diễn $k$ thành 
-một tổng các là lũy thừa của 2. 
+một tổng các lũy thừa của 2. 
 
 \section{Cây con và đường đi trên cây}
 
@@ -552,9 +552,7 @@ của nút 5 và 8 là nút 2:
 \end{center}
 Tiếp theo ta sẽ thảo luận hai kĩ thuật hiệu quả để
 tìm tổ tiên chung gần nhất của hai nút. 
-
 \subsubsection{Cách 1}
-
 Có một cách để giải quyết vấn đề, cách này dựa trên thực tế rằng ta có 
 thể tìm nhanh tổ tiên thứ $k$ của nút bất kì trong cây.
 Tận dụng điều đó, ta có thể chia bài toán thành hai phần.
@@ -626,7 +624,6 @@ Vì cả hai phần của thuật toán có thể thực hiện trong độ ph�
 tạp thời gian $O(\log n)$ dựa vào những thông tin đã xử lý trước, chúng ta
 có thể tìm tổ tiên chung gần nhất của bất kỳ cặp nút nào trong thời gian
 $O(\log n)$
-
 \subsubsection{Cách 2}
 
 Một cách khác để giải quyết vấn đề này là dựa vào
@@ -823,7 +820,7 @@ của hai nút thì cần phải tìm cực tiểu
 trên một đoạn.
 
 Vì mảng là mảng tĩnh, nên ta có thể
-xử lý truy vấn như vậy trong độ phức tạp thời gian $O(1)$
+trả lời các truy vấn như vậy trong độ phức tạp thời gian $O(1)$
 sau khi tiền xử lý với độ phức tạp thời gian $O(n \log n)$.
 
 \subsubsection{Khoảng cách giữa các nút}
@@ -839,7 +836,7 @@ Sau đó, khoảng cách từ nút $a$ tới $b$
 có thể tính bằng công thức
 \[\texttt{depth}(a)+\texttt{depth}(b)-2 \cdot \texttt{depth}(c),\]
 với $c$ là tổ tiên chung gần nhất của $a$ và $b$ và
-$\texttt{depth}(s)$ biểu diễn độ sâu của nút $s$.
+$\texttt{depth}(s)$ cho biết độ sâu của nút $s$.
 Ví dụ, xét khoảng cách của hai nút 5 và 8 sau : 
 
 \begin{center}
@@ -875,10 +872,10 @@ $3+4-2\cdot2=3$.
 \section{Xử lý Ngoại tuyến}
 
 Cho đến giờ, chúng ta đã thảo luận về các thuật toán
-\emph{trực tuyến} cho truy vấn cây.
-Các thuật toán này có thể xử lý các
-truy vấn lần lượt nên những truy vấn 
-có thể được trả lời trước khi nhận 
+\emph{trực tuyến} dùng cho truy vấn cây.
+Các thuật toán này có thể xử lý lần lượt 
+từng truy vấn nên mỗi truy vấn 
+đều có thể trả lời đước trước khi nhận 
 truy vấn tiếp theo.
 
 Tuy nhiên, trong nhiều bài tập, ta không 
@@ -891,20 +888,18 @@ trực tuyến.
 
 \subsubsection{Cấu trúc kết hợp}
 
-Một cách để kiến trúc nên một thuật toán ngoại tuyến 
-là chạy thuật toán duyệt theo chiều sâu trên cây và duy trì các cấu trúc dữ liệu
+Một cách xây dựng nên một thuật toán ngoại tuyến 
+là thực hiện duyệt theo chiều sâu trên cây và duy trì các cấu trúc dữ liệu
 trên các nút. Với mỗi nút $s$, ta tạo một cấu trúc dữ liệu
-$\texttt{d}[s]$ dựa trên  các cấu trúc dữ liệu các con của $s$.
+$\texttt{d}[s]$ dựa trên các cấu trúc dữ liệu của các con của $s$.
 Sau đó, dùng cấu trúc dữ liệu này, các truy vấn
 liên quan tới $s$ sẽ được xử lý.
 
 Ví dụ, xét bài toán sau:
-Ta được cho một cây, mỗi nút trên cây có trọng số.
-Việc của ta là phải xử lý truy vấn dưới dạng:
-''Đếm số nút mang giá trị $x$
-trong cây con của nút $s$''.
-Ví dụ, trong cây sau, cây con của
-nút $4$ chứa hai nút có giá trị là 3.
+Ta được cho một cây, mỗi nút trên cây được gán một giá trị.
+Việc của ta là phải xử lý truy vấn dưới dạng: ''Đếm số nút mang giá trị $x$
+trong cây con gốc $s$''.
+Ví dụ, trong cây sau, cây con gốc $4$ chứa hai nút có giá trị là 3.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -941,8 +936,8 @@ nút $4$ chứa hai nút có giá trị là 3.
 
 Trong bài này, ta có thể dùng kiểu dữ liệu ánh xạ 
 để trả lời truy vấn.
-Ví dụ ,cấu trúc ánh xạ cho nút 4 ở trên
-cho ta biết:
+Ví dụ, ánh xạ cho nút 4 và các con của nó
+trông như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -990,21 +985,18 @@ cho ta biết:
 \end{center}
 
 Nếu chúng ta tạo một cấu trúc như vậy cho mỗi nút, 
-ta có thể dễ dàng xử lý tất cả các truy vấn ,
+ta có thể dễ dàng trả lời tất cả các truy vấn,
 bởi vì ta có thể xử lý được các truy vấn liên quan
-đến một nút ngay lập tức sau khi tạo cho nó
-cấu trúc ánh xạ.Ví dụ, với cấu trúc ánh xạ cho nút 4
+đến một nút ngay sau khi tạo cấu trúc dữ liệu của nó.
+Ví dụ, cấu trúc ánh xạ trên của nút 4
 cho ta biết cây con của nó chứa 2 nút có giá trị 3.
 
-Tuy nhiên, nó sẽ rất chậm để tạo
-tất cả các cấu trúc dữ liệu từ đầu.
-Thay vào đó, với mỗi nút $s$ ta 
-tạo một cấu trúc dữ liệu$\texttt{d}[s]$ ban đầu
-chỉ chứa giá trị của $s$. 
-Sau đó ,ta duyệt qua các nút con $u$ của $s$ và
-\emph{kết hợp} $\texttt{d}[s]$ với tất cả các cấu trúc
-dữ liệu $\texttt{d}[u]$.
-
+Tuy nhiên, việc tạo mỗi cấu trúc dữ liệu từ đầu là quá chậm.
+Thay vào đó, với mỗi nút $s$ ta khởi tạo
+một cấu trúc $\texttt{d}[s]$ ban đầu
+chỉ chứa giá trị nút $s$. 
+Sau đó, ta duyệt qua các nút con $u$ của $s$ và
+\emph{kết hợp} $\texttt{d}[s]$ với tất cả các cấu trúc $\texttt{d}[u]$.
 
 Ví dụ với cây trên, cấu trúc ánh xạ cho nút 
 $4$ được tạo bằng cách kết hợp các cấu trúc ánh xạ sau:
@@ -1055,56 +1047,53 @@ $4$ được tạo bằng cách kết hợp các cấu trúc ánh xạ sau:
 của nút 4, và ba ánh xạ còn lại
 tương ứng với các nút 7,8 và 9.
 
-Sự kết hợp ở nút $s$ có thể được xử lý như sau:
-Ta đi qua các nút con của $s$
-và tại mỗi nút con $u$ kết hợp $\texttt{d}[s]$
+Việc gộp nút tại $s$ có thể được xử lý như sau:
+Ta duyệt qua các con của $s$
+và tại mỗi nút con $u$ ta kết hợp $\texttt{d}[s]$
 với $\texttt{d}[u]$.
-Chúng ta luôn sao chép các giá trị từ $\texttt{d}[u]$
-cho $\texttt{d}[s]$.
+Chúng ta luôn sao chép nội dung từ $\texttt{d}[u]$
+sang $\texttt{d}[s]$.
 Tuy nhiên, trước đó, ta \emph{đổi} giá trị của 
 $\texttt{d}[s]$ và $\texttt{d}[u]$ cho nhau nếu
-$\texttt{d}[s]$ nhỏ hơn $\texttt{d}[u]$.Bằng cách này, 
-mỗi giá trị chỉ bị sao chép với độ phức tạp thời gian $O(\log n)$
+$\texttt{d}[s]$ nhỏ hơn $\texttt{d}[u]$. Bằng cách này, 
+mỗi giá trị chỉ bị sao chép $O(\log n)$ lần
 suốt quá trình duyệt cây, đảm bảo sự hiệu quả của thuật toán.
 
-Để đổi giá trị của hai cấu trúc ánh xạ $a$ và $b$ hiệu quả,
+Để hoán đổi nội dung của hai cấu trúc ánh xạ $a$ và $b$ hiệu quả,
 ta có thể dùng đoạn mã sau:
 \begin{lstlisting}
 swap(a,b);
 \end{lstlisting}
-Chắc chắn rằng đoạn mã trên hoạt động trong thời gian không đổi
-khi $a$ và $b$ là cấu trúc dữ liệu thư viện chuẩn C++
-
+Chắc chắn rằng đoạn mã trên có độ phức tạp hằng số 
+khi $a$ và $b$ là các cấu trúc dữ liệu thuộc thư viện chuẩn C++
 \subsubsection{Tổ tiên chung gần nhất}
 
-Có một thuật toán ngoại tuyến cho việc xử lý
+Có một thuật toán ngoại tuyến có thể xử lý
 một tập các truy vấn về tổ tiên chung gần nhất\footnote{Thuật
 toán này được công bố bởi R. E. Tarjan năm 1979 \cite{tar79}.}.
 Thuật toán dựa trên cấu trúc dữ liệu các tập không giao nhau (xem ở Chương 15.2),
-và lợi ích của thuật toán là nó dễ thực hiện hơn các thuật 
+và lợi ích của thuật này là nó dễ cài đặt hơn các thuật 
 toán đã bàn ở chương này.
 
-Thuật toán có đầu vào là một tập hợp các cặp nút ,
-và nó xác định cho mỗi cặp như vậy 
-tổ tiên chung gần nhất của các nút.
+Thuật toán có đầu vào là một tập các cặp nút,
+và với mỗi cặp như vậy nó tìm được
+tổ tiên chung gần nhất của hai nút đó.
 Thuật toán thực hiện duyệt cây theo chiều sâu và duy trì 
-các tập nút thuộc về một tập hợp riêng biệt.
+các tập nút không giao nhau.
 Ban đầu, mỗi nút chỉ thuộc về một tập riêng biệt.
-Với mỗi tập, ta cũng lưu trữ nút cao nhất của cây
-thuộc về tập hợp đó.
+Với mỗi tập, ta cũng lưu trữ nút cao nhất trong cây
+thuộc vào tập hợp đó.
 
-
-Khi mà thuật toán thăm nút $x$, 
-nó đi qua tất cả các nút $y$ mà ta cần tìm 
+Khi thuật toán thăm nút $x$, 
+nó duyệt qua mọi nút $y$ mà ta cần tìm 
 tổ tiên chung nhỏ nhất của $x$ và $y$.
 Nếu $y$ đã được thăm, thuật 
-toán sẽ thông báo tổ tiên chung gần nhất của $x$ và $y$ 
-là nút có độ cao lớn nhất trong tập hợp của $y$.
+toán sẽ kết luận tổ tiên chung gần nhất của $x$ và $y$ 
+là nút có độ cao lớn nhất trong tập chứa $y$.
 Tiếp đến, sau khi xử lý nút $x$ 
-thuật toán dung hợp tập hợp của $x$ và cha của nó.
+thuật toán sẽ hợp hai tập, tập chứa $x$ và tập chứa cha của nó.
 
-
-Ví dụ : giả sử chúng ta muốn tìm tổ tiên chung gần nhất của các cặp nút $(5, 8)$ 
+Ví dụ: giả sử chúng ta muốn tìm tổ tiên chung gần nhất của các cặp nút $(5, 8)$ 
 và $(2,7)$ trong cây sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
@@ -1126,12 +1115,12 @@ và $(2,7)$ trong cây sau:
 \end{tikzpicture}
 \end{center}
 
-Trong cây sau, nút màu xám thể hiện các nút đã thăm
+Trong cây sau, màu xám thể hiện các nút đã thăm
 và nhóm các nút cùng được bọc trong một đường nét đứt thuộc
 về cùng một tập hợp.
 Khi thuật toán thăm nút 8, nó biết rằng nút 5 đã được thăm và
 nút cao nhất trong tập hợp của nó là 2. Vì vậy, tổ tiên con chung
-nhỏ nhất của nút 5 và 8 là  2:
+nhỏ nhất của nút 5 và 8 là 2:
 \begin{center}
 \begin{tikzpicture}[scale=0.85]
 \node[draw, circle, fill=lightgray] (1) at (0,3) {$1$};
@@ -1164,7 +1153,7 @@ nhỏ nhất của nút 5 và 8 là  2:
 \end{center}
 
 Sau đó, khi ta thăm nút 7 ,
-thuật toán  xác định rằng tổ 
+thuật toán kết luận rằng tổ 
 tiên chung nhỏ nhất của nút 2 và 7 là 1:
 
 \begin{center}
