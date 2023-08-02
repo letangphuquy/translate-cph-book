@@ -1,0 +1,923 @@
+\chapter{Tổ hợp}
+
+\index{tổ hợp}
+
+\key{Tổ hợp} nghiên cứu các phương pháp đếm
+các cấu hình của các đối tượng.
+Thông thường, mục tiêu chính là tìm cách 
+đếm các cấu hình một cách hiệu quả 
+mà không phải sinh ra từng cấu hình một.
+
+Ví dụ, xét bài toán
+đếm số cách biểu diễn số nguyên $n$
+dưới dạng tổng các số nguyên dương.
+Ví dụ, có 8 cách biểu diễn
+số 4 như sau:
+\begin{multicols}{2}
+\begin{itemize}
+\item $1+1+1+1$
+\item $1+1+2$
+\item $1+2+1$
+\item $2+1+1$
+\item $2+2$
+\item $3+1$
+\item $1+3$
+\item $4$
+\end{itemize}
+\end{multicols}
+
+Một bài toán tổ hợp thường có thể được giải
+bằng một hàm đệ quy.
+Trong bài toán này, ta có thể định nghĩa hàm $f(n)$
+cho biết số cách biểu diễn số $n$.
+Ví dụ, $f(4)=8$ theo ví dụ trên.
+Các giá trị của hàm có thể được tính một cách đệ quy như sau:
+\begin{equation*}
+    f(n) = \begin{cases}
+               1               & n = 0\\
+               f(0)+f(1)+\cdots+f(n-1) & n > 0\\
+           \end{cases}
+\end{equation*}
+Trường hợp cơ sở là $f(0)=1$
+bởi vì một tổng rỗng biểu diễn số 0.
+Sau đó, nếu $n>0$, ta xét tất cả các cách
+chọn số đầu tiên của tổng.
+Nếu số đầu tiên là $k$,
+ta có $f(n-k)$ cách biểu diễn
+phần còn lại của tổng.
+Do đó, ta tính tổng của tất cả các giá trị
+có dạng $f(n-k)$ với $k<n$.
+
+Những giá trị đầu tiên của hàm là:
+\[
+\begin{array}{lcl}
+f(0) & = & 1 \\
+f(1) & = & 1 \\
+f(2) & = & 2 \\
+f(3) & = & 4 \\
+f(4) & = & 8 \\
+\end{array}
+\]
+
+Đôi khi, một công thức đệ quy có thể được thay thế
+bằng một công thức dạng đóng.
+Trong bài toán này,
+ta có thể chứng minh rằng hàm $f(n)$
+có công thức dạng đóng là:
+\[
+f(n)=2^{n-1},
+\]
+
+dựa trên việc có $n-1$ 
+vị trí có thể đặt dấu +- trong tổng
+và ta có thể chọn bất kỳ tập con nào của chúng.
+
+\section{Hệ số nhị thức}
+
+\index{hệ số nhị thức}
+
+\key{Hệ số nhị thức} ${n \choose k}$
+là số cách chọn một tập con có $k$ phần tử
+từ một tập có $n$ phần tử.
+Ví dụ, ${5 \choose 3}=10$,
+bởi vì tập $\{1,2,3,4,5\}$
+có 10 tập con có 3 phần tử:
+\[ \{1,2,3\}, \{1,2,4\}, \{1,2,5\}, \{1,3,4\}, \{1,3,5\}, 
+\{1,4,5\}, \{2,3,4\}, \{2,3,5\}, \{2,4,5\}, \{3,4,5\} \]
+
+\subsubsection{Công thức 1}
+
+Hệ số nhị thức có thể được 
+tính một cách đệ quy như sau:
+
+\[
+{n \choose k}  =  {n-1 \choose k-1} + {n-1 \choose k}
+\]
+
+Ý tưởng là cố định một phần tử $x$ trong tập.
+Nếu $x$ được bao gồm trong tập con,
+ta phải chọn $k-1$ phần tử từ $n-1$ phần tử,
+và nếu $x$ không được bao gồm trong tập con,
+ta phải chọn $k$ phần tử từ $n-1$ phần tử.
+
+Trường hợp cơ sở là
+\[
+{n \choose 0}  =  {n \choose n} = 1,
+\]
+bởi vì chỉ có đúng 
+một cách để xây dựng một tập con rỗng
+và một tập con chứa tất cả các phần tử.
+
+\subsubsection{Công thức 2}
+
+Một cách khác để tính hệ số nhị thức là như sau:
+\[
+{n \choose k}  =  \frac{n!}{k!(n-k)!}.
+\]
+
+Có $n!$ hoán vị của một tập có $n$ phần tử.
+Ta duyệt qua tất cả các hoán vị và
+lấy $k$ phần tử đầu tiên của hoán vị
+đưa vào tập con.
+Vì thứ tự của các phần tử trong tập con
+và ngoài tập con không quan trọng,
+kết quả được chia cho $k!$ và $(n-k)!$.
+
+\subsubsection{Tính chất}
+
+Trong hệ số nhị thức,
+\[
+{n \choose k}  =  {n \choose n-k},
+\]
+vì thực ra, ta chia một tập có $n$ phần tử thành
+hai tập con: tập con đầu tiên chứa $k$ phần tử
+và tập con thứ hai chứa $n-k$ phần tử.
+
+Tổng của các hệ số nhị thức là
+\[
+{n \choose 0}+{n \choose 1}+{n \choose 2}+\ldots+{n \choose n}=2^n.
+\]
+
+Lý do cho tên gọi ''hệ số nhị thức''
+có thể thấy khi ta luỹ thừa $(a+b)$ với
+mũ $n$:
+
+\[ (a+b)^n =
+{n \choose 0} a^n b^0 + 
+{n \choose 1} a^{n-1} b^1 +
+\ldots + 
+{n \choose n-1} a^1 b^{n-1} +
+{n \choose n} a^0 b^n. \]
+
+\index{Tam giác Pascal}
+
+Hệ số nhị thức cũng xuất hiện trong
+\key{tam giác Pascal}
+trong đó mỗi giá trị bằng tổng của hai 
+giá trị ở trên:
+\begin{center}
+\begin{tikzpicture}{0.9}
+\node at (0,0) {1};
+\node at (-0.5,-0.5) {1};
+\node at (0.5,-0.5) {1};
+\node at (-1,-1) {1};
+\node at (0,-1) {2};
+\node at (1,-1) {1};
+\node at (-1.5,-1.5) {1};
+\node at (-0.5,-1.5) {3};
+\node at (0.5,-1.5) {3};
+\node at (1.5,-1.5) {1};
+\node at (-2,-2) {1};
+\node at (-1,-2) {4};
+\node at (0,-2) {6};
+\node at (1,-2) {4};
+\node at (2,-2) {1};
+\node at (-2,-2.5) {$\ldots$};
+\node at (-1,-2.5) {$\ldots$};
+\node at (0,-2.5) {$\ldots$};
+\node at (1,-2.5) {$\ldots$};
+\node at (2,-2.5) {$\ldots$};
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Hộp và bóng}
+
+''Hộp và bóng'' là một mô hình hữu ích mà
+trong đó ta đếm số cách để 
+đặt $k$ quả bóng vào $n$ hộp.
+Ta xét ba trường hợp:
+
+\textit{Trường hợp 1}: Mỗi hộp chỉ chứa 
+tối đa một quả bóng.
+Ví dụ, với $n=5$ và $k=2$,
+có 10 cách:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\newcommand\lax[3]{
+\path[draw,thick,-] (#1-0.5,#2+0.5) -- (#1-0.5,#2-0.5) --
+                    (#1+0.5,#2-0.5) -- (#1+0.5,#2+0.5);
+\ifthenelse{\equal{#3}{1}}{\draw[fill=black] (#1,#2-0.3) circle (0.15);}{}
+\ifthenelse{\equal{#3}{2}}{\draw[fill=black] (#1-0.2,#2-0.3) circle (0.15);}{}
+\ifthenelse{\equal{#3}{2}}{\draw[fill=black] (#1+0.2,#2-0.3) circle (0.15);}{}
+}
+\newcommand\laa[7]{
+    \lax{#1}{#2}{#3}
+    \lax{#1+1.2}{#2}{#4}
+    \lax{#1+2.4}{#2}{#5}
+    \lax{#1+3.6}{#2}{#6}
+    \lax{#1+4.8}{#2}{#7}
+}
+
+\laa{0}{0}{1}{1}{0}{0}{0}
+\laa{0}{-2}{1}{0}{1}{0}{0}
+\laa{0}{-4}{1}{0}{0}{1}{0}
+\laa{0}{-6}{1}{0}{0}{0}{1}
+\laa{8}{0}{0}{1}{1}{0}{0}
+\laa{8}{-2}{0}{1}{0}{1}{0}
+\laa{8}{-4}{0}{1}{0}{0}{1}
+\laa{16}{0}{0}{0}{1}{1}{0}
+\laa{16}{-2}{0}{0}{1}{0}{1}
+\laa{16}{-4}{0}{0}{0}{1}{1}
+
+\end{tikzpicture}
+\end{center}
+
+Trong trường hợp này, câu trả lời chính là
+hệ số nhị thức ${n \choose k}$.
+
+\textit{Trường hợp 2}: Một hộp có thể chứa nhiều quả bóng.
+Ví dụ, với $n=5$ và $k=2$,
+có 15 cách:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\newcommand\lax[3]{
+\path[draw,thick,-] (#1-0.5,#2+0.5) -- (#1-0.5,#2-0.5) --
+                    (#1+0.5,#2-0.5) -- (#1+0.5,#2+0.5);
+\ifthenelse{\equal{#3}{1}}{\draw[fill=black] (#1,#2-0.3) circle (0.15);}{}
+\ifthenelse{\equal{#3}{2}}{\draw[fill=black] (#1-0.2,#2-0.3) circle (0.15);}{}
+\ifthenelse{\equal{#3}{2}}{\draw[fill=black] (#1+0.2,#2-0.3) circle (0.15);}{}
+}
+\newcommand\laa[7]{
+    \lax{#1}{#2}{#3}
+    \lax{#1+1.2}{#2}{#4}
+    \lax{#1+2.4}{#2}{#5}
+    \lax{#1+3.6}{#2}{#6}
+    \lax{#1+4.8}{#2}{#7}
+}
+
+\laa{0}{0}{2}{0}{0}{0}{0}
+\laa{0}{-2}{1}{1}{0}{0}{0}
+\laa{0}{-4}{1}{0}{1}{0}{0}
+\laa{0}{-6}{1}{0}{0}{1}{0}
+\laa{0}{-8}{1}{0}{0}{0}{1}
+\laa{8}{0}{0}{2}{0}{0}{0}
+\laa{8}{-2}{0}{1}{1}{0}{0}
+\laa{8}{-4}{0}{1}{0}{1}{0}
+\laa{8}{-6}{0}{1}{0}{0}{1}
+\laa{8}{-8}{0}{0}{2}{0}{0}
+\laa{16}{0}{0}{0}{1}{1}{0}
+\laa{16}{-2}{0}{0}{1}{0}{1}
+\laa{16}{-4}{0}{0}{0}{2}{0}
+\laa{16}{-6}{0}{0}{0}{1}{1}
+\laa{16}{-8}{0}{0}{0}{0}{2}
+
+\end{tikzpicture}
+\end{center}
+
+Quá trình đặt các quả bóng vào các hộp
+có thể được biểu diễn dưới dạng một xâu
+gồm các ký tự ''o'' và ''$\rightarrow$''.
+Ban đầu, giả sử rằng ta đang đứng ở hộp trái nhất.
+Ký tự ''o'' có nghĩa là ta đặt một quả bóng
+vào hộp hiện tại và ký tự ''$\rightarrow$''
+có nghĩa là ta di chuyển đến hộp tiếp theo bên phải.
+
+Bằng cách sử dụng ký hiệu này, mỗi cách đặt bóng
+tương ứng với một xâu gồm $k$ ký tự ''o'' và
+$n-1$ ký tự ''$\rightarrow$''.
+Ví dụ, cách đặt bóng ở trên cùng bên phải
+trong hình ảnh tương ứng với xâu
+''$\rightarrow$ $\rightarrow$ o $\rightarrow$ o $\rightarrow$''.
+Do đó, số cách đặt bóng là
+${k+n-1 \choose k}$.
+
+\textit{Trường hợp 3}: Mỗi hộp chỉ có thể chứa tối đa một quả bóng,
+và không có hai hộp liên tiếp nào có thể cùng chứa một quả bóng.
+Ví dụ, với $n=5$ và $k=2$,
+có 6 cách:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\newcommand\lax[3]{
+\path[draw,thick,-] (#1-0.5,#2+0.5) -- (#1-0.5,#2-0.5) --
+                    (#1+0.5,#2-0.5) -- (#1+0.5,#2+0.5);
+\ifthenelse{\equal{#3}{1}}{\draw[fill=black] (#1,#2-0.3) circle (0.15);}{}
+\ifthenelse{\equal{#3}{2}}{\draw[fill=black] (#1-0.2,#2-0.3) circle (0.15);}{}
+\ifthenelse{\equal{#3}{2}}{\draw[fill=black] (#1+0.2,#2-0.3) circle (0.15);}{}
+}
+\newcommand\laa[7]{
+    \lax{#1}{#2}{#3}
+    \lax{#1+1.2}{#2}{#4}
+    \lax{#1+2.4}{#2}{#5}
+    \lax{#1+3.6}{#2}{#6}
+    \lax{#1+4.8}{#2}{#7}
+}
+
+\laa{0}{0}{1}{0}{1}{0}{0}
+\laa{0}{-2}{1}{0}{0}{1}{0}
+\laa{8}{0}{1}{0}{0}{0}{1}
+\laa{8}{-2}{0}{1}{0}{1}{0}
+\laa{16}{0}{0}{1}{0}{0}{1}
+\laa{16}{-2}{0}{0}{1}{0}{1}
+\end{tikzpicture}
+\end{center}
+
+Trong trường hợp này, ta có thể giả sử rằng
+ban đầu có $k$ quả bóng được đặt vào các hộp 
+và có một hộp trống giữa 
+hai hộp liên tiếp.
+Công việc còn lại là chọn 
+vị trí cho các hộp trống còn lại.
+Có $n-2k+1$ hộp trống và $k+1$ vị trí cho chúng.
+Do đó, sử dụng công thức ở trường hợp 2,
+số cách đặt bóng là
+${n-k+1 \choose n-2k+1}$.
+
+\subsubsection{Hệ số đa thức}
+
+\index{hệ số đa thức}
+
+\key{Hệ số đa thức}
+\[ {n \choose k_1,k_2,\ldots,k_m} = \frac{n!}{k_1! k_2! \cdots k_m!}, \]
+là số cách 
+chia $n$ phần tử thành các tập con
+có kích thước $k_1,k_2,\ldots,k_m$,
+trong đó $k_1+k_2+\cdots+k_m=n$.
+Hệ số đa thức có thể được xem như là một
+dạng tổng quát của hệ số nhị thức;
+nếu $m=2$, công thức trên tương đương với
+công thức của hệ số nhị thức.
+
+\section{Số Catalan}
+
+\index{số Catalan}
+
+\key{Số Catalan}
+%\footnote{E. C. Catalan (1814--1894) là một nhà toán học người Bỉ.}
+$C_n$ là 
+số cách đặt các dấu ngoặc
+để tạo thành một dãy đúng
+gồm $n$ dấu ngoặc trái và $n$ dấu ngoặc phải.
+
+Ví dụ, $C_3=5$ bởi vì 
+ta có thể tạo ra các dãy
+ngoặc đúng bằng cách sử dụng 
+ba dấu ngoặc trái và ba dấu ngoặc phải:
+
+\begin{itemize}[noitemsep]
+\item \texttt{()()()}
+\item \texttt{(())()}
+\item \texttt{()(())}
+\item \texttt{((()))}
+\item \texttt{(()())}
+\end{itemize}
+
+\subsubsection{Dãy ngoặc}
+
+\index{dãy ngoặc}
+
+\emph{Dãy ngoặc đúng} thực chất là gì?
+Dãy ngoặc đúng là một dãy ngoặc được 
+xây dựng dựa trên quy tắc sau:
+
+\begin{itemize}
+\item Một dãy ngoặc rỗng là một dãy ngoặc đúng.
+\item Nếu một dãy ngoặc $A$ là một dãy ngoặc đúng,
+thì dãy ngoặc \texttt{(}$A$\texttt{)} cũng là một dãy ngoặc đúng.
+\item Nếu dãy ngoặc $A$ và $B$ là hai dãy ngoặc đúng,
+thì dãy ngoặc $AB$ cũng là một dãy ngoặc đúng.
+\end{itemize}
+
+Một cách khác để mô tả 
+các dãy ngoặc đúng là nếu
+ta chọn bất kỳ tiền tố nào của một dãy ngoặc đúng,
+số lượng dấu ngoặc trái phải ít nhất
+bằng số lượng dấu ngoặc phải.
+Ngoài ra, dãy ngoặc đúng phải chứa
+cùng số lượng dấu ngoặc trái và phải.
+
+\subsubsection{Công thức 1}
+
+Số Catalan có thể được tính bằng cách sử dụng công thức
+\[ C_n = \sum_{i=0}^{n-1} C_{i} C_{n-i-1}.\]
+
+Công thức này duyệt qua các cách chia
+dãy thành hai phần 
+sao cho cả hai phần đều là 
+dãy ngoặc đúng và phần đầu tiên là ngắn nhất
+nhưng không rỗng.
+Với mỗi $i$, phần đầu tiên chứa $i+1$ cặp
+ngoặc và số lượng dãy ngoặc đúng
+là tích của các giá trị sau:
+
+\begin{itemize}
+\item $C_{i}$: số cách tạo ra một dãy ngoặc đúng
+bằng cách sử dụng các dấu ngoặc của phần đầu tiên và
+không tính các dấu ngoặc bên ngoài
+\item $C_{n-i-1}$: số cách tạo ra một dãy ngoặc đúng
+bằng cách sử dụng các dấu ngoặc của phần thứ hai
+\end{itemize}
+
+Trường hợp cơ sở là $C_0=1$,
+bởi vì ta có thể tạo ra một dãy ngoặc rỗng
+bằng cách không sử dụng cặp ngoặc nào.
+
+\subsubsection{Công thức 2}
+
+Số Catalan cũng có thể được tính 
+bằng hệ số nhị thức:
+\[ C_n = \frac{1}{n+1} {2n \choose n}\]
+Công thức này có thể được giải thích như sau:
+
+Có tổng cộng ${2n \choose n}$ cách
+để tạo ra một dãy ngoặc (không nhất thiết phải đúng)
+chứa $n$ dấu ngoặc trái 
+và $n$ dấu ngoặc phải.
+Ta sẽ tính số lượng 
+các dãy ngoặc không đúng.
+
+Nếu một dãy ngoặc không đúng,
+ta có thể tìm được một tiền tố
+chứa số lượng dấu ngoặc phải nhiều hơn
+số lượng dấu ngoặc trái.
+Ý tưởng là đảo ngược mỗi dấu ngoặc
+trong tiền tố này.
+Ví dụ, dãy \texttt{())()(} chứa tiền tố \texttt{())},
+và sau khi đảo ngược tiền tố này,
+dãy trở thành \texttt{)((()(}.
+
+Dãy thu được chứa $n+1$ 
+dấu ngoặc trái và $n-1$ dấu ngoặc phải.
+Số lượng các dãy ngoặc như vậy là ${2n \choose n+1}$,
+bằng với số lượng các 
+dãy ngoặc không đúng.
+Do đó, số lượng các dãy ngoặc đúng
+có thể được tính bằng công thức
+\[{2n \choose n}-{2n \choose n+1} = {2n \choose n} - \frac{n}{n+1} {2n \choose n} = \frac{1}{n+1} {2n \choose n}.\]
+
+\subsubsection{Đếm cây}
+
+Số Catalan cũng liên quan đến cây:
+
+\begin{itemize}
+\item Có $C_n$ cây nhị phân gồm $n$ đỉnh
+\item Có $C_{n-1}$ cây có gốc gồm $n$ đỉnh
+\end{itemize}
+\noindent
+Ví dụ, với $C_3=5$, các cây nhị phân là
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\path[draw,thick,-] (0,0) -- (-1,-1);
+\path[draw,thick,-] (0,0) -- (1,-1);
+\draw[fill=white] (0,0) circle (0.3);
+\draw[fill=white] (-1,-1) circle (0.3);
+\draw[fill=white] (1,-1) circle (0.3);
+
+\path[draw,thick,-] (4,0) -- (4-0.75,-1) -- (4-1.5,-2);
+\draw[fill=white] (4,0) circle (0.3);
+\draw[fill=white] (4-0.75,-1) circle (0.3);
+\draw[fill=white] (4-1.5,-2) circle (0.3);
+
+\path[draw,thick,-] (6.5,0) -- (6.5-0.75,-1) -- (6.5-0,-2);
+\draw[fill=white] (6.5,0) circle (0.3);
+\draw[fill=white] (6.5-0.75,-1) circle (0.3);
+\draw[fill=white] (6.5-0,-2) circle (0.3);
+
+\path[draw,thick,-] (9,0) -- (9+0.75,-1) -- (9-0,-2);
+\draw[fill=white] (9,0) circle (0.3);
+\draw[fill=white] (9+0.75,-1) circle (0.3);
+\draw[fill=white] (9-0,-2) circle (0.3);
+
+\path[draw,thick,-] (11.5,0) -- (11.5+0.75,-1) -- (11.5+1.5,-2);
+\draw[fill=white] (11.5,0) circle (0.3);
+\draw[fill=white] (11.5+0.75,-1) circle (0.3);
+\draw[fill=white] (11.5+1.5,-2) circle (0.3);
+\end{tikzpicture}
+\end{center}
+và các cây có gốc là
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\path[draw,thick,-] (0,0) -- (-1,-1);
+\path[draw,thick,-] (0,0) -- (0,-1);
+\path[draw,thick,-] (0,0) -- (1,-1);
+\draw[fill=white] (0,0) circle (0.3);
+\draw[fill=white] (-1,-1) circle (0.3);
+\draw[fill=white] (0,-1) circle (0.3);
+\draw[fill=white] (1,-1) circle (0.3);
+
+\path[draw,thick,-] (3,0) -- (3,-1) -- (3,-2) -- (3,-3);
+\draw[fill=white] (3,0) circle (0.3);
+\draw[fill=white] (3,-1) circle (0.3);
+\draw[fill=white] (3,-2) circle (0.3);
+\draw[fill=white] (3,-3) circle (0.3);
+
+\path[draw,thick,-] (6+0,0) -- (6-1,-1);
+\path[draw,thick,-] (6+0,0) -- (6+1,-1) -- (6+1,-2);
+\draw[fill=white] (6+0,0) circle (0.3);
+\draw[fill=white] (6-1,-1) circle (0.3);
+\draw[fill=white] (6+1,-1) circle (0.3);
+\draw[fill=white] (6+1,-2) circle (0.3);
+
+\path[draw,thick,-] (9+0,0) -- (9+1,-1);
+\path[draw,thick,-] (9+0,0) -- (9-1,-1) -- (9-1,-2);
+\draw[fill=white] (9+0,0) circle (0.3);
+\draw[fill=white] (9+1,-1) circle (0.3);
+\draw[fill=white] (9-1,-1) circle (0.3);
+\draw[fill=white] (9-1,-2) circle (0.3);
+
+\path[draw,thick,-] (12+0,0) -- (12+0,-1) -- (12-1,-2);
+\path[draw,thick,-] (12+0,0) -- (12+0,-1) -- (12+1,-2);
+\draw[fill=white] (12+0,0) circle (0.3);
+\draw[fill=white] (12+0,-1) circle (0.3);
+\draw[fill=white] (12-1,-2) circle (0.3);
+\draw[fill=white] (12+1,-2) circle (0.3);
+
+\end{tikzpicture}
+\end{center}
+
+\section{Bao hàm-loại trừ}
+
+\index{bao hàm-loại trừ}
+
+\key{Bao hàm-loại trừ} là một kỹ thuật
+có thể được sử dụng để đếm số phần tử
+của phần hợp của các tập khi kích thước
+của các phần giao của chúng đã được biết, và ngược lại.
+Một ví dụ đơn giản của kỹ thuật này là công thức
+\[ |A \cup B| = |A| + |B| - |A \cap B|,\]
+trong đó $A$ và $B$ là các tập và $|X|$
+được sử dụng để biểu diễn kích thước của tập $X$.
+Công thức này có thể được minh họa như sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+
+\draw (0,0) circle (1.5);
+\draw (1.5,0) circle (1.5);
+
+\node at (-0.75,0) {\small $A$};
+\node at (2.25,0) {\small $B$};
+\node at (0.75,0) {\small $A \cap B$};
+
+\end{tikzpicture}
+\end{center}
+
+Mục tiêu của ta là tính
+kích thước của phần hợp $A \cup B$
+tương ứng với diện tích của vùng
+thuộc về ít nhất một hình tròn.
+Hình vẽ cho thấy ta có thể tính
+diện tích của $A \cup B$ bằng cách cộng trước
+diện tích của $A$ và $B$ và sau đó trừ đi
+diện tích của $A \cap B$.
+
+Ý tưởng tương tự có thể được áp dụng khi số lượng
+các tập lớn hơn.
+Khi có ba tập, công thức bao hàm-loại trừ là
+\[ |A \cup B \cup C| = |A| + |B| + |C| - |A \cap B|  - |A \cap C|  - |B \cap C| + |A \cap B \cap C| \]
+và hình vẽ tương ứng là
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+
+\draw (0,0) circle (1.75);
+\draw (2,0) circle (1.75);
+\draw (1,1.5) circle (1.75);
+
+\node at (-0.75,-0.25) {\small $A$};
+\node at (2.75,-0.25) {\small $B$};
+\node at (1,2.5) {\small $C$};
+\node at (1,-0.5) {\small $A \cap B$};
+\node at (0,1.25) {\small $A \cap C$};
+\node at (2,1.25) {\small $B \cap C$};
+\node at (1,0.5) {\scriptsize $A \cap B \cap C$};
+
+\end{tikzpicture}
+\end{center}
+
+Trong trường hợp tổng quát, kích thước của phần hợp
+$X_1 \cup X_2 \cup \cdots \cup X_n$
+có thể được tính bằng cách duyệt qua tất cả các phần giao
+của các tập $X_1,X_2,\ldots,X_n$.
+Nếu phần giao chứa một số lẻ các tập,
+kích thước của nó được cộng vào kết quả,
+ngược lại kích thước của nó được trừ khỏi kết quả.
+
+Note that there are similar formulas
+for calculating
+the size of an intersection from the sizes of
+unions. For example,
+\[ |A \cap B| = |A| + |B| - |A \cup B|\]
+and
+\[ |A \cap B \cap C| = |A| + |B| + |C| - |A \cup B|  - |A \cup C|  - |B \cup C| + |A \cup B \cup C| .\]
+
+Lưu ý rằng có các công thức tương tự
+để tính 
+kích thước của phần giao từ kích thước của
+phần hợp. Ví dụ,
+\[ |A \cap B| = |A| + |B| - |A \cup B|\]
+và
+\[ |A \cap B \cap C| = |A| + |B| + |C| - |A \cup B|  - |A \cup C|  - |B \cup C| + |A \cup B \cup C| .\]
+
+\subsubsection{Hoán vị xáo trộn}
+
+\index{hoán vị xáo trộn}
+
+Ví dụ, hãy đếm số lượng \key{hoán vị xáo trộn}
+của các phần tử $\{1,2,\ldots,n\}$, tức là các hoán vị
+mà không có phần tử nào ở vị trí ban đầu của nó.
+Ví dụ, khi $n=3$, có 
+hai hoán vị xáo trộn: $(2,3,1)$ và $(3,1,2)$.
+
+Một cách tiếp cận để giải quyết bài toán này là sử dụng
+bao hàm-loại trừ.
+Gọi $X_k$ là tập các hoán vị
+chứa phần tử $k$ ở vị trí $k$.
+Ví dụ, khi $n=3$, các tập là như sau:
+\[
+\begin{array}{lcl}
+X_1 & = & \{(1,2,3),(1,3,2)\} \\
+X_2 & = & \{(1,2,3),(3,2,1)\} \\
+X_3 & = & \{(1,2,3),(2,1,3)\} \\
+\end{array}
+\]
+
+Sử dụng các tập này, số lượng hoán vị xáo trộn bằng
+\[ n! - |X_1 \cup X_2 \cup \cdots \cup X_n|, \]
+vì vậy chỉ cần tính kích thước của phần hợp.
+Sử dụng bao hàm-loại trừ, bài toán đưa về
+tính kích thước của các phần giao, điều này có thể được
+thực hiện một cách hiệu quả.
+$|X_1 \cup X_2 \cup X_3|$ is
+\[
+\begin{array}{lcl}
+ & & |X_1| + |X_2| + |X_3| - |X_1 \cap X_2|  - |X_1 \cap X_3|  - |X_2 \cap X_3| + |X_1 \cap X_2 \cap X_3| \\
+ & = & 2+2+2-1-1-1+1 \\
+ & = & 4, \\
+\end{array}
+\]
+vậy số lượng hoán vị xáo trộn là $3!-4=2$.
+
+Hoá ra bài toán cũng có thể được giải
+mà không cần sử dụng bao hàm-loại trừ.
+Gọi $f(n)$ là số lượng hoán vị xáo trộn
+của $\{1,2,\ldots,n\}$. Ta có thể sử dụng 
+công thức đệ quy sau:
+
+\begin{equation*}
+    f(n) = \begin{cases}
+               0               & n = 1\\
+               1               & n = 2\\
+               (n-1)(f(n-2) + f(n-1)) & n>2 \\
+           \end{cases}
+\end{equation*}
+
+Công thức này có thể được suy ra bằng cách xét
+các khả năng mà phần tử 1 thay đổi
+trong hoán vị xáo trộn.
+Có $n-1$ cách để chọn một phần tử $x$
+để thay thế phần tử 1.
+Trong mỗi lựa chọn, có hai trường hợp:
+
+\textit{Lựa chọn 1:} Ta thay thế phần tử $x$
+bằng phần tử 1.
+Sau đó, bài toán còn lại là xây dựng
+một hoán vị xáo trộn của $n-2$ phần tử.
+
+\textit{Lựa chọn 2:} Ta thay thế phần tử $x$
+bằng một phần tử khác 1.
+Bây giờ ta phải xây dựng một hoán vị xáo trộn
+của $n-1$ phần tử, vì ta không thể thay thế
+phần tử $x$ bằng phần tử 1, và tất cả các phần tử khác
+phải được thay đổi.
+
+\section{Bổ đề Burnside}
+
+\index{bổ đề Burnside}
+
+\key{Bổ đề Burnside}
+%\footnote{Thực ra, Burnside không phải là người phát hiện ra bổ đề này; ông chỉ đề cập đến nó trong cuốn sách \cite{bur97}.}
+có thể được sử dụng để đếm
+số lượng cấu hình sao cho
+chỉ có một cấu hình được đếm
+cho mỗi nhóm các cấu hình đối xứng.
+Bổ đề Burnside cho biết số lượng
+cấu hình là
+\[\sum_{k=1}^n \frac{c(k)}{n},\]
+trong đó có $n$ cách để thay đổi vị trí của một cấu hình,
+và có $c(k)$ cấu hình không thay đổi khi cách thứ $k$ được áp dụng.
+
+Ví dụ, hãy tính số lượng 
+dây chuyền có $n$ ngọc trai,
+mỗi ngọc trai có $m$ màu khác nhau.
+Hai dây chuyền được gọi là đối xứng nếu chúng
+giống nhau sau khi xoay.
+Ví dụ, dây chuyền
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[fill=white] (0,0) circle (1);
+\draw[fill=red] (0,1) circle (0.3);
+\draw[fill=blue] (1,0) circle (0.3);
+\draw[fill=red] (0,-1) circle (0.3);
+\draw[fill=green] (-1,0) circle (0.3);
+\end{tikzpicture}
+\end{center}
+có các dây chuyền đối xứng sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw[fill=white] (0,0) circle (1);
+\draw[fill=red] (0,1) circle (0.3);
+\draw[fill=blue] (1,0) circle (0.3);
+\draw[fill=red] (0,-1) circle (0.3);
+\draw[fill=green] (-1,0) circle (0.3);
+
+\draw[fill=white] (4,0) circle (1);
+\draw[fill=green] (4+0,1) circle (0.3);
+\draw[fill=red] (4+1,0) circle (0.3);
+\draw[fill=blue] (4+0,-1) circle (0.3);
+\draw[fill=red] (4+-1,0) circle (0.3);
+
+\draw[fill=white] (8,0) circle (1);
+\draw[fill=red] (8+0,1) circle (0.3);
+\draw[fill=green] (8+1,0) circle (0.3);
+\draw[fill=red] (8+0,-1) circle (0.3);
+\draw[fill=blue] (8+-1,0) circle (0.3);
+
+\draw[fill=white] (12,0) circle (1);
+\draw[fill=blue] (12+0,1) circle (0.3);
+\draw[fill=red] (12+1,0) circle (0.3);
+\draw[fill=green] (12+0,-1) circle (0.3);
+\draw[fill=red] (12+-1,0) circle (0.3);
+\end{tikzpicture}
+\end{center}
+Có $n$ cách để thay đổi vị trí của 
+một dây chuyền,
+vì ta có thể xoay nó
+$0,1,\ldots,n-1$ bước theo chiều kim đồng hồ.
+Nếu số bước là 0,
+tất cả $m^n$ dây chuyền vẫn giữ nguyên,
+và nếu số bước là 1,
+chỉ có $m$ dây chuyền mà mỗi ngọc trai
+có cùng màu giữ nguyên.
+
+Tổng quát hơn, khi số bước là $k$,
+có tổng cộng
+\[m^{\textrm{gcd}(k,n)}\]
+dây chuyền giữ nguyên,
+trong đó $\textrm{gcd}(k,n)$ là ước chung lớn nhất
+của $k$ và $n$.
+Lý do cho điều này là các đoạn
+ngọc trai có kích thước $\textrm{gcd}(k,n)$
+sẽ thay thế cho nhau.
+Do đó, theo bổ đề Burnside,
+số lượng dây chuyền là
+\[\sum_{i=0}^{n-1} \frac{m^{\textrm{gcd}(i,n)}}{n}. \]
+Ví dụ, số lượng dây chuyền có độ dài 4
+với 3 màu là
+\[\frac{3^4+3+3^2+3}{4} = 24. \]
+
+\section{Công thức Cayley}
+
+\index{công thức Cayley}
+
+\key{Công thức Cayley}
+% \footnote{Công thức này được đặt theo tên A. Cayley,
+% người nghiên cứu nó vào năm 1889, nhưng công thức này đã được phát hiện sớm hơn bởi C. W. Borchardt vào năm 1860.}
+cho biết
+có $n^{n-2}$ cách để đánh số cho cây
+gồm $n$ đỉnh.
+Các đỉnh được đánh số từ $1$ đến $n$,
+và hai cây khác nhau
+nếu cấu trúc hoặc cách đánh số của chúng khác nhau.
+
+\begin{samepage}
+Ví dụ, khi $n=4$, số lượng cách đánh số cho cây 
+là $4^{4-2}=16$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\footnotesize
+
+\newcommand\puua[6]{
+\path[draw,thick,-] (#1,#2) -- (#1-1.25,#2-1.5);
+\path[draw,thick,-] (#1,#2) -- (#1,#2-1.5);
+\path[draw,thick,-] (#1,#2) -- (#1+1.25,#2-1.5);
+\node[draw, circle, fill=white] at (#1,#2) {#3};
+\node[draw, circle, fill=white] at (#1-1.25,#2-1.5) {#4};
+\node[draw, circle, fill=white] at (#1,#2-1.5) {#5};
+\node[draw, circle, fill=white] at (#1+1.25,#2-1.5) {#6};
+}
+\newcommand\puub[6]{
+\path[draw,thick,-] (#1,#2) -- (#1+1,#2);
+\path[draw,thick,-] (#1+1,#2) -- (#1+2,#2);
+\path[draw,thick,-] (#1+2,#2) -- (#1+3,#2);
+\node[draw, circle, fill=white] at (#1,#2) {#3};
+\node[draw, circle, fill=white] at (#1+1,#2) {#4};
+\node[draw, circle, fill=white] at (#1+2,#2) {#5};
+\node[draw, circle, fill=white] at (#1+3,#2) {#6};
+}
+
+\puua{0}{0}{1}{2}{3}{4}
+\puua{4}{0}{2}{1}{3}{4}
+\puua{8}{0}{3}{1}{2}{4}
+\puua{12}{0}{4}{1}{2}{3}
+
+\puub{0}{-3}{1}{2}{3}{4}
+\puub{4.5}{-3}{1}{2}{4}{3}
+\puub{9}{-3}{1}{3}{2}{4}
+\puub{0}{-4.5}{1}{3}{4}{2}
+\puub{4.5}{-4.5}{1}{4}{2}{3}
+\puub{9}{-4.5}{1}{4}{3}{2}
+\puub{0}{-6}{2}{1}{3}{4}
+\puub{4.5}{-6}{2}{1}{4}{3}
+\puub{9}{-6}{2}{3}{1}{4}
+\puub{0}{-7.5}{2}{4}{1}{3}
+\puub{4.5}{-7.5}{3}{1}{2}{4}
+\puub{9}{-7.5}{3}{2}{1}{4}
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+Tiếp theo ta sẽ xem cách mà
+công thức Cayley có thể được suy ra
+từ mã Prüfer.
+
+\subsubsection{Mã Prüfer}
+
+\index{mã Prüfer}
+
+\key{Mã Prüfer}
+%\footnote{Năm 1918, H. Prüfer đã chứng minh công thức Cayley bằng mã Prüfer \cite{pru18}.}
+là một dãy gồm $n-2$ số để mô tả một cách đánh số cho cây.
+Mã được xây dựng bằng cách xoá $n-2$ đỉnh lá khỏi cây.
+Ở mỗi bước, đỉnh lá có số nhỏ nhất được xoá,
+và số của đỉnh kề với nó được thêm vào mã.
+
+Ví dụ, ta sẽ tính mã Prüfer 
+của đồ thị sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (2,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (2,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (5.5,2) {$5$};
+
+\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Đầu tiên ta xoá đỉnh 1 và thêm đỉnh 4 vào mã:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+%\node[draw, circle] (1) at (2,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+\node[draw, circle] (3) at (2,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (5.5,2) {$5$};
+
+%\path[draw,thick,-] (1) -- (4);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Sau đó ta xoá đỉnh 3 và thêm đỉnh 4 vào mã:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+%\node[draw, circle] (1) at (2,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+%\node[draw, circle] (3) at (2,1) {$3$};
+\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (5.5,2) {$5$};
+
+%\path[draw,thick,-] (1) -- (4);
+%\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Cuối cùng ta xoá đỉnh 4 và thêm đỉnh 2 vào mã:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+%\node[draw, circle] (1) at (2,3) {$1$};
+\node[draw, circle] (2) at (4,3) {$2$};
+%\node[draw, circle] (3) at (2,1) {$3$};
+%\node[draw, circle] (4) at (4,1) {$4$};
+\node[draw, circle] (5) at (5.5,2) {$5$};
+
+%\path[draw,thick,-] (1) -- (4);
+%\path[draw,thick,-] (3) -- (4);
+%\path[draw,thick,-] (2) -- (4);
+\path[draw,thick,-] (2) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Do đó, mã Prüfer của đồ thị là $[4,4,2]$.
+
+Ta có thể xây dựng mã Prüfer cho bất kỳ cây nào,
+và quan trọng hơn,
+cây ban đầu có thể được xây dựng lại
+từ mã Prüfer.
+Vì vậy, số lượng cách đánh số cho cây 
+$n$ đỉnh là
+$n^{n-2}$, bằng với số lượng mã Prüfer
+có độ dài $n$.
