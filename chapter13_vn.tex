@@ -1,0 +1,775 @@
+\chapter{Đường đi ngắn nhất}
+
+\index{Đường đi ngắn nhất}
+
+Tìm đường đi ngắn nhất giữa 2 đỉnh của một đồ thị
+là một bài toán quan trọng có nhiều áp dụng thực tiễn.
+Ví dụ, một bài toán liên quan đến hệ thống đường đi là 
+tính khoảng cách nhỏ nhất của một đường đi giữa hai thành phố,
+biết độ dài của các quãng đường.
+
+Trong một đồ thị không trọng số, độ dài của một đường đi
+bằng với số lượng cạnh mà chúng đi qua, và chúng ta
+có thể đơn giản sử dụng BFS (tìm kiếm theo chiều rộng) 
+để tìm đường đi ngắn nhất.
+Tuy nhiên, trong chương này chúng ta tập trung 
+vào đồ thị có trọng số, nơi mà các thuật toán phức tạp 
+hơn được sử dụng để tìm đường đi ngắn nhất
+
+\section{Thuật toán Bellman–Ford}
+
+\index{Thuật toán Bellman–Ford}
+
+\key{Thuật toán Bellman–Ford}\footnote{Thuật toán được đặt tên dựa trên
+R. E. Bellman and L. R. Ford, hai người đã xuất bản bài báo độc lập với nhau
+vào năm 1958 và 1956, \cite{bel58,for56a}.} tìm đường đi ngắn nhất từ một đỉnh sang
+tất cả có đỉnh khác trong đồ thị. Thuật toán có thể xử lí 
+mọi loại đồ thị nếu như trong đồ thị không chứa một chu trình có tổng trọng số âm.
+Nếu chu trình có tổng trọng số âm thì thuật toán có thể xác định được.
+
+Thuật toán kiểm soát những khoảng cách từ đỉnh bắt đầu đến 
+tất cả các đỉnh. Khi bắt đầu, khoảng cách đến đỉnh bắt đầu là 0 
+và khoảng cách đến tất cả các đỉnh còn lại là vô cùng. Thuật
+toán sẽ giảm các khoảng cách bằng cách tìm các cạnh có thể giảm 
+trọng số các đường đi cho đến khi không thể giảm bất kỳ khoảng cách nào nữa.
+
+\subsubsection{Ví dụ}
+
+Chúng ta sẽ xem xét cách thuật toán Bellman-Ford hoạt
+động với đồ thị sau: 
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1,3) {1};
+\node[draw, circle] (2) at (4,3) {2};
+\node[draw, circle] (3) at (1,1) {3};
+\node[draw, circle] (4) at (4,1) {4};
+\node[draw, circle] (5) at (6,2) {6};
+\node[color=red] at (1,3+0.55) {$0$};
+\node[color=red] at (4,3+0.55) {$\infty$};
+\node[color=red] at (1,1-0.55) {$\infty$};
+\node[color=red] at (4,1-0.55) {$\infty$};
+\node[color=red] at (6,2-0.55) {$\infty$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:3] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:1] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:3] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:2] {} (5);
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (4);
+\end{tikzpicture}
+\end{center}
+
+Mỗi đỉnh trong đồ thị được gán một khoảng cách.
+Đầu tiên, khonagr cách đến đỉnh bắt đầu là 0,
+và khoảng cách đến tất cả các đỉnh còn lại là vô cùng 
+
+Thuật toán sẽ tìm các cạnh có thể giảm khoảng cách. 
+Đầu tiên, các cạnh từ nút 1 có thể giảm khoảng cách 
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1,3) {1};
+\node[draw, circle] (2) at (4,3) {2};
+\node[draw, circle] (3) at (1,1) {3};
+\node[draw, circle] (4) at (4,1) {4};
+\node[draw, circle] (5) at (6,2) {5};
+\node[color=red] at (1,3+0.55) {$0$};
+\node[color=red] at (4,3+0.55) {$5$};
+\node[color=red] at (1,1-0.55) {$3$};
+\node[color=red] at (4,1-0.55) {$7$};
+\node[color=red] at (6,2-0.55) {$\infty$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:3] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:1] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:3] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:2] {} (5);
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (4);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- (2);
+\path[draw=red,thick,->,line width=2pt] (1) -- (3);
+\path[draw=red,thick,->,line width=2pt] (1) -- (4);
+\end{tikzpicture}
+\end{center}
+
+Sau đó, các cạnh
+$2 \rightarrow 5$ và $3 \rightarrow 4$
+làm giảm khoảng cách:
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1,3) {1};
+\node[draw, circle] (2) at (4,3) {2};
+\node[draw, circle] (3) at (1,1) {3};
+\node[draw, circle] (4) at (4,1) {4};
+\node[draw, circle] (5) at (6,2) {5};
+\node[color=red] at (1,3+0.55) {$0$};
+\node[color=red] at (4,3+0.55) {$5$};
+\node[color=red] at (1,1-0.55) {$3$};
+\node[color=red] at (4,1-0.55) {$4$};
+\node[color=red] at (6,2-0.55) {$7$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:3] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:1] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:3] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:2] {} (5);
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (4);
+
+\path[draw=red,thick,->,line width=2pt] (2) -- (5);
+\path[draw=red,thick,->,line width=2pt] (3) -- (4);
+\end{tikzpicture}
+\end{center}
+Cuối cùng, còn một sự thay đổi nữa:
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1,3) {1};
+\node[draw, circle] (2) at (4,3) {2};
+\node[draw, circle] (3) at (1,1) {3};
+\node[draw, circle] (4) at (4,1) {4};
+\node[draw, circle] (5) at (6,2) {5};
+\node[color=red] at (1,3+0.55) {$0$};
+\node[color=red] at (4,3+0.55) {$5$};
+\node[color=red] at (1,1-0.55) {$3$};
+\node[color=red] at (4,1-0.55) {$4$};
+\node[color=red] at (6,2-0.55) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:3] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:1] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:3] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:2] {} (5);
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (4);
+
+\path[draw=red,thick,->,line width=2pt] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Sau đó, không còn cạnh nào có thể giảm khoảng cách nữa.
+Có nghĩa là các khoảng cách đã được xác định, và chúng 
+ta hoàn thành việc tính toán đường đi ngắn nhất từ đỉnh xuất phát đến
+các đỉnh khác trong đồ thị.
+
+Ví dụ, đường đi có độ dài 3 từ đỉnh 1 đến đỉnh 5 tương ứng với đường đi sau:
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1,3) {1};
+\node[draw, circle] (2) at (4,3) {2};
+\node[draw, circle] (3) at (1,1) {3};
+\node[draw, circle] (4) at (4,1) {4};
+\node[draw, circle] (5) at (6,2) {5};
+\node[color=red] at (1,3+0.55) {$0$};
+\node[color=red] at (4,3+0.55) {$5$};
+\node[color=red] at (1,1-0.55) {$3$};
+\node[color=red] at (4,1-0.55) {$4$};
+\node[color=red] at (6,2-0.55) {$6$};
+\path[draw,thick,-] (1) -- node[font=\small,label=above:5] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:3] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:1] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:3] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:2] {} (5);
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (4);
+
+\path[draw=red,thick,->,line width=2pt] (1) -- (3);
+\path[draw=red,thick,->,line width=2pt] (3) -- (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Cài đặt}
+
+Phần cài đặt của thuật toán Bellman-Ford xác định các đường đi 
+ngắn nhất từ đỉnh $x$ đến tất cả các đỉnh khác trong đồ thị.
+Phần code giả định rằng đồ thị được chứa bằng một mảng các cạnh \texttt{edge}
+chứa các dãy số có dạng $(a, b, w)$, nghĩa là có một cạnh từ
+đỉnh $a$ đến đỉnh $b$ với trọng số $w$ 
+
+Thuật toán bao gồm $n-1$ lần lặp, và mỗi lần lặp thuật toán duyệt qua 
+tất cả các cạnh trên đồ thị và thử rút ngắn khoảng cách.
+Thuật toán sẽ xây dựng mảng \texttt{distance} chứa các khoảng cách từ $x$ 
+đến tất cả các đỉnh trên đồ thị.
+Hằng số \texttt{INF} có nghĩa là khoảng cách vô cùng 
+
+\begin{lstlisting}
+for (int i = 1; i <= n; i++) distance[i] = INF;
+distance[x] = 0;
+for (int i = 1; i <= n-1; i++) {
+    for (auto e : edges) {
+        int a, b, w;
+        tie(a, b, w) = e;
+        distance[b] = min(distance[b], distance[a]+w);
+    }
+}
+\end{lstlisting}
+
+Độ phức tạp của thuật toán là là $O(nm)$, bởi vì
+thuật toán bao gồm $n-1$ lần lặp và mỗi lần duyệt 
+quá toàn bộ $m$ cạnh trong một lần lặp.
+Nếu như không có chu trình với tổng trọng số âm trong đồ thị, 
+mọi khoảng cách sẽ chính xác sau $n-1$ lần lặp, bởi
+vì mọi đường đi ngắn nhất chỉ gồm tối đa $n-1$ cạnh.
+
+Trên thực tế, các khoảng cách chính xác thường 
+sẽ được tìm thấy nhanh hơn $n-1$ lần lặp. 
+Vì vậy, một cách để khiến thuật toán hiệu quả hơn chính là
+dừng thuật toán nếu không còn khoảng cách nào có thể giảm được trong một lần lặp.
+
+\subsubsection{Chu trình âm}
+
+\index{chu trình âm}
+
+Thuật toán Bellman-ford còn có thể được sử dụng để kiểm
+tra xem đồ thị có bao gồm chu trình âm hay không. Ví dụ, đồ thị
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (2,1) {$2$};
+\node[draw, circle] (3) at (2,-1) {$3$};
+\node[draw, circle] (4) at (4,0) {$4$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:$3$] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:$1$] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:$5$] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:$-7$] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=right:$2$] {} (3);
+\end{tikzpicture}
+\end{center}
+\noindent
+chứa một chu trình âm
+$2 \rightarrow 3 \rightarrow 4 \rightarrow 2$
+với độ dài $-4$.
+
+Nếu như đồ thị chứa một chu trình âm, chúng ta có thể 
+giảm vô số lần các cạnh chứa chu trình bằng cách lặp lại
+chu trình liên tục.
+Vì vậy, khái niệm đường đi ngắn nhất không 
+có ý nghĩa trong trường hợp này.
+
+Một chu trình âm có thể được xác định 
+sử dụng thuật toán Bellman-Ford bằng cách 
+chạy thuật toán với $n$ lần lặp.
+Nếu như ở vòng lặp cuối cùng làm giảm
+một khoảng cách đến một đỉnh nào đó, đồ 
+thị chứa một chu trình âm.
+Lưu ý rằng thuật toán này có thể tìm kiếm chu
+trình âm trên toàn bộ đồ thị bất kể đỉnh xuất phát là đỉnh nào.
+
+\subsubsection{Thuật toán SPFA}
+
+\index{SPFA algorithm}
+
+\key{thuật toán SPFA} (''Thuật toán tìm đường đi ngắn nhất nhanh hơn (Shortest Path Faster Algorithm)'') \cite{fan94}
+là một biến thể của thuật toán Bell-man Ford,
+nó thường tối ưu hơn thuật toán gốc.
+Thuật toán SPFA không duyệt qua tất cả các cạnh ở mỗi lần lặp, 
+tuy nhiên thay vào đó, nó chọn các cạnh để xét một cách
+thông minh hơn.
+
+Thuật lưu giữ một hàng đợi các đỉnh có thể
+được sử dụng để giảm khoảng cách. Đầu tiên,
+thuật toán thêm đỉnh xuất phát $x$ vào hàng đợi.
+Sau đó, thuật toán luôn luôn xử lý đỉnh đầu tiên 
+trong hàng đợi, và khi có một cạnh $a \rightarrow b$ làm 
+giảm khoảng cách, đỉnh $b$ được thêm vào hàng đợi.
+
+
+Phần cài đặt dưới đây sử dụng 
+\texttt{hàng đợi} \texttt{q}.
+Thêm vào đó, một mảng \texttt{inqueue} cho biết
+nếu như một đỉnh đã nằm sẵn trong hàng đợi, trong 
+trường hợp đó thuật toán không thêm đỉnh đó 
+vào hàng đợi thêm một lần nữa.
+
+\begin{lstlisting}
+for (int i = 1; i <= n; i++) distance[i] = INF;
+distance[x] = 0;
+q.push(x);
+while (!q.empty()) {
+    int a = q.front(); q.pop();
+    inqueue[a] = false;
+    for (auto b : v[a]) {
+        if (distance[a]+b.second < distance[b.first]) {
+            distance[b.first] = distance[a]+b.second;
+            if (!inqueue[b]) {q.push(b); inqueue[b] = true;}
+        }
+    }
+}
+\end{lstlisting}
+
+Tốc độ của thuật toán SPFA phụ thuộc vào 
+cấu trúc của đồ thị:
+thuật toán thường sẽ tốt nhưng trong trường hợp 
+tệ nhất thì độ phức tạp thuật toán vẫn là $O(nm)$
+và có thể tạo ra những đồ thị khiến cho thuật toán 
+chạy chậm ngang với thuật toán Bellman-Ford gốc.
+
+\section{Thuật toán Dijkstra}
+
+\index{Thuật toán Dijkstra}
+
+\key{Thuật toán Dijkstra}\footnote{E. W. Dijkstra đã đăng thuật toán vào năm 1959 \cite{dij59};
+tuy nhiên, trong bài báo gốc của ông đã không nhắc đến cách để cài đặt thuật toán một cách hiệu quả.}
+tìm đường đi ngắn nhất từ đỉnh xuất phát điến toàn bộ các đỉnh khác trên đồ thị,
+giống như thuật toán Bellman-Ford. 
+Lợi ích của thuật toán Dijkstra là nó chạy với tốc độ cao 
+hơn và có thể được sử dụng để xử lý các đồ thị lớn.
+Tuy nhiên, thuật toán yêu cầu rằng không tồn tại cạnh với
+trọng số âm trong đồ thị. 
+
+Giống như thuật toán Bellman-Ford, 
+thuật toán Dijkstra lưu giữ các khoảng cách đến các
+đỉnh và giảm chúng trong lúc tìm kiếm. 
+Thuật toán Dijkstra chạy nhanh, là bởi vì
+nó chỉ xử lý các cạnh trên đồ thị một lần duy nhất, 
+sử dụng tính chất rằng không có cạnh trọng số âm.
+
+\subsubsection{Ví dụ}
+
+Hãy xem làm cách nào để thuật toán Dijkstra
+hoạt động trên đồ thị sau đây khi đỉnh xuất phát là đỉnh 1.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {3};
+\node[draw, circle] (2) at (4,3) {4};
+\node[draw, circle] (3) at (1,1) {2};
+\node[draw, circle] (4) at (4,1) {1};
+\node[draw, circle] (5) at (6,2) {5};
+
+\node[color=red] at (1,3+0.6) {$\infty$};
+\node[color=red] at (4,3+0.6) {$\infty$};
+\node[color=red] at (1,1-0.6) {$\infty$};
+\node[color=red] at (4,1-0.6) {$0$};
+\node[color=red] at (6,2-0.6) {$\infty$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:6] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+\end{tikzpicture}
+\end{center}
+
+Giống như thuật toán Bell-man Ford, 
+đầu tiên khoảng cách đến đỉnh bắt đầu là 0
+và khoảng cách đến tất cả các đỉnh còn lại là vô cùng.
+
+Ở mỗi bước, thuật toán Dijkstra chọn một đỉnh
+chưa được xử lý và khoảng cách đến nó nhỏ nhất có thể.
+Đỉnh đầu tiên như vậy sẽ là đỉnh 1 với khoảng cách 0.
+
+Khi một đỉnh được chọn, thuật toán duyệt qua toàn bộ các cạnh 
+mà từ đỉnh đó và có thể làm giảm các khoảng cách của các đỉnh khác.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {3};
+\node[draw, circle] (2) at (4,3) {4};
+\node[draw, circle] (3) at (1,1) {2};
+\node[draw, circle, fill=lightgray] (4) at (4,1) {1};
+\node[draw, circle] (5) at (6,2) {5};
+
+\node[color=red] at (1,3+0.6) {$\infty$};
+\node[color=red] at (4,3+0.6) {$9$};
+\node[color=red] at (1,1-0.6) {$5$};
+\node[color=red] at (4,1-0.6) {$0$};
+\node[color=red] at (6,2-0.6) {$1$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:6] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+
+\path[draw=red,thick,->,line width=2pt] (4) -- (2);
+\path[draw=red,thick,->,line width=2pt] (4) -- (3);
+\path[draw=red,thick,->,line width=2pt] (4) -- (5);
+\end{tikzpicture}
+\end{center}
+
+Trong trường hợp này,
+các cạnh từ đỉnh 1 đã làm giảm khoảng cách của 
+các đỉnh 2, 4 và 5, khoảng cách của chúng bây giờ là 5, 9 và 1.
+
+Đỉnh tiếp theo được xử lý chính là đỉnh 5 với khoảng cách 1.
+Điều này làm giảm khoảng cách đến đỉnh 4 từ 9 xuống 3: 
+
+\begin{center}
+\begin{tikzpicture}
+\node[draw, circle] (1) at (1,3) {3};
+\node[draw, circle] (2) at (4,3) {4};
+\node[draw, circle] (3) at (1,1) {2};
+\node[draw, circle, fill=lightgray] (4) at (4,1) {1};
+\node[draw, circle, fill=lightgray] (5) at (6,2) {5};
+
+\node[color=red] at (1,3+0.6) {$\infty$};
+\node[color=red] at (4,3+0.6) {$3$};
+\node[color=red] at (1,1-0.6) {$5$};
+\node[color=red] at (4,1-0.6) {$0$};
+\node[color=red] at (6,2-0.6) {$1$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:6] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+
+\path[draw=red,thick,->,line width=2pt] (5) -- (2);
+\end{tikzpicture}
+\end{center}
+
+Sau đó, đỉnh tiếp theo là đỉnh 4, giảm khoảng cách 
+đến đỉnh 3 xuống 9" 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {3};
+\node[draw, circle, fill=lightgray] (2) at (4,3) {4};
+\node[draw, circle] (3) at (1,1) {2};
+\node[draw, circle, fill=lightgray] (4) at (4,1) {1};
+\node[draw, circle, fill=lightgray] (5) at (6,2) {5};
+
+\node[color=red] at (1,3+0.6) {$9$};
+\node[color=red] at (4,3+0.6) {$3$};
+\node[color=red] at (1,1-0.6) {$5$};
+\node[color=red] at (4,1-0.6) {$0$};
+\node[color=red] at (6,2-0.6) {$1$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:6] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+
+\path[draw=red,thick,->,line width=2pt] (2) -- (1);
+\end{tikzpicture}
+\end{center}
+
+Một tính chất đáng chú ý trong thuật toán Dijkstra chính là
+khi một đỉnh được chọn, khoảng cách của đỉnh đó là chính xác.
+Ví dụ, xét đến lúc này thì các khoảng cách 0, 1 và 3 là 
+khoảng cách cuối cùng của các đỉnh 1, 5 và 4.
+
+Sau đó, thuật toán xử lý hai đỉnh cuối còn sót lại, 
+và các khoảng cách cuối cùng như sau: 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle, fill=lightgray] (1) at (1,3) {3};
+\node[draw, circle, fill=lightgray] (2) at (4,3) {4};
+\node[draw, circle, fill=lightgray] (3) at (1,1) {2};
+\node[draw, circle, fill=lightgray] (4) at (4,1) {1};
+\node[draw, circle, fill=lightgray] (5) at (6,2) {5};
+
+\node[color=red] at (1,3+0.6) {$7$};
+\node[color=red] at (4,3+0.6) {$3$};
+\node[color=red] at (1,1-0.6) {$5$};
+\node[color=red] at (4,1-0.6) {$0$};
+\node[color=red] at (6,2-0.6) {$1$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:6] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Cạnh âm}
+
+Tốc độ chạy nhanh của thuật toán Dijkstra là 
+dựa vào tinh chất rằng đồ thị không chứa 
+bất kỳ cạnh âm nào.
+Nếu như có một cạnh âm, thuật toán có thể
+đưa ra đáp án sai. Ví dụ, xét đồ thị sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (2,1) {$2$};
+\node[draw, circle] (3) at (2,-1) {$3$};
+\node[draw, circle] (4) at (4,0) {$4$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:2] {} (2);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:3] {} (4);
+\path[draw,thick,-] (1) -- node[font=\small,label=below:6] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:$-5$] {} (4);
+\end{tikzpicture}
+\end{center}
+\noindent
+
+Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là
+$1 \rightarrow 3 \rightarrow 4$
+và độ dài là 1. 
+Tuy nhiên, thuật toán Dijkstra tìm đường
+$1 \rightarrow 2 \rightarrow 4$
+bằng cách theo cạnh với giá trị nhỏ nhất.
+Thuật toán không tính đến việc còn đường đi khác, 
+trọng số $-5$ đã bù trừ vào trọng số lớn $6$ ở phía trước.
+
+\subsubsection{Cài đặt}
+
+Phần cài đặt sau đây của thuật toán Dijkstra tính 
+các khoảng cách nhỏ nhất từ đỉnh $x$ đến các đỉnh khác trên đồ thị.
+Đồ thị được lưu dưới dạng danh sách kề sao 
+cho \texttt{adj[$a$]} chứa một cặp $(b, w)$ 
+khi tồn tại một cạnh từ đỉnh $a$ đến đỉnh $b$ với
+trọng số $w$. 
+
+Một cách cài đặt hiệu quả của thuật toán Dijkstra
+yêu cầu rằng nó phải có thể tìm nhanh đỉnh với khoảng
+cách nhỏ nhất chưa được xử lý.
+Một cấu trúc dữ liệu thích hợp cho điều này là một
+hàng đợi ưu tiên chứa các đỉnh theo thứ tự bởi khoảng cách
+của chúng. Sử dụng một hàng đợi ưu tiên, đỉnh tiếp theo
+cần được xử lý có thể được lấy trong thời gian logarit.
+
+Trong phần code sau đây, hàng đợi ưu tiên \texttt{q} chứa các 
+cặp với dạng $(-d, x)$, có nghĩa rằng khoảng cách
+hiện tại đến đỉnh $x$ là $d$. 
+Mảng $\texttt{distance}$ chứa khoảng cách 
+đến từng đỉnh, và mảng $\texttt{processed}$ cho biết
+một đỉnh đã được xử lý hay chưa.
+Ban đầu khoảng cách là $0$ cho $x$ và $\infty$ cho tất cả
+các đỉnh còn lại.
+
+\begin{lstlisting}
+for (int i = 1; i <= n; i++) distance[i] = INF;
+distance[x] = 0;
+q.push({0,x});
+while (!q.empty()) {
+    int a = q.top().second; q.pop();
+    if (processed[a]) continue;
+    processed[a] = true;
+    for (auto u : adj[a]) {
+        int b = u.first, w = u.second;
+        if (distance[a]+w < distance[b]) {
+            distance[b] = distance[a]+w;
+            q.push({-distance[b],b});
+        }
+    }
+}
+\end{lstlisting}
+
+Lưu ý rằng hàng đợi ưu tiên chứa khoảng cách \emph{âm}
+đến ác đỉnh.
+Lý do cho việc này là bởi vì 
+hàng đợi ưu tiên mặc định của C++ tìm phần tử lớn nhất,
+trong khi đó chúng ta cần tìm phần tử nhỏ nhất.
+Bằng cách sử dụng khoảng cách âm, 
+chúng ta có thể trực tiếp sử dụng hàng đợi ưu tiên mặc định 
+\footnote{Tất
+nhiên, chúng ta cũng có thể khai báo hàng đợi ưu tiên như Chương 4.5
+và sử dụng khoảng cách dương, tuy nhiên phần cài đặt sẽ dài hơn một chút.}.
+Cũng lưu ý rằng có thể sẽ có vài cặp của cùng một đỉnh trong hàng đợi ưu tiên; tuy nhiên,
+chỉ duy nhất cặp với đỉnh nhỏ nhất sẽ được xử lý.
+
+Độ phức tạp của phần cài đặt trên là $O(n+m \log m)$, bởi
+vì thuật toán duyệt qua toàn bộ các đỉnh của đồ thị và thêm
+mỗi cạnh tối đa một cặp khoảng cách - đỉnh vào hàng đợi ưu tiên.
+
+\section{Thuật toán Floyd–Warshall}
+
+\index{thuật toán Floyd–Warshall}
+
+\key{Thuật toán Floyd–Warshall}\footnote{
+Thuật toán được đặt tên sau R. W. Floyd và S. Warshall, 
+họ đã đăng bài báo độc lập vào năm 1962 \cite{flo62,war62}.}
+cung cấp một cách khác để tiếp cận bài toán tìm đường đi ngắn nhất.    
+Không giống như các thuật toán khác trong chương này, 
+nó tìm tất cả các đường đi ngắn nhất giữa các đỉnh trong
+một lần chạy. 
+
+Thuật toán bao gồm một mảng hai chiều chứa các khoảng
+cách đến các đỉnh. Đầu tiên, các khoảng cách 
+được tính toán chỉ dựa vào cạnh trực tiếp đến các đỉnh, 
+và sau đó, thuật toán giảm các khoảng cách bằng cách sử dụng 
+các đỉnh trung gian trên các đường đi.
+
+\subsubsection{Ví dụ}
+
+Hãy xét cách mà thuật toán Floyd-Warshall hoạt
+động trong đồ thị sau: 
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$3$};
+\node[draw, circle] (2) at (4,3) {$4$};
+\node[draw, circle] (3) at (1,1) {$2$};
+\node[draw, circle] (4) at (4,1) {$1$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+\end{tikzpicture}
+\end{center}
+
+Đầu tiên, khoảng cách từ mỗi đỉnh đến chính nó là $0$, 
+và khoảng cách giữa đỉnh $a$ và $b$ là $x$
+nếu như có một cạnh giữa đỉnh $a$ và $b$ với trọng số $x$. 
+Tất cả cách khoảng cách còn lại là vô cùng.
+
+Trong đồ thị này, mảng bắt đầu là như sau:
+\begin{center}
+\begin{tabular}{r|rrrrr}
+ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+1 & 0 & 5 & $\infty$ & 9 & 1 \\
+2 & 5 & 0 & 2 & $\infty$ & $\infty$ \\
+3 & $\infty$ & 2 & 0 & 7 & $\infty$ \\
+4 & 9 & $\infty$ & 7 & 0 & 2 \\
+5 & 1 & $\infty$ & $\infty$ & 2 & 0 \\
+\end{tabular}
+\end{center}
+\vspace{10pt}
+
+Thuật toán bao gồm các lần lặp liên tiếp.
+Ở mỗi lần lặp, thuật toán chọn một đỉnh mới 
+có thể được chọn là một đỉnh trung gian trên các đường đi,
+và các khoảng cách được giảm thông qua đỉnh này.
+
+Trong lần lặp thứ nhất, đỉnh 1 là đỉnh trung gian mới.
+Có một đường đi mới giữa 2 và 4 
+với độ dài 14, bởi vì đỉnh 1 nối chúng lại.
+Còn một đường khác giữa đỉnh 2 và 5 với độ dài 6.
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+1 & 0 & 5 & $\infty$ & 9 & 1 \\
+2 & 5 & 0 & 2 & \textbf{14} & \textbf{6} \\
+3 & $\infty$ & 2 & 0 & 7 & $\infty$ \\
+4 & 9 & \textbf{14} & 7 & 0 & 2 \\
+5 & 1 & \textbf{6} & $\infty$ & 2 & 0 \\
+\end{tabular}
+\end{center}
+\vspace{10pt}
+
+Trong lần lặp thứ hai, đỉnh 2 là đỉnh trung gian mới.
+Nó tạo ra các đường đi mới giữa đỉnh 1 và 3 và giữa đỉnh 3 và 5: 
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+1 & 0 & 5 & \textbf{7} & 9 & 1 \\
+2 & 5 & 0 & 2 & 14 & 6 \\
+3 & \textbf{7} & 2 & 0 & 7 & \textbf{8} \\
+4 & 9 & 14 & 7 & 0 & 2 \\
+5 & 1 & 6 & \textbf{8} & 2 & 0 \\
+\end{tabular}
+\end{center}
+\vspace{10pt}
+
+Trong lần lặp thứ ba, đỉnh 3 là đỉnh trung gian mới.
+Có một đường đi mới giữa đỉnh 2 và 4:
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+1 & 0 & 5 & 7 & 9 & 1 \\
+2 & 5 & 0 & 2 & \textbf{9} & 6 \\
+3 & 7 & 2 & 0 & 7 & 8 \\
+4 & 9 & \textbf{9} & 7 & 0 & 2 \\
+5 & 1 & 6 & 8 & 2 & 0 \\
+\end{tabular}
+\end{center}
+\vspace{10pt}
+
+Thuật toán tiếp tục như vậy,
+cho đến khi tất cả các đỉnh đã được chọn là đỉnh trung gian.
+Sau khi thuật toán kết thúc, mảng chứa các khoảng
+cách nhỏ nhất giữa hai đỉnh bất kỳ.
+
+\begin{center}
+\begin{tabular}{r|rrrrr}
+ & 1 & 2 & 3 & 4 & 5 \\
+\hline
+1 & 0 & 5 & 7 & 3 & 1 \\
+2 & 5 & 0 & 2 & 8 & 6 \\
+3 & 7 & 2 & 0 & 7 & 8 \\
+4 & 3 & 8 & 7 & 0 & 2 \\
+5 & 1 & 6 & 8 & 2 & 0 \\
+\end{tabular}
+\end{center}
+
+Ví dụ, mảng cho ta biết rằng khoảng cách nhỏ nhất giữa đỉnh 2 và 4 là 8.
+Điều này tương ứng với đường đi sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$3$};
+\node[draw, circle] (2) at (4,3) {$4$};
+\node[draw, circle] (3) at (1,1) {$2$};
+\node[draw, circle] (4) at (4,1) {$1$};
+\node[draw, circle] (5) at (6,2) {$5$};
+
+\path[draw,thick,-] (1) -- node[font=\small,label=above:7] {} (2);
+\path[draw,thick,-] (1) -- node[font=\small,label=left:2] {} (3);
+\path[draw,thick,-] (3) -- node[font=\small,label=below:5] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=left:9] {} (4);
+\path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (5);
+\path[draw,thick,-] (4) -- node[font=\small,label=below:1] {} (5);
+
+\path[draw=red,thick,->,line width=2pt] (3) -- (4);
+\path[draw=red,thick,->,line width=2pt] (4) -- (5);
+\path[draw=red,thick,->,line width=2pt] (5) -- (2);
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Cài đặt}
+
+Lợi thế của thuật toán Floyd-Warshall chính ở
+việc dễ cài đặt.
+Phần code sau đây xây dựng một 
+ma trận khoảng cách $\texttt{distance}[a][b]$
+là khoảng cách nhỏ nhất giữa hai đỉnh $a$ và $b$. 
+Đầu tiên, thuật toán khởi tạo \texttt{distance} 
+sử dụng ma trận kề \texttt{adj} của đồ thị: 
+
+\begin{lstlisting}
+for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= n; j++) {
+        if (i == j) distance[i][j] = 0;
+        else if (adj[i][j]) distance[i][j] = adj[i][j];
+        else distance[i][j] = INF;
+    }
+}
+\end{lstlisting}
+Sau đó, các khoảng cách nhỏ nhất được tìm như sau: 
+\begin{lstlisting}
+for (int k = 1; k <= n; k++) {
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= n; j++) {
+            distance[i][j] = min(distance[i][j],
+                                   distance[i][k]+distance[k][j]);
+        }
+    }
+}
+\end{lstlisting}
+
+Độ phức tạp của thuật toán này là $O(n^3)$,
+bởi vì nó gồm ba vòng lặp lồng nhau 
+duyệt qua các đỉnh của đồ thị.
+
+Bởi vì phần cài đặt của Floyd-Warshall đơn giản,
+thuật toán có thể là một lựa chọn tốt kể cả khi nó chỉ cần tìm
+một đường đi ngắn nhất trên đồ thị.
+Tuy nhiên, thuật toán chỉ có thể được sử dụng khi đồ thị
+nhỏ ở mức độ một độ phức tạp lập phương là đủ nhanh.
+
