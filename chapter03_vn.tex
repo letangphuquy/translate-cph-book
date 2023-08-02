@@ -3,8 +3,8 @@
 \index{sắp xếp}
 
 \key{Sắp xếp}
-là một thuật toán cơ bản và được áp dụng rất rộng rãi.
-Rất nhiều thuật toán áp dụng thuật toán sắp xếp
+là một bài toán nền tảng trong thiết kế thuật toán.
+Rất nhiều thuật toán áp dụng sắp xếp
 bởi dữ liệu sau khi được sắp xếp theo một trật tự
 cụ thể thì có thể được xử lý một cách dễ dàng hơn.
 
@@ -16,12 +16,12 @@ từ đó có thể dễ dàng được tìm ra.
 Tương tự, bài toán ''tìm phần tử xuất hiện nhiều lần nhất
 trong một mảng?'' cũng có thể giải bằng cách trên.
 
-Có rất nhiều thuật toán sắp xếp, và là minh họa cụ thể cho
-việc áp dụng nhiều hướng giải quyết khác nhau cho cùng một
-bài toán
-Thuật toán sắp xếp tổng quát có độ phức tạp thời gian
-là $O(n \log n)$,
-và có nhiều thuật toán áp dụng thuật toán sắp xếp cũng
+Có rất nhiều thuật toán sắp xếp, chúng là minh họa cụ thể 
+cho việc áp dụng nhiều kĩ thuật thiết kế thuật toán khác nhau 
+cho cùng một bài toán
+Các thuật toán sắp xếp tổng quát và hiệu quả 
+có độ phức tạp thời gian là $O(n \log n)$.
+Nhiều thuật toán ứng dụng sắp xếp cũng
 có độ phức tạp thời gian tương tự.
 
 \section{Lý thuyết sắp xếp}
@@ -73,7 +73,7 @@ Những thuật toán này đều ngắn gọn
 và thường gồm hai vòng lặp lồng nhau.
 Một thuật toán sắp xếp $O(n^2)$ nổi tiếng
 là \key{sắp xếp nổi bọt}. Các phần tử sẽ
-''nổi bọt'' dựa vào giá trị của chúng.
+''nổi lên'' dựa vào giá trị của chúng.
 
 Sắp xếp nổi bọt bao gồm $n$ lượt.
 Ở mỗi lượt, thuật toán sẽ duyệt qua
@@ -93,8 +93,9 @@ for (int i = 0; i < n; i++) {
 
 Sau lượt đầu tiên, phần tử lớn nhất sẽ được
 di chuyển tới vị trí đúng.
-Một cách tổng quát, sau $k$ lượt, phần tử lớn thứ $k$
-sẽ được di chuyển tới đúng vị trí.
+Một cách tổng quát, sau $k$ lượt, 
+$k$ phần tử lớn nhất sẽ được di chuyển tới đúng vị trí.
+Vì thế, sau $n$ lượt, toàn bộ mảng sẽ đúng thứ tự.
 
 Ví dụ, trong mảng
 
@@ -197,7 +198,7 @@ Một khái niệm quan trọng liên quan tới
 các thuật toán sắp xếp là \key{cặp nghịch thế}:
 một cặp phần tử trong mảng
 $(\texttt{array}[a],\texttt{array}[b])$ mà
-$a<b$ and $\texttt{array}[a]>\texttt{array}[b]$,
+$a<b$ và $\texttt{array}[a]>\texttt{array}[b]$,
 hay nói cách khác là những cặp phần tử đứng sai vị trí.
 Ví dụ, mảng
 \begin{center}
@@ -237,26 +238,25 @@ Ta có thể sắp xếp một mảng một cách hiệu quả với
 độ phức tạp thời gian là $O(n \log n)$ bằng cách sử dụng
 những thuật toán không chỉ đơn thuần đổi chỗ hai phần tử liên tiếp.
 Một trong các thuật toán đó là \key{sắp xếp trộn}\footnote{Theo \cite{knu983},
-sắp xếp trộn được đưa ra lần đầu bởi J. von Neumann vào năm 1945.},
+sắp xếp trộn được giới thiệu lần đầu bởi J. von Neumann vào năm 1945.},
 một thuật toán áp dụng phép đệ quy.
-Sắp xếp trộn sắp xếp một mảng con \texttt{array}$[a \ldots b]$ như sau:
+Sắp xếp trộn sắp xếp một mảng con (đoạn con) \texttt{array}$[a \ldots b]$ như sau:
 
 \begin{enumerate}
-\item Nếu $a=b$, không làm gì cả, vì mảng con đã được sắp xếp.
-\item Tìm vị trí của phần tử ở giữa: $k=\lfloor (a+b)/2 \rfloor$.
-\item Gọi đệ quy để sắp xếp \texttt{array}$[a \ldots k]$.
-\item Gọi đệ quy để sắp xếp \texttt{array}$[k+1 \ldots b]$.
-\item \emph{Trộn} hai mảng con \texttt{array}$[a \ldots k]$ và
-\texttt{array}$[k+1 \ldots b]$
-thành một mảng con \texttt{array}$[a \ldots b]$.
+    \item Nếu $a=b$, không làm gì cả, vì mảng con đã được sắp xếp.
+    \item Tìm vị trí của phần tử ở giữa: $k=\lfloor (a+b)/2 \rfloor$.
+    \item Gọi đệ quy để sắp xếp \texttt{array}$[a \ldots k]$.
+    \item Gọi đệ quy để sắp xếp \texttt{array}$[k+1 \ldots b]$.
+    \item \emph{Trộn} hai mảng con đã được sắp xếp \texttt{array}$[a \ldots k]$ và 
+    \texttt{array}$[k+1 \ldots b]$ thành mảng con \texttt{array}$[a \ldots b]$ theo đúng thứ tự.
 \end{enumerate}
 
 Sắp xếp trộn là một thuật toán hiệu quả, bởi
 nó chia đôi mảng con ở từng bước.
 Phép đệ quy sẽ gồm $O(\log n)$ tầng,
-và xử lý mỗi tầng trong $O(n)$.
+và xử lý từng tầng với độ phức tạp $O(n)$.
 Sở dĩ ta có thể trộn mảng con \texttt{array}$[a \ldots k]$ và \texttt{array}$[k+1 \ldots b]$
-trong thời gian tuyến tính là nhờ chúng đã được sắp xếp.
+trong độ phức tạp tuyến tính là bởi chúng đã được sắp xếp.
 
 Ví dụ, ta sắp xếp mảng sau:
 \begin{center}
@@ -328,15 +328,14 @@ tạo thành mảng được sắp xếp hoàn chỉnh:
 
 \subsubsection{Cận dưới của sắp xếp}
 
-Liệu ta có thể sắp xếp mảng trong thời gian
-ngắn hơn $O(n \log n)$ không?
+Liệu ta có thể sắp xếp mảng với độ phức tạp tốt hơn $O(n \log n)$ không?
 Câu trả lời là \emph{không} nếu ta chỉ xét các
-thuật toán sắp xếp dựa vào việc so sánh các phần tử
+thuật toán sắp xếp dựa trên việc so sánh các phần tử
 của mảng.
 
 Ta có thể chứng minh cận dưới của độ phức tạp thời gian
 bằng cách xem việc sắp xếp là một quá trình mà mỗi lần
-so sánh hai phần tử nào đấy sẽ chho ta biết thêm thông tin
+so sánh hai phần tử nào đấy sẽ cho ta biết thêm thông tin
 về mảng. Quá trình này sẽ tạo ra một cây như sau:
 
 \begin{center}
@@ -380,17 +379,20 @@ về mảng. Quá trình này sẽ tạo ra một cây như sau:
 ''$x<y?$'' nghĩa là phần tử $x$ và $y$
 đã được so sánh.
 Nếu $x<y$, ta sẽ đi về phía bên trái, ngược
-lại ta đi về bên phải.
-Các kết quả của quá trình trên là tất cả các cách
-sắp xếp mảng khác nhau, và có tổng cộng $n!$ cách.
-Vì vậy, chiều cao của cây sẽ đạt ít nhất
+lại ta đi về bên phải. 
+Khi đi theo các nhánh xuống cuối cùng (nút lá), 
+ta sẽ có đủ thông tin để sắp xếp mảng.
+Kết quả của quá trình này, theo như minh họa ở cây trên,
+là tất cả các cách sắp xếp mảng khác nhau, tổng cộng $n!$ cách
+(tương ứng với $n!$ hoán vị của mảng ban đầu).
+Vì vậy, chiều cao của cây tối thiểu là
 \[ \log_2(n!) = \log_2(1)+\log_2(2)+\cdots+\log_2(n).\]
 Ta tìm cận dưới của tổng trên
 bằng cách chọn $n/2$ số hạng cuối và
 thay đổi giá trị của các số hạng thành $\log_2(n/2)$.
-Từ đó, ta có thể tính xấp xỉ tổng trên là
+Từ đó, ta có bất đẳng thức
 \[ \log_2(n!) \ge (n/2) \cdot \log_2(n/2),\]
-vì vậy chiều cao của cây và số bước tối thiểu
+vì vậy chiều cao của cây, hay số bước tối thiểu
 của một thuật toán sắp xếp trong trường hợp
 xấu nhất sẽ không nhỏ hơn $n \log n$.
 \newpage
@@ -399,7 +401,7 @@ xấu nhất sẽ không nhỏ hơn $n \log n$.
 
 \index{sắp xếp đếm phân phối}
 
-Cận dưới $n \log n$ sẽ không được áp dụng với
+Cận dưới $n \log n$ sẽ không đúng đối với
 các thuật toán sắp xếp không phụ thuộc vào
 so sánh các phần tử của mảng mà sử dụng những
 thông tin khác.
@@ -407,9 +409,9 @@ Một ví dụ chính là thuật toán \key{sắp xếp đếm phân phối}.
 Thuật toán này sẽ sắp xếp mảng trong thời gian $O(n)$ nếu
 tất cả phần tử trong mảng là số nguyên từ $0 \ldots c$ and $c=O(n)$.
 
-Thuật toán sẽ tạo một một \emph{mảng nhớ},
-trong đó thứ tự các phần tử chính là giá trị của
-các phần tử của mảng gốc.
+Thuật toán sẽ tạo một một \emph{mảng đếm},
+có chỉ số của nó là giá trị của
+các phần tử trong mảng gốc.
 Thuật toán sẽ duyệt qua mảng gốc và đếm xem
 mỗi giá trị sẽ xuất hiện bao nhiêu lần.
 
@@ -427,7 +429,7 @@ Ví dụ, mảng sau:
 \node at (7.5,0.5) {$9$};
 \end{tikzpicture}
 \end{center}
-sẽ có mảng nhớ như sau:
+sẽ có mảng đếm như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (9,1);
@@ -455,41 +457,39 @@ sẽ có mảng nhớ như sau:
 \end{tikzpicture}
 \end{center}
 
-Ví dụ, giá trị ở vị trí 3 trong mảng nhớ là 2,
+Ví dụ, giá trị ở vị trí 3 trong mảng đếm là 2,
 vì giá trị 3 đã xuất hiện 2 lần trong mảng gốc.
 
-Việc xây dựng mảng nhớ được thực hiện trong thời gian $O(n)$.
-Sau đó, ta có thể tạo một mảng mới là mảng ban đầu
-nhưng đã được sắp xếp trong thời gian $O(n)$.
+Việc xây dựng mảng đếm được thực hiện trong thời gian $O(n)$.
+Sau đó, ta có thể sắp xếp mảng trong $O(n)$, 
+vì số lần xuất hiện của mỗi phần tử có thể lấy ra được từ mảng đếm.
 Vì vậy, tổng độ phức tạp thời gian của sắp xếp đếm phân phối
 là $O(n)$.
 
 Sắp xếp đếm phân phối là một thuật toán rất hiệu quả
-nhưng nó chỉ có thể được sử dụng khi hằng số $c$ đủ bé,
-khi đó giá trị của các phần tử trong mảng có thể
-làm thứ tự trong mảng nhớ.
+nhưng nó chỉ dùng được khi hằng số $c$ đủ bé,
+khi đó giá trị của các phần tử trong mảng 
+mới có thể dùng làm chỉ số trong mảng đếm.
 
 \section{Sắp xếp trong C++}
 
 \index{sắp xếp@\texttt{sắp xếp}}
 
 Chúng ta không nên tự cài đặt một thuật toán
-sắp xếp trong một contest, vì sẽ có rất nhiều
+sắp xếp trong một kì thi, vì sẽ có rất nhiều
 cách cài đặt tốt có sẵn trong các ngôn ngữ lập trình.
 Ví dụ, thư viện chuẩn của C++ có hàm \texttt{sort}
 có thể sắp xếp mảng và các cấu trúc dữ liệu khác
 rất thuận tiện.
 
-Sử dụng thư viện hàm có thể đem lại rất nhiều lợi ích.
-Đầu tiên, ta có thể tiết kiệm rất nhiều thời gian
-vì không cần phải tự cài đặt lại hàm.
-Thứ hai, cách cài đặt của thư viện chắn chắn
-là cách cài đặt đúng và hiệu quả hơn so với
-khi ta tự cài đặt.
+Có nhiều lợi ích khi dùng hàm của thư viện. 
+Thứ nhất là tiết kiệm thời gian vì ta không cần cài đặt hàm. 
+Thứ hai, cài đặt của thư viện chắc chắn đúng và hiệu quả,
+chưa chắc một hàm sắp xếp tự cài đã tốt hơn
 
-Trong phần này chúng ta sẽ xem làm cách nào để sử dụng
+Trong phần này chúng ta sẽ xem cách sử dụng
 hàm \texttt{sort} của C++.
-Code sau sẽ sắp xếp một vector tăng dần:
+Đoạn mã sau sẽ sắp xếp một vector tăng dần:
 \begin{lstlisting}
 vector<int> v = {4,2,5,3,5,8,3};
 sort(v.begin(),v.end());
@@ -506,10 +506,10 @@ Một mảng thông thường có thể được sắp xếp như sau:
 \begin{lstlisting}
 int n = 7; // kich thuoc mang
 int a[] = {4,2,5,3,5,8,3};
-sort(a,a+n);
+sort(a,a+n);x
 \end{lstlisting}
 \newpage
-Code sau sẽ sắp xếp xâu \texttt{s}:
+Đoạn mã sau sẽ sắp xếp xâu \texttt{s}:
 \begin{lstlisting}
 string s = "monkey";
 sort(s.begin(), s.end());
@@ -553,9 +553,9 @@ $(1,2)$, $(1,5)$ and $(2,3)$.
 
 Tương tự, các \texttt{tuple} được sắp xếp ưu tiên
 giá trị thứ nhất, sau đó đến giá trị thứ hai,...
-\footnote{Lưu ý rằng ở một số trình biên dịch cũ,
-hàm \texttt{make\_tuple} phải dùng để tạo một \texttt{tuple} thay vì 
-dấu ngoặc nhọn  (ví dụ, \texttt{make\_tuple(2,1,4)} thay vì \texttt{\{2,1,4\}}).}
+\footnote{Lưu ý rằng ở một số trình biên dịch cũ, phải dùng
+hàm \texttt{make\_tuple} để tạo một \texttt{tuple} thay vì 
+dấu ngoặc nhọn (ví dụ, \texttt{make\_tuple(2,1,4)} thay vì \texttt{\{2,1,4\}}).}
 \begin{lstlisting}
 vector<tuple<int,int,int>> v;
 v.push_back({2,1,4});
@@ -570,11 +570,11 @@ $(1,5,3)$, $(2,1,3)$ and $(2,1,4)$.
 
 Các kiểu dữ liệu do người dùng định nghĩa
 không có sẵn toán tử so sánh mà cần được 
-định nghĩa bên trong kiểu dữ liệu bằng một hàm
+định nghĩa bên trong kiểu dữ liệu như một hàm có tên
 \texttt{operator<},
 có tham số là một phần tử khác cùng kiểu dữ liệu.
 Toán tử này cần trả \texttt{true} nếu phần tử
-nhỏ hơn phần tử tham số và \texttt{false} nếu ngược lại.
+nhỏ hơn tham số, nếu không, trả về \texttt{false}.
 
 Ví dụ, kiểu dữ liệu \texttt{P} sau
 chứa tọa độ x và y của một điểm.
@@ -596,9 +596,9 @@ struct P {
 
 \index{hàm so sánh}
 
-Ta còn có thể sử dụng \key{hàm so sánh} bên ngoài trong
-hàm \texttt{sort}.
-Ví dụ, hàm so sánh \texttt{comp} sau đấy sắp xếp các xâu
+Ta còn có thể truyền một \key{hàm so sánh} bên ngoài 
+vào trong hàm \texttt{sort} như một tham số.
+Ví dụ, hàm so sánh \texttt{comp} sau đây sắp xếp các xâu
 ưu tiên theo độ dài trước, sau đó tới thứ tự từ điển:
 
 \begin{lstlisting}
@@ -619,7 +619,7 @@ sort(v.begin(), v.end(), comp);
 Phương pháp tổng quát để tìm một phần tử trong
 một mảng là dùng một vòng \texttt{for} 
 duyệt qua tất cả các phần tử của mảng.
-VÍ dụ, đoạn code sau sẽ tìm vị trí của giá trị
+VÍ dụ, đoạn mã sau sẽ tìm vị trí của giá trị
 $x$ trong một mảng:
 
 \begin{lstlisting}
@@ -635,15 +635,15 @@ vì trong trường hợp xấu nhất, cần phải duyệt qua tất
 cả phần tử của mảng.
 Nếu các phần tử không được sắp xếp theo thứ tự cụ thể nào,
 đây chính là cách làm tốt nhất, vì không có bất kỳ thông tin
-nào cho ta biết giá trị $x$ sẽ ở đâu trong mảng.
+nào cho ta biết nên tìm $x$ ở đâu trong mảng.
 
 Tuy nhiên, nếu mảng được \emph{sắp xếp} thì
 câu chuyện sẽ hoàn toàn khác.
-Trong trường hợp này, ta có thể tìm kiếm nhanh hơn
-rất nhiều, vì thứ tự của các phần tử trong mảng
-có thể giúp tăng tốc độ tìm kiếm.
+Trong trường hợp này, ta có thể tìm kiếm nhanh hơn rất nhiều, 
+vì thứ tự của các phần tử trong mảng 
+cho ta thêm thông tin khi tìm kiếm.
 Thuật toán \key{tìm kiếm nhị phân} sau đây
-có thể tìm ra vị trí của một giá trị trong một mảng đã
+có thể tìm nhanh vị trí của một giá trị trong một mảng đã
 sắp xếp trong thời gian $O(\log n)$.
 
 \subsubsection{Cách 1}
@@ -651,9 +651,8 @@ sắp xếp trong thời gian $O(\log n)$.
 Cách cài đặt thông thường của tìm kiếm nhị phân
 mô phỏng lại cách tìm một từ trong từ điển.
 Thuật toán sẽ duy trì một "phạm vi" trong mảng.
-Phạm vi này ban đầu chứa tất cả các phần tử của mảng.
-Sau đó, ta sẽ thu nhỏ phạm vi này vài lần,
-mỗi lần nhỏ đi một nửa.
+Phạm vi này ban đầu bao gồm toàn bộ mảng.
+Tiếp đến, với mỗi bước, ta sẽ chia đôi phạm vi tìm kiếm này.
 
 Ở mỗi bước, thuật toán sẽ xét phần tử ở giữa của
 phạm vi đang xét.
@@ -661,9 +660,11 @@ Nếu phần tử ở giữa là giá trị cần tìm, ta kết thúc
 thuật toán.
 Ngược lại, thuật toán sẽ tiếp tục xét ở nửa trái
 hoặc nửa phải của phạm vi, tùy theo giá trị của
-phần tử ở giữa.
+phần tử ở giữa. 
+Quá trình trên sẽ lặp lại với phạm vi nhỏ hơn này,
+cứ như thế cho tới khi tìm thấy, hoặc không thể chia đôi được nữa.
 
-Cài đặt của thuật toán trên là như sau:
+Ý tưởng trên có thể cài đặt như sau:
 \begin{lstlisting}
 int a = 0, b = n-1;
 while (a <= b) {
@@ -684,14 +685,14 @@ nên độ phức tạp thời gian là $O(\log n)$.
 
 Một cách cài đặt khác của tìm kiếm nhị phân
 là duyệt qua các phần tử của mảng một cách hiệu quả.
-Ý tưởng ở đây là ta sẽ nhảy từ từ và giảm dần
+Ý tưởng ở đây là ta sẽ "nhảy" trên mảng và giảm dần
 tốc độ khi ta tiến tới gần vị trí cần tìm.
 
-Thuật toán sẽ duyệt qua mảng từ trái sang phải,
-với bước nhảy ban đầu là $n/2$.
-Ở mỗi bước, bước nhảy sẽ được giảm đi một nửa:
-đầu tiên là $n/4$, sau đó $n/8$, $n/16$, vv.
-Thuật toán sẽ dừng khi bước nhảy trở về 1.
+Thuật toán sẽ duyệt qua mảng từ trái sang phải, 
+với độ dài bước nhảy ban đầu là $n/2$. 
+Ở mỗi bước, độ dài sẽ được giảm đi một nửa: 
+đầu tiên là $n/4$, sau đó $n/8$, $n/16$, vv. 
+Thuật toán sẽ dừng khi độ dài trở về $1$.
 \newpage
 
 Cài đặt thuật toán trên như sau:
@@ -708,7 +709,7 @@ if (array[k] == x) {
 Khi thuật toán hoạt động, biến $b$
 sẽ lưu độ lớn của bước nhảy hiện tại.
 Độ phức tạp thời gian của thuật toán là $O(\log n)$,
-vì phần code trong vòng \texttt{while} được thực hiện
+vì đoạn mã trong vòng \texttt{while} được thực hiện
 tối đa hai lần với mỗi độ dài bước nhảy khác nhau.
 
 \subsubsection{Các hàm trong C++}
@@ -717,9 +718,9 @@ Thư viện chuẩn của C++ chứa nhiều hàm hoạt động dựa trên
 tìm kiếm nhị phân và cũng có độ phức tạp thời gian $O(\log n)$.
 
 \begin{itemize}
-\item \texttt{lower\_bound} trả về một con trỏ đến
+\item \texttt{lower\_bound} trả về một con trỏ, trỏ đến
 phần tử đầu tiên của mảng có giá trị không nhỏ hơn $x$.
-\item \texttt{upper\_bound} trả về một con trỏ đến
+\item \texttt{upper\_bound} trả về một con trỏ, trỏ đến
 phần tử đầu tiên của mảng có giá trị lớn hơn $x$.
 \item \texttt{equal\_range} trả về cả hai con trỏ nêu trên.
 \end{itemize}
@@ -727,7 +728,7 @@ phần tử đầu tiên của mảng có giá trị lớn hơn $x$.
 Các hàm này sẽ giả sử rằng mảng đã được sắp xếp.
 Nếu như không tồn tại phần tử nào thỏa mãn, con trỏ
 sẽ trỏ đến phần tử ngay sau phần tử cuối cùng.
-Ví dụ, đoạn code sau sẽ kiểm tra xem mảng có tồn tại 
+Ví dụ, đoạn mã sau sẽ kiểm tra xem mảng có tồn tại 
 phần tử giá trị $x$ không.
 
 \begin{lstlisting}
@@ -737,7 +738,7 @@ if (k < n && array[k] == x) {
 }
 \end{lstlisting}
 
-Đoạn code sau đây sẽ đếm số lượng phần tử có giá trị làm
+Đoạn mã sau đây sẽ đếm số lượng phần tử có giá trị là
 $x$:
 
 \begin{lstlisting}
@@ -746,17 +747,17 @@ auto b = upper_bound(array, array+n, x);
 cout << b-a << "\n";
 \end{lstlisting}
 
-Áp dụng \texttt{equal\_range}, đoạn code sẽ trở nên ngắn hơn:
+Dùng \texttt{equal\_range}, đoạn mã sẽ trở nên ngắn hơn:
 
 \begin{lstlisting}
 auto r = equal_range(array, array+n, x);
 cout << r.second-r.first << "\n";
 \end{lstlisting}
 
-\subsubsection{Tìm đáp án nhỏ nhất}
+\subsubsection{Tìm nghiệm nhỏ nhất}
 
 Một ứng dụng quan trọng của tìm kiếm nhị phân là
-tìm vị trí mà một \emph{hàm} thay đổi giá trị.
+tìm vị trí mà tại đó một \emph{hàm} thay đổi giá trị.
 Giả sử ta cần tìm giá trị $k$ nhỏ nhất
 là một đáp án hợp lệ cho một bài toán.
 Ta có hàm $\texttt{ok}(x)$
@@ -764,6 +765,7 @@ sẽ trả về \texttt{true} nếu $x$ là đáp án hợp lệ
 và ngược lại trả về \texttt{false}.
 Ngoài ra, ta biết rằng $\texttt{ok}(x)$ là \texttt{false}
 khi $x<k$ và \texttt{true} khi $x \ge k$.
+Tình huống trên được mô tả bằng hình sau:
 
 \begin{center}
 \begin{tabular}{r|rrrrrrrr}
@@ -790,15 +792,15 @@ $\texttt{ok}(x)$ là \texttt{false}.
 Khi đó, giá trị tiếp theo $k=x+1$
 sẽ là giá trị nhỏ nhất mà
 $\texttt{ok}(k)$ là \texttt{true}.
-Bước nhảy đầu tiên độ dài $z$ cần phải
+Độ dài $z$ của bước nhảy đầu tiên phải
 đủ lớn, lấy ví dụ như một giá trị nào đấy
 mà ta biết chắc $\texttt{ok}(z)$ là \texttt{true}.
 
 Thuật toán sẽ gọi hàm \texttt{ok}
-$O(\log z)$ lần, nên tổng độ phức tạp thời gian
+$O(\log z)$ lần, nên độ phức tạp thời gian
 sẽ phụ thuộc vào hàm \texttt{ok}.
-Ví dụ, nếu hàm chạy trong $O(n)$, tổng độ phức tạp
-thời gian sẽ là $O(n \log z)$.
+Ví dụ, nếu hàm chạy trong $O(n)$, độ phức tạp
+tổng sẽ là $O(n \log z)$.
 
 \subsubsection{Tìm giá trị lớn nhất}
 
@@ -816,9 +818,11 @@ $f(x)>f(x+1)$ khi $x \ge k$.
 
 Ta sẽ áp dụng tìm kiếm nhị phân
 để tìm giá trị $x$ lớn nhất mà
-$f(x)<f(x+1)$..
-Từ đây ta sẽ tìm được $k=x+1$
+$f(x)<f(x+1)$.
+Từ đây suy ra $k=x+1$
 vì $f(x+1)>f(x+2)$.
+
+Đoạn mã sau đây là cài đặt của ý tưởng trên.
 
 \begin{lstlisting}
 int x = -1;
@@ -830,5 +834,6 @@ int k = x+1;
 
 Lưu ý rằng không giống như tìm kiếm nhị phân thông thường,
 thuật toán trên sẽ không thể hoạt động nếu các giá trị 
-liên tiếp nhau của hàm bằng nhau. Vì trong trường hợp đó
-ta không thể biết phạm vị tìm kiếm của ta sẽ nằm ở đâu.
+liên tiếp của hàm bằng nhau. Vì trong trường hợp đó
+ta không có cơ sở để tiếp tục tìm kiếm (nên xét nửa bên trái hay bên phải?)
+
