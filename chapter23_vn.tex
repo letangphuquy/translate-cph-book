@@ -1,0 +1,852 @@
+\chapter{Ma trận}
+
+\index{matrix}
+
+Một \key{ma trận} là một khái niệm toán học
+tương ứng với một mảng hai chiều 
+trong lập trình. Ví dụ,
+\[
+A = 
+ \begin{bmatrix}
+  6 & 13 & 7 & 4 \\
+  7 & 0 & 8 & 2 \\
+  9 & 5 & 4 & 18 \\
+ \end{bmatrix}
+\]
+là một ma trận có kích thước $3 \times 4$, tức là,
+nó có 3 hàng và 4 cột.
+Ký hiệu $[i,j]$ tương ứng với
+giá trị ở hàng $i$ và cột $j$
+trong một ma trận.
+Ví dụ, với ma trận trên,
+$A[2,3]=8$ và $A[3,1]=9$.
+
+\index{vector}
+
+Một trường hợp đặc biệt của ma trận là \key{véc-tơ},
+véc-tơ là một ma trận một chiều có kích thước $n \times 1$.
+Ví dụ,
+\[
+V =
+\begin{bmatrix}
+4 \\
+7 \\
+5 \\
+\end{bmatrix}
+\]
+là một véc-tơ chứa 3 phần tử.
+
+\index{transpose}
+
+\key{Ma trận chuyển vị} $A^T$ của ma trận $A$
+nhận được khi các hàng và cột của $A$ 
+được hoán đổi, tức là, $A^T[i,j]=A[j,i]$:
+\[
+A^T = 
+ \begin{bmatrix}
+  6 & 7 & 9 \\
+  13 & 0 & 5 \\
+  7 & 8 & 4 \\
+  4 & 2 & 18 \\
+ \end{bmatrix}
+\]
+
+\index{square matrix}
+
+Một ma trận là \key{ma trận vuông} nếu nó
+có cùng số hàng và số cột.
+Ví dụ, ma trận sau là một 
+ma trận vuông:
+
+\[
+S = 
+ \begin{bmatrix}
+  3 & 12 & 4  \\
+  5 & 9 & 15  \\
+  0 & 2 & 4 \\
+ \end{bmatrix}
+\]
+
+\section{Thao tác}
+
+Tổng $A+B$ của hai ma trận $A$ và $B$
+được định nghĩa nếu hai ma trận có cùng kích thước.
+Kết quả là một ma trận mà trong đó, mỗi phần tử
+là tổng của hai phần tử tương ứng 
+trong $A$ và $B$.
+
+Ví dụ,
+\[
+ \begin{bmatrix}
+  6 & 1 & 4 \\
+  3 & 9 & 2 \\
+ \end{bmatrix}
++
+ \begin{bmatrix}
+  4 & 9 & 3 \\
+  8 & 1 & 3 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  6+4 & 1+9 & 4+3 \\
+  3+8 & 9+1 & 2+3 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  10 & 10 & 7 \\
+  11 & 10 & 5 \\
+ \end{bmatrix}.
+\]
+
+Nhân một ma trận $A$ với một giá trị $x$ có nghĩa là
+mỗi phần tử của $A$ được nhân với $x$.
+Ví dụ,
+\[
+ 2 \cdot \begin{bmatrix}
+  6 & 1 & 4 \\
+  3 & 9 & 2 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  2 \cdot 6 & 2\cdot1 & 2\cdot4 \\
+  2\cdot3 & 2\cdot9 & 2\cdot2 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  12 & 2 & 8 \\
+  6 & 18 & 4 \\
+ \end{bmatrix}.
+\]
+
+\subsubsection{Phép nhân ma trận}
+
+\index{matrix multiplication}
+
+Tích $AB$ của hai ma trận $A$ và $B$
+được định nghĩa nếu $A$ có kích thước $a \times n$
+và $B$ có kích thước $n \times b$, tức là,
+chiều rộng (số cột) của $A$ bằng chiều cao (số hàng) của $B$.
+Kết quả là một ma trận có kích thước $a \times b$
+với các phần tử được tính bằng công thức
+\[
+AB[i,j] = \sum_{k=1}^n A[i,k] \cdot B[k,j].
+\]
+
+Ý tưởng đó là mỗi phần tử của $AB$
+là tổng của tích các phần tử của $A$ và $B$
+như hình sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+\draw (0,0) grid (4,3);
+\draw (5,0) grid (10,3);
+\draw (5,4) grid (10,8);
+
+\node at (2,-1) {$A$};
+\node at (7.5,-1) {$AB$};
+\node at (11,6) {$B$};
+
+\draw[thick,->,red,line width=2pt] (0,1.5) -- (4,1.5);
+\draw[thick,->,red,line width=2pt] (6.5,8) -- (6.5,4);
+\draw[thick,red,line width=2pt] (6.5,1.5) circle (0.4);
+\end{tikzpicture}
+\end{center}
+
+Ví dụ,
+
+\[
+ \begin{bmatrix}
+  1 & 4 \\
+  3 & 9 \\
+  8 & 6 \\
+ \end{bmatrix}
+\cdot
+ \begin{bmatrix}
+  1 & 6 \\
+  2 & 9 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  1 \cdot 1 + 4 \cdot 2 & 1 \cdot 6 + 4 \cdot 9 \\
+  3 \cdot 1 + 9 \cdot 2 & 3 \cdot 6 + 9 \cdot 9 \\
+  8 \cdot 1 + 6 \cdot 2 & 8 \cdot 6 + 6 \cdot 9 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  9 & 42 \\
+  21 & 99 \\
+  20 & 102 \\
+ \end{bmatrix}.
+\]
+
+Phép nhân ma trận có tính chất kết hợp,
+nghĩa là $A(BC)=(AB)C$,
+nhưng nó không có tính chất giao hoán,
+nghĩa là $AB = BA$ không thường đúng.
+
+\index{identity matrix}
+
+Một \textit{ma trận đơn vị} là một ma trận vuông
+mà mọi phần tử trên đường chéo đều bằng 1
+và tất cả các phần tử khác đều bằng 0.
+Ví dụ, ma trận sau đây
+là một ma trận đơn vị $3 \times 3$:
+\[
+ I = \begin{bmatrix}
+  1 & 0 & 0 \\
+  0 & 1 & 0 \\
+  0 & 0 & 1 \\
+ \end{bmatrix}
+\]
+
+\begin{samepage}
+Phép nhân một ma trận với một ma trận đơn vị
+không làm thay đổi ma trận đó. Ví dụ,
+\[
+ \begin{bmatrix}
+  1 & 0 & 0 \\
+  0 & 1 & 0 \\
+  0 & 0 & 1 \\
+ \end{bmatrix}
+\cdot
+ \begin{bmatrix}
+  1 & 4 \\
+  3 & 9 \\
+  8 & 6 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  1 & 4 \\
+  3 & 9 \\
+  8 & 6 \\
+ \end{bmatrix} \hspace{10px} \textrm{and} \hspace{10px}
+ \begin{bmatrix}
+  1 & 4 \\
+  3 & 9 \\
+  8 & 6 \\
+ \end{bmatrix}
+\cdot
+ \begin{bmatrix}
+  1 & 0 \\
+  0 & 1 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  1 & 4 \\
+  3 & 9 \\
+  8 & 6 \\
+ \end{bmatrix}.
+\]
+\end{samepage}
+
+Bằng một thuật toán đơn giản,
+có thể tính được tích của
+hai ma trận $n \times n$
+trong độ phức tạp $O(n^3)$.
+Ngoài ra còn có các thuật toán hiệu quả hơn
+để nhân ma trận\footnote{Thuật toán đầu tiên
+được công bố là thuật toán của Strassen,
+được công bố vào năm 1969 \cite{str69},
+độ phức tạp của thuật toán này là $O(n^{2.80735})$;
+hiện nay thuật toán tốt nhất \cite{gal14}
+chạy trong độ phức tạp $O(n^{2.37286})$.},
+nhưng chúng thường chỉ có ý nghĩa lý thuyết
+và không cần thiết trong lập trình thi đấu.
+
+\subsubsection{Luỹ thừa của ma trận}
+
+\index{matrix power}
+
+Luỹ thừa $A^k$ của một ma trận $A$ được định nghĩa
+nếu $A$ là một ma trận vuông.
+Định nghĩa này dựa trên phép nhân ma trận:
+\[ A^k = \underbrace{A \cdot A \cdot A \cdots A}_{\textrm{$k$ lần}} \]
+Ví dụ,
+
+\[
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix}^3 =
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix} \cdot
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix} \cdot
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix} =
+ \begin{bmatrix}
+  48 & 165 \\
+  33 & 114 \\
+ \end{bmatrix}.
+\]
+Ngoài ra, $A^0$ là một ma trận đơn vị. Ví dụ,
+\[
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix}^0 =
+ \begin{bmatrix}
+  1 & 0 \\
+  0 & 1 \\
+ \end{bmatrix}.
+\]
+
+Ma trận $A^k$ có thể được tính toán một cách hiệu quả
+trong độ phức tạp $O(n^3 \log k)$
+bằng thuật toán ở Chương 21.2. Ví dụ,
+\[
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix}^8 =
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix}^4 \cdot
+ \begin{bmatrix}
+  2 & 5 \\
+  1 & 4 \\
+ \end{bmatrix}^4.
+\]
+
+\subsubsection{Định thức}
+
+\index{determinant}
+
+\key{Định thức} $\det(A)$ của một ma trận $A$
+được định nghĩa nếu $A$ là một ma trận vuông.
+Nếu $A$ có kích thước $1 \times 1$,
+thì $\det(A)=A[1,1]$.
+Định thức của một ma trận lớn hơn được tính
+bằng đệ quy theo công thức \index{cofactor}
+\[\det(A)=\sum_{j=1}^n A[1,j] C[1,j],\]
+trong đó $C[i,j]$ là \key{hệ số phụ} của $A$
+tại $[i,j]$.
+Hệ số phụ được tính bằng công thức
+\[C[i,j] = (-1)^{i+j} \det(M[i,j]),\]
+trong đó $M[i,j]$ là ma trận thu được
+bằng cách loại bỏ hàng $i$ và cột $j$ của $A$.
+Do hệ số $(-1)^{i+j}$ trong công thức,
+nên mọi định thức khác có giá trị dương 
+hoặc âm.
+Ví dụ,
+\[
+\det(
+ \begin{bmatrix}
+  3 & 4 \\
+  1 & 6 \\
+ \end{bmatrix}
+) = 3 \cdot 6 - 4 \cdot 1 = 14 
+\]
+and
+\[
+\det(
+ \begin{bmatrix}
+  2 & 4 & 3 \\
+  5 & 1 & 6 \\
+  7 & 2 & 4 \\
+ \end{bmatrix}
+) = 
+2 \cdot
+\det(
+ \begin{bmatrix}
+  1 & 6 \\
+  2 & 4 \\
+ \end{bmatrix}
+)
+-4 \cdot
+\det(
+ \begin{bmatrix}
+  5 & 6 \\
+  7 & 4 \\
+ \end{bmatrix}
+)
++3 \cdot
+\det(
+ \begin{bmatrix}
+  5 & 1 \\
+  7 & 2 \\
+ \end{bmatrix}
+) = 81.
+\]
+
+\index{inverse matrix}
+
+Định thức của $A$ cho biết
+có tồn tại một \key{ma trận nghịch đảo} 
+$A^{-1}$ sao cho $A \cdot A^{-1} = I$,
+trong đó $I$ là ma trận đơn vị.
+Như vậy $A^{-1}$ tồn tại
+khi và chỉ khi $\det(A) \neq 0$,
+và nó có thể được tính bằng công thức
+
+\[A^{-1}[i,j] = \frac{C[j,i]}{det(A)}.\]
+
+Ví dụ,
+
+\[
+\underbrace{
+ \begin{bmatrix}
+  2 & 4 & 3\\
+  5 & 1 & 6\\
+  7 & 2 & 4\\
+ \end{bmatrix}
+}_{A}
+\cdot
+\underbrace{
+ \frac{1}{81}
+ \begin{bmatrix}
+   -8 & -10 & 21 \\
+   22 & -13 & 3 \\
+   3 & 24 & -18 \\
+ \end{bmatrix}
+}_{A^{-1}}
+=
+\underbrace{
+ \begin{bmatrix}
+  1 & 0 & 0 \\
+  0 & 1 & 0 \\
+  0 & 0 & 1 \\
+ \end{bmatrix}
+}_{I}.
+\]
+
+\section{Hàm truy hồi tuyến tính}
+
+\index{linear recurrence}
+
+Một \key{hàm truy hồi tuyến tính}
+là một hàm $f(n)$
+có các giá trị ban đầu là
+$f(0),f(1),\ldots,f(k-1)$
+và các giá trị lớn hơn 
+được tính theo công thức truy hồi
+\[f(n) = c_1 f(n-1) + c_2 f(n-2) + \ldots + c_k f (n-k),\]
+trong đó $c_1,c_2,\ldots,c_k$ là các hệ số hằng.
+
+Quy hoạch động có thể được sử dụng để tính 
+bất kỳ giá trị $f(n)$ nào trong $O(kn)$ thời gian
+bằng cách tính lần lượt các giá trị $f(0),f(1),\ldots,f(n)$.
+Tuy nhiên, nếu $k$ nhỏ, thì có thể tính $f(n)$
+một cách hiệu quả hơn trong $O(k^3 \log n)$ thời gian
+bằng cách sử dụng các phép tính ma trận.
+
+\subsubsection{Dãy số Fibonacci}
+
+\index{Fibonacci number}
+
+Một ví dụ đơn giản của một hàm truy hồi tuyến tính là
+hàm sau đây định nghĩa dãy số Fibonacci:
+\[
+\begin{array}{lcl}
+f(0) & = & 0 \\
+f(1) & = & 1 \\
+f(n) & = & f(n-1)+f(n-2) \\
+\end{array}
+\]
+Trong trường hợp này, $k=2$ và $c_1=c_2=1$.
+
+\begin{samepage}
+Để tính các số Fibonacci một cách hiệu quả,
+ta biểu diễn 
+công thức Fibonacci dưới dạng
+một ma trận vuông $X$ kích thước $2 \times 2$,
+trong đó:
+\[ X \cdot
+ \begin{bmatrix}
+  f(i) \\
+  f(i+1) \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  f(i+1) \\
+  f(i+2) \\
+ \end{bmatrix}
+ \]
+Như vậy, các giá trị $f(i)$ và $f(i+1)$ được cho dưới dạng
+''đầu vào'' của $X$,
+và $X$ tính các giá trị $f(i+1)$ và $f(i+2)$ 
+từ chúng.
+Như vậy, ma trận $X$ có dạng như sau:
+
+\[ X = 
+ \begin{bmatrix}
+  0 & 1 \\
+  1 & 1 \\
+ \end{bmatrix}.
+\]
+\end{samepage}
+\noindent
+Ví dụ,
+\[
+ \begin{bmatrix}
+  0 & 1 \\
+  1 & 1 \\
+ \end{bmatrix}
+\cdot
+ \begin{bmatrix}
+  f(5) \\
+  f(6) \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  0 & 1 \\
+  1 & 1 \\
+ \end{bmatrix}
+\cdot
+ \begin{bmatrix}
+  5 \\
+  8 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  8 \\
+  13 \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  f(6) \\
+  f(7) \\
+ \end{bmatrix}.
+\]
+Như vậy, có thể tính $f(n)$ bằng công thức
+\[
+ \begin{bmatrix}
+  f(n) \\
+  f(n+1) \\
+ \end{bmatrix}
+=
+X^n \cdot
+ \begin{bmatrix}
+  f(0) \\
+  f(1) \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  0 & 1 \\
+  1 & 1 \\
+ \end{bmatrix}^n
+\cdot
+ \begin{bmatrix}
+  0 \\
+  1 \\
+ \end{bmatrix}.
+\]
+Giá trị của $X^n$ có thể được tính trong 
+$O(\log n)$ thời gian,
+vì vậy giá trị của $f(n)$ cũng có thể được tính
+trong $O(\log n)$ thời gian.
+
+\subsubsection{Trường hợp tổng quát}
+
+Bây giờ xét trường hợp tổng quát hơn
+khi $f(n)$ là một hàm truy hồi tuyến tính bất kỳ.
+Mục tiêu là xây dựng một ma trận $X$
+sao cho
+
+\[ X \cdot
+ \begin{bmatrix}
+  f(i) \\
+  f(i+1) \\
+  \vdots \\
+  f(i+k-1) \\
+ \end{bmatrix}
+=
+ \begin{bmatrix}
+  f(i+1) \\
+  f(i+2) \\
+  \vdots \\
+  f(i+k) \\
+ \end{bmatrix}.
+\]
+Một ma trận như vậy là
+\[
+X =
+ \begin{bmatrix}
+  0 & 1 & 0 & 0 & \cdots & 0 \\
+  0 & 0 & 1 & 0 & \cdots & 0 \\
+  0 & 0 & 0 & 1 & \cdots & 0 \\
+  \vdots & \vdots & \vdots & \vdots & \ddots & \vdots \\
+  0 & 0 & 0 & 0 & \cdots & 1 \\
+  c_k & c_{k-1} & c_{k-2} & c_{k-3} & \cdots & c_1 \\
+ \end{bmatrix}.
+\]
+Ở $k-1$ hàng đầu tiên, mỗi phần tử bằng 0
+ngoại trừ một phần tử bằng 1.
+Những hàng này thay thế $f(i)$ bằng $f(i+1)$,
+$f(i+1)$ bằng $f(i+2)$, và cứ tiếp tục như vậy.
+Hàng cuối cùng chứa các hệ số của công thức truy hồi
+để tính giá trị mới $f(i+k)$.
+
+\begin{samepage}
+Bây giờ, $f(n)$ có thể được tính trong
+độ phức tạp $O(k^3 \log n)$ bằng công thức
+\[
+ \begin{bmatrix}
+  f(n) \\
+  f(n+1) \\
+  \vdots \\
+  f(n+k-1) \\
+ \end{bmatrix}
+=
+X^n \cdot
+ \begin{bmatrix}
+  f(0) \\
+  f(1) \\
+  \vdots \\
+  f(k-1) \\
+ \end{bmatrix}.
+\]
+\end{samepage}
+
+\section{Đồ thị và ma trận}
+
+\subsubsection{Đếm số lượng đường đi}
+
+Luỹ thừa của một ma trận kề của một đồ thị
+có một tính chất thú vị.
+Khi $V$ là ma trận kề của một đồ thị không có trọng số,
+thì ma trận $V^n$ chứa số lượng đường đi
+gồm $n$ cạnh giữa các đỉnh trong đồ thị.
+
+Ví dụ, xét đồ thị sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (1,1) {$4$};
+\node[draw, circle] (3) at (3,3) {$2$};
+\node[draw, circle] (4) at (5,3) {$3$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,->,>=latex] (1) -- (2);
+\path[draw,thick,->,>=latex] (2) -- (3);
+\path[draw,thick,->,>=latex] (3) -- (1);
+\path[draw,thick,->,>=latex] (4) -- (3);
+\path[draw,thick,->,>=latex] (3) -- (5);
+\path[draw,thick,->,>=latex] (3) -- (6);
+\path[draw,thick,->,>=latex] (6) -- (4);
+\path[draw,thick,->,>=latex] (6) -- (5);
+\end{tikzpicture}
+\end{center}
+Ma trận kề của đồ thị này là
+\[
+V= \begin{bmatrix}
+  0 & 0 & 0 & 1 & 0 & 0 \\
+  1 & 0 & 0 & 0 & 1 & 1 \\
+  0 & 1 & 0 & 0 & 0 & 0 \\
+  0 & 1 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 1 & 0 & 1 & 0 \\
+ \end{bmatrix}.
+\]
+Bây giờ, ví dụ, ma trận
+\[
+V^4= \begin{bmatrix}
+  0 & 0 & 1 & 1 & 1 & 0 \\
+  2 & 0 & 0 & 0 & 2 & 2 \\
+  0 & 2 & 0 & 0 & 0 & 0 \\
+  0 & 2 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 0 & 0 & 0 & 0 \\
+  0 & 0 & 1 & 1 & 1 & 0 \\
+ \end{bmatrix}
+\]
+chứa số lượng đường đi gồm 4 cạnh
+giữa các đỉnh trong đồ thị.
+Ví dụ, $V^4[2,5]=2$,
+vì có hai đường đi gồm 4 cạnh
+từ đỉnh 2 đến đỉnh 5:
+$2 \rightarrow 1 \rightarrow 4 \rightarrow 2 \rightarrow 5$
+và
+$2 \rightarrow 6 \rightarrow 3 \rightarrow 2 \rightarrow 5$.
+
+\subsubsection{Đường đi ngắn nhất}
+
+Sử dụng ý tưởng tương tự trong một đồ thị có trọng số,
+ta có thể tính với mỗi cặp đỉnh đường đi ngắn nhất
+giữa chúng sao cho đường đi này có đúng $n$ cạnh.
+Để tính được điều này, ta phải định nghĩa phép nhân ma trận
+theo một cách mới, sao cho ta không tính số lượng đường đi
+mà cực tiểu hoá độ dài đường đi ngắn nhất.
+
+\begin{samepage}
+Ví dụ, xét đồ thị sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (1,1) {$4$};
+\node[draw, circle] (3) at (3,3) {$2$};
+\node[draw, circle] (4) at (5,3) {$3$};
+\node[draw, circle] (5) at (3,1) {$5$};
+\node[draw, circle] (6) at (5,1) {$6$};
+
+\path[draw,thick,->,>=latex] (1) -- node[font=\small,label=left:4] {} (2);
+\path[draw,thick,->,>=latex] (2) -- node[font=\small,label=left:1] {} (3);
+\path[draw,thick,->,>=latex] (3) -- node[font=\small,label=north:2] {} (1);
+\path[draw,thick,->,>=latex] (4) -- node[font=\small,label=north:4] {} (3);
+\path[draw,thick,->,>=latex] (3) -- node[font=\small,label=left:1] {} (5);
+\path[draw,thick,->,>=latex] (3) -- node[font=\small,label=left:2] {} (6);
+\path[draw,thick,->,>=latex] (6) -- node[font=\small,label=right:3] {} (4);
+\path[draw,thick,->,>=latex] (6) -- node[font=\small,label=below:2] {} (5);
+\end{tikzpicture}
+\end{center}
+\end{samepage}
+
+Xây dựng một ma trận kề mà trong đó
+$\infty$ có nghĩa là không có cạnh,
+và các giá trị khác là trọng số của cạnh.
+Ma trận kề của đồ thị này là
+\[
+V= \begin{bmatrix}
+  \infty & \infty & \infty & 4 & \infty & \infty \\
+  2 & \infty & \infty & \infty & 1 & 2 \\
+  \infty & 4 & \infty & \infty & \infty & \infty \\
+  \infty & 1 & \infty & \infty & \infty & \infty \\
+  \infty & \infty & \infty & \infty & \infty & \infty \\
+  \infty & \infty & 3 & \infty & 2 & \infty \\
+ \end{bmatrix}.
+\]
+
+Thay công thức
+\[
+AB[i,j] = \sum_{k=1}^n A[i,k] \cdot B[k,j]
+\]
+thành công thức
+\[
+AB[i,j] = \min_{k=1}^n A[i,k] + B[k,j]
+\]
+cho phép nhân ma trận, như vậy phép nhân ma trận sử dụng
+phép tìm giá trị nhỏ nhất thay vì tổng,
+và tổng các phần tử thay vì tích.
+Khi đó, lũy thừa ma trận tương ứng với
+đường đi ngắn nhất trong đồ thị.
+
+Ví dụ, với
+\[
+V^4= \begin{bmatrix}
+  \infty & \infty & 10 & 11 & 9 & \infty \\
+  9 & \infty & \infty & \infty & 8 & 9 \\
+  \infty & 11 & \infty & \infty & \infty & \infty \\
+  \infty & 8 & \infty & \infty & \infty & \infty \\
+  \infty & \infty & \infty & \infty & \infty & \infty \\
+  \infty & \infty & 12 & 13 & 11 & \infty \\
+ \end{bmatrix},
+\]
+có thể kết luận rằng đường đi ngắn nhất 
+gồm 4 cạnh 
+từ đỉnh 2 đến đỉnh 5 là 8.
+Một đường đi như vậy là
+$2 \rightarrow 1 \rightarrow 4 \rightarrow 2 \rightarrow 5$.
+
+\subsubsection{Định lý Kirchhoff}
+
+\index{Kirchhoff's theorem}
+\index{spanning tree}
+
+\key{Định lý Kirchhoff}
+%\footnote{G. R. Kirchhoff (1824--1887) was a German physicist.}
+cung cấp một cách 
+tính số lượng cây khung của một đồ thị
+dưới dạng định thức của một ma trận đặc biệt.
+Ví dụ, đồ thị
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (1,3) {$1$};
+\node[draw, circle] (2) at (3,3) {$2$};
+\node[draw, circle] (3) at (1,1) {$3$};
+\node[draw, circle] (4) at (3,1) {$4$};
+
+\path[draw,thick,-] (1) -- (2);
+\path[draw,thick,-] (1) -- (3);
+\path[draw,thick,-] (3) -- (4);
+\path[draw,thick,-] (1) -- (4);
+\end{tikzpicture}
+\end{center}
+có ba cây khung:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1a) at (1,3) {$1$};
+\node[draw, circle] (2a) at (3,3) {$2$};
+\node[draw, circle] (3a) at (1,1) {$3$};
+\node[draw, circle] (4a) at (3,1) {$4$};
+
+\path[draw,thick,-] (1a) -- (2a);
+%\path[draw,thick,-] (1a) -- (3a);
+\path[draw,thick,-] (3a) -- (4a);
+\path[draw,thick,-] (1a) -- (4a);
+
+\node[draw, circle] (1b) at (1+4,3) {$1$};
+\node[draw, circle] (2b) at (3+4,3) {$2$};
+\node[draw, circle] (3b) at (1+4,1) {$3$};
+\node[draw, circle] (4b) at (3+4,1) {$4$};
+
+\path[draw,thick,-] (1b) -- (2b);
+\path[draw,thick,-] (1b) -- (3b);
+%\path[draw,thick,-] (3b) -- (4b);
+\path[draw,thick,-] (1b) -- (4b);
+
+\node[draw, circle] (1c) at (1+8,3) {$1$};
+\node[draw, circle] (2c) at (3+8,3) {$2$};
+\node[draw, circle] (3c) at (1+8,1) {$3$};
+\node[draw, circle] (4c) at (3+8,1) {$4$};
+
+\path[draw,thick,-] (1c) -- (2c);
+\path[draw,thick,-] (1c) -- (3c);
+\path[draw,thick,-] (3c) -- (4c);
+%\path[draw,thick,-] (1c) -- (4c);
+\end{tikzpicture}
+\end{center}
+\index{Laplacean matrix}
+Để tính số lượng cây khung,
+ta xây dựng một \key{ma trận Laplacean} $L$,
+trong đó $L[i,i]$ là bậc của đỉnh $i$
+và $L[i,j]=-1$ nếu có cạnh nối giữa
+đỉnh $i$ và $j$, ngược lại $L[i,j]=0$.
+Ma trận Laplacean của đồ thị trên là:
+\[
+L= \begin{bmatrix}
+  3 & -1 & -1 & -1 \\
+  -1 & 1 & 0 & 0 \\
+  -1 & 0 & 2 & -1 \\
+  -1 & 0 & -1 & 2 \\
+ \end{bmatrix}
+\]
+
+Có thể thấy rằng
+số lượng cây khung bằng
+định thức của ma trận nhận được
+khi xóa đi một hàng và một cột bất kỳ của $L$.
+Ví dụ, nếu ta xóa đi hàng và cột đầu tiên,
+kết quả thu được là
+
+\[ \det(
+\begin{bmatrix}
+  1 & 0 & 0 \\
+  0 & 2 & -1 \\
+  0 & -1 & 2 \\
+ \end{bmatrix}
+) =3.\]
+Định thức luôn như nhau,
+bất kể có xóa đi hàng và cột nào của $L$.
+
+Lưu ý rằng công thức Cayley ở chương 22.5 là
+một trường hợp đặc biệt của định lý Kirchhoff,
+vì trong một đồ thị đầy đủ gồm $n$ đỉnh
+
+\[ \det(
+\begin{bmatrix}
+  n-1 & -1 & \cdots & -1 \\
+  -1 & n-1 & \cdots & -1 \\
+  \vdots & \vdots & \ddots & \vdots \\
+  -1 & -1 & \cdots & n-1 \\
+ \end{bmatrix}
+) =n^{n-2}.\]
+
+
+
