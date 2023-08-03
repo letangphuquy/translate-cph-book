@@ -39,7 +39,7 @@ Các giá trị của hàm có thể được tính một cách đệ quy như s
            \end{cases}
 \end{equation*}
 Trường hợp cơ sở là $f(0)=1$
-bởi vì một tổng rỗng biểu diễn số 0.
+bởi vì tổng rỗng biểu diễn số 0.
 Sau đó, nếu $n>0$, ta xét tất cả các cách
 chọn số đầu tiên của tổng.
 Nếu số đầu tiên là $k$,
@@ -69,7 +69,7 @@ f(n)=2^{n-1},
 \]
 
 dựa trên việc có $n-1$ 
-vị trí có thể đặt dấu +- trong tổng
+vị trí có thể đặt dấu + trong tổng
 và ta có thể chọn bất kỳ tập con nào của chúng.
 
 \section{Hệ số nhị thức}
@@ -95,10 +95,10 @@ tính một cách đệ quy như sau:
 \]
 
 Ý tưởng là cố định một phần tử $x$ trong tập.
-Nếu $x$ được bao gồm trong tập con,
-ta phải chọn $k-1$ phần tử từ $n-1$ phần tử,
-và nếu $x$ không được bao gồm trong tập con,
-ta phải chọn $k$ phần tử từ $n-1$ phần tử.
+Nếu $x$ thuộc tập con,
+ta phải chọn thêm $k-1$ phần tử từ $n-1$ phần tử,
+và nếu $x$ không nằm trong tập con,
+ta phải chọn $k$ phần tử từ $n-1$ phần tử còn lại.
 
 Trường hợp cơ sở là
 \[
@@ -110,7 +110,7 @@ và một tập con chứa tất cả các phần tử.
 
 \subsubsection{Công thức 2}
 
-Một cách khác để tính hệ số nhị thức là như sau:
+Có một cách khác để tính hệ số nhị thức như sau:
 \[
 {n \choose k}  =  \frac{n!}{k!(n-k)!}.
 \]
@@ -139,8 +139,7 @@ Tổng của các hệ số nhị thức là
 \]
 
 Lý do cho tên gọi ''hệ số nhị thức''
-có thể thấy khi ta luỹ thừa $(a+b)$ với
-mũ $n$:
+có thể thấy được khi xét luỹ thừa bậc $n$ của $(a+b)$:
 
 \[ (a+b)^n =
 {n \choose 0} a^n b^0 + 
@@ -269,7 +268,7 @@ có 15 cách:
 Quá trình đặt các quả bóng vào các hộp
 có thể được biểu diễn dưới dạng một xâu
 gồm các ký tự ''o'' và ''$\rightarrow$''.
-Ban đầu, giả sử rằng ta đang đứng ở hộp trái nhất.
+Ban đầu, giả sử rằng ta đang đứng ở hộp đầu tiên bên trái.
 Ký tự ''o'' có nghĩa là ta đặt một quả bóng
 vào hộp hiện tại và ký tự ''$\rightarrow$''
 có nghĩa là ta di chuyển đến hộp tiếp theo bên phải.
@@ -373,7 +372,7 @@ Dãy ngoặc đúng là một dãy ngoặc được
 xây dựng dựa trên quy tắc sau:
 
 \begin{itemize}
-\item Một dãy ngoặc rỗng là một dãy ngoặc đúng.
+\item Dãy rỗng là một dãy ngoặc đúng.
 \item Nếu một dãy ngoặc $A$ là một dãy ngoặc đúng,
 thì dãy ngoặc \texttt{(}$A$\texttt{)} cũng là một dãy ngoặc đúng.
 \item Nếu dãy ngoặc $A$ và $B$ là hai dãy ngoặc đúng,
@@ -393,10 +392,10 @@ cùng số lượng dấu ngoặc trái và phải.
 Số Catalan có thể được tính bằng cách sử dụng công thức
 \[ C_n = \sum_{i=0}^{n-1} C_{i} C_{n-i-1}.\]
 
-Công thức này duyệt qua các cách chia
-dãy thành hai phần 
-sao cho cả hai phần đều là 
-dãy ngoặc đúng và phần đầu tiên là ngắn nhất
+Công thức này tương ứng với việc 
+duyệt qua các cách chia dãy thành hai phần 
+sao cho mỗi phần đều là 
+dãy ngoặc đúng và phần đầu tiên ngắn nhất có thể
 nhưng không rỗng.
 Với mỗi $i$, phần đầu tiên chứa $i+1$ cặp
 ngoặc và số lượng dãy ngoặc đúng
@@ -404,8 +403,8 @@ là tích của các giá trị sau:
 
 \begin{itemize}
 \item $C_{i}$: số cách tạo ra một dãy ngoặc đúng
-bằng cách sử dụng các dấu ngoặc của phần đầu tiên và
-không tính các dấu ngoặc bên ngoài
+bằng cách sử dụng các dấu ngoặc của phần đầu tiên,
+không tính cặp ngoặc ngoài cùng 
 \item $C_{n-i-1}$: số cách tạo ra một dãy ngoặc đúng
 bằng cách sử dụng các dấu ngoặc của phần thứ hai
 \end{itemize}
@@ -534,8 +533,8 @@ và các cây có gốc là
 
 \key{Bao hàm-loại trừ} là một kỹ thuật
 có thể được sử dụng để đếm số phần tử
-của phần hợp của các tập khi kích thước
-của các phần giao của chúng đã được biết, và ngược lại.
+của phần hợp của các tập khi đã biết kích thước
+của các phần giao, và ngược lại.
 Một ví dụ đơn giản của kỹ thuật này là công thức
 \[ |A \cup B| = |A| + |B| - |A \cap B|,\]
 trong đó $A$ và $B$ là các tập và $|X|$
@@ -560,7 +559,7 @@ kích thước của phần hợp $A \cup B$
 tương ứng với diện tích của vùng
 thuộc về ít nhất một hình tròn.
 Hình vẽ cho thấy ta có thể tính
-diện tích của $A \cup B$ bằng cách cộng trước
+diện tích của $A \cup B$ bằng cách trước tiên cộng
 diện tích của $A$ và $B$ và sau đó trừ đi
 diện tích của $A \cap B$.
 
@@ -591,18 +590,10 @@ và hình vẽ tương ứng là
 Trong trường hợp tổng quát, kích thước của phần hợp
 $X_1 \cup X_2 \cup \cdots \cup X_n$
 có thể được tính bằng cách duyệt qua tất cả các phần giao
-của các tập $X_1,X_2,\ldots,X_n$.
+của một vài tập trong $X_1,X_2,\ldots,X_n$.
 Nếu phần giao chứa một số lẻ các tập,
 kích thước của nó được cộng vào kết quả,
 ngược lại kích thước của nó được trừ khỏi kết quả.
-
-Note that there are similar formulas
-for calculating
-the size of an intersection from the sizes of
-unions. For example,
-\[ |A \cap B| = |A| + |B| - |A \cup B|\]
-and
-\[ |A \cap B \cap C| = |A| + |B| + |C| - |A \cup B|  - |A \cup C|  - |B \cup C| + |A \cup B \cup C| .\]
 
 Lưu ý rằng có các công thức tương tự
 để tính 
@@ -616,7 +607,7 @@ và
 
 \index{hoán vị xáo trộn}
 
-Ví dụ, hãy đếm số lượng \key{hoán vị xáo trộn}
+Ta sẽ đi đếm đếm số lượng \key{hoán vị xáo trộn}
 của các phần tử $\{1,2,\ldots,n\}$, tức là các hoán vị
 mà không có phần tử nào ở vị trí ban đầu của nó.
 Ví dụ, khi $n=3$, có 
@@ -651,7 +642,7 @@ $|X_1 \cup X_2 \cup X_3|$ is
 \]
 vậy số lượng hoán vị xáo trộn là $3!-4=2$.
 
-Hoá ra bài toán cũng có thể được giải
+Hoá ra bài toán này cũng có thể giải được
 mà không cần sử dụng bao hàm-loại trừ.
 Gọi $f(n)$ là số lượng hoán vị xáo trộn
 của $\{1,2,\ldots,n\}$. Ta có thể sử dụng 
@@ -666,23 +657,23 @@ công thức đệ quy sau:
 \end{equation*}
 
 Công thức này có thể được suy ra bằng cách xét
-các khả năng mà phần tử 1 thay đổi
+mọi khả năng của số 1
 trong hoán vị xáo trộn.
 Có $n-1$ cách để chọn một phần tử $x$
-để thay thế phần tử 1.
-Trong mỗi lựa chọn, có hai trường hợp:
+thay thế vào vị trí của số 1.
+Trong mỗi cách chọn như thế, có hai trường hợp:
 
-\textit{Lựa chọn 1:} Ta thay thế phần tử $x$
-bằng phần tử 1.
+\textit{Lựa chọn 1:} Ta cũng thay số 1 vào vị trí ban đầu
+của phần tử $x$.
 Sau đó, bài toán còn lại là xây dựng
 một hoán vị xáo trộn của $n-2$ phần tử.
 
-\textit{Lựa chọn 2:} Ta thay thế phần tử $x$
-bằng một phần tử khác 1.
+\textit{Lựa chọn 2:} Ta thay số 1 vào vị trí khác với 
+vị trí ban đầu của phần tử $x$.
 Bây giờ ta phải xây dựng một hoán vị xáo trộn
-của $n-1$ phần tử, vì ta không thể thay thế
-phần tử $x$ bằng phần tử 1, và tất cả các phần tử khác
-phải được thay đổi.
+cho $n-1$ phần tử, vì không thể thay thế
+phần tử $x$ bằng phần tử 1, và tất cả mọi phần tử khác
+đều phải đổi vị trí.
 
 \section{Bổ đề Burnside}
 
