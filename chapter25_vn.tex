@@ -1,0 +1,798 @@
+\chapter{Lý thuyết trò chơi}
+
+Trong chương này, ta sẽ tập trung vào những trò chơi
+2 người mà không có các yếu tố ngẫu nhiên.
+Mục tiêu của chúng ta sẽ là tìm xem liệu có tồn tại 
+một cách chơi nào đó mà ta luôn dành chiến thắng 
+bất kể đối thủ làm gì hay không.
+
+Thực tế, các trò chơi dạng này đều có chung một chiến thuật
+tổng quát, và ta có thể phân tích chúng bằng \key{lý thuyết nim}.
+Đầu tiên, ta sẽ phân tích một số trò chơi đơn giản mà trong đó
+người chơi sẽ lấy bớt một vài que diêm từ nhiều đống diêm khác nhau,
+sau đó, ta sẽ dựa vào những trò chơi nêu trên mà tổng quát hóa
+một chiến thuật cho các trò chơi khác.
+
+
+
+\section{Trạng thái trò chơi}
+
+Xét một trò chơi như sau: Ban đầu có
+một đống diêm gồm $n$ que diêm.
+Hai người chơi $A$ và $B$ sẽ thay phiên nhau chơi theo lượt,
+và người chơi $A$ bắt đầu trước.
+Ở mỗi lượt chơi, người chơi sẽ phải lấy đi
+1, 2 hoặc 3 que diêm từ đống diêm,
+và người nào lấy được que diêm cuối cùng sẽ dành chiến thắng.
+
+Ví dụ, nếu $n=10$, trò chơi có thể diễn ra như sau:
+\begin{itemize}[noitemsep]
+\item Người chơi $A$ lấy đi 2 que diêm (còn lại 8 que diêm).
+\item Người chơi $B$ lấy đi 3 que diêm (còn lại 5 que diêm).
+\item Người chơi $A$ lấy đi 1 que diêm (còn lại 4 que diêm).
+\item Người chơi $B$ lấy đi 2 que diêm (còn lại 2 que diêm).
+\item Người chơi $A$ lấy đi 2 que diêm và dành chiến thắng
+\end{itemize}
+
+Trò chơi sẽ có các trạng thái $0,1,2,\ldots,n$,
+trong đó con số của mỗi trạng thái tương ứng với
+số lượng que diêm còn lại.
+
+\subsubsection{Các trạng thái thắng và thua}
+
+\index{Trạng thái thắng}
+\index{Trạng thái thua}
+
+Một \key{trạng thái thắng} là trạng thái mà
+người chơi sẽ dành chiến thắng nếu họ
+chơi tối ưu,
+và một \key{trạng thái thua} là một trạng thái
+mà người chơi sẽ thua nếu đối thủ chơi tối ưu.
+Thực tế, ta có thể phân loại tất cả các trạng thái 
+của trò chơi thành một trong hai loại trạng thái này.
+
+Xét trò chơi ở trên, trạng thái 0 chắc chắn là
+một trạng thái thua, vì người chơi không thể
+làm gì được nữa.
+Trạng thái 1, 2 và 3 là các trạng thái thắng,
+vì ta có thể lấy đi 1, 2 hoặc 3 que diêm và
+dành chiến thắng.
+Ngược lại, trạng thái 4 là một trạng thái thua,
+vì bất kể lấy bao nhiêu que diêm ở trạng thái này
+cũng đều dẫn đến một trạng thái thắng cho đối thủ.
+
+Một cách tổng quát, nếu tồn tại một nước đi
+dẫn tới một trạng thái thua,
+trạng thái hiện tại sẽ là một trạng thái thắng,
+ngược lại trạng thái hiện tại sẽ là môt trạng thái thua.
+Bằng nhận xét này, ta có thể phân loại tất cả các trạng thái
+của một trò chơi bắt đầu bằng các trạng thái thua, các trạng thái
+mà người chơi không thể đi thêm một nước đi nào nữa.
+
+Các trạng thái $0 \ldots 15$ của trò chơi nêu trên
+có thể được phân loại như sau
+($W$ đại diện cho trạng thái thắng $L$ đại diện cho trạng thái thua):
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (0,0) grid (16,1);
+
+\node at (0.5,0.5) {$L$};
+\node at (1.5,0.5) {$W$};
+\node at (2.5,0.5) {$W$};
+\node at (3.5,0.5) {$W$};
+\node at (4.5,0.5) {$L$};
+\node at (5.5,0.5) {$W$};
+\node at (6.5,0.5) {$W$};
+\node at (7.5,0.5) {$W$};
+\node at (8.5,0.5) {$L$};
+\node at (9.5,0.5) {$W$};
+\node at (10.5,0.5) {$W$};
+\node at (11.5,0.5) {$W$};
+\node at (12.5,0.5) {$L$};
+\node at (13.5,0.5) {$W$};
+\node at (14.5,0.5) {$W$};
+\node at (15.5,0.5) {$W$};
+
+\footnotesize
+\node at (0.5,1.4) {$0$};
+\node at (1.5,1.4) {$1$};
+\node at (2.5,1.4) {$2$};
+\node at (3.5,1.4) {$3$};
+\node at (4.5,1.4) {$4$};
+\node at (5.5,1.4) {$5$};
+\node at (6.5,1.4) {$6$};
+\node at (7.5,1.4) {$7$};
+\node at (8.5,1.4) {$8$};
+\node at (9.5,1.4) {$9$};
+\node at (10.5,1.4) {$10$};
+\node at (11.5,1.4) {$11$};
+\node at (12.5,1.4) {$12$};
+\node at (13.5,1.4) {$13$};
+\node at (14.5,1.4) {$14$};
+\node at (15.5,1.4) {$15$};
+\end{tikzpicture}
+\end{center}
+
+Phân tích trò chơi nêu trên là khá đơn giản:
+một trạng thái $k$ là một trạng thái thua nếu $k$
+chia hết cho 4, ngược lại nó sẽ là trạng thái thắng.
+Một cách tối ưu để chơi trò chơi này là luôn chọn
+số lượng que diêm để lấy đi sao cho
+số lượng que diêm còn lại trong đống diêm
+là một số chia hết cho 4.
+Sau đó, sẽ không còn bất kỳ que diêm nào và
+đối thủ sẽ thua cuộc.
+
+Dĩ nhiên, chiến thuật này chỉ hiệu quả
+nếu số lượng que diêm khi bắt đầu lượt của ta
+\emph{không} chia hết cho 4.
+Nếu như số này chia hết cho 4, ta sẽ chẳng thể
+làm được gì khác, và đối thủ sẽ chiến thắng trò chơi
+nếu họ chơi tối ưu.
+
+\subsubsection{Đồ thị trạng thái}
+
+Ta sẽ xét một trò chơi với que diêm khác,
+trong đó với mỗi trạng thái $k$, ta được 
+lấy đi $x$ que diêm bất kỳ sao cho $x$
+nhỏ hơn $k$ và là ước của $k$.
+Ví dụ, ở trạng thái 8 ta sẽ được lấy đi
+1, 2 hoặc 4 que diêm, nhưng ở trạng thái 7
+ta chỉ được phép lấy đi 1 que diêm.
+
+Hình sau đây minh họa các trạng thái
+$1 \ldots 9$ của trò chơi dưới dạng một \key{đồ thị trạng thái},
+trong đó các đỉnh là các trạng thái và các cạnh là các nước đi:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {$1$};
+\node[draw, circle] (2) at (2,0) {$2$};
+\node[draw, circle] (3) at (3.5,-1) {$3$};
+\node[draw, circle] (4) at (1.5,-2) {$4$};
+\node[draw, circle] (5) at (3,-2.75) {$5$};
+\node[draw, circle] (6) at (2.5,-4.5) {$6$};
+\node[draw, circle] (7) at (0.5,-3.25) {$7$};
+\node[draw, circle] (8) at (-1,-4) {$8$};
+\node[draw, circle] (9) at (1,-5.5) {$9$};
+
+\path[draw,thick,->,>=latex] (2) -- (1);
+\path[draw,thick,->,>=latex] (3) edge [bend right=20] (2);
+\path[draw,thick,->,>=latex] (4) edge [bend left=20] (2);
+\path[draw,thick,->,>=latex] (4) edge [bend left=20] (3);
+\path[draw,thick,->,>=latex] (5) edge [bend right=20] (4);
+\path[draw,thick,->,>=latex] (6) edge [bend left=20] (5);
+\path[draw,thick,->,>=latex] (6) edge [bend left=20] (4);
+\path[draw,thick,->,>=latex] (6) edge [bend right=40] (3);
+\path[draw,thick,->,>=latex] (7) edge [bend right=20] (6);
+\path[draw,thick,->,>=latex] (8) edge [bend right=20] (7);
+\path[draw,thick,->,>=latex] (8) edge [bend right=20] (6);
+\path[draw,thick,->,>=latex] (8) edge [bend left=20] (4);
+\path[draw,thick,->,>=latex] (9) edge [bend left=20] (8);
+\path[draw,thick,->,>=latex] (9) edge [bend right=20] (6);
+\end{tikzpicture}
+\end{center}
+
+Trạng thái cuối cùng của trò chơi này sẽ luôn là 1,
+một trạng thái thua, vì ta sẽ không thể đi thêm
+nước đi hợp lệ nào nữa.
+Ta phân loại các trạng thái $1 \ldots 9$ \như sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+\draw (1,0) grid (10,1);
+
+\node at (1.5,0.5) {$L$};
+\node at (2.5,0.5) {$W$};
+\node at (3.5,0.5) {$L$};
+\node at (4.5,0.5) {$W$};
+\node at (5.5,0.5) {$L$};
+\node at (6.5,0.5) {$W$};
+\node at (7.5,0.5) {$L$};
+\node at (8.5,0.5) {$W$};
+\node at (9.5,0.5) {$L$};
+
+\footnotesize
+\node at (1.5,1.4) {$1$};
+\node at (2.5,1.4) {$2$};
+\node at (3.5,1.4) {$3$};
+\node at (4.5,1.4) {$4$};
+\node at (5.5,1.4) {$5$};
+\node at (6.5,1.4) {$6$};
+\node at (7.5,1.4) {$7$};
+\node at (8.5,1.4) {$8$};
+\node at (9.5,1.4) {$9$};
+\end{tikzpicture}
+\end{center}
+
+Khá đáng ngạc nhiên là trong trò chơi này,
+tất cả trạng thái chẵn là các trạng thái thắng,
+trong khi đó tất cả trạng thái lẻ là các trạng thái thua.
+
+\section{Trò chơi Nim}
+
+\index{trò chơi nim}
+
+\key{Trò chơi nim} là một trò chơi đơn giản nhưng
+có một vai trò quan trọng trong lý thuyết trò chơi,
+vì rất nhiều trò chơi khác có thể áp dụng
+cùng một chiến thuật tương tự.
+Đầu tiên, ta sẽ tập trung vào nim,
+sau đó ta sẽ tổng quát hóa chiến thuật này
+sang các trò chơi khác.
+
+Có $n$ đống diêm trong nim,
+và mỗi đống diêm sẽ chứa một số lượng que diêm nhất định.
+Hai người chơi sẽ thay phiên nhau chơi theo lượt,
+vào mỗi lượt, người chơi sẽ chọn
+một đống diêm nào đó còn que diêm
+và lấy đi một số que diêm bất kỳ từ đó.
+Người nào lấy được que diêm cuối cùng sẽ là người dành chiến thắng.
+
+Các trạng thái trong nim sẽ có dạng là
+$[x_1,x_2,\ldots,x_n]$,
+trong đó $x_k$ chỉ số lượng que diêm còn lại trong đống diêm thứ $k$.
+Ví dụ, $[10,12,5]$ là một trạng thái
+có 3 đống diêm chứa 10, 12 và 5 que diêm.
+Trạng thái $[0,0,\ldots,0]$ là một trạng thái thua,
+vì ta sẽ không thể lấy đi bất kỳ que diêm nào,
+và đây sẽ luôn là trạng thái cuối cùng.
+
+\subsubsection{Phân tích}
+\index{tổng nim}
+
+Thực tế, ta có thể dễ dàng phân loại
+các trạng thái nim bằng cách tính
+\key{tổng nim} $s = x_1 \oplus x_2 \oplus \cdots \oplus x_n$,
+trong đó $\oplus$ là phép xor\footnote{Chiến thuật tối ưu
+cho nim được công bố vào năm 1901 bởi C. L. Bouton \cite{bou01}.}.
+Các trạng thái mà tổng nim bằng 0 đều là các trạng thái thua,
+và tất cả các trạng thái còn lại đều là trạng thái thắng.
+Ví dụ, tổng nim của
+$[10,12,5]$ là $10 \oplus 12 \oplus 5 = 3$,
+nên trạng thái này là một trạng thái thắng.
+
+Nhưng tổng nim liên quan gì đến trò chơi nim?
+Ta có thể giải thích điều này bằng cách xem xét
+cách tổng nim thay đổi khi trạng thái nim thay đổi.
+
+\textit{Trạng thái thua:}
+
+Trạng thái cuối cùng $[0,0,\ldots,0]$ là một trạng thái thua,
+và tổng nim của nó là 0, như ta kỳ vọng.
+Trong các trạng thái thua khác, bất kỳ nước đi nào cũng có thể
+dẫn đến một trạng thái thắng, vì khi một giá trị $x_k$ thay đổi,
+tổng nim cũng sẽ thay đổi, nên tổng nim
+sẽ khác 0 sau nước đi.
+
+\textit{Trạng thái thắng:}
+Ta có thể chuyển sang một trạng thái thua nếu
+tồn tại một đống diêm thứ $k$ nào đó mà $x_k \oplus s < x_k$.
+Trong trường hợp này, ta có thể lấy đi một vài que diêm từ
+đống diêm thứ $k$ sao cho sau đó nó có $x_k \oplus s$ que diêm.
+Lúc này ta đã chuyển sang được một trạng thái thua.
+Sẽ luôn luôn tồn tại một đống diêm $x_k$ nào đó
+có một bit ở vị trí bit 1 trái nhất của $s$.
+
+As an example, consider the state $[10,12,5]$.
+This state is a winning state,
+because its nim sum is 3.
+Thus, there has to be a move which
+leads to a losing state.
+Next we will find out such a move.
+
+Ta xét trạng thái $[10,12,5]$ làm ví dụ.
+Đây là một trạng thái thắng,
+vì tổng nim của nó là 3.
+Do đó, phải có một nước đi có thể
+dẫn tới một trạng thái thua.
+Tiếp theo ta sẽ tìm ra nước đi này.
+
+Tổng nim của trạng thái này được tính như sau:
+
+\begin{center}
+\begin{tabular}{r|r}
+10 & \texttt{1010} \\
+12 & \texttt{1100} \\
+5 & \texttt{0101} \\
+\hline
+3 & \texttt{0011} \\
+\end{tabular}
+\end{center}
+
+Trong trường hợp này, đống diêm có 10 que diêm
+là đống diêm duy nhất có một bit
+ở vị trí bit một trái nhất của tổng nim:
+
+\begin{center}
+\begin{tabular}{r|r}
+10 & \texttt{10\underline{1}0} \\
+12 & \texttt{1100} \\
+5 & \texttt{0101} \\
+\hline
+3 & \texttt{00\underline{1}1} \\
+\end{tabular}
+\end{center}
+
+Đống diêm sau đó sẽ phải còn lại
+$10 \oplus 3 = 9$ que diêm,
+nên ta sẽ lấy đi đúng 1 que.
+Sau đó, trạng thái sẽ trở thành $[9,12,5]$,
+một trạng thái thua.
+
+\begin{center}
+\begin{tabular}{r|r}
+9 & \texttt{1001} \\
+12 & \texttt{1100} \\
+5 & \texttt{0101} \\
+\hline
+0 & \texttt{0000} \\
+\end{tabular}
+\end{center}
+
+\subsubsection{Trò chơi Misère}
+
+\index{trò chơi misère}
+
+Trong \key{trò chơi misère}, mục tiêu của người chơi
+sẽ đi ngược với trò chơi nim tiêu chuẩn:
+người chơi nào lấy đi que diêm cuối cùng sẽ là người
+thua cuộc.
+Thực tế, trò chơi misère nim có thể chơi một cách tối ưu
+gần như y hệt cách chơi trò chơi nim tiêu chuẩn.
+
+Đầu tiên ta sẽ chơi trò chơi misère
+như một trò chơi tiêu chuẩn, sau đó thay đổi chiến thuật
+ở cuối trò chơi.
+Chiến thuật của chúng ta sẽ bắt đầu thay đổi khi mà ở mỗi
+đống diêm còn nhiều nhất một que diêm sau nước đi tiếp theo.
+
+Ở trò chơi tiêu chuẩn, ta nên chọn nước đi sao cho
+số lượng đống diêm có đúng một que diêm là số chẵn.
+Tuy vậy, trong trò chơi misère, ta chọn nước đi sao cho
+con số này là số lẻ.
+
+Nguyên nhân áp dụng chiến thuật này là vì luôn tồn tại
+một trạng thái khiến ta phải thay đổi chiến thuật,
+và đây là một trạng thái thắng vì nó
+có đúng một đống diêm có nhiều hơn một que diêm nên
+tổng nim sẽ khác 0.
+
+\section{Định lý Sprague–Grundy}
+
+\index{Định lý Sprague–Grundy}
+
+\key{Định lý Sprague–Grundy}\footnote{Định lý này được nghiên cứu 
+độc lập bởi R. Sprague \cite{spr35} và P. M. Grundy \cite{gru39}.} tổng quát hóa 
+strategy used in nim to all games that fulfil
+chiến thuật dùng trong trò chơi nim cho tất cả các các trò chơi
+thỏa mãn những điều kiện sau:
+
+\begin{itemize}[noitemsep]
+\item Có hai người chơi và họ chơi theo lượt.
+\item Trò chơi có thể chia thành các trạng thái, và các nước đi 
+hợp lệ ở một trạng thái không phụ thuộc vào việc đang là lượt của ai.
+\item Trò chơi kết thúc khi một người chơi không tìm ra nước đi hợp lệ.
+\item Trò chơi chắc chắn phải kết thúc.
+\item Người chơi phải có toàn bộ thông tin về các trạng thái
+cũng như các nước đi hợp lệ, và trò chơi không chứa yếu tố ngẫu nhiên.
+\end{itemize}
+Ý tưởng ở đây sẽ là, với mỗi trạng thái trò chơi,
+ta sẽ sẽ tính một số Grundy tương ứng với số lượng
+que diêm trong một đống diêm của trò chơi nim.
+Khi ta biết số Grundy của tất cả các trạng thái,
+ta có thể chơi trò chơi như một trò chơi nim.
+
+\subsubsection{Số Grundy}
+
+\index{Số Grundy}
+\index{hàm mex}
+
+\key{Số Grundy} của một trạng thái trò chơi là
+\[\textrm{mex}(\{g_1,g_2,\ldots,g_n\}),\]
+trong đó $g_1,g_2,\ldots,g_n$ là các số Grundy của
+các trạng thái có thể đi tới từ trạng thái hiện tại,
+và hàm mex trả về số nguyên không âm nhỏ nhất
+không nằm trong tập hợp.
+Ví dụ, $\textrm{mex}(\{0,1,3\})=2$.
+Nếu như tại trạng thái này không có nước đi nào hợp lệ,
+số Grundy của nó sẽ là 0, vì
+$\textrm{mex}(\emptyset)=0$.
+
+Ví dụ, trong đồ thị trạng thái sau:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {\phantom{0}};
+\node[draw, circle] (2) at (2,0) {\phantom{0}};
+\node[draw, circle] (3) at (4,0) {\phantom{0}};
+\node[draw, circle] (4) at (1,-2) {\phantom{0}};
+\node[draw, circle] (5) at (3,-2) {\phantom{0}};
+\node[draw, circle] (6) at (5,-2) {\phantom{0}};
+
+\path[draw,thick,->,>=latex] (2) -- (1);
+\path[draw,thick,->,>=latex] (3) -- (2);
+\path[draw,thick,->,>=latex] (5) -- (4);
+\path[draw,thick,->,>=latex] (6) -- (5);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\path[draw,thick,->,>=latex] (4) -- (2);
+\path[draw,thick,->,>=latex] (5) -- (2);
+\path[draw,thick,->,>=latex] (6) -- (2);
+\end{tikzpicture}
+\end{center}
+các số Grundy sẽ là:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\node[draw, circle] (1) at (0,0) {0};
+\node[draw, circle] (2) at (2,0) {1};
+\node[draw, circle] (3) at (4,0) {0};
+\node[draw, circle] (4) at (1,-2) {2};
+\node[draw, circle] (5) at (3,-2) {0};
+\node[draw, circle] (6) at (5,-2) {2};
+
+\path[draw,thick,->,>=latex] (2) -- (1);
+\path[draw,thick,->,>=latex] (3) -- (2);
+\path[draw,thick,->,>=latex] (5) -- (4);
+\path[draw,thick,->,>=latex] (6) -- (5);
+\path[draw,thick,->,>=latex] (4) -- (1);
+\path[draw,thick,->,>=latex] (4) -- (2);
+\path[draw,thick,->,>=latex] (5) -- (2);
+\path[draw,thick,->,>=latex] (6) -- (2);
+\end{tikzpicture}
+\end{center}
+Số Grundy của một trạng thái thua là 0,
+và số Grundy của một trạng thái thắng là một
+số dương.
+
+Số Grundy của một trạng thái tương ứng với
+số lượng que diêm trong một đống diêm trong trò chơi nim.
+Nếu số Grundy là 0, ta chỉ có thể di chuyển tới
+các trạng thái có số Grundy dương,
+và nếu số Grundy là $x>0$, ta có thể di chuyển
+tới các trạng thái có số Grundy trong khoảng
+$0,1,\ldots,x-1$.
+
+Lấy ví dụ bằng một trò chơi như sau: 
+người chơi sẽ di chuyển một nhân vật trong một ma trận.
+Mỗi ô vuông trong ma trận sẽ hoặc là sàn nhà hoặc là tường.
+Ở mỗi lượt, người chơi phải di chuyển
+nhân vật đi sang trái hoặc đi lên một số bước.
+Người cuối cùng đi được một nước đi hợp lệ
+sẽ là người dành chiến thắng.
+
+Hình sau đấy cho thấy một trạng thái xuất phát
+của trò chơi, trong đó @ chỉ nhân vật và *
+chỉ ô vuông mà nhân vật có thể đi tới.
+
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+  \begin{scope}
+    \fill [color=black] (0, 1) rectangle (1, 2);
+    \fill [color=black] (0, 3) rectangle (1, 4);
+    \fill [color=black] (2, 2) rectangle (3, 3);
+    \fill [color=black] (2, 4) rectangle (3, 5);
+    \fill [color=black] (4, 3) rectangle (5, 4);
+
+    \draw (0, 0) grid (5, 5);
+    
+    \node at (4.5,0.5) {@};
+    \node at (3.5,0.5) {*};
+    \node at (2.5,0.5) {*};
+    \node at (1.5,0.5) {*};
+    \node at (0.5,0.5) {*};
+    \node at (4.5,1.5) {*};
+    \node at (4.5,2.5) {*};
+    
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Các trạng thái của trò chơi sẽ là tất cả các
+ô sàn nhà của ma trận.
+Xét ma trận ở trên, các số Grundy sẽ như sau:
+
+\begin{center}
+\begin{tikzpicture}[scale=.65]
+  \begin{scope}
+    \fill [color=black] (0, 1) rectangle (1, 2);
+    \fill [color=black] (0, 3) rectangle (1, 4);
+    \fill [color=black] (2, 2) rectangle (3, 3);
+    \fill [color=black] (2, 4) rectangle (3, 5);
+    \fill [color=black] (4, 3) rectangle (5, 4);
+
+    \draw (0, 0) grid (5, 5);
+    
+    \node at (0.5,4.5) {0};
+    \node at (1.5,4.5) {1};
+    \node at (2.5,4.5) {};
+    \node at (3.5,4.5) {0};
+    \node at (4.5,4.5) {1};
+
+    \node at (0.5,3.5) {};
+    \node at (1.5,3.5) {0};
+    \node at (2.5,3.5) {1};
+    \node at (3.5,3.5) {2};
+    \node at (4.5,3.5) {};
+
+    \node at (0.5,2.5) {0};
+    \node at (1.5,2.5) {2};
+    \node at (2.5,2.5) {};
+    \node at (3.5,2.5) {1};
+    \node at (4.5,2.5) {0};
+
+    \node at (0.5,1.5) {};
+    \node at (1.5,1.5) {3};
+    \node at (2.5,1.5) {0};
+    \node at (3.5,1.5) {4};
+    \node at (4.5,1.5) {1};
+
+    \node at (0.5,0.5) {0};
+    \node at (1.5,0.5) {4};
+    \node at (2.5,0.5) {1};
+    \node at (3.5,0.5) {3};
+    \node at (4.5,0.5) {2};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Ta có thể thấy mỗi trạng thái của trò chơi
+tương ứng với một trạng thái trong một trò chơi nim.
+Ví dụ, số Grundy cho ô phải dưới là 2,
+nên đây là một trạng thái thắng.
+Ta có thể đi tới một trạng thái thua
+và dành chiến thắng bằng cách di chuyển
+4 bước sang trái hoặc 2 bước lên trên.
+
+Lưu ý rằng không giống với trò chơi nim gốc,
+ta có thể di chuyển tới một trạng thái có số
+Grundy lớn hơn trạng thái hiện tại.
+Tuy nhiên, đối thủ luôn có thể chọn một nước đi
+để hủy nước đi này. Do đó, việc thoát khỏi một
+trạng thái thua là không thể.
+
+\subsubsection{Trò chơi con}
+
+Tiếp theo chúng ta sẽ giả sử rằng trò chơi sẽ bao gồm
+nhiều trò chơi con, và trong mỗi lượt, người chơi
+sẽ chọn và thực hiện một nước đi trong một trò chơi con nào đấy.
+Trò chơi kết thúc khi một người chơi không thể đưa ra
+một nước đi hợp lệ nào.
+
+Trong trường hợp này, số Grundy của một trò chơi
+là tổng nim của các số Grundy của các trò chơi con.
+Ta có thể chơi như một trò chơi nim
+bằng cách tính tất cả số Grundy của các trò chơi con
+và tổng nim của chúng.
+
+Lấy ví dụ một trò chơi gồm ba ma trận.
+Trong trò chơi này, ở mỗi lượt, người chơi sẽ chọn
+một trong các ma trận và di chuyển nhân vật trong ma trận.
+Giả sử trạng thái xuất phát của trò chơi là như sau:
+
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[scale=.55]
+  \begin{scope}
+    \fill [color=black] (0, 1) rectangle (1, 2);
+    \fill [color=black] (0, 3) rectangle (1, 4);
+    \fill [color=black] (2, 2) rectangle (3, 3);
+    \fill [color=black] (2, 4) rectangle (3, 5);
+    \fill [color=black] (4, 3) rectangle (5, 4);
+
+    \draw (0, 0) grid (5, 5);
+
+    \node at (4.5,0.5) {@};
+
+    \end{scope}
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=.55]
+  \begin{scope}
+    \fill [color=black] (1, 1) rectangle (2, 3);
+    \fill [color=black] (2, 3) rectangle (3, 4);
+    \fill [color=black] (4, 4) rectangle (5, 5);
+
+    \draw (0, 0) grid (5, 5);
+    
+    \node at (4.5,0.5) {@};
+
+  \end{scope}
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=.55]
+  \begin{scope}
+    \fill [color=black] (1, 1) rectangle (4, 4);
+
+    \draw (0, 0) grid (5, 5);
+    
+    \node at (4.5,0.5) {@};
+  \end{scope}
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+
+Các số Grundy cho các ma trận sẽ là:
+
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tikzpicture}[scale=.55]
+  \begin{scope}
+    \fill [color=black] (0, 1) rectangle (1, 2);
+    \fill [color=black] (0, 3) rectangle (1, 4);
+    \fill [color=black] (2, 2) rectangle (3, 3);
+    \fill [color=black] (2, 4) rectangle (3, 5);
+    \fill [color=black] (4, 3) rectangle (5, 4);
+
+    \draw (0, 0) grid (5, 5);
+
+    \node at (0.5,4.5) {0};
+    \node at (1.5,4.5) {1};
+    \node at (2.5,4.5) {};
+    \node at (3.5,4.5) {0};
+    \node at (4.5,4.5) {1};
+
+    \node at (0.5,3.5) {};
+    \node at (1.5,3.5) {0};
+    \node at (2.5,3.5) {1};
+    \node at (3.5,3.5) {2};
+    \node at (4.5,3.5) {};
+
+    \node at (0.5,2.5) {0};
+    \node at (1.5,2.5) {2};
+    \node at (2.5,2.5) {};
+    \node at (3.5,2.5) {1};
+    \node at (4.5,2.5) {0};
+
+    \node at (0.5,1.5) {};
+    \node at (1.5,1.5) {3};
+    \node at (2.5,1.5) {0};
+    \node at (3.5,1.5) {4};
+    \node at (4.5,1.5) {1};
+
+    \node at (0.5,0.5) {0};
+    \node at (1.5,0.5) {4};
+    \node at (2.5,0.5) {1};
+    \node at (3.5,0.5) {3};
+    \node at (4.5,0.5) {2};
+    \end{scope}
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=.55]
+  \begin{scope}
+    \fill [color=black] (1, 1) rectangle (2, 3);
+    \fill [color=black] (2, 3) rectangle (3, 4);
+    \fill [color=black] (4, 4) rectangle (5, 5);
+
+    \draw (0, 0) grid (5, 5);
+
+    \node at (0.5,4.5) {0};
+    \node at (1.5,4.5) {1};
+    \node at (2.5,4.5) {2};
+    \node at (3.5,4.5) {3};
+    \node at (4.5,4.5) {};
+
+    \node at (0.5,3.5) {1};
+    \node at (1.5,3.5) {0};
+    \node at (2.5,3.5) {};
+    \node at (3.5,3.5) {0};
+    \node at (4.5,3.5) {1};
+
+    \node at (0.5,2.5) {2};
+    \node at (1.5,2.5) {};
+    \node at (2.5,2.5) {0};
+    \node at (3.5,2.5) {1};
+    \node at (4.5,2.5) {2};
+
+    \node at (0.5,1.5) {3};
+    \node at (1.5,1.5) {};
+    \node at (2.5,1.5) {1};
+    \node at (3.5,1.5) {2};
+    \node at (4.5,1.5) {0};
+
+    \node at (0.5,0.5) {4};
+    \node at (1.5,0.5) {0};
+    \node at (2.5,0.5) {2};
+    \node at (3.5,0.5) {5};
+    \node at (4.5,0.5) {3};
+  \end{scope}
+\end{tikzpicture}
+&
+\begin{tikzpicture}[scale=.55]
+  \begin{scope}
+    \fill [color=black] (1, 1) rectangle (4, 4);
+
+    \draw (0, 0) grid (5, 5);
+
+    \node at (0.5,4.5) {0};
+    \node at (1.5,4.5) {1};
+    \node at (2.5,4.5) {2};
+    \node at (3.5,4.5) {3};
+    \node at (4.5,4.5) {4};
+
+    \node at (0.5,3.5) {1};
+    \node at (1.5,3.5) {};
+    \node at (2.5,3.5) {};
+    \node at (3.5,3.5) {};
+    \node at (4.5,3.5) {0};
+
+    \node at (0.5,2.5) {2};
+    \node at (1.5,2.5) {};
+    \node at (2.5,2.5) {};
+    \node at (3.5,2.5) {};
+    \node at (4.5,2.5) {1};
+
+    \node at (0.5,1.5) {3};
+    \node at (1.5,1.5) {};
+    \node at (2.5,1.5) {};
+    \node at (3.5,1.5) {};
+    \node at (4.5,1.5) {2};
+
+    \node at (0.5,0.5) {4};
+    \node at (1.5,0.5) {0};
+    \node at (2.5,0.5) {1};
+    \node at (3.5,0.5) {2};
+    \node at (4.5,0.5) {3};
+  \end{scope}
+\end{tikzpicture}
+\end{tabular}
+\end{center}
+
+
+Ở trạng thái xuất phát, tổng nim của các số Grundy
+là $2 \oplus 3 \oplus 3 = 2$, nên
+người chơi thứ nhất có thể dành chiến thắng.
+Một nước đi tối ưu là đi lên trên 2 bước
+ở ma trận đầu tiên và được tổng nim là
+$0 \oplus 3 \oplus 3 = 0$.
+
+\subsubsection{Trò chơi của Grundy}
+
+Đôi khi một nước đi trong trò chơi sẽ chia trò chơi
+thành nhiều trò chơi con độc lập với nhau.
+Trong trường hợp này, số Grundy của trò chơi là
+
+\[\textrm{mex}(\{g_1, g_2, \ldots, g_n \}),\]
+trong đó $n$ là số lượng các nước đi hợp lệ và
+\[g_k = a_{k,1} \oplus a_{k,2} \oplus \ldots \oplus a_{k,m},\]
+trong đó nước đi thứ $k$ sẽ tạo ra các trò chơi con
+có số Grundy là $a_{k,1},a_{k,2},\ldots,a_{k,m}$.
+
+\index{Trò chơi của Grundy}
+
+Một ví dụ cụ thể là \key{trò chơi của Grundy}.
+Ban đầu, có một đống diêm gồm $n$ que diêm.
+Ở mỗi lượt, người chơi sẽ chọn một đống diêm và chia
+thành hai đống diêm không rỗng sao cho các đống diêm có
+số lượng khác nhau.
+Người cuối cùng thực hiện được một cách chia hợp lệ
+là người thắng cuộc.
+
+Gọi $f(n)$ là số Grundy của một đống diêm
+gồm $n$ que diêm.
+Số Grundy có thể được tính bằng cách duyệt qua
+tất cả các cách chia đống diêm thành hai đống diêm nhỏ hơn.
+Ví dụ, với $n=8$, các cách chia sẽ là
+$1+7$, $2+6$ and $3+5$, nên
+\[f(8)=\textrm{mex}(\{f(1) \oplus f(7), f(2) \oplus f(6), f(3) \oplus f(5)\}).\]
+
+Trong trò chơi này, giá trị $f(n)$ dựa vào các giá trị
+$f(1),\ldots,f(n-1)$.
+Có hai trường hợp cơ bản là $f(1)=f(2)=0$,
+vì ta không thể chia những đống diêm có 1 hay 2
+que diêm được.
+Các số Grundy đầu tiên sẽ là:
+\[
+\begin{array}{lcl}
+f(1) & = & 0 \\
+f(2) & = & 0 \\
+f(3) & = & 1 \\
+f(4) & = & 0 \\
+f(5) & = & 2 \\
+f(6) & = & 1 \\
+f(7) & = & 0 \\
+f(8) & = & 2 \\
+\end{array}
+\]
+Số Grundy cho trường hợp $n=8$ là 2,
+nên ta có thể dành chiến thắng trò chơi.
+Để chiến thắng, ta có thể chia đống diêm thành
+$1+7$, vì $f(1) \oplus f(7) = 0$.

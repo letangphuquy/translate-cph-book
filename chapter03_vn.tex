@@ -5,6 +5,8 @@
 \key{Sắp xếp}
 là một bài toán nền tảng trong thiết kế thuật toán.
 Rất nhiều thuật toán áp dụng sắp xếp
+là một bài toán nền tảng trong thiết kế thuật toán.
+Rất nhiều thuật toán áp dụng sắp xếp
 bởi dữ liệu sau khi được sắp xếp theo một trật tự
 cụ thể thì có thể được xử lý một cách dễ dàng hơn.
 
@@ -186,9 +188,8 @@ các phần tử như sau:
 
 \index{nghịch thế}
 
-Sắp xếp nổi bọt là một ví dụ của một
-thuật toán sắp xếp phụ thuộc vào việc
-hoán đổi vị trí các phần tử trong mảng.
+Sắp xếp nổi bọt là một ví dụ của các thuật toán sắp xếp 
+mà luôn hoán đổi các phần tử \emph{liên tiếp} trong mảng.
 Cần lưu ý rằng, độ phức tạp thời gian
 của thuật toán trên \emph{luôn luôn}
 tối thiểu là $O(n^2)$, vì trong trường hợp xấu nhất,
@@ -198,6 +199,7 @@ Một khái niệm quan trọng liên quan tới
 các thuật toán sắp xếp là \key{cặp nghịch thế}:
 một cặp phần tử trong mảng
 $(\texttt{array}[a],\texttt{array}[b])$ mà
+$a<b$ và $\texttt{array}[a]>\texttt{array}[b]$,
 $a<b$ và $\texttt{array}[a]>\texttt{array}[b]$,
 hay nói cách khác là những cặp phần tử đứng sai vị trí.
 Ví dụ, mảng
@@ -234,7 +236,7 @@ thời gian của thuật toán sẽ ít nhất là $O(n^2)$.
 
 \index{Sắp xếp trộn}
 
-Ta có thể sắp xếp một mảng một cách hiệu quả với
+Ta có thể sắp xếp mảng một cách hiệu quả với
 độ phức tạp thời gian là $O(n \log n)$ bằng cách sử dụng
 những thuật toán không chỉ đơn thuần đổi chỗ hai phần tử liên tiếp.
 Một trong các thuật toán đó là \key{sắp xếp trộn}\footnote{Theo \cite{knu983},
@@ -394,7 +396,7 @@ Từ đó, ta có bất đẳng thức
 \[ \log_2(n!) \ge (n/2) \cdot \log_2(n/2),\]
 vì vậy chiều cao của cây, hay số bước tối thiểu
 của một thuật toán sắp xếp trong trường hợp
-xấu nhất sẽ không nhỏ hơn $n \log n$.
+xấu nhất sẽ tối thiểu $n \log n$.
 \newpage
 
 \subsubsection{Sắp xếp đếm phân phối}
@@ -407,7 +409,7 @@ so sánh các phần tử của mảng mà sử dụng những
 thông tin khác.
 Một ví dụ chính là thuật toán \key{sắp xếp đếm phân phối}.
 Thuật toán này sẽ sắp xếp mảng trong thời gian $O(n)$ nếu
-tất cả phần tử trong mảng là số nguyên từ $0 \ldots c$ and $c=O(n)$.
+tất cả phần tử trong mảng là số nguyên từ $0 \ldots c$ và $c=O(n)$.
 
 Thuật toán sẽ tạo một một \emph{mảng đếm},
 có chỉ số của nó là giá trị của
@@ -619,7 +621,7 @@ sort(v.begin(), v.end(), comp);
 Phương pháp tổng quát để tìm một phần tử trong
 một mảng là dùng một vòng \texttt{for} 
 duyệt qua tất cả các phần tử của mảng.
-VÍ dụ, đoạn mã sau sẽ tìm vị trí của giá trị
+Ví dụ, đoạn mã sau sẽ tìm vị trí của giá trị
 $x$ trong một mảng:
 
 \begin{lstlisting}
@@ -688,11 +690,15 @@ là duyệt qua các phần tử của mảng một cách hiệu quả.
 Ý tưởng ở đây là ta sẽ "nhảy" trên mảng và giảm dần
 tốc độ khi ta tiến tới gần vị trí cần tìm.
 
-Thuật toán sẽ duyệt qua mảng từ trái sang phải, 
-với độ dài bước nhảy ban đầu là $n/2$. 
-Ở mỗi bước, độ dài sẽ được giảm đi một nửa: 
-đầu tiên là $n/4$, sau đó $n/8$, $n/16$, vv. 
-Thuật toán sẽ dừng khi độ dài trở về $1$.
+Thuật toán sẽ duyệt qua mảng từ trái sang phải,
+với độ dài bước nhảy ban đầu là $n/2$.
+Ở mỗi bước, độ dài sẽ giảm đi một nửa:
+đầu tiên là $n/4$, sau đó $n/8$, $n/16$, vv.
+Thuật toán sẽ dừng khi độ dài trở về 1.
+
+Sau khi nhảy, hoặc là mục tiêu được tìm thấy 
+hoặc ta biết rằng nó không có trong mảng.
+
 \newpage
 
 Cài đặt thuật toán trên như sau:
@@ -759,12 +765,13 @@ cout << r.second-r.first << "\n";
 Một ứng dụng quan trọng của tìm kiếm nhị phân là
 tìm vị trí mà tại đó một \emph{hàm} thay đổi giá trị.
 Giả sử ta cần tìm giá trị $k$ nhỏ nhất
-là một đáp án hợp lệ cho một bài toán.
+là một nghiệm hợp lệ cho một bài toán.
 Ta có hàm $\texttt{ok}(x)$
-sẽ trả về \texttt{true} nếu $x$ là đáp án hợp lệ 
+sẽ trả về \texttt{true} nếu $x$ là nghiệm hợp lệ 
 và ngược lại trả về \texttt{false}.
 Ngoài ra, ta biết rằng $\texttt{ok}(x)$ là \texttt{false}
 khi $x<k$ và \texttt{true} khi $x \ge k$.
+Tình huống trên được mô tả bằng hình sau:
 Tình huống trên được mô tả bằng hình sau:
 
 \begin{center}
@@ -822,7 +829,7 @@ $f(x)<f(x+1)$.
 Từ đây suy ra $k=x+1$
 vì $f(x+1)>f(x+2)$.
 
-Đoạn mã sau đây là cài đặt của ý tưởng trên.
+Đoạn mã sau đây thực hiện tìm kiếm.
 
 \begin{lstlisting}
 int x = -1;
