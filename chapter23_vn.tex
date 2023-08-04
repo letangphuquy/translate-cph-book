@@ -2,8 +2,8 @@
 
 \index{matrix}
 
-Một \key{ma trận} là một khái niệm toán học
-tương ứng với một mảng hai chiều 
+Khái niệm \key{ma trận} trong toán học
+tương đương với mảng hai chiều 
 trong lập trình. Ví dụ,
 \[
 A = 
@@ -38,9 +38,10 @@ là một véc-tơ chứa 3 phần tử.
 
 \index{transpose}
 
-\key{Ma trận chuyển vị} $A^T$ của ma trận $A$
-nhận được khi các hàng và cột của $A$ 
-được hoán đổi, tức là, $A^T[i,j]=A[j,i]$:
+\key{Ma trận chuyển vị} $A^T$ của ma trận $A$ 
+là ma trận nhận được khi ta 
+hoán đổi các hàng và cột của $A$, 
+tức là $A^T[i,j]=A[j,i]$:
 \[
 A^T = 
  \begin{bmatrix}
@@ -67,10 +68,10 @@ S =
  \end{bmatrix}
 \]
 
-\section{Thao tác}
+\section{Phép tính}
 
-Tổng $A+B$ của hai ma trận $A$ và $B$
-được định nghĩa nếu hai ma trận có cùng kích thước.
+Phép tính cộng $A+B$ được định nghĩa với hai ma trận $A$ và $B$
+có cùng kích thước.
 Kết quả là một ma trận mà trong đó, mỗi phần tử
 là tổng của hai phần tử tương ứng 
 trong $A$ và $B$.
@@ -98,7 +99,7 @@ Ví dụ,
  \end{bmatrix}.
 \]
 
-Nhân một ma trận $A$ với một giá trị $x$ có nghĩa là
+Nhân ma trận $A$ với một giá trị $x$ có nghĩa là
 mỗi phần tử của $A$ được nhân với $x$.
 Ví dụ,
 \[
@@ -133,7 +134,7 @@ AB[i,j] = \sum_{k=1}^n A[i,k] \cdot B[k,j].
 \]
 
 Ý tưởng đó là mỗi phần tử của $AB$
-là tổng của tích các phần tử của $A$ và $B$
+là tổng của tích các phần tử tương ứng trong $A$ và $B$, 
 như hình sau:
 
 \begin{center}
@@ -182,11 +183,11 @@ Ví dụ,
 Phép nhân ma trận có tính chất kết hợp,
 nghĩa là $A(BC)=(AB)C$,
 nhưng nó không có tính chất giao hoán,
-nghĩa là $AB = BA$ không thường đúng.
+nghĩa là $AB = BA$ không đúng với mọi $A,B$.
 
 \index{identity matrix}
 
-Một \textit{ma trận đơn vị} là một ma trận vuông
+\textit{Ma trận đơn vị} là một ma trận vuông
 mà mọi phần tử trên đường chéo đều bằng 1
 và tất cả các phần tử khác đều bằng 0.
 Ví dụ, ma trận sau đây
@@ -200,7 +201,7 @@ là một ma trận đơn vị $3 \times 3$:
 \]
 
 \begin{samepage}
-Phép nhân một ma trận với một ma trận đơn vị
+Phép nhân một ma trận với ma trận đơn vị
 không làm thay đổi ma trận đó. Ví dụ,
 \[
  \begin{bmatrix}
@@ -250,7 +251,7 @@ Ngoài ra còn có các thuật toán hiệu quả hơn
 độ phức tạp của thuật toán này là $O(n^{2.80735})$;
 hiện nay thuật toán tốt nhất \cite{gal14}
 chạy trong độ phức tạp $O(n^{2.37286})$.},
-nhưng chúng thường chỉ có ý nghĩa lý thuyết
+nhưng chúng thường chỉ có ý nghĩa trên lý thuyết
 và không cần thiết trong lập trình thi đấu.
 
 \subsubsection{Luỹ thừa của ma trận}
@@ -344,7 +345,7 @@ Ví dụ,
  \end{bmatrix}
 ) = 3 \cdot 6 - 4 \cdot 1 = 14 
 \]
-and
+và
 \[
 \det(
  \begin{bmatrix}
@@ -384,7 +385,7 @@ $A^{-1}$ sao cho $A \cdot A^{-1} = I$,
 trong đó $I$ là ma trận đơn vị.
 Như vậy $A^{-1}$ tồn tại
 khi và chỉ khi $\det(A) \neq 0$,
-và nó có thể được tính bằng công thức
+và nó có thể tính được bằng công thức
 
 \[A^{-1}[i,j] = \frac{C[j,i]}{det(A)}.\]
 
@@ -428,13 +429,13 @@ $f(0),f(1),\ldots,f(k-1)$
 và các giá trị lớn hơn 
 được tính theo công thức truy hồi
 \[f(n) = c_1 f(n-1) + c_2 f(n-2) + \ldots + c_k f (n-k),\]
-trong đó $c_1,c_2,\ldots,c_k$ là các hệ số hằng.
+trong đó các hệ số $c_1,c_2,\ldots,c_k$ là hằng.
 
 Quy hoạch động có thể được sử dụng để tính 
-bất kỳ giá trị $f(n)$ nào trong $O(kn)$ thời gian
+bất kỳ giá trị $f(n)$ nào trong độ phức tạp $O(kn)$
 bằng cách tính lần lượt các giá trị $f(0),f(1),\ldots,f(n)$.
 Tuy nhiên, nếu $k$ nhỏ, thì có thể tính $f(n)$
-một cách hiệu quả hơn trong $O(k^3 \log n)$ thời gian
+một cách hiệu quả hơn trong $O(k^3 \log n)$
 bằng cách sử dụng các phép tính ma trận.
 
 \subsubsection{Dãy số Fibonacci}
@@ -473,7 +474,7 @@ Như vậy, các giá trị $f(i)$ và $f(i+1)$ được cho dưới dạng
 ''đầu vào'' của $X$,
 và $X$ tính các giá trị $f(i+1)$ và $f(i+2)$ 
 từ chúng.
-Như vậy, ma trận $X$ có dạng như sau:
+Có một ma trận thỏa mãn:
 
 \[ X = 
  \begin{bmatrix}
@@ -515,7 +516,7 @@ Ví dụ,
   f(7) \\
  \end{bmatrix}.
 \]
-Như vậy, có thể tính $f(n)$ bằng công thức
+Vì thế, ta có thể tính $f(n)$ bằng công thức
 \[
  \begin{bmatrix}
   f(n) \\
@@ -539,15 +540,15 @@ X^n \cdot
  \end{bmatrix}.
 \]
 Giá trị của $X^n$ có thể được tính trong 
-$O(\log n)$ thời gian,
+$O(\log n)$,
 vì vậy giá trị của $f(n)$ cũng có thể được tính
-trong $O(\log n)$ thời gian.
+trong độ phức tạp $O(\log n)$.
 
 \subsubsection{Trường hợp tổng quát}
 
 Bây giờ xét trường hợp tổng quát hơn
 khi $f(n)$ là một hàm truy hồi tuyến tính bất kỳ.
-Mục tiêu là xây dựng một ma trận $X$
+Mục tiêu của ta là xây dựng một ma trận $X$
 sao cho
 
 \[ X \cdot
@@ -565,7 +566,7 @@ sao cho
   f(i+k) \\
  \end{bmatrix}.
 \]
-Một ma trận như vậy là
+Một ma trận thỏa mãn là
 \[
 X =
  \begin{bmatrix}
@@ -657,9 +658,9 @@ V^4= \begin{bmatrix}
   0 & 0 & 1 & 1 & 1 & 0 \\
  \end{bmatrix}
 \]
-chứa số lượng đường đi gồm 4 cạnh
+sẽ chứa số lượng đường đi gồm 4 cạnh
 giữa các đỉnh trong đồ thị.
-Ví dụ, $V^4[2,5]=2$,
+Chẳng hạn, $V^4[2,5]=2$,
 vì có hai đường đi gồm 4 cạnh
 từ đỉnh 2 đến đỉnh 5:
 $2 \rightarrow 1 \rightarrow 4 \rightarrow 2 \rightarrow 5$
@@ -672,8 +673,8 @@ Sử dụng ý tưởng tương tự trong một đồ thị có trọng số,
 ta có thể tính với mỗi cặp đỉnh đường đi ngắn nhất
 giữa chúng sao cho đường đi này có đúng $n$ cạnh.
 Để tính được điều này, ta phải định nghĩa phép nhân ma trận
-theo một cách mới, sao cho ta không tính số lượng đường đi
-mà cực tiểu hoá độ dài đường đi ngắn nhất.
+theo một cách mới, để cực tiểu hoá độ dài đường đi ngắn nhất
+thay vì tính số lượng đường đi.
 
 \begin{samepage}
 Ví dụ, xét đồ thị sau:
@@ -698,9 +699,10 @@ Ví dụ, xét đồ thị sau:
 \end{center}
 \end{samepage}
 
-Xây dựng một ma trận kề mà trong đó
-$\infty$ có nghĩa là không có cạnh,
-và các giá trị khác là trọng số của cạnh.
+Ta xây dựng một ma trận kề mà trong đó 
+nếu ô $(i,j)$ bằng $\infty$ tức nghĩa là 
+không tồn tại cạnh $(i,j)$,
+ngược lại thì trọng số cạnh $(i,j)$ chính bằng giá trị trong ô đó
 Ma trận kề của đồ thị này là
 \[
 V= \begin{bmatrix}
@@ -721,13 +723,12 @@ thành công thức
 \[
 AB[i,j] = \min_{k=1}^n A[i,k] + B[k,j]
 \]
-cho phép nhân ma trận, như vậy phép nhân ma trận sử dụng
-phép tìm giá trị nhỏ nhất thay vì tổng,
-và tổng các phần tử thay vì tích.
-Khi đó, lũy thừa ma trận tương ứng với
+cho phép nhân ma trận, ta tính được giá trị nhỏ nhất 
+thay vì tổng, và lấy tổng các phần tử trong $A,B$ thay vì tích.
+Nhờ sự thay đổi này, lũy thừa ma trận giờ tương ứng với
 đường đi ngắn nhất trong đồ thị.
 
-Ví dụ, với
+Ví dụ, vì
 \[
 V^4= \begin{bmatrix}
   \infty & \infty & 10 & 11 & 9 & \infty \\
@@ -751,8 +752,7 @@ $2 \rightarrow 1 \rightarrow 4 \rightarrow 2 \rightarrow 5$.
 
 \key{Định lý Kirchhoff}
 %\footnote{G. R. Kirchhoff (1824--1887) was a German physicist.}
-cung cấp một cách 
-tính số lượng cây khung của một đồ thị
+giúp ta tính số lượng cây khung của một đồ thị
 dưới dạng định thức của một ma trận đặc biệt.
 Ví dụ, đồ thị
 \begin{center}
@@ -804,7 +804,7 @@ có ba cây khung:
 \end{center}
 \index{Laplacean matrix}
 Để tính số lượng cây khung,
-ta xây dựng một \key{ma trận Laplacean} $L$,
+ta xây dựng một \key{ma trận Laplace} $L$,
 trong đó $L[i,i]$ là bậc của đỉnh $i$
 và $L[i,j]=-1$ nếu có cạnh nối giữa
 đỉnh $i$ và $j$, ngược lại $L[i,j]=0$.
