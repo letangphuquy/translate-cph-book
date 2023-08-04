@@ -2,10 +2,10 @@
 
 \index{tổ hợp}
 
-\key{Tổ hợp} nghiên cứu các phương pháp đếm
-các cấu hình của các đối tượng.
+\key{Tổ hợp} nghiên cứu những phương pháp đếm
+số cấu hình của các đối tượng.
 Thông thường, mục tiêu chính là tìm cách 
-đếm các cấu hình một cách hiệu quả 
+đếm số cấu hình một cách hiệu quả 
 mà không phải sinh ra từng cấu hình một.
 
 Ví dụ, xét bài toán
@@ -70,7 +70,7 @@ f(n)=2^{n-1},
 
 dựa trên việc có $n-1$ 
 vị trí có thể đặt dấu + trong tổng
-và ta có thể chọn bất kỳ tập con nào của chúng.
+và ta có thể chọn đặt vào bất kỳ tập con nào của những vị trí này.
 
 \section{Hệ số nhị thức}
 
@@ -316,7 +316,7 @@ có 6 cách:
 Trong trường hợp này, ta có thể giả sử rằng
 ban đầu có $k$ quả bóng được đặt vào các hộp 
 và có một hộp trống giữa 
-hai hộp liên tiếp.
+hai hộp chứa bóng liên tiếp.
 Công việc còn lại là chọn 
 vị trí cho các hộp trống còn lại.
 Có $n-2k+1$ hộp trống và $k+1$ vị trí cho chúng.
@@ -352,7 +352,7 @@ gồm $n$ dấu ngoặc trái và $n$ dấu ngoặc phải.
 
 Ví dụ, $C_3=5$ bởi vì 
 ta có thể tạo ra các dãy
-ngoặc đúng bằng cách sử dụng 
+ngoặc đúng sau đây bằng cách sử dụng 
 ba dấu ngoặc trái và ba dấu ngoặc phải:
 
 \begin{itemize}[noitemsep]
@@ -560,7 +560,7 @@ tương ứng với diện tích của vùng
 thuộc về ít nhất một hình tròn.
 Hình vẽ cho thấy ta có thể tính
 diện tích của $A \cup B$ bằng cách trước tiên cộng
-diện tích của $A$ và $B$ và sau đó trừ đi
+diện tích của $A$ và $B$ lại sau đó trừ đi
 diện tích của $A \cap B$.
 
 Ý tưởng tương tự có thể được áp dụng khi số lượng
@@ -595,7 +595,7 @@ Nếu phần giao chứa một số lẻ các tập,
 kích thước của nó được cộng vào kết quả,
 ngược lại kích thước của nó được trừ khỏi kết quả.
 
-Lưu ý rằng có các công thức tương tự
+Lưu ý rằng ta có công thức tương tự
 để tính 
 kích thước của phần giao từ kích thước của
 phần hợp. Ví dụ,
@@ -603,15 +603,15 @@ phần hợp. Ví dụ,
 và
 \[ |A \cap B \cap C| = |A| + |B| + |C| - |A \cup B|  - |A \cup C|  - |B \cup C| + |A \cup B \cup C| .\]
 
-\subsubsection{Hoán vị xáo trộn}
+\subsubsection{Hoán vị không bất động}
 
-\index{hoán vị xáo trộn}
+\index{hoán vị không bất động}
 
-Ta sẽ đi đếm đếm số lượng \key{hoán vị xáo trộn}
+Ta sẽ đi đếm đếm số lượng \key{hoán vị không bất động}
 của các phần tử $\{1,2,\ldots,n\}$, tức là các hoán vị
 mà không có phần tử nào ở vị trí ban đầu của nó.
 Ví dụ, khi $n=3$, có 
-hai hoán vị xáo trộn: $(2,3,1)$ và $(3,1,2)$.
+hai hoán vị không bất động: $(2,3,1)$ và $(3,1,2)$.
 
 Một cách tiếp cận để giải quyết bài toán này là sử dụng
 bao hàm-loại trừ.
@@ -626,7 +626,7 @@ X_3 & = & \{(1,2,3),(2,1,3)\} \\
 \end{array}
 \]
 
-Sử dụng các tập này, số lượng hoán vị xáo trộn bằng
+Sử dụng các tập này, số lượng hoán vị không bất động bằng
 \[ n! - |X_1 \cup X_2 \cup \cdots \cup X_n|, \]
 vì vậy chỉ cần tính kích thước của phần hợp.
 Sử dụng bao hàm-loại trừ, bài toán đưa về
@@ -640,11 +640,11 @@ $|X_1 \cup X_2 \cup X_3|$ is
  & = & 4, \\
 \end{array}
 \]
-vậy số lượng hoán vị xáo trộn là $3!-4=2$.
+vậy số lượng hoán vị không bất động là $3!-4=2$.
 
 Hoá ra bài toán này cũng có thể giải được
 mà không cần sử dụng bao hàm-loại trừ.
-Gọi $f(n)$ là số lượng hoán vị xáo trộn
+Gọi $f(n)$ là số lượng hoán vị không bất động
 của $\{1,2,\ldots,n\}$. Ta có thể sử dụng 
 công thức đệ quy sau:
 
@@ -658,7 +658,7 @@ công thức đệ quy sau:
 
 Công thức này có thể được suy ra bằng cách xét
 mọi khả năng của số 1
-trong hoán vị xáo trộn.
+trong hoán vị không bất động.
 Có $n-1$ cách để chọn một phần tử $x$
 thay thế vào vị trí của số 1.
 Trong mỗi cách chọn như thế, có hai trường hợp:
@@ -666,12 +666,12 @@ Trong mỗi cách chọn như thế, có hai trường hợp:
 \textit{Lựa chọn 1:} Ta cũng thay số 1 vào vị trí ban đầu
 của phần tử $x$.
 Sau đó, bài toán còn lại là xây dựng
-một hoán vị xáo trộn của $n-2$ phần tử.
+một hoán vị không bất động của $n-2$ phần tử.
 
 \textit{Lựa chọn 2:} Ta thay số 1 vào vị trí khác với 
 vị trí ban đầu của phần tử $x$.
-Bây giờ ta phải xây dựng một hoán vị xáo trộn
-cho $n-1$ phần tử, vì không thể thay thế
+Bây giờ ta phải xây dựng một hoán vị không bất động
+cho cả $n-1$ phần tử, vì không thể thay thế
 phần tử $x$ bằng phần tử 1, và tất cả mọi phần tử khác
 đều phải đổi vị trí.
 
@@ -682,20 +682,20 @@ phần tử $x$ bằng phần tử 1, và tất cả mọi phần tử khác
 \key{Bổ đề Burnside}
 %\footnote{Thực ra, Burnside không phải là người phát hiện ra bổ đề này; ông chỉ đề cập đến nó trong cuốn sách \cite{bur97}.}
 có thể được sử dụng để đếm
-số lượng cấu hình sao cho
-chỉ có một cấu hình được đếm
-cho mỗi nhóm các cấu hình đối xứng.
+số lượng cấu hình mà
+ta chỉ tính một đại diện
+trong mỗi một nhóm các cấu hình đối xứng.
 Bổ đề Burnside cho biết số lượng
 cấu hình là
 \[\sum_{k=1}^n \frac{c(k)}{n},\]
 trong đó có $n$ cách để thay đổi vị trí của một cấu hình,
-và có $c(k)$ cấu hình không thay đổi khi cách thứ $k$ được áp dụng.
+và có $c(k)$ cấu hình vẫn giống như cũ khi áp dụng cách thứ $k$.
 
 Ví dụ, hãy tính số lượng 
 dây chuyền có $n$ ngọc trai,
 mỗi ngọc trai có $m$ màu khác nhau.
-Hai dây chuyền được gọi là đối xứng nếu chúng
-giống nhau sau khi xoay.
+Hai dây chuyền được gọi là đối xứng nếu 
+sau khi xoay vòng, chúng giống nhau.
 Ví dụ, dây chuyền
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -741,13 +741,14 @@ $0,1,\ldots,n-1$ bước theo chiều kim đồng hồ.
 Nếu số bước là 0,
 tất cả $m^n$ dây chuyền vẫn giữ nguyên,
 và nếu số bước là 1,
-chỉ có $m$ dây chuyền mà mỗi ngọc trai
-có cùng màu giữ nguyên.
+chỉ có $m$ dây chuyền giống như cũ,
+đó là những dây mà mọi ngọc trai
+của nó có cùng màu.
 
 Tổng quát hơn, khi số bước là $k$,
 có tổng cộng
 \[m^{\textrm{gcd}(k,n)}\]
-dây chuyền giữ nguyên,
+dây chuyền giống ban đầu,
 trong đó $\textrm{gcd}(k,n)$ là ước chung lớn nhất
 của $k$ và $n$.
 Lý do cho điều này là các đoạn
@@ -767,15 +768,15 @@ với 3 màu là
 \key{Công thức Cayley}
 % \footnote{Công thức này được đặt theo tên A. Cayley,
 % người nghiên cứu nó vào năm 1889, nhưng công thức này đã được phát hiện sớm hơn bởi C. W. Borchardt vào năm 1860.}
-cho biết
-có $n^{n-2}$ cách để đánh số cho cây
+phát biểu rằng 
+có $n^{n-2}$ cách để gán nhãn cho cây
 gồm $n$ đỉnh.
-Các đỉnh được đánh số từ $1$ đến $n$,
+Các đỉnh được gán nhãn bằng các số từ $1$ đến $n$,
 và hai cây khác nhau
-nếu cấu trúc hoặc cách đánh số của chúng khác nhau.
+nếu cấu trúc hoặc cách gán nhãn của chúng khác nhau.
 
 \begin{samepage}
-Ví dụ, khi $n=4$, số lượng cách đánh số cho cây 
+Ví dụ, khi $n=4$, số lượng cách gán nhãn cho cây 
 là $4^{4-2}=16$:
 
 \begin{center}
@@ -822,9 +823,8 @@ là $4^{4-2}=16$:
 \end{center}
 \end{samepage}
 
-Tiếp theo ta sẽ xem cách mà
-công thức Cayley có thể được suy ra
-từ mã Prüfer.
+Tiếp theo ta sẽ xem cách rút ra
+công thức Cayley từ mã Prüfer.
 
 \subsubsection{Mã Prüfer}
 
@@ -832,12 +832,12 @@ từ mã Prüfer.
 
 \key{Mã Prüfer}
 %\footnote{Năm 1918, H. Prüfer đã chứng minh công thức Cayley bằng mã Prüfer \cite{pru18}.}
-là một dãy gồm $n-2$ số để mô tả một cách đánh số cho cây.
-Mã được xây dựng bằng cách xoá $n-2$ đỉnh lá khỏi cây.
-Ở mỗi bước, đỉnh lá có số nhỏ nhất được xoá,
-và số của đỉnh kề với nó được thêm vào mã.
+là một dãy gồm $n-2$ số để mô tả một cây có nhãn.
+Mã được xây dựng bằng cách lần lượt xoá $n-2$ đỉnh lá khỏi cây.
+Ở mỗi bước, ta xóa đỉnh lá có nhãn nhỏ nhất,
+và nhãn của đỉnh kề duy nhất với nó được thêm vào mã.
 
-Ví dụ, ta sẽ tính mã Prüfer 
+Ví dụ, hãy cùng tính mã Prüfer 
 của đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -905,10 +905,10 @@ Cuối cùng ta xoá đỉnh 4 và thêm đỉnh 2 vào mã:
 Do đó, mã Prüfer của đồ thị là $[4,4,2]$.
 
 Ta có thể xây dựng mã Prüfer cho bất kỳ cây nào,
-và quan trọng hơn,
+và quan trọng hơn là,
 cây ban đầu có thể được xây dựng lại
-từ mã Prüfer.
-Vì vậy, số lượng cách đánh số cho cây 
+từ mã Prüfer tương ứng.
+Vì thế, số lượng cách đánh số cho cây 
 $n$ đỉnh là
 $n^{n-2}$, bằng với số lượng mã Prüfer
 có độ dài $n$.
