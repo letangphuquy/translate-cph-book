@@ -106,7 +106,7 @@ Ví dụ trong cây:
 \path[draw,thick,-] (4) -- (9);
 \end{tikzpicture}
 \end{center}
-Quá trình duyệt theo chiều sâu được diễn ra như sau:
+Quá trình duyệt theo chiều sâu diễn ra như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -209,6 +209,7 @@ Ví dụ, đoạn con liên tiếp sau chứa các nút con của cây con gốc
 % \node at (8.5,1.4) {$9$};
 \end{tikzpicture}
 \end{center}
+
 Tận dụng điều này, ta có thể xử lý truy vấn liên quan
 tới cây con một cách hiệu quả.
 Ví dụ, xét bài toán mà tại đó mỗi nút được gán một giá trị và nhiệm vụ của ta
@@ -311,7 +312,7 @@ Ví dụ, mảng cho cây trên trông như sau:
 
 Sử dụng mảng này, ta có thể tính tổng 
 của bất kỳ cây con nào bằng cách trước tiên xác định kích thước của nó, 
-sau đó xác định giá trị của nút tương ứng.
+sau đó xác định giá trị của các nút tương ứng.
 Ví dụ, giá trị của cây con gốc $4$ có thể được tính như sau:
 
 \begin{center}
@@ -367,7 +368,7 @@ Ví dụ, giá trị của cây con gốc $4$ có thể được tính như sau:
 % \node at (8.5,1.4) {$9$};
 \end{tikzpicture}
 \end{center}
-Để trả lời các truy vấn này một cách hiệu quả ,
+Để trả lời các truy vấn này một cách hiệu quả,
 chỉ cần lưu ba giá trị của mỗi nút trên một cây chỉ số nhị phân hoặc
 cây phân đoạn là đủ.
 Sau đó, ta có thể thực hiện cả hai thao tác cập nhật giá trị 
@@ -677,6 +678,7 @@ và có tổng cộng là $2n-1$ nút trong mảng.
 Chúng ta lưu hai giá trị trong mảng:
 Định danh của nút và độ sâu của nút trong cây.
 Mảng sau sẽ tương ứng với cây trên:
+>>>>>>> main
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -742,7 +744,6 @@ của nút $a$ và $b$ bằng cách tìm nút với độ sâu \emph{nhỏ nhấ
 trong mảng nằm giữa $a$ và $b$.
 Ví dụ như, tổ tiên chung gần nhất của nút $5$ và $8$ 
 có thể được tìm như sau:
-
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -824,7 +825,6 @@ trả lời các truy vấn như vậy trong độ phức tạp thời gian $O(1
 sau khi tiền xử lý với độ phức tạp thời gian $O(n \log n)$.
 
 \subsubsection{Khoảng cách giữa các nút}
-
 Khoảng cách giữa nút $a$ và nút $b$
 bằng chính độ dài đường đi từ $a$ tới $b$.
 Thực chất, bài toán tính 
@@ -1050,6 +1050,7 @@ tương ứng với các nút 7,8 và 9.
 Việc gộp nút tại $s$ có thể được xử lý như sau:
 Ta duyệt qua các con của $s$
 và tại mỗi nút con $u$ ta kết hợp $\texttt{d}[s]$
+>>>>>>> main
 với $\texttt{d}[u]$.
 Chúng ta luôn sao chép nội dung từ $\texttt{d}[u]$
 sang $\texttt{d}[s]$.
@@ -1152,7 +1153,7 @@ nhỏ nhất của nút 5 và 8 là 2:
 \end{tikzpicture}
 \end{center}
 
-Sau đó, khi ta thăm nút 7 ,
+Sau đó, khi ta thăm nút 7,
 thuật toán kết luận rằng tổ 
 tiên chung nhỏ nhất của nút 2 và 7 là 1:
 
