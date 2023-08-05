@@ -25,7 +25,7 @@ Ví dụ, khi tung một xúc xắc,
 Để tính xác suất của một biến cố, ta có thể sử dụng toán
  tổ hợp hoặc mô phỏng lại quá trình xảy ra biến cố. 
  Ví dụ, chúng ta hãy tính xác suất để rút được ba lá bài có
- giá trị giống nhau từ một mộ bài
+ giá trị giống nhau từ một bộ bài
 (Ví dụ, $\spadesuit 8$, $\clubsuit 8$ và $\diamondsuit 8$).
 
 \subsubsection*{Phương pháp 1}
@@ -49,10 +49,13 @@ Do vậy, xác suất của biến cố trên là
 \subsubsection*{Phương pháp 2}
 
 Một cách khác để tính xác suất là mô phỏng lại quá trình xảy ra
- biến cố. Ở ví dụ trên, ta phải rút 3 lá, do đó quá trình gồm
- ba bước. Ta phải bảo đảm rằng kết quả của mỗi quá trình là một lượt rút trúng.
+ biến cố. Ở ví dụ trên, ta phải rút 3 lá, do đó quá trình gồm ba bước. 
+ Ta phải bảo đảm rằng tại mỗi bước trong quá trình, ta rút được lá bài thỏa mãn.
 
-Ta chắc chắn sẽ rút trúng ở lượt đầu tiên, vì không có hạn chế nào cả. Xác suất để rút trúng ở lượt thứ hai là $3/51$, vì còn lại 51 lá bài và có 3 trong số chúng có giá trị trùng với lá đầu tiên. Tương tự, xác suất rút trúng ở lượt thứ ba là $2/50$.
+Ta chắc chắn sẽ rút được ở lượt đầu tiên, vì chưa có hạn chế nào cả. 
+Xác suất để rút đúng ở lượt thứ hai là $3/51$, 
+vì còn lại 51 lá bài và có 3 trong số chúng có giá trị trùng với lá đầu tiên. 
+Tương tự, xác suất rút trúng ở lượt thứ ba là $2/50$.
 
 Xác suất của toàn bộ quá trình trên là
 
@@ -71,7 +74,7 @@ Bây giờ, chẳng hạn, ''kết quả là một số chẵn'' tương
  ứng với tập hợp
 \[A = \{2,4,6\}.\]
 
-Mỗi kết quả $x$ được gán bởi một xác suất $p(x)$. Khi đó,
+Mỗi kết quả $x$ được gán một xác suất $p(x)$. Khi đó,
  xác suất $P(A)$ của một biến cố $A$ có thể được tính bằng
  công thức
 \[P(A) = \sum_{x \in A} p(x).\]
@@ -102,14 +105,14 @@ Xác suất của phần bù $\bar A$ được tính bằng công thức
 \[P(\bar A)=1-P(A).\]
 
 Đôi khi, ta có thể giải quyết một bài toán một cách dễ dàng
- hơn với phần bù bằng cách giải quyết bài toán ngược lại.
+ hơn bằng cách tính phần bù của bài toán đối ngược.
  Ví dụ, xác suất để tung được ít nhất một mặt sáu khi tung
  một xúc xắc mười lần là
 \[1-(5/6)^{10}.\]
 
 Ở đây, $5/6$ là xác suất mà kết quả của một lần tung xúc xắc
  không phải là sáu, và $(5/6)^{10}$ là xác suất mà không
- lần tung nào có kết quả là sáu. Phần bù của điều này chính là câu
+ lần tung nào có kết quả là sáu. Phần bù của số này chính là câu
  trả lời cho bài toán trên.
 
 \subsubsection{Hợp}
@@ -126,7 +129,7 @@ Và xác suất của nó là
 \[P(A \cup B) = P(A)+P(B)-P(A \cap B)=1/2+1/2-1/6=5/6.\]
 
 Nếu các biến cố $A$ và $B$ \key{rời nhau}, tức là $A \cap B$
- rỗng, xác suất của biến cố $A \cup B$ đơn giản là
+ rỗng, xác suất của biến cố $A \cup B$ chỉ đơn giản là
 
 \[P(A \cup B)=P(A)+P(B).\]
 
@@ -143,7 +146,7 @@ là xác suất của biến cố $A$ khi biết rằng biến cố $B$ xảy ra
 Sử dụng dữ kiện trước đó,
 \[P(A | B)= 1/3,\]
 Vì tập các kết quả thuộc $B$ là ${1,2,3}$, và chỉ có một
- trong số chúng là chẵn.  Đây chính là xác suất của một kết
+ trong số chúng là chẵn. Đây chính là xác suất của một kết
  quả chẵn nếu chúng ta biết rằng kết quả nằm trong khoảng
  $1 \ldots 3$.
 
@@ -156,8 +159,8 @@ $A \cap B$ có thể được tính bằng công thức
 \[P(A \cap B)=P(A)P(B|A).\]
 Các biến cố $A$ và $B$ là \key{độc lập} nếu
 \[P(A|B)=P(A) \hspace{10px}\textrm{và}\hspace{10px} P(B|A)=P(B),\]
-Điều đó có nghĩa là việc biến cố $B$ xảy ra không làm thay
- đổi khả năng mà biến cố $A$ xảy ra, và ngược lại.
+Điều đó có nghĩa là việc biến cố $B$ có xảy ra không làm thay
+ đổi xác suất của biến cố $A$, và ngược lại.
  Trong trường hợp này, xác xuất của phép giao là
 \[P(A \cap B)=P(A)P(B).\]
 Ví dụ, khi rút một lá bài từ một bộ bài, các biến cố
@@ -181,8 +184,8 @@ Ví dụ, nếu kết quả tung được là $[4,6]$
 (nghĩa là đầu tiên ta tung được bốn và sau đó là sáu),
 thì giá trị của $X$ là 10.
 
-Ta biểu thị $P(X=x)$ là xác suất mà giá trị của biến ngẫu nhiên
- $X$ là $x$.
+Ta ký hiệu $P(X=x)$ là xác suất mà giá trị của biến ngẫu nhiên
+ $X$ bằng $x$.
  Ví dụ, khi tung hai xúc xắc, 
 $P(X=10)=3/36$,
 vì tổng số kết quả là 36 và có ba cách để đạt được tổng bằng
@@ -201,7 +204,7 @@ trong đó $x$ duyệt qua tất cả các giá trị có thể của $X$.
 Ví dụ, khi tung một xúc xắc, giá trị kỳ vọng là
 \[1/6 \cdot 1 + 1/6 \cdot 2 + 1/6 \cdot 3 + 1/6 \cdot 4 + 1/6 \cdot 5 + 1/6 \cdot 6 = 7/2.\]
 
-Một tính chất hữu ích của các giá trị kỳ vọng là \key{tuyến tính}.
+Một tính chất hữu ích của giá trị kỳ vọng là \key{tuyến tính}.
 Có nghĩa là tổng
 $E[X_1+X_2+\cdots+X_n]$
 luôn bằng tổng
@@ -253,7 +256,7 @@ bởi vì không có quả bóng nào được đặt trong hộp đó.
 
 \index{Phân phối}
 
-\key{Phân phối} của một biến ngẫu nhiên $X$ cho thấy xác suất
+\key{Phân phối} của một biến ngẫu nhiên $X$ cho biết xác suất
  của mỗi giá trị mà $X$ có thể có.
 Phân phối bao gồm các giá trị $P(X=x)$.
 Ví dụ, khi tung hai xúc xắc, phân phối cho tổng của chúng là:
@@ -271,14 +274,14 @@ Trong một \key{phân phối đều},
 biến ngẫu nhiên $X$ có thể có $n$ giá trị
 $a,a+1,\ldots,b$ và xác suất của mỗi giá trị là $1/n$.
 Ví dụ, khi tung xúc xắc, 
-$a=1$, $b=6$ và $P(X=x)=1/6$ cho mỗi giá trị $x$.
+$a=1$, $b=6$ và $P(X=x)=1/6$ với mỗi giá trị $x$.
 
 Giá trị kỳ vọng của $X$ trong một phân phối đều là
 \[E[X] = \frac{a+b}{2}.\]
 
 \index{Phân phối nhị thức}
 Trong một \key{phân phối nhị thức}, có $n$ lần thử được thực
-hiện và xác suất thành công của một lần thử là $p$.
+hiện và xác suất thành công của mỗi lần thử là $p$.
 Biến ngẫu nhiên $X$ đếm số lần thử thành công, 
 và xác suất của mỗi giá trị $x$ là
 \[P(X=x)=p^x (1-p)^{n-x} {n \choose x},\]
@@ -293,8 +296,8 @@ mặt sáu đúng ba lần là $(1/6)^3 (5/6)^7 {10 \choose 3}$.
 Giá trị kỳ vọng của $X$ trong một phân phối nhị thức là
 \[E[X] = pn.\]
 
-\index{Phân phối hình học}
-Trong một \key{phân phối hình học},
+\index{Phân phối cấp số nhân}
+Trong một \key{phân phối cấp số nhân},
 xác suất thành công của một lần thử là $p$,
 và ta sẽ tiếp tục cho đến khi lần thử thành công đầu tiên xảy ra.
 Biến ngẫu nhiên $X$ đếm số lượng lần thử kỳ vọng, và xác
@@ -306,7 +309,7 @@ công và $p$ tương ứng với lần thử đầu tiên thành công.
 Ví dụ, nếu ta tung xúc xắc cho đến khi tung được mặt sáu,
 xác suất để ta cần tung đúng 4 lần là $(5/6)^3 1/6$.
 
-Giá trị kỳ vọng của $X$ trong một phân phối hình học là
+Giá trị kỳ vọng của $X$ trong một phân phối cấp số nhân là
 \[E[X]=\frac{1}{p}.\]
 
 \section{Chuỗi Markov}
@@ -316,7 +319,7 @@ Giá trị kỳ vọng của $X$ trong một phân phối hình học là
 \key{Chuỗi Markov}
 % \footnote{A. A. Markov (1856--1922)
 % was a Russian mathematician.}
-là một quá trình ngẫu nhiên bao gồm các trạng thái và sự
+là một quá trình ngẫu nhiên chứa các trạng thái và sự
 chuyển tiếp giữa chúng.
 Với mỗi trạng thái, ta biết xác suất để di chuyển từ trạng thái
 đó đến những trạng thái khác.
@@ -332,7 +335,7 @@ Tính xác suất để chúng ta kết thúc ở tầng $m$ sau $k$ lượt
 di chuyển?
 
 Ở bài toán này, mỗi tầng của tòa nhà tương ứng với một trạng
-thái của một chỗi Markov.
+thái của một chuỗi Markov.
 Ví dụ, nếu $n=5$, đồ thị như sau:
 
 \begin{center}
@@ -357,9 +360,9 @@ Ví dụ, nếu $n=5$, đồ thị như sau:
 \end{tikzpicture}
 \end{center}
 
-Phân phối xác suất của một chuỗi Markov là một mảng
+Phân phối xác suất của một chuỗi Markov là một vector
 $[p_1,p_2,\ldots,p_n]$, với $p_k$ là xác suất để trạng thái
-hiện tại là $k$. Công thức $p_1+p_2+\cdots+p_n=1$ luôn đúng.
+hiện tại là $k$. Đẳng thức $p_1+p_2+\cdots+p_n=1$ luôn đúng.
 
 Trong trường hợp trên, phân phối ban đầu là
 $[1,0,0,0,0]$, vì ta luôn xuất phát ở tầng 1.
@@ -376,7 +379,7 @@ ta xét hết tất cả các khả năng mà ta có thể di chuyển.
 Bằng phương pháp này, ta có thể mô phỏng lại $m$ bước di chuyển
 trong thời gian $O(n^2 m)$.
 
-Các khả năng chuyển trạng thái của một chuỗi Markov cũng có
+Những chuyển tiếp trạng thái trong một chuỗi Markov cũng có
 thể được biểu diễn dưới dạng một ma trận, ma trận đó có thể
 dùng để cập nhật lại phân phối xác suất.
 Trong trường hợp trên, ma trận là
@@ -392,7 +395,7 @@ Trong trường hợp trên, ma trận là
 \]
 
 Khi ta nhân một phân phối xác suất với ma trận này, ta nhận
-được phân phối xác suất mới sau khi di chuyển một bước.
+được phân phối mới ứng với sau khi di chuyển một bước.
 Ví dụ, ta có thể di chuyển từ phân phối
 $[1,0,0,0,0]$ đến phân phối
 $[0,1,0,0,0]$ như sau:
@@ -431,7 +434,7 @@ $O(n^3 \log m)$.
 \index{Thuật toán ngẫu nhiên}
 
 Đôi lúc ta có thể sử dụng tính ngẫu nhiên để giải quyết vấn
-đề, ngay cả khi vấn đề đó không liên quan đến xác suất.
+đề, ngay cả khi bài toán đó không liên quan đến xác suất.
 Một \key{thuật toán ngẫu nhiên} là thuật toán được dựa trên
 sự ngẫu nhiên.
 
@@ -446,30 +449,30 @@ câu trả lời sai phải nhỏ.
 
 \key{Thuật toán Las Vegas} là thuật toán ngẫu nhiên
 luôn đưa ra câu trả lời chính xác, nhưng thời gian chạy của
-nó lại thay đổi ngẫu nhiên. mục đích là thiết kế một thuật toán
+nó lại thay đổi ngẫu nhiên. Mục đích là thiết kế một thuật toán
 hiệu quả với xác suất cao.
 
 Tiếp theo chúng ta sẽ đi qua ba bài toán ví dụ có thể được
 giải quyết bằng cách sử dụng tính ngẫu nhiên.
 
-\subsubsection{Thống kê bậc}
+\subsubsection{Thống kê thứ tự}
 
-\index{thống kê bậc}
+\index{thống kê thứ tự}
 
-\key{Thống kê bậc} $k$ của một mảng là phần tử ở vị trí $k$
+\key{Thống kê thứ tự} $k$ của một mảng là phần tử ở vị trí $k$
 sau khi sắp xếp lại mảng theo thứ tự tăng dần.
-Có thể dễ dàng tính được thống kê bậc bất kì của mảng trong
+Có thể dễ dàng tính được thống kê thứ tự bất kì của mảng trong
 thời gian $O(n \log n)$ bằng cách sắp xếp lại mảng, nhưng 
 có thật sự cần thiết phải sắp xếp lại toàn bộ mảng chỉ để tìm một
 phần tử?
 
-Trên thực tế, ta có thể tìm được thống kê bậc của một mảng
+Trên thực tế, ta có thể tìm được thống kê thứ tự của một mảng
 bằng cách sử dụng một thuật toán ngẫu nhiên mà không cần phải
 sắp xếp lại mảng. Thuật toán đó được gọi là \key{quickselect}\footnote{Năm 1961,
 C. A. R. Hoare đã công bố hai thuật toán có hiệu suất trung bình tốt:
 \index{quicksort} \index{quickselect}
 \key{quicksort} \cite{hoa61a} cho việc sắp xếp mảng và
-\key{quickselect} \cite{hoa61b} cho việc tìm thống kê bậc.}, là một thuật toán Las Vegas:
+\key{quickselect} \cite{hoa61b} cho việc tìm thống kê thứ tự.}, là một thuật toán Las Vegas:
 thời gian chạy của nó thường là $O(n)$, nhưng là $O(n^2)$
 trong trường hợp xấu nhất.
 
@@ -480,20 +483,21 @@ phần bên phải của mảng.
 Việc này mất thời gian $O(n)$ trong trường hợp có $n$ phần
 tử. Giả sử rằng phần bên trái chứa $a$ phần tử và phần bên
 phải chứa $b$ phần tử. nếu $a=k$, phần tử $x$ chính là
-thống kê bậc $k$ của mảng. Ngược lại, nếu $a>k$, ta tìm
-thống kê bậc $k$ theo cách đệ quy cho phần bên trái
-của mảng, và nếu $a<k$, ta tìm thống kê bậc $r$ cho phần
+thống kê thứ tự $k$ của mảng. Ngược lại, nếu $a>k$, ta 
+đệ quy xuống để tìm
+thống kê thứ tự $k$ cho phần bên trái
+của mảng, và nếu $a<k$, ta tìm thống kê thứ tự $r$ cho phần
 bên phải của mảng với $r=k-a$. Việc tìm kiếm được tiếp tục
 theo cách tương tự cho đến khi tìm được phần tử mong muốn.
 
 Mỗi khi một phần tử $x$ được chọn một cách ngẫu nhiên,
 kích thước của mảng giảm khoảng một nửa, do đó độ phức tạp
-để tìm thống kê bậc $k$ là khoảng 
+để tìm thống kê thứ tự $k$ là khoảng 
 \[n+n/2+n/4+n/8+\cdots < 2n = O(n).\]
 
 Trường hợp xấu nhất của thuật toán vẫn mất thời gian
-$O(n^2)$, vì có khả năng $x$ luôn được chọn theo cách mà
-nó là phần tử nhỏ nhất hoặc lớn nhất của mảng và ta cần
+$O(n^2)$, vì có khả năng $x$ luôn được chọn sao cho
+nó là phần tử nhỏ nhất hoặc lớn nhất của mảng khiến ta cần
 $O(n)$ bước để hoàn thành. Tuy nhiên, xác suất để điều này
 xảy ra là rất nhỏ đến nỗi mà nó chưa bao giờ xảy ra trong thực tế.
 
@@ -515,21 +519,21 @@ một thuật toán Monte Carlo \footnote{R. M. Freivalds đã công bố
 thuật toán này vào năm 1977 \cite{fre77}, và đôi khi nó được gọi
 là \index{thuật toán Freivalds} \key{thuật toán Freivalds}.}
 Với độ phức tạp thời gian chỉ là $O(n^2)$.
-Ý tưởng rất đơn giản: chúng ta chọn một mảng ngẫu nhiên
+Ý tưởng rất đơn giản: chúng ta chọn một vector ngẫu nhiên
 $X$ gồm $n$ phần tử, sau đó tính các ma trận $ABX$ và
-$CX$. Nếu $ABX=CX$, ta báo về rằng $AB=C$, ngược lại
-thì ta báo về $AB \neq C$.
+$CX$. Nếu $ABX=CX$, ta kết luận rằng $AB=C$, ngược lại
+thì ta kết luận $AB \neq C$.
 
 Độ phức tạp về thời gian của thuật toán là
 $O(n^2)$, vì ta có thể tính được ma trận $ABX$ và $CX$
 trong thời gian $O(n^2)$.
 Ta có thể tính được ma trận $ABX$ một cách hiệu quả
-bằng cách sử dụng biểu diễn $A(BX)$, vì vậy chỉ cần
+bằng cách viết $A(BX)$, vì vậy chỉ cần
 thực hiện hai phép nhân ma trận kích thước 
 $n \times n$ và $n \times 1$.
 
-Thuật toán trên có một hạn chế, có một xác suất nhỏ để
-nó mắc lỗi khi báo cáo rằng $AB=C$.
+Thuật toán trên có một hạn chế, có một xác suất nhỏ rằng
+nó kết luận sai $AB=C$.
 Ví dụ,
 \[
  \begin{bmatrix}
@@ -564,8 +568,8 @@ nhưng
 \]
 Tuy nhiên, trên thực tế, xác suất để thuật toán này
 mắc lỗi khá nhỏ, và ta có thể giảm xác suất này bằng
-cách xác minh kết quả bằng nhiều mảng ngẫu nhiên trước
-khi báo cáo rằng $AB=C$.
+cách xác minh kết quả bằng nhiều vector ngẫu nhiên trước
+khi kết luận rằng $AB=C$.
 
 \subsubsection{Tô màu đồ thị}
 
