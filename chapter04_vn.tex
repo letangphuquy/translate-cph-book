@@ -3,7 +3,7 @@
 \index{data structure}
 
 Một \key{cấu trúc dữ liệu} là một cách để lưu trữ thông tin trong bộ nhớ máy tính.
-Chọn cấu trúc dữ liệu hợp lý cho một bài toán là điều rất quan trọng, vì mỗi cấu trúc đều có những mặt thuận lợi và bất tiện riêng.
+Chọn cấu trúc dữ liệu hợp lý cho một bài toán là điều rất quan trọng, vì mỗi cấu trúc đều có những ưu điểm và nhược điểm riêng.
 Khi giải bài, câu hỏi quan trọng nhất cần đặt ra là: những thao tác nào cần được tối ưu trong cấu trúc dữ liệu mà ta sẽ chọn?
 
 Chương này sẽ giới thiệu một số cấu trúc dữ liệu quan trọng nhất trong Thư viện chuẩn (STL) của C++.
@@ -18,7 +18,7 @@ Phần sau của quyển sách này sẽ nói về những cấu trúc dữ li�
 Một \key{mảng động} là một mảng mà độ dài của nó có thể thay đổi được trong lúc chạy chương trình.
 Cấu trúc mảng động phổ biến nhất trong C++ là kiểu dữ liệu \texttt{vector}, và ta có thể sử dụng gần giống như một kiểu dữ liệu mảng bình thường.
 
-Đoạn code dưới đây sẽ tạo ra một vector rỗng và thêm ba phần tử vào đó:
+Đoạn mã dưới đây sẽ tạo ra một vector rỗng và thêm ba phần tử vào đó:
 % \inputminted[linenos]{cpp}{code_chap4/initvector.cpp}
 \begin{minted}{cpp}
 vector<int> v;
@@ -36,7 +36,7 @@ cout << v[2] << "\n"; // 5
 \end{minted}
 
 Hàm \texttt{size} trả về số phần tử trong vector. 
-Đoạn code dưới đây sẽ duyệt qua vector và in ra từng phần tử trong đó:
+Đoạn mã dưới đây sẽ duyệt qua vector và in ra từng phần tử trong đó:
 
 \begin{minted}{cpp}
 for (int i = 0; i < v.size(); i++) {
@@ -64,8 +64,7 @@ v.pop_back();
 cout << v.back() << "\n"; // 5
 \end{minted}
 
-Đoạn code sau đây tạo một vector với năm phần tử:
-
+Đoạn mã sau đây tạo một vector với năm phần tử:
 
 \begin{minted}{cpp}
 vector<int> v = {2,4,2,5,1};
@@ -83,7 +82,8 @@ vector<int> v(10, 5);
 \end{minted}
 
 Phần cài đặt bên trong của một vector thực ra sử dụng một mảng thường.
-Nếu độ dài của vector tăng và mảng đó không đủ phần tử, một mảng mới sẽ được tạo để dời toàn bộ phần tử từ mảng cũ sang.
+Nếu độ dài của vector tăng và mảng đó không đủ chỗ chứa phần tử, 
+một mảng mới sẽ được tạo để dời toàn bộ phần tử từ mảng cũ sang.
 Tuy nhiên, điều này không thường xuyên xảy ra, nên độ phức tạp trung bình của hàm \texttt{push\_back} là $\mathcal{O}(1)$.
 
 \index{string}
@@ -94,7 +94,7 @@ Các xâu có thể được ghép nối bằng phép toán \texttt{+}.
 Hàm $\texttt{substr}(k, x)$ trả về xâu con bắt đầu từ vị trí $k$ có độ dài $x$,
 và hàm $\texttt{find}(t)$ tìm vị trí xuất hiện đầu tiên của một xâu con \texttt{t}.
 
-Đoạn code sau đây minh hoạ một số phép tính trên xâu:
+Đoạn mã sau đây minh hoạ một số thao tác trên xâu:
 
 \begin{minted}{cpp}
 string a = "hatti";
@@ -116,12 +116,12 @@ Các thao tác cơ bản trên tập hợp gồm: chèn, tìm kiếm, và loại
 
 Thư viện chuẩn của C++ cung cấp hai cấu trúc tập hợp với cách cài đặt khác nhau:
 Cấu trúc \texttt{set} dựa trên một cây nhị phân cân bằng, và các thao tác được thực hiện trong thời gian $\mathcal{O}(\log n)$.
-Cấu trúc \texttt{unordered\_set} sử dụng hàm băm, và các theo tác chạy trong thời gian trung bình là $\mathcal{O}(1)$.
+Cấu trúc \texttt{unordered\_set} sử dụng hàm băm, và các thao tác chạy trong thời gian trung bình là $\mathcal{O}(1)$.
 
 Việc lựa chọn kiểu cài đặt nào của cấu trúc tập hợp thường tuỳ theo ý thích của mỗi người.
-Điểm mạnh của \texttt{set} là nó duy trì thứ tự của các phần tử và cung cấp những hàm mà không có trong \texttt{unordered\_set}. Ngược lại, \texttt{unordered\_set} trong nhiều trường hợp có thể tối ưu hơn.
+Điểm mạnh của \texttt{set} là nó duy trì thứ tự của các phần tử và cung cấp những hàm mà không có trong \texttt{unordered\_set}. Mặt khác, \texttt{unordered\_set} có thể hiệu quả hơn trong nhiều trường hợp .
 
-Đoạn code dưới đây tạo một tập hợp chứa các số nguyên, và mô phỏng một số thao tác. Hàm \texttt{insert} thêm một phần tử vào tập, hàm \texttt{count} trả về số lần xuất hiện của một giá trị trong tập, và hàm \texttt{erase} xoá đi một phần tử khỏi tập hợp.
+Đoạn mã dưới đây tạo một tập hợp chứa các số nguyên, và minh họa một số thao tác. Hàm \texttt{insert} thêm một phần tử vào tập, hàm \texttt{count} trả về số lần xuất hiện của một giá trị trong tập, và hàm \texttt{erase} xoá đi một phần tử khỏi tập hợp.
 
 \begin{minted}{cpp}
 set<int> s;
@@ -136,7 +136,7 @@ cout << s.count(3) << "\n"; // 0
 cout << s.count(4) << "\n"; // 1
 \end{minted}
 
-Một tập hợp có thể được sử dụng gần giống như một vector, nhưng không thể truy cập vào các phần tử sử dụng ký hiệu \texttt{[]}. Đoạn code dưới đây tạo ra một tập hợp, in ra số lượng phần tử trong tập, và duyệt qua từng phần tử của nó.
+Một tập hợp có thể được sử dụng gần giống như một vector, nhưng không thể truy cập vào các phần tử sử dụng ký hiệu \texttt{[]}. Đoạn mã dưới đây tạo ra một tập hợp, in ra số lượng phần tử trong tập, và duyệt qua từng phần tử của nó.
 
 \begin{minted}{cpp}
 set<int> s = {2,5,6,8};
@@ -146,7 +146,7 @@ for (auto x : s) {
 }
 \end{minted}
 
-Một tính chất quan trọng của tập hợp đó là tất cả các phần tử đều \emph{khác nhau}. Do đó, hàm \texttt{count} luôn trả về một trong hai giá trị: 0 (phần tử không có trong tập) hoặc 1 (phần tử có trong tập), và hàm \texttt{insert} không bao giờ thêm phần tử vào tập hợp nếu nó đã xuất hiện rồi. Đoạn code dưới đây sẽ minh họa điều này:
+Một tính chất quan trọng của tập hợp đó là tất cả các phần tử đều \emph{khác nhau}. Do đó, hàm \texttt{count} luôn trả về một trong hai giá trị: 0 (phần tử không có trong tập) hoặc 1 (phần tử có trong tập), và hàm \texttt{insert} không bao giờ thêm phần tử vào tập hợp nếu nó đã xuất hiện rồi. Đoạn mã dưới đây sẽ minh họa điều này:
 
 \begin{minted}{cpp}
 set<int> s;
@@ -156,8 +156,8 @@ s.insert(5);
 cout << s.count(5) << "\n"; // 1
 \end{minted}
 
-C++ cũng hỗ trợ cấu trúc \texttt{multiset} và \texttt{unordered\_multiset} hoạt động giống như \texttt{set}
-và \texttt{unordered\_set} nhưng có thể chứa nhiều phần tử cùng một giá trị. Ví dụ như đoạn code dưới đây, cả ba lần xuất hiện của phần tử 5 đều được thêm vào \texttt{multiset}:
+C++ cũng hỗ trợ cấu trúc \texttt{multiset} (đa tập) và \texttt{unordered\_multiset} hoạt động giống như \texttt{set}
+và \texttt{unordered\_set} nhưng có thể chứa nhiều phần tử cùng một giá trị. Ví dụ như đoạn mã dưới đây, cả ba lần xuất hiện của phần tử 5 đều được thêm vào \texttt{multiset}:
 
 \begin{minted}{cpp}
 multiset<int> s;
@@ -166,7 +166,7 @@ s.insert(5);
 s.insert(5);
 cout << s.count(5) << "\n"; // 3
 \end{minted}
-Hàm \texttt{erase} loại bỏ toàn bộ những lần xuất hiện của một phần tử của một phần tử trong một multiset:
+Hàm \texttt{erase} loại bỏ toàn bộ những lần xuất hiện của một giá trị trong một multiset:
 % The function \texttt{erase} removes
 % all instances of an element
 % from a multiset:
@@ -186,9 +186,9 @@ cout << s.count(5) << "\n"; // 2
 
 \index{map}
 
-Một \key{ánh xạ} là một mảng tổng quát gồm các cặp khóa-giá trị. Trong khi khóa trong một mảng bình thường là các số nguyên liên tiếp $0, 1, 2, 3, \ldots, n-1$, với $n$ là độ dài của mảng, thì các khóa của một ánh xạ có thể thuộc bất kỳ kiểu dữ liệu nào và cũng không nhất thiết phải là các giá trị liên tiếp nhau.
+Một \key{ánh xạ} là một kiểu dữ liệu được tổng quát hóa từ mảng, bao gồm các cặp khóa - giá trị. Trong khi khóa trong một mảng bình thường là các số nguyên liên tiếp $0, 1, 2, 3, \ldots, n-1$, với $n$ là độ dài của mảng, thì các khóa của một ánh xạ có thể thuộc bất kỳ kiểu dữ liệu nào và cũng không nhất thiết phải là các giá trị liên tiếp nhau.
 
-Thư viện chuẩn C++ bao gồm hai cách cài đặt của kiểu dữ liệu ánh xạ, tương ứng với hai cách cài của tập hợp: cấu trúc \mintinline{cpp}|map| dựa trên cây nhị phân cân bằng và việc truy cập phần tử tốn thời gian $\mathcal{O}(\log n)$, trong khi cấu trúc \mintinline{cpp}|unordered_map| thì sử dụng hàm băm và trung bình tốn $O(1)$ để truy cập phần tử.
+Thư viện chuẩn C++ bao gồm hai cách cài đặt của kiểu dữ liệu ánh xạ, tương ứng với hai kiểu của tập hợp: cấu trúc \mintinline{cpp}|map| dựa trên cây nhị phân cân bằng và việc truy cập phần tử tốn thời gian $\mathcal{O}(\log n)$, trong khi cấu trúc \mintinline{cpp}|unordered_map| thì sử dụng hàm băm và trung bình tốn $O(1)$ để truy cập phần tử.
 
 Đoạn mã dưới đây tạo ra một ánh xạ, với các khóa thuộc kiểu dữ liệu xâu, và các giá trị là các số nguyên.
 
@@ -201,14 +201,15 @@ cout << m["banana"] << "\n"; // 3
 \end{minted}
 
 Nếu bạn truy cập vào một giá trị khóa mà không có trong ánh xạ, thì khóa đó sẽ được tự động thêm vào ánh xạ với một giá trị mặc định.
-Ví dụ, ở đoạn code dưới đây, khóa ``aybabtu'' với giá trị 0 được thêm vào ánh xạ.
+Ví dụ, ở đoạn mã dưới đây, khóa ``aybabtu'' với giá trị 0 được thêm vào ánh xạ.
 
 \begin{minted}{cpp}
 map<string,int> m;
 cout << m["aybabtu"] << "\n"; // 0
 \end{minted}
-The function \texttt{count} checks
-if a key exists in a map:
+Hàm \texttt{count} kiểm tra xem liệu một khóa có tồn tại trong ánh xạ không:
+% The function \texttt{count} checks
+% if a key exists in a map:
 \begin{minted}{cpp}
 if (m.count("aybabtu")) {
     // key exists
@@ -229,7 +230,7 @@ Rất nhiều hàm trong thư viện chuẩn của C++ làm việc với con tr�
 Một \key{iterator} là một biến dùng để chỉ vào một phần tử trong một cấu trúc dữ liệu.
 
 Một trong những iterator thường dùng là \texttt{begin} và \texttt{end} định ra một dãy chứa hết tất cả các phần tử trong một cấu trúc dữ liệu.
-Con trỏ \texttt{begin} chỉ vào phần tử đầu tiên của cấu trúc dữ liệu, và con trỏ \texttt{end} chỉ vào vị trí \emph{ngay phía sau} phần tử cuối cùng.
+Con trỏ \texttt{begin} chỉ vào phần tử đầu tiên của cấu trúc dữ liệu, và con trỏ \texttt{end} chỉ vào vị trí \emph{ngay sau} phần tử cuối cùng.
 
 Chúng ta có thể nhìn hình minh họa dưới đây:
 
@@ -242,19 +243,19 @@ Chúng ta có thể nhìn hình minh họa dưới đây:
 \end{center}
 
 Hãy để ý vào sự bất tương xứng của hai iterator này: \texttt{s.begin()} chỉ vào một phần tử trong cấu trúc dữ liệu, trong khi \texttt{s.end()} lại chỉ ra ngoài cấu trúc dữ liệu.
-Vì thế, một dãy các phần tử liên tiếp được biểu diễn bởi các Iterator tương đồng với khái niệm \emph{nửa khoảng} trong lý thuyết tập hợp.
+Vì thế, một dãy các phần tử liên tiếp được biểu diễn bởi các iterator tương đồng với khái niệm \emph{nửa khoảng} trong lý thuyết tập hợp.
 % câu sau hơi có vấn đề
 % Note the asymmetry in the iterators:
 % \texttt{s.begin()} points to an element in the data structure,
 % while \texttt{s.end()} points outside the data structure.
 % Thus, the range defined by the iterators is \emph{half-open}.
 
-\subsubsection{Working with ranges}
+\subsubsection{Làm việc với đoạn con}
 
 Iterator được dùng trong các hàm thư viện chuẩn C++ mà có đầu vào gồm một dãy các phần tử trong một cấu trúc dữ liệu.
-Thông thường, chúng ta cần xử lý tất cả phần tử trong một cấu trúc, vì vậy hai con trỏ \texttt{begin} và \texttt{end} được cung cấp để dùng cho những hàm này.
+Thông thường, chúng ta cần xử lý tất cả phần tử trong một cấu trúc, vì vậy hai con trỏ \texttt{begin} và \texttt{end} được truyền cho những hàm này.
 
-Ví dụ, đoạn code dưới đây sắp xếp một vector sử dụng hàm \texttt{sort}, sau đó đảo ngược danh sách các phần tử sử dụng hàm \texttt{reverse}, và cuối cùng xáo trộn thứ tự các phần tử sử dụng hàm \texttt{random\_shuffle}.
+Ví dụ, đoạn mã dưới đây sắp xếp một vector sử dụng hàm \texttt{sort}, sau đó đảo ngược danh sách các phần tử sử dụng hàm \texttt{reverse}, và cuối cùng xáo trộn thứ tự các phần tử sử dụng hàm \texttt{random\_shuffle}.
 
 \index{sort@\texttt{sort}}
 \index{reverse@\texttt{reverse}}
@@ -275,7 +276,7 @@ reverse(a, a+n);
 random_shuffle(a, a+n);
 \end{minted}
 
-\subsubsection{Iterator tập hợp}
+\subsubsection{Iterator của set}
 
 Iterator thường được sử dụng để truy cập vào phần tử của một tập hợp.
 Đoạn mã dưới đây tạo ra một iterator \texttt{it} chỉ vào phần tử nhỏ nhất của một tập:
@@ -294,13 +295,13 @@ cout << *it << "\n";
 
 Iterator có thể được di chuyển sử dụng toán tử \texttt{++} (tiến) và \texttt{--} (lùi), cho biết iterator được di chuyển sang phần tử phần tử tiếp theo hay liền trước trong tập.
 
-Đoạn code sau đây in ra toàn bộ các phần tử theo thứ tự tăng dần:
+Đoạn mã sau đây in ra toàn bộ các phần tử theo thứ tự tăng dần:
 \begin{minted}{cpp}
 for (auto it = s.begin(); it != s.end(); it++) {
     cout << *it << "\n";
 }
 \end{minted}
-Đoạn mã dưới đây in ra phàn tử lớn nhất trong tập hợp:
+Đoạn mã dưới đây in ra phần tử lớn nhất trong tập hợp:
 \begin{minted}{cpp}
 auto it = s.end(); it--;
 cout << *it << "\n";
@@ -338,7 +339,7 @@ if (it == s.begin()) {
 }
 \end{minted}
 
-Đoạn mã trên đang giả sử tập hợp không rỗng, và chạy qua toàn bộ các trường hợp sử dụng một iterator \texttt{it}.
+Đoạn mã trên đang giả sử tập hợp không rỗng, và xét qua toàn bộ các trường hợp sử dụng một iterator tên là \texttt{it}.
 Đầu tiên, iterator trỏ vào phần tử nhỏ nhất có giá trị ít nhất bằng $x$. 
 Nếu \texttt{it} bằng \texttt{begin}, thì phần tử này chính là phần tử gần $x$ nhất.
 Nếu \texttt{it} bằng \texttt{end}, phần tử lớn nhất chính là phần tử gần $x$ nhất.
@@ -364,9 +365,9 @@ cout << s[5] << "\n"; // 0
 
 Lợi ích của việc dùng dãy bit là nó sử dụng ít bộ nhớ hơn mảng bình thường, vì mỗi phần tử trong một bitset chỉ sử dụng một bit bộ nhớ.
 Ví dụ, nếu $n$ bit được lưu trong một mảng \texttt{int}, thì cần phải sử dụng $32n$ bit trong bộ nhớ, nhưng một bitset chỉ sử dụng $n$ bit. 
-Hơn nữa, giá trị của một bitset có thể được điều khiển dễ dàng thông qua các phép toán trên bit, giúp cho việc tối ưu thuật toán khả thi hơn thông qua dãy bit.
+Hơn nữa, giá trị của một bitset có thể được tính toán nhanh chóng thông qua các phép toán trên bit, vì thế ta mới có thể tối ưu thuật toán bằng bitset.
 
-Đoạn code dưới đây cho ta thấy một cách khác để tạo ra dãy bit ở phía trên:
+Đoạn mã dưới đây cho ta thấy một cách khác để tạo ra dãy bit ở phía trên:
 \begin{minted}{cpp}
 bitset<10> s(string("0010011010")); // from right to left
 cout << s[4] << "\n"; // 1
@@ -380,7 +381,7 @@ bitset<10> s(string("0010011010"));
 cout << s.count() << "\n"; // 4
 \end{minted}
 
-Đoạn code dưới đây cho ta thấy một số ví dụ của các phép toán trên bit:
+Đoạn mã dưới đây cho ta thấy một số ví dụ của các phép toán trên bit:
 \begin{minted}{cpp}
 bitset<10> a(string("0010110110"));
 bitset<10> b(string("1011011000"));
@@ -428,12 +429,12 @@ cout << s.top(); // 2
 
 \index{queue}
 
-Một \key{hàng đợi} cũng cung cấp hai phép toán sau trong thời gian $\mathcal{O}(1)$: thêm một phần tử vào cuối hàng đợi, và loại bỏ đi phần tử ở đầu hàng đợi. Ta chỉ có thể truy cập và phần tử đầu của một hàng đợi.
+Một \key{hàng đợi} cũng cung cấp hai phép toán sau trong thời gian $\mathcal{O}(1)$: thêm một phần tử vào cuối hàng đợi, và loại bỏ đi phần tử ở đầu hàng đợi. Ta chỉ có thể truy cập vào phần tử đầu và cuối của một hàng đợi.
 % bản gốc hơi lỗi:
 % It is only possible to access the first
 % and last element of a queue.
 
-Đoạn code dưới đây cho ta thấy cách ta có thể sử dụng một hàng đợi:
+Đoạn mã dưới đây cho ta thấy cách ta có thể sử dụng một hàng đợi:
 \begin{minted}{cpp}
 queue<int> q;
 q.push(3);
@@ -450,15 +451,15 @@ cout << q.front(); // 2
 \index{heap}
 
 Một \key{hàng đợi ưu tiên} duy trì một tập các phần tử.
-Các phép toán được hỗ trợ bao gồm chèn, và có thể xem giá trị hoặc xóa đi phần tử lớn nhất hoặc nhỏ nhất, tùy vào loại hàng đợi ưu tiên. % dù không gây hiểu nhầm nhma vẫn k chuẩn
-Việc thêm hoặc xóa giá trị tốn thời gian $\mathcal{O}(\log n)$, và xem giá trị tốn thời gian $\mathcal{O}(1)$.
+Các phép toán được hỗ trợ bao gồm chèn, và tùy loại hàng đợi mà ta có thể lấy ra hoặc xóa đi phần tử lớn nhất hay nhỏ nhất. % dù không gây hiểu nhầm nhma vẫn k chuẩn
+Việc thêm hoặc xóa giá trị tốn thời gian $\mathcal{O}(\log n)$, và lấy giá trị tốn thời gian $\mathcal{O}(1)$.
 
-Dù một tập hợp có thứ tự đều có thể hỗ trợ các phép toán trên của một hàng đợi ưu tiên, lợi ích của việc sử dụng hàng đợi ưu tiên là cấu trúc này có hằng số trong độ phức tạp nhỏ hơn.
+Dù một tập hợp có thứ tự cung cấp mọi phép toán của một hàng đợi ưu tiên một cách hiệu quả, lợi ích của việc sử dụng hàng đợi ưu tiên là cấu trúc này có hằng số trong độ phức tạp nhỏ hơn.
 Hàng đợi ưu tiên thường được cài đặt sử dụng cấu trúc dữ liệu Đống (Heap), là một cấu trúc đơn giản hơn nhiều so với cây nhị phân cân bằng có trong tập hợp có thứ tự.
 \begin{samepage}
 
 Theo mặc định, các phần tử trong một hàng đợi ưu tiên của C++ được sắp xếp theo thứ tự giảm dần, và ta có thể tìm và xóa đi giá trị lớn nhất trong hàng đợi. 
-Đoạn code dưới đây minh họa điều này:
+Đoạn mã dưới đây minh họa điều này:
 
 \begin{minted}{cpp}
 priority_queue<int> q;
@@ -484,9 +485,6 @@ priority_queue<int,vector<int>,greater<int>> q;
 
 \subsubsection{Cấu trúc dữ liệu dựa theo (Policy) (Policy-based data structures -- PBDS)}
 
-The \texttt{g++} compiler also supports
-some data structures that are not part
-of the C++ standard library.
 Trình biên dịch \texttt{g++} hỗ trợ một số cấu trúc dữ liệu không thuộc vào thư viện chuẩn của C++.
 Những cấu trúc này được gọi là các cấu trúc \emph{policy-based}.
 Để sử dụng chúng, những dòng sau cần được thêm vào mã nguồn:
@@ -568,8 +566,8 @@ $5 \cdot 10^6$ & $10.0$ s & $2.3$ s & $0.9$ s \\
 \end{tabular}
 \end{center}
 
-Thuật toán 1 and 2 đều tương đồng ngoại trừ sự khác biệt về cấu trúc dữ liệu được sử dụng
-Trong bài toán này, sự lựa chọn cấu trúc để lại một ảnh hưởng rõ rệt lên thời gian chạy, bởi vì Thuật toán 2 nhanh hơn khoảng 4-5 lần so với Thuật toán 1.
+Thuật toán 1 và 2 như nhau trừ sự khác biệt về cấu trúc dữ liệu được sử dụng.
+Trong bài toán này, lựa chọn cấu trúc ảnh hưởng rõ rệt lên thời gian chạy, bởi vì Thuật toán 2 nhanh hơn khoảng 4-5 lần so với Thuật toán 1.
 
 Tuy nhiên, thuật toán hiệu quả nhất lại là Thuật toán 3 chỉ dùng sắp xếp.
 Nó chỉ dùng một nửa thời gian so với Thuật toán 2.
