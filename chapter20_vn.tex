@@ -1,26 +1,23 @@
 \chapter{Luồng và lát cắt}
-Ở  chương này , ta tập trung vào hai bài toán sau :
+Ở chương này, ta tập trung vào hai bài toán sau:
 
 \begin{itemize}
 \item \key{Tìm luồng cực đại}:
-
-Lượng luồng cực đại mà ta có thể truyền từ nút này
-tới nút khác là bao nhiêu ?
-
-\item \key{Tìm lát cắt hẹp nhất}:
-
-Tổng trọng số nhỏ nhất của một tập các cạnh nếu bỏ tập
-này đi sẽ chia cắt hai nút trong đồ thị.
-
+Lượng luồng cực đại mà ta có thể truyền từ đỉnh này
+tới đỉnh khác là bao nhiêu?
+\item \key{Tìm lát cắt cực tiểu}:
+Tổng trọng số cạnh nhỏ nhất của một lát cắt - một tập các cạnh 
+phân chia hai đỉnh cho trước trong đồ thị, tức nếu ta cắt bỏ những cạnh
+thuộc tập này thì hai đỉnh này không còn liên thông nữa.
 \end{itemize}
 
-Đầu vào của cả hai bài toán đều là một đồ thị có hướng,
-có trọng số chứa hai loại nút đặc biệt :
-Nút \emph{nguồn} là nút không có cạnh nào đến được nó , 
-và nút \emph{thu} là nút không có cạnh nào từ nó đi ra.
+Cả hai bài toán đều có đầu vào là một đồ thị có hướng,
+có trọng số và chứa hai đỉnh đặc biệt:
+\emph{Nguồn} (đỉnh phát) là đỉnh không có cạnh đi vào, 
+và \emph{đích} (đỉnh thu) là đỉnh không có cạnh đi ra.
 
-Ví dụ , ta sẽ dùng đồ thì phía dưới với nút 1
-là đỉnh nút nguồn và nút 6 là nút thu:
+Ví dụ, xét đồ thị dưới đây có nút 1
+là đỉnh phát và nút 6 là đỉnh thu:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -48,15 +45,14 @@ là đỉnh nút nguồn và nút 6 là nút thu:
 
 Trong bài toán \key{Luồng cực đại}, 
 nhiệm vụ của ta là gửi càng nhiều luồng càng tốt 
-từ đỉnh nguồn tới đỉnh thu.
-Trọng số của mỗi cạnh biểu diễn giới hạn thông qua 
-để hạn chế lượng luồng có thể đi qua cạnh đó.
-Với bất kỳ nút nào , tổng luồng đi vào bằng
-tổng luồng đi ra.
+từ đỉnh phát tới đỉnh thu.
+Trọng số của mỗi cạnh chính là thông lượng,
+giới hạn lượng luồng được phép thông qua cạnh đó.
+Với mỗi nút trung gian, tổng luồng vào 
+phải bằng với tổng luồng ra.
 
-Ví dụ , luồng cực đại của đồ thị ví dụ là 7.
-Hình ảnh sau cho thấy cách chúng ta có 
-thể định tuyến dòng chảy của luồng:
+Ví dụ, luồng cực đại của đồ thị trên là 7.
+Hình ảnh sau minh họa một cách định hướng, phân bổ luồng trong mạng:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -77,32 +73,31 @@ thể định tuyến dòng chảy của luồng:
 \end{tikzpicture}
 \end{center}
 
-Ký hiệu $v/k$ biểu diễn một luồng 
-với $v$ đơn vị được định tuyến qua 
-một cạnh với giới hạn thông qua là $k$ đơn vị.
-Lượng luồng là $7$ ,
-bởi vì đỉnh nguồn gửi $3+4$ đơn vị luồng và
-đỉnh thu nhận được $5+2$ đơn vị luồng.
+Ký hiệu $v/k$ biểu diễn một lượng $v$ đơn vị luồng 
+được truyền qua một cạnh có giới hạn thông qua là $k$ đơn vị.
+Tổng lượng luồng là $7$,
+bởi vì đỉnh phát gửi đi $3+4$ đơn vị luồng và
+đỉnh thu nhận về $5+2$ đơn vị luồng.
 Dễ thấy rằng lượng luồng này là cực đại,
 bởi vì tổng giởi hạn thông qua của các cạnh dẫn đến
 đỉnh thu là $7$.
 
-\subsubsection{Lát Cắt Hẹp Nhất}
+\subsubsection{Lát cắt cực tiểu}
 
 \index{cut}
 \index{minimum cut}
 
-Trong bài toán \key{lát cắt hẹp nhất},
-nhiệm vụ của ta là xóa một tập
-các cạnh trong đồ thị sao cho không
-còn đường đi từ đỉnh nguồn 
-đến đỉnh thu sau khi xóa và 
+Trong bài toán \key{lát cắt hẹp nhất} (tên gọi khác của lát cắt cực tiểu),
+ta cần phải loại một tập
+các cạnh ra khỏi đồ thị sao cho không
+còn đường đi từ đỉnh phát 
+đến đỉnh thu và 
 tổng trọng số của các cạnh bị xóa 
 là nhỏ nhất.
 
 Lát cắt hẹp nhất trong đồ thị ví dụ là 7.
 Chỉ cần xóa các cạnh $2 \rightarrow 3$
-và $4 \rightarrow 5$ là đủ :
+và $4 \rightarrow 5$ là đủ:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -128,49 +123,47 @@ và $4 \rightarrow 5$ là đủ :
 \end{tikzpicture}
 \end{center}
 
-Sau khi xóa các cạnh ,
-sẽ không còn đường đi nào đi từ đỉnh nguồn tới đỉnh thu.
-Trọng số của lát cắt là $7$,
+Sau khi xóa các cạnh,
+sẽ không còn đường đi nào đi từ đỉnh phát tới đỉnh thu.
+Kích thước của lát cắt là $7$,
 bởi vì trọng số của các cạnh bị xóa là
 $6$ và $1$.
-Lát cắt này là hẹp nhất, bởi vì không tồn tại
-một cách hợp lệ để xóa các cạnh khỏi đồ thị
-để tổng trọng số của chúng nhỏ hơn $7$.
+Lát cắt này là cực tiểu, bởi vì không tồn tại 
+cách nào để xóa các cạnh khỏi đồ thị
+sao cho tổng trọng số của chúng nhỏ hơn $7$.
 \\\\
-Không phải trùng hợp mà hai giá trị
-luồng cực đại và lát cắt hẹp nhất bằng nhau
-trong ví dụ trên. Hóa ra giá trị luồng cực đại
-và lát cắt hẹp nhất \emph{luôn luôn} bằng nhau,
-vì vậy các khái niệm của hai bài toán là hai mặt của một đồng xu.
+Không phải trùng hợp mà trong ví dụ trên, hai giá trị
+luồng cực đại và lát cắt hẹp nhất bằng nhau. 
+Thực ra, hai giá trị này \emph{luôn luôn} bằng nhau, 
+nên có thể nói các khái niệm này là hai mặt của một đồng xu.
 
-Tiếp đến ta sẽ bàn về thuật toán Ford-Fulkerson
+Tiếp đến ta sẽ thảo luận thuật toán Ford-Fulkerson
 có thể dùng để tìm 
 luồng cực đại và lát cắt hẹp nhất của một đồ thị.
-Thuật toán sẽ cho ta hiểu được \emph{vì sao}
-chúng hoàn toàn bằng nhau.
+Thuật toán sẽ cho ta thấy được \emph{tại sao}
+chúng bằng nhau.
 
 \section{Thuật toán Ford–Fulkerson}
 
-\index{Ford–Fulkerson algorithm}
+\index{thuật toán Ford–Fulkerson}
 
-Thuật toán \key{Ford–Fulkerson algorithm} \cite{for56} tìm 
+\key{Thuật toán Ford–Fulkerson} \cite{for56} tìm 
 luồng cực đại của một đồ thị.
-Thuật toán bắt đầu với một luồng rỗng , 
-và ở mỗi bước tìm  một đường đi từ đỉnh nguồn
-đến đỉnh thu mà tăng thêm luồng.
-Cuối cùng, khi mà thuật toán không thể tăng luồng nữa,
-thì luồng cực đại đã được tìm thấy.
+Thuật toán bắt đầu với một luồng rỗng, 
+và ở mỗi bước tìm một đường đi từ đỉnh phát
+đến đỉnh thu để tăng thêm luồng.
+Cuối cùng, khi không thể tăng luồng được nữa,
+ta kết luận đã tìm thấy luồng cực đại.
 
-Thuật toán sử dụng một đại diện đặc biệt của đồ thị 
-trong đó mỗi cạnh ban đầu có một cạnh ngược lại ngược chiều
-với nó. Trọng số của mỗi cạnh cho biết lượng luồng mà ta 
-có thể truyền thêm qua cạnh.Khi bắt đầu thuật toán,
-trọng số của mỗi cạnh ban đầu là giới hạn thông qua của cạnh đó 
-và trọng số của các cạnh ngược là 0.
+Trong thuật toán, ta biểu diễn đồ thị theo cách khác:
+với mỗi cạnh ban đầu, ta thêm vào một cung ngược. 
+Trọng số của mỗi cạnh cho biết lượng luồng mà ta còn
+có thể truyền thêm qua nó. Khi bắt đầu thuật toán,
+trọng số của mỗi cạnh gốc (có trong đồ thị ban đầu) bằng thông lượng của nó, 
+và trọng số của các cạnh ngược bằng 0.
 
 \begin{samepage}
-Định dạng mới của đồ thị ví dụ như sau :
-
+Đồ thị trong ví dụ sẽ được biểu diễn như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -201,18 +194,16 @@ và trọng số của các cạnh ngược là 0.
 \end{center}
 \end{samepage}
 
-\subsubsection{Mô Tả Thuật Toán}
+\subsubsection{Mô tả thuật toán}
 
-Thuật toán Ford–Fulkerson bao gồm một số 
-bước.
-Ở mỗi bước , thuật toán tìm một đường đi
-từ đỉnh nguồn tới đỉnh thu mà với mỗi cạnh trên
-đường đi đó có một trọng số dương.
-Nếu có nhiều hơn một đường đi tồn tại , 
-ta có thể chọn bất kỳ đường nào.
+Thuật toán Ford–Fulkerson bao gồm nhiều lượt.
+Ở mỗi lưtoj, thuật toán tìm một đường đi
+từ đỉnh phát tới đỉnh thu sao cho mỗi cạnh trên
+đường đi đó đều có trọng số dương.
+Nếu có nhiều hơn một đường đi, 
+ta có thể chọn bất kỳ.
 
-Để ví dụ , ta có thể chọn đường đi như sau :
-
+Ví dụ, giả sử ta chọn đường đi sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -247,13 +238,13 @@ ta có thể chọn bất kỳ đường nào.
 \end{tikzpicture}
 \end{center}
 
-Sau khi chọn đường đi , luồng sẽ tăng lên $x$ đơn vị 
-với $x$ là trọng số nhỏ nhất của các cạnh trên đường đi.
-Ngoài ra, trọng số của mỗi cạnh trên đường đi
+Sau khi chọn, luồng sẽ được tăng lên $x$ đơn vị 
+với $x$ là trọng số cạnh nhỏ nhất trên đường đi.
+Sau đó, trọng số của mỗi cạnh trên đường đi bị
 giảm đi $x$ và trọng số của mỗi cạnh ngược 
-tăng lên $x$. 
+được tăng lên $x$. 
 
-Trong đường đi trên , trọng số của các cạnh
+Trong đường đi trên, trọng số của các cạnh
 lần lượt là 5, 6, 8 và 2.
 Trọng số nhỏ nhất là 2,
 nên luồng sẽ tăng lên 2 
@@ -287,16 +278,16 @@ và đồ thị mới sẽ như sau:
 \end{tikzpicture}
 \end{center}
 
-Ý tưởng là việc tăng luồng sẽ giảm đi lượng luồng có thể 
-đi qua cạnh trong tương lai.
-Mặt khác , có thể hủy bỏ luồng bằng cách 
-sử dụng các cạnh ngược nếu nó chỉ ra rằng 
-sẽ có lợi nếu định tuyến luồng theo cách khác.
+Ý tưởng là việc tăng luồng sẽ giảm đi lượng luồng được phép 
+thông qua những cạnh đó trong tương lai.
+Mặt khác, ta có thể rút lại bằng cách
+đi theo các cạnh ngược nếu việc dẫn luồng đi theo 
+tuyến khác sẽ có lợi hơn.
 
-Thuật toán sẽ tăng lượng luồng khi tìm được đường đi 
-từ đỉnh nguồn tới đỉnh thu 
-thông qua một số cạnh trọng số dương.
-Trong ví dụ trên , đường đi tiếp theo của ta có thể biểu diễn như sau :
+Chừng nào vẫn còn tìm được đường đi 
+từ đỉnh phát tới đỉnh thu 
+thông qua các cạnh trọng số dương, thuật toán sẽ tiếp tục tăng luồng.
+Trong ví dụ này, đường đi tiếp theo của ta có thể là đường sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -333,12 +324,11 @@ Trong ví dụ trên , đường đi tiếp theo của ta có thể biểu diễ
 
 Trọng số nhỏ nhất của cạnh thuộc đường đi là 3,
 Vì vậy đường đi sẽ tăng luồng lên 3 đơn vị,
-và tổng luồng sau khi xử lý đường đi là 5.
-
+do đó tổng luồng sẽ là 5.
 
 \begin{samepage}
 
-Đồ thị mới sẽ như sau :
+Đồ thị mới sẽ như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -369,13 +359,12 @@ và tổng luồng sau khi xử lý đường đi là 5.
 \end{center}
 \end{samepage}
 
-Ta vẫn cần thêm hai lần chạy thuật toán nữa để có được luồng cực đại.
-Ví dụ , ta có thể chọn các đường đi 
+Ta vẫn cần thêm hai lượt nữa để có được luồng cực đại.
+Ví dụ, ta có thể chọn các đường đi 
 $1 \rightarrow 2 \rightarrow 3 \rightarrow 6$ và
 $1 \rightarrow 4 \rightarrow 5 \rightarrow 3 \rightarrow 6$.
-Cả hai đường đi có thể tăng luồng thêm 1 đơn vị,
-và đồ thị cuối cùng của ta sẽ như sau :
-
+Cả hai đều tăng luồng thêm 1 đơn vị,
+ta có được đồ thị cuối cùng như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -405,67 +394,63 @@ và đồ thị cuối cùng của ta sẽ như sau :
 \end{tikzpicture}
 \end{center}
 
-Không thể tăng luồng được thêm nữa bởi
-vì không còn đường đi nào từ đỉnh nguồn 
-tới đỉnh thu với trọng số dương nữa.
-Do đó, thuật toán kết thúc và 
+Không thể tăng luồng thêm được nữa bởi
+không còn đường đi trọng số dương nào 
+từ đỉnh phát tới đỉnh thu.
+Do đó, thuật toán kết thúc với 
 luồng cực đại là 7.
 
+\subsubsection{Tìm đường}
 
-\subsubsection{Truy vết đường đi}
-
-Thuật toán Ford–Fulkerson không xác định được 
-ta nên chọn những con đường nào để tăng luồng.
-Trong bất kỳ trường hợp nào , thuật toán sẽ kết thúc dù sớm
-hay muộn và tìm được chính xác luồng cực đại.
+Thuật toán Ford–Fulkerson không định rõ 
+ta nên chọn đường tăng luồng như thế nào.
+Dù sao thì, thuật toán sớm muộn gì cũng kết thúc 
+và tìm được chính xác lượng luồng cực đại.
 Tuy nhiên, độ hiệu quả của thuật toán phụ thuộc vào
-cách các con đường được chọn.
+cách chọn các con đường.
 
-Một cách đơn giản để tìm đường tăng luồng là sử dụng thuật toán duyệt theo 
-chiều sâu.Thường thì cách làm này rất hiệu quả , nhưng trong trường hợp tệ nhất,
-mỗi đường đi chỉ tăng luồng lên 1 và thuật toán sẽ chậm.
-May mắn thay , ta có thể tránh trường hợp này 
-sử dụng các thuật toán sau:
-
+Một cách đơn giản để tìm đường là duyệt theo chiều sâu. 
+Thường thì cách làm này hiệu quả, nhưng trong trường hợp tệ nhất,
+mỗi đường đi có thể chỉ tăng luồng lên 1 đơn vị khiến thuật toán chạy chậm.
+May thay, ta có thể tránh điều này bằng cách sử dụng các kĩ thuật sau:
 
 \index{Thuật Toán Edmonds–Karp}
 
 \key{Thuật toán Edmonds–Karp} \cite{edm72}
-chọn mỗi con đường sao cho số cạnh trên đường đi
-càng nhỏ càng tốt. Việc này có thể được thực hiện 
-bằng thuật toán duyệt theo chiều rộng thay vì
-duyệt theo chiều sâu để tìm đường đi.
+chọn những con đường có số cạnh trên đường đi
+nhỏ nhất có thể. Việc này có thể làm được 
+bằng cách duyệt theo chiều rộng thay vì
+duyệt theo chiều sâu.
 Có thể chứng minh rằng thuật toán đảm bảo 
-luồng tăng nhanh chóng , và độ phức tạp thời gian
-của thuật toán là $O(m^2 n)$
+luồng tăng nhanh. Thuật này có độ phức tạp thời gian là $O(m^2 n)$
 
-\index{Thuật toán chia tỉ lệ}
+\index{Thuật toán tỉ lệ}
 
-\key{Thuật toán chia tỉ lệ} \cite{ahu91} sử dụng 
-duyệt theo chiều sâu để tìm đường đi trong đó mỗi
-trọng số của cạnh là ít nhất một giá trị ngưỡng.
-Ban đầu, các giá trị ngưỡng là một số lớn, 
-ví dụ như tổng của trọng số của tất cả các cạnh 
+\key{Thuật toán tỉ lệ} \cite{ahu91} sử dụng 
+duyệt theo chiều sâu để tìm những đường đi có 
+trọng số của mỗi cạnh ít nhất bằng với một ngưỡng giá trị nào đó.
+Ban đầu, chặn dưới này được gán một giá trị đủ lớn, 
+ví dụ như tổng trọng số của tất cả các cạnh 
 trong đồ thị. 
-Khi không thể tìm thấy đường đi,
-giá trị ngưỡng sẽ luôn luôn được chia cho 2.
+Mỗi khi không thể tìm thấy đường đi,
+ta chia đôi ngưỡng giá trị (chặn dưới) này.
 Độ phức tạp thời gian của thuật toán là $O(m^2 \log c)$,
-với $c$ là giá trị khởi tạo của giá trị ngưỡng.
+với $c$ là khởi tạo của ngưỡng giá trị.
 
-Trong thực tế , việc thực hiện thuật toán chia tỉ lệ sẽ dễ dàng hơn,
-vì thuật toán duyệt theo chiều sầu có thể dùng để tìm đường đi.
-Cả hai thuật toán đều đủ hiệu quả cho các bài toán 
-tiêu biểu xuất hiện trong các cuộc thi lập trình.
+Trong thực tế, việc thực thi thuật toán tỉ lệ sẽ dễ dàng hơn,
+vì nó sử dụng duyệt theo chiều sâu để tìm đường đi.
+Cả hai thuật toán đều đủ hiệu quả cho các dạng bài 
+thường xuất hiện trong các kỳ thi lập trình.
 
-\subsubsection{Lát Cắt Hẹp Nhất}
+\subsubsection{Lát cắt hẹp nhất}
 
-\index{minimum cuts}
+\index{lát cắt hẹp nhất (cực tiểu)}
 
-Với việc thuật toán Ford–Fulkerson tìm được luồng cực đại,
-nó cũng đã xác định được lát cắt hẹp nhất.
-Với $A$ là tập hợp các nút có thể đến được 
-từ đỉnh nguồn sử dụng các cạnh có trọng số dương.
-Trong đồ thị ví dụ, $A$ bao gồm các nút 1 , 2 và 4 :
+Khi mà thuật toán Ford–Fulkerson tìm xong luồng cực đại,
+nó cũng xác định được một lát cắt hẹp nhất.
+Gọi $A$ là tập hợp các đỉnh có thể đến được 
+từ đỉnh phát bằng các cạnh có trọng số dương.
+Trong đồ thị ở ví dụ, $A$ bao gồm các đỉnh 1, 2 và 4:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9,label distance=-2mm]
@@ -495,25 +480,25 @@ Trong đồ thị ví dụ, $A$ bao gồm các nút 1 , 2 và 4 :
 \end{tikzpicture}
 \end{center}
 
-Bây giờ lát cắt hẹp nhất bao cồm các cạnh trong đồ thị ban đầu bắt đầu tại
-một số nút trong $A$, kết thúc ở một số nút ngoài $A$, 
-và giới hạn thông qua của chúng được phủ đầy trong luồng cực đại.
-Trong đồ thị trên , các cạnh như thế gồm 
+Bây giờ lát cắt hẹp nhất bao gồm các cạnh trong đồ thị ban đầu 
+có điểm đầu là một đỉnh trong $A$, 
+điểm cuối là một đỉnh ngoài $A$, 
+mà luồng cực đại sử dụng hết thông lượng của cạnh này.
+Trong đồ thị trên, các cạnh như vậy là 
 $2 \rightarrow 3$ và $4 \rightarrow 5$
 tương ứng với lát cắt hẹp nhất $6 + 1 = 7$.
 
-Vì sao luồng tạo thành bởi thuật toán là cực đại và
-tại sao lát cắt tạo thành là cực tiểu ?
+Vì sao luồng tạo ra bởi thuật toán là cực đại và
+lát cắt là cực tiểu?
 Nguyên nhân là do một đồ thị không 
-thể có một luồng với kích thước lớn hơn 
-trọng số của bất kỳ lát cắt nào của đồ thị.
-Từ đây khi một luồng và một lát cắt có độ lớn bằng nhau,
-thì chúng luôn luôn là luồng cực đại và lát cắt cực tiểu.
+thể chứa một luồng nào có kích thước lớn hơn 
+một lát cắt bất kỳ trong đồ thị.
+Do đó, khi có một luồng và một lát cắt có độ lớn bằng nhau,
+chúng phải là luồng cực đại và lát cắt cực tiểu.
 
 Xét bất kỳ lát cắt của đồ thị 
-sao cho đỉnh nguồn thuộc về tập hợp $A$,
-và đỉnh thu thuộc về tập hợp $B$ 
-và có một số cạnh giữa 2 tập hợp :
+sao cho đỉnh phát thuộc tập $A$, đỉnh thu thuộc tập $B$ 
+và có một số cạnh nối giữa hai tập này:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -537,39 +522,38 @@ và có một số cạnh giữa 2 tập hợp :
 \end{tikzpicture}
 \end{center}
 
-Kích thước của lát cắt là tổng của các cạnh
-đi từ $A$ đến $B$.
-Đây là giới hạn trên của luồng 
-trong đồ thị, bởi vì luồng phải tiếp tục từ $A$
+Kích thước của lát cắt là tổng các cạnh
+nối từ $A$ đến $B$.
+Đây là cận trên của luồng 
+trong đồ thị, bởi vì luồng phải truyền từ $A$
 đến $B$.
-Như vậy, kích thước của luồng cực đại nhỏ hơn hoặc bằng 
+Vì vậy, kích thước của luồng cực đại phải nhỏ hơn hoặc bằng 
 kích thước của bất kỳ lát cắt nào trong đồ thị.
 
-Nói cách khác , thuật toán Ford–Fulkerson
-tạo ra một luồng với kích thước \emph{chính xác }
-lớn như kích thước của một lát cắt trong đồ thị.
-Vậy luồng phải là luồng cực đại và 
-lát cắt phải là lát cắt hẹp nhất.
+Nói cách khác, thuật toán Ford–Fulkerson
+tạo ra một luồng với kích thước \emph{bằng đúng}
+với kích thước của một lát cắt trong đồ thị.
+Vậy luồng này phải là luồng cực đại và 
+lát cắt đó phải là lát cắt hẹp nhất.
 
-\section{Disjoint paths}
+\section{Đường đi phân biệt}
 
-Many graph problems can be solved by reducing
-them to the maximum flow problem.
-Our first example of such a problem is
-as follows: we are given a directed graph
-with a source and a sink,
-and our task is to find the maximum number
-of disjoint paths from the source to the sink.
+Nhiều bài toán đồ thị có thể giải được bằng cách
+chuyển chúng thành bài toán tìm luồng cực đại.
+Ví dụ đầu tiên của chúng ta như sau:
+cho một đồ thị có hướng với đỉnh
+phát và đỉnh thu, nhiệm vụ của ta là 
+tìm giá trị lớn nhất của số lượng các đường đi phân biệt 
+từ đỉnh phát tới đỉnh thu.
 
-\subsubsection{Edge-disjoint paths}
+\subsubsection{Đường đi có cạnh phân biệt}
+Trước tiên, ta sẽ tập trung vào bài toán đếm số lượng
+\key{đường đi có cạnh phân biệt} từ đỉnh phát đến đỉnh thu.
+Tức là ta sẽ xây dựng một tập các đường đi thỏa mãn
+mỗi cạnh xuất hiện trong nhiều nhất một đường.
 
-We will first focus on the problem of
-finding the maximum number of
-\key{edge-disjoint paths} from the source to the sink.
-This means that we should construct a set of paths
-such that each edge appears in at most one path.
+Ví dụ, xét đồ thị sau: 
 
-For example, consider the following graph:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,2) {$1$};
@@ -590,11 +574,11 @@ For example, consider the following graph:
 \end{tikzpicture}
 \end{center}
 
-In this graph, the maximum number of edge-disjoint
-paths is 2.
-We can choose the paths
+Trong đồ thị này, số lượng đường đi phân biệt nhiều nhất là 2.
+
+Ta có thể chọn các con đường 
 $1 \rightarrow 2 \rightarrow 4 \rightarrow 3 \rightarrow 6$
-and $1 \rightarrow 4 \rightarrow 5 \rightarrow 6$ as follows:
+và $1 \rightarrow 4 \rightarrow 5 \rightarrow 6$ như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -625,29 +609,28 @@ and $1 \rightarrow 4 \rightarrow 5 \rightarrow 6$ as follows:
 \end{tikzpicture}
 \end{center}
 
-It turns out that the maximum number of
-edge-disjoint paths
-equals the maximum flow of the graph,
-assuming that the capacity of each edge is one.
-After the maximum flow has been constructed,
-the edge-disjoint paths can be found greedily
-by following paths from the source to the sink.
+Hóa ra, số đường đi có cạnh phân biệt nhiều nhất lại
+bằng với luồng cực đại của đồ thị,
+với giả sử rằng thông lượng của mỗi cạnh là một.
+Sau khi dựng xong luồng cực đại,
+có thể tìm được các đường đi phân biệt
+bằng cách sử dụng chiến thuật tham lam,
+đi lần theo các con đường từ đỉnh phát đến đỉnh thu.
 
-\subsubsection{Node-disjoint paths}
+\subsubsection{Đường đi có đỉnh phân biệt}
 
-Let us now consider another problem:
-finding the maximum number of
-\key{node-disjoint paths} from the source
-to the sink.
-In this problem, every node,
-except for the source and sink,
-may appear in at most one path.
-The number of node-disjoint paths
-may be smaller than the number of
-edge-disjoint paths.
+Xét bài toán khác:
+Tìm số lượng \key{đường đi có đỉnh phân biệt} 
+nhiều nhất từ đỉnh phát đến đỉnh thu.
+Trong bài toán này, mỗi đỉnh, 
+ngoại trừ đỉnh phát và đỉnh thu,
+có thể xuất hiện trong nhiều nhất là một đường đi.
+Số lượng đường đi có đỉnh phân biệt tối đa 
+có thể sẽ nhỏ hơn
+số lượng đường đi có cạnh phân biệt.
 
-For example, in the previous graph,
-the maximum number of node-disjoint paths is 1:
+Ví dụ, với đồ thị trước đó, 
+số lượng đường đi có đỉnh phân biệt nhiều nhất là 1:
 
 \begin{center}
 \begin{tikzpicture}
@@ -674,17 +657,16 @@ the maximum number of node-disjoint paths is 1:
 \end{tikzpicture}
 \end{center}
 
-We can reduce also this problem to the maximum flow problem.
-Since each node can appear in at most one path,
-we have to limit the flow that goes through the nodes.
-A standard method for this is to divide each node into
-two nodes such that the first node has the incoming edges
-of the original node, the second node has the outgoing
-edges of the original node, and
-there is a new edge from the first node
-to the second node.
+Ta cũng có thể chuyển bài toán này thành bài toán luồng cực đại.
+Vì các đỉnh chỉ có thể xuất hiện trong nhiều nhất một đường đi, 
+ta phải giới hạn lượng luồng đi qua các đỉnh.
+Một phương pháp chuẩn để giải quyết vấn đề này là chia mỗi đỉnh thành
+hai với đỉnh đầu tiên (gọi là đỉnh vào) sẽ lấy mọi cạnh đi vào đỉnh gốc, 
+đỉnh thứ hai (tạm gọi đỉnh ra) sẽ có tất cả cạnh đi ra khỏi đỉnh gốc, 
+và ta sẽ nối một cạnh từ đỉnh vào tới đỉnh ra.
 
-In our example, the graph becomes as follows:
+Trong ví dụ của chúng ta, đồ thị sẽ trở thành: 
+
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,2) {$1$};
@@ -718,7 +700,8 @@ In our example, the graph becomes as follows:
 \end{tikzpicture}
 \end{center}
 
-The maximum flow for the graph is as follows:
+Luồng cực đại của đồ thị:
+
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,2) {$1$};
@@ -760,35 +743,35 @@ The maximum flow for the graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-Thus, the maximum number of node-disjoint paths
-from the source to the sink is 1.
+Vì vậy, số lượng đường đi có đỉnh phân biệt tối đa
+từ đỉnh phát đến đỉnh thu là 1.
 
-\section{Maximum matchings}
+\section{Cặp ghép cực đại}
 
-\index{matching}
-\index{maximum matching}
+\index{cặp ghép}
+\index{cặp ghép cực đại}
 
-The \key{maximum matching} problem asks to find
-a maximum-size set of node pairs in an undirected graph
-such that each pair is connected with an edge and
-each node belongs to at most one pair.
+Bài toán \key{Cặp ghép cực đại} yêu cầu
+tìm một tập lớn nhất các cặp đỉnh 
+trong đồ thị vô hướng sao cho mỗi cặp đều nối với 
+nhau bởi một cạnh và mỗi đỉnh thuộc vào nhiều nhất một cặp.
 
-There are polynomial algorithms for finding
-maximum matchings in general graphs \cite{edm65},
-but such algorithms are complex and
-rarely seen in programming contests.
-However, in bipartite graphs,
-the maximum matching problem is much easier
-to solve, because we can reduce it to the
-maximum flow problem.
+Có thuật toán đa thức tìm được
+cặp ghép cực đại trong đồ thị tổng quát \cite{edm65},
+Nhưng các thuật toán như thế rất phức tạp và
+hiếm thấy trong các cuộc thi lập trình.
+Tuy nhiên, trong đồ thị hai phía,
+bài toán cặp ghép cực đại sẽ dễ dàng để giải hơn, 
+vì ta có thể quy nó thành bài toán
+luồng cực đại.
 
-\subsubsection{Finding maximum matchings}
+\subsubsection{Tìm cặp ghép cực đại}
 
-The nodes of a bipartite graph can be always
-divided into two groups such that all edges
-of the graph go from the left group to the right group.
-For example, in the following bipartite graph,
-the groups are $\{1,2,3,4\}$ and $\{5,6,7,8\}$.
+Các đỉnh của một đồ thị hai phía luôn luôn
+chia được thành hai nhóm sao cho mọi cạnh
+của đồ thị đều nối từ nhóm bên trái đến nhóm bên phải.
+Ví dụ, trong đồ thị hai phía sau, 
+có hai nhóm là $\{1,2,3,4\}$ và $\{5,6,7,8\}$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
@@ -809,7 +792,7 @@ the groups are $\{1,2,3,4\}$ and $\{5,6,7,8\}$.
 \path[draw,thick,-] (4) -- (7);
 \end{tikzpicture}
 \end{center}
-The size of a maximum matching of this graph is 3:
+Kích thước cặp ghép cực đại trong đồ thị này là 3:
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
 \node[draw, circle] (1) at (2,4.5) {1};
@@ -834,16 +817,16 @@ The size of a maximum matching of this graph is 3:
 \end{tikzpicture}
 \end{center}
 
-We can reduce the bipartite maximum matching problem
-to the maximum flow problem by adding two new nodes
-to the graph: a source and a sink.
-We also add edges from the source
-to each left node and from each right node to the sink.
-After this, the size of a maximum flow in the graph
-equals the size of a maximum matching in the original graph.
+Ta có thể chuyển bài toán cặp ghép cực đại trên đồ thị hai phía
+thành bài toán luồng cực đại bằng cách thêm hai đỉnh mới
+vào đồ thị: một đỉnh phát và một đỉnh thu.
+Ta cũng thêm các cạnh từ đỉnh phát 
+đến mỗi đỉnh bên trái và cạnh từ mỗi đỉnh bên phải đến đỉnh thu.
+Lúc này, kích thước luồng cực đại của đồ thị sau khi thêm 
+bằng đúng kích thước cặp ghép cực đại trên đồ thị ban đầu.
 
-For example, the reduction for the above
-graph is as follows:
+Ví dụ, ta biến đổi đồ thị ở trên như sau: 
+
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
 \node[draw, circle] (1) at (2,4.5) {1};
@@ -876,7 +859,8 @@ graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-The maximum flow of this graph is as follows:
+Luồng cực đại của đồ thị này như sau:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
 \node[draw, circle] (1) at (2,4.5) {1};
@@ -919,29 +903,29 @@ The maximum flow of this graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Hall's theorem}
+\subsubsection{Định lý Hall}
 
-\index{Hall's theorem}
-\index{perfect matching}
+\index{Định lý Hall}
+\index{cặp ghép hoàn hảo}
 
-\key{Hall's theorem} can be used to find out
-whether a bipartite graph has a matching
-that contains all left or right nodes.
-If the number of left and right nodes is the same,
-Hall's theorem tells us if it is possible to
-construct a \key{perfect matching} that
-contains all nodes of the graph.
+\key{Định lý Hall} có thể được dùng để 
+xác định xem một đồ thị hai phía có tồn tại 
+một cặp ghép chứa toàn bộ đỉnh bên trái hoặc bên phải hay không.
+Nếu số lượng đỉnh ở bên trái và bên phải bằng nhau,
+định lý Hall cho ta biết liệu có dựng được
+một \key{cặp ghép hoàn hảo} chứa toàn bộ đỉnh
+của đồ thị.
 
-Assume that we want to find a matching
-that contains all left nodes.
-Let $X$ be any set of left nodes
-and let $f(X)$ be the set of their neighbors.
-According to Hall's theorem, a matching
-that contains all left nodes exists
-exactly when for each $X$, the condition $|X| \le |f(X)|$ holds.
+Giả sử ta muốn tìm một cặp ghép 
+chứa tất cả các đỉnh trái.
+Đặt $X$ là tập hợp các đỉnh bên trái bất kỳ
+và $f(X)$ là tập các hàng xóm của chúng.
+Dựa trên định lý Hall, một cặp ghép
+chứa tất cả các đỉnh bên trái tồn tại
+chỉ khi với mỗi $X$, điều kiện $|X| \le |f(X)|$ thỏa mãn.
 
-Let us study Hall's theorem in the example graph.
-First, let $X=\{1,3\}$ which yields $f(X)=\{5,6,8\}$:
+Ta hãy nghiên cứu định lý Hall trong đồ thị ví dụ.
+Đầu tiên, với $X=\{1,3\}$ thì $f(X)=\{5,6,8\}$:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
@@ -963,9 +947,9 @@ First, let $X=\{1,3\}$ which yields $f(X)=\{5,6,8\}$:
 \end{tikzpicture}
 \end{center}
 
-The condition of Hall's theorem holds, because
-$|X|=2$ and $|f(X)|=3$.
-Next, let $X=\{2,4\}$ which yields $f(X)=\{7\}$:
+Điều kiện của định lý Hall thỏa mãn,
+bởi vì $|X|=2$ and $|f(X)|=3$.
+Tiếp theo, với $X=\{2,4\}$ ta có $f(X)=\{7\}$
 
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
@@ -987,41 +971,41 @@ Next, let $X=\{2,4\}$ which yields $f(X)=\{7\}$:
 \end{tikzpicture}
 \end{center}
 
-In this case, $|X|=2$ and $|f(X)|=1$,
-so the condition of Hall's theorem does not hold.
-This means that it is not possible to form
-a perfect matching for the graph.
-This result is not surprising, because we already
-know that the maximum matching of the graph is 3 and not 4.
+Trong trường hợp này, $|X|=2$ và $|f(X)|=1$,
+nên điều kiện của định lý Hall không được đảm bảo.
+Tức là không thể tạo một cặp ghép hoàn hảo cho 
+đồ thị.
+Không ngạc nhiên lắm, vì ta đã
+biết trước rằng cặp ghép cực đại của đồ thị là 3, không phải 4.
 
-If the condition of Hall's theorem does not hold,
-the set $X$ provides an explanation \emph{why}
-we cannot form such a matching.
-Since $X$ contains more nodes than $f(X)$,
-there are no pairs for all nodes in $X$.
-For example, in the above graph, both nodes 2 and 4
-should be connected with node 7 which is not possible.
+Nếu điều kiện của định lý Hall không được thỏa mãn,
+tập $X$ giúp ta giải thích \emph{vì sao} 
+không thể tạo ra một cặp ghép hoàn hảo.
+Vì $X$ chứa nhiều đỉnh hơn $f(X)$,
+sẽ không đủ cặp cho toàn bộ đỉnh thuộc $X$.
+Ví dụ, với đồ thị trên, cả đỉnh 2 và 4
+đều phải được nối với đỉnh 7 nhưng điều này là không thể.
 
-\subsubsection{Kőnig's theorem}
+\subsubsection{Định lý Kőnig}
 
-\index{Kőnig's theorem}
-\index{node cover}
-\index{minimum node cover}
+\index{Định lý Kőnig}
+\index{tập phủ đỉnh}
+\index{tập phủ đỉnh cực tiểu}
 
-A \key{minimum node cover} of a graph
-is a minimum set of nodes such that each edge of the graph
-has at least one endpoint in the set.
-In a general graph, finding a minimum node cover
-is a NP-hard problem.
-However, if the graph is bipartite,
-\key{Kőnig's theorem} tells us that
-the size of a minimum node cover
-and the size of a maximum matching are always equal.
-Thus, we can calculate the size of a minimum node cover
-using a maximum flow algorithm.
+Tập phủ đỉnh cực tiểu của một đồ thị
+là tập các đỉnh bé nhất sao cho mỗi cạnh của đồ thị
+có ít nhất một đầu mút thuộc vào tập này.
+Trong đồ thị tổng quát, tìm tập phủ đỉnh cực tiểu 
+là một bài toán NP-khó.
+Tuy nhiên, nếu đồ thị là đồ thị hai phía,
+\key{định lý Kőnig} cho ta biết rằng 
+kích thước của tập phủ đỉnh cực tiểu 
+và kích thước của luồng cực đại luôn bằng nhau.
+Vì vậy, ta có thể tính được kích thước của tập phủ đỉnh cực tiểu
+bằng thuật toán luồng cực đại. 
 
-Let us consider the following graph
-with a maximum matching of size 3:
+Xét đồ thị sau với cặp ghép cực đại là 3:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
 \node[draw, circle] (1) at (2,4.5) {1};
@@ -1045,9 +1029,9 @@ with a maximum matching of size 3:
 \path[draw=red,thick,-,line width=2pt] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-Now Kőnig's theorem tells us that the size
-of a minimum node cover is also 3.
-Such a cover can be constructed as follows:
+Bây giờ định lý Kőnig cho ta biết kích thước
+của tập phủ đỉnh cực tiểu cũng bằng 3.
+Một tập như vậy có thể dựng được như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
@@ -1072,18 +1056,17 @@ Such a cover can be constructed as follows:
 \index{independent set}
 \index{maximum independent set}
 
-The nodes that do \emph{not}
-belong to a minimum node cover
-form a \key{maximum independent set}.
-This is the largest possible set of nodes
-such that no two nodes in the set
-are connected with an edge.
-Once again, finding a maximum independent
-set in a general graph is a NP-hard problem,
-but in a bipartite graph we can use
-Kőnig's theorem to solve the problem efficiently.
-In the example graph, the maximum independent
-set is as follows:
+Các đỉnh \emph{không}
+thuộc về tập phủ đỉnh cực tiểu 
+tạo thành một \key{tập độc lập cực đại}.
+Đây là tập lớn nhất các đỉnh
+sao cho không tồn tại hai đỉnh nào thuộc tập hợp
+có cạnh nối với nhau.
+Tìm tập độc lập cực đại
+trong đồ thị tổng quát lần nữa cũng là một bài toán NP-khó,
+nhưng trong đồ thị hai phía ta có thể dùng
+định lý Kőnig để giải bài toán một cách hiệu quả.
+Trong đồ thị ví dụ, tập độc lập cực đại của đồ thị như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.60]
@@ -1105,22 +1088,22 @@ set is as follows:
 \end{tikzpicture}
 \end{center}
 
-\section{Path covers}
+\section{Tập đường bao phủ}
 
-\index{path cover}
+\index{Tập phủ đường}
 
-A \key{path cover} is a set of paths in a graph
-such that each node of the graph belongs to at least one path.
-It turns out that in directed, acyclic graphs,
-we can reduce the problem of finding a minimum
-path cover to the problem of finding a maximum
-flow in another graph.
+\key{Tập đường bao phủ} là một tập hợp chứa các đường đi trong một đồ thị
+sao cho mỗi đỉnh của đồ thị nằm trên đúng một đường đi.
+Trong đồ thị có hướng, phi chu trình, ta
+ta có thể chuyển bài toán tìm tập đường bao phủ cực tiểu
+thành bài toán luồng cực đại trong một đồ thị khác.
 
-\subsubsection{Node-disjoint path cover}
+\subsubsection{Tập đường phân biệt theo đỉnh}
 
-In a \key{node-disjoint path cover},
-each node belongs to exactly one path.
-As an example, consider the following graph:
+Trong \key{tập đường bao phủ với các đỉnh phân biệt},
+mỗi đỉnh thuộc chính xác một đường đi.
+Ví dụ, xét đồ thị sau: 
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {1};
@@ -1140,10 +1123,9 @@ As an example, consider the following graph:
 \end{tikzpicture}
 \end{center}
 
-A minimum node-disjoint path cover
-of this graph
-consists of three paths.
-For example, we can choose the following paths:
+Tập đường bao phủ đỉnh phân biệt của đồ thị 
+này bao gồm ba con đường.
+Ví dụ, ta có thể chọn các con đường sau: 
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -1162,25 +1144,23 @@ For example, we can choose the following paths:
 \end{tikzpicture}
 \end{center}
 
-Note that one of the paths only contains node 2,
-so it is possible that a path does not contain any edges.
+Chú ý rằng ở trên có một con đường chỉ chứa đỉnh 2,
+nên trong thực tế có khả năng một đường đi nào đó không có cạnh.
 
-We can find a minimum node-disjoint path cover
-by constructing a \emph{matching graph} where each node
-of the original graph is represented by
-two nodes: a left node and a right node.
-There is an edge from a left node to a right node
-if there is such an edge in the original graph.
-In addition, the matching graph contains a source and a sink,
-and there are edges from the source to all
-left nodes and from all right nodes to the sink.
+Ta có thể tìm tập đường bao phủ với các đỉnh phân biệt bằng
+cách xây dựng một \emph{đồ thị ghép nối} trong đó mỗi đỉnh
+thuộc đồ thị gốc được biểu diễn bởi hai đỉnh thuộc đồ thị này:
+một đỉnh trái và một đỉnh phải.
+Có một cạnh nối từ đỉnh $u$ trái đến đỉnh $v$ phải nếu 
+có cạnh $(u,v)$ trong đồ thị gốc.
+Ngoài ra, đồ thị này còn chứa một đỉnh phát và một đỉnh thu,
+và có các cạnh từ đỉnh phát đến tất cả các đỉnh trái
+và cạnh từ các đỉnh phải đến đỉnh thu.
 
-A maximum matching in the resulting graph corresponds
-to a minimum node-disjoint path cover in
-the original graph.
-For example, the following matching graph
-for the above graph contains
-a maximum matching of size 4:
+Cặp ghép cực đại của đồ thị tạo thành tương ứng
+với tập đường bao phủ đỉnh phân biệt trong đồ thị gốc.
+Ví dụ, từ đồ thị trên, ta tạo được đồ thị ghép nối sau,
+chứa cặp ghép cực đại kích thước 4: 
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -1234,21 +1214,24 @@ a maximum matching of size 4:
 \end{tikzpicture}
 \end{center}
 
-Each edge in the maximum matching of the matching graph corresponds
-to an edge in the minimum node-disjoint path cover
-of the original graph.
-Thus, the size of the minimum node-disjoint path cover is $n-c$,
-where $n$ is the number of nodes in the original graph
-and $c$ is the size of the maximum matching.
+Mỗi cạnh trong cặp ghép cực đại của đồ thị ghép nối 
+tương ứng với 
+một cạnh trong tập đường bao phủ đỉnh phân biệt cực tiểu của
+đồ thị gốc.
+Như vậy, kích thước của tập đường bao phủ với các đỉnh phân biệt cực tiểu 
+là $n - c$,
+với $n$ là số lượng đỉnh trong đồ thị gốc và $c$ là kích thước của
+cặp ghép cực đại.
 
-\subsubsection{General path cover}
+\subsubsection{Tập đường bao phủ tổng quát}
 
-A \key{general path cover} is a path cover
-where a node can belong to more than one path.
-A minimum general path cover may be smaller
-than a minimum node-disjoint path cover,
-because a node can be used multiple times in paths.
-Consider again the following graph:
+\key{Tập đường bao phủ tổng quát} là một tập đường bao phủ
+trong đó mỗi đỉnh có thể thuộc vào nhiều hơn một đường đi.
+Tập đường bao phủ tổng quát cực tiểu có thể nhỏ hơn 
+tập đường bao phủ đỉnh phân biệt nhỏ nhất, 
+bởi vì một đỉnh có thể được dùng nhiều lần trong các đường đi.
+Lại xét đồ thị sau: 
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {1};
@@ -1268,9 +1251,10 @@ Consider again the following graph:
 \end{tikzpicture}
 \end{center}
 
-The minimum general path cover of this graph
-consists of two paths.
-For example, the first path may be as follows:
+Tập đường bao phủ cực tiểu của đồ thị
+bao gồm hai đường đi.
+Ví dụ, đường đi đầu tiên có thể là: 
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {1};
@@ -1287,7 +1271,8 @@ For example, the first path may be as follows:
 \path[draw=red,thick,->,line width=2pt] (3) -- (4);
 \end{tikzpicture}
 \end{center}
-And the second path may be as follows:
+Và đường đi thứ hai có thể là:
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {1};
@@ -1303,14 +1288,15 @@ And the second path may be as follows:
 \end{tikzpicture}
 \end{center}
 
-A minimum general path cover can be found
-almost like a minimum node-disjoint path cover.
-It suffices to add some new edges to the matching graph
-so that there is an edge $a \rightarrow b$
-always when there is a path from $a$ to $b$
-in the original graph (possibly through several edges).
+Tập đường bao phủ tổng quát có thể tìm được
+gần giống với tìm tập đường bao phủ đỉnh phân biệt.
+Ta chỉ việc thêm một vài cạnh mới vào đồ thị ghép nối
+sao cho luôn có một cạnh $a \rightarrow b$ 
+nếu có đường đi từ $a$ đến $b$
+trong đồ thị gốc (có thể thông qua nhiều cạnh).
 
-The matching graph for the above graph is as follows:
+Đồ thị ghép nối cho trường hợp trên như sau: 
+
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1a) at (0,6) {1};
@@ -1395,22 +1381,22 @@ The matching graph for the above graph is as follows:
 \end{tikzpicture}
 \end{center}
 
-\subsubsection{Dilworth's theorem}
+\subsubsection{Định lý Dilworth}
 
-\index{Dilworth's theorem}
-\index{antichain}
+\index{Định lý Dilworth}
+\index{Tập hợp không chuỗi}
 
-An \key{antichain} is a set of nodes of a graph
-such that there is no path
-from any node to another node
-using the edges of the graph.
-\key{Dilworth's theorem} states that
-in a directed acyclic graph, the size of
-a minimum general path cover
-equals the size of a maximum antichain.
+\key{Tập hợp không chuỗi} (tạm dịch từ antichain) là 
+một tập các đỉnh trong đồ thị
+sao cho không tồn tại đường đi nào từ một đỉnh tới bất kỳ đỉnh nào khác
+bằng các cạnh thuộc đồ thị.
+\key{Định lý Dilworth} phát biểu rằng
+trong một đồ thị có hướng phi chu trình, kích thước
+của tập đường bao phủ tổng quát cực tiểu bằng với kích thước
+của tập hợp không chuỗi cực đại.
 
-For example, nodes 3 and 7 form an antichain
-in the following graph:
+Ví dụ, đỉnh 3 và 7 tạo ra một tập hợp không chuỗi trong
+đồ thị như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -1431,7 +1417,7 @@ in the following graph:
 \end{tikzpicture}
 \end{center}
 
-This is a maximum antichain, because it is not possible
-to construct any antichain that would contain three nodes.
-We have seen before that the size of a minimum
-general path cover of this graph consists of two paths.
+Đây là tập hợp không chuỗi cực đại, bởi ta không thể 
+xây dựng bất kỳ tập nào khác chứa ba đỉnh.
+Trước đó ta đã biết được tập đường bao phủ tổng quát của đồ thị 
+bao gồm hai đường đi.
