@@ -1,19 +1,17 @@
 \chapter{Lý thuyết trò chơi}
 
 Trong chương này, ta sẽ tập trung vào những trò chơi
-2 người mà không có các yếu tố ngẫu nhiên.
-Mục tiêu của chúng ta sẽ là tìm xem liệu có tồn tại 
-một cách chơi nào đó mà ta luôn dành chiến thắng 
-bất kể đối thủ làm gì hay không.
+hai người chơi và không chứa các yếu tố ngẫu nhiên.
+Mục tiêu của chúng ta là tìm một chiến thuật chơi 
+để luôn thắng bất kể đối thủ có làm gì đi nữa,
+nếu có tồn tại một chiến thuật như vậy.
 
 Thực tế, các trò chơi dạng này đều có chung một chiến thuật
 tổng quát, và ta có thể phân tích chúng bằng \key{lý thuyết nim}.
 Đầu tiên, ta sẽ phân tích một số trò chơi đơn giản mà trong đó
 người chơi sẽ lấy bớt một vài que diêm từ nhiều đống diêm khác nhau,
-sau đó, ta sẽ dựa vào những trò chơi nêu trên mà tổng quát hóa
-một chiến thuật cho các trò chơi khác.
-
-
+sau đó, ta sẽ dựa vào chiến thuật dùng trong những trò chơi nêu trên 
+mà tổng quát hóa vào các trò chơi khác.
 
 \section{Trạng thái trò chơi}
 
@@ -38,7 +36,7 @@ Trò chơi sẽ có các trạng thái $0,1,2,\ldots,n$,
 trong đó con số của mỗi trạng thái tương ứng với
 số lượng que diêm còn lại.
 
-\subsubsection{Các trạng thái thắng và thua}
+\subsubsection{Trạng thái thắng và trạng thái thua}
 
 \index{Trạng thái thắng}
 \index{Trạng thái thua}
@@ -56,22 +54,22 @@ một trạng thái thua, vì người chơi không thể
 làm gì được nữa.
 Trạng thái 1, 2 và 3 là các trạng thái thắng,
 vì ta có thể lấy đi 1, 2 hoặc 3 que diêm và
-dành chiến thắng.
-Ngược lại, trạng thái 4 là một trạng thái thua,
+giành chiến thắng.
+Do đó, trạng thái 4 là một trạng thái thua,
 vì bất kể lấy bao nhiêu que diêm ở trạng thái này
 cũng đều dẫn đến một trạng thái thắng cho đối thủ.
 
 Một cách tổng quát, nếu tồn tại một nước đi
 dẫn tới một trạng thái thua,
 trạng thái hiện tại sẽ là một trạng thái thắng,
-ngược lại trạng thái hiện tại sẽ là môt trạng thái thua.
+ngược lại trạng thái hiện tại sẽ là một trạng thái thua.
 Bằng nhận xét này, ta có thể phân loại tất cả các trạng thái
-của một trò chơi bắt đầu bằng các trạng thái thua, các trạng thái
-mà người chơi không thể đi thêm một nước đi nào nữa.
+của một trò chơi, bắt đầu từ những trạng thái thua - những 
+trạng thái mà tại đó người chơi không thể đi thêm một nước đi nào nữa.
 
 Các trạng thái $0 \ldots 15$ của trò chơi nêu trên
 có thể được phân loại như sau
-($W$ đại diện cho trạng thái thắng $L$ đại diện cho trạng thái thua):
+($W$ đại diện cho trạng thái thắng và $L$ đại diện cho trạng thái thua):
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (16,1);
@@ -120,12 +118,12 @@ Một cách tối ưu để chơi trò chơi này là luôn chọn
 số lượng que diêm để lấy đi sao cho
 số lượng que diêm còn lại trong đống diêm
 là một số chia hết cho 4.
-Sau đó, sẽ không còn bất kỳ que diêm nào và
+Tới cuối cùng, sẽ không còn bất kỳ que diêm nào và
 đối thủ sẽ thua cuộc.
 
-Dĩ nhiên, chiến thuật này chỉ hiệu quả
-nếu số lượng que diêm khi bắt đầu lượt của ta
-\emph{không} chia hết cho 4.
+Dĩ nhiên, chiến thuật này yêu cầu
+số lượng que diêm \emph{không} chia hết cho 4 
+khi tới lượt của ta.
 Nếu như số này chia hết cho 4, ta sẽ chẳng thể
 làm được gì khác, và đối thủ sẽ chiến thắng trò chơi
 nếu họ chơi tối ưu.
@@ -134,7 +132,7 @@ nếu họ chơi tối ưu.
 
 Ta sẽ xét một trò chơi với que diêm khác,
 trong đó với mỗi trạng thái $k$, ta được 
-lấy đi $x$ que diêm bất kỳ sao cho $x$
+lấy đi $x$ que diêm sao cho $x$
 nhỏ hơn $k$ và là ước của $k$.
 Ví dụ, ở trạng thái 8 ta sẽ được lấy đi
 1, 2 hoặc 4 que diêm, nhưng ở trạng thái 7
@@ -174,8 +172,7 @@ trong đó các đỉnh là các trạng thái và các cạnh là các nước 
 \end{center}
 
 Trạng thái cuối cùng của trò chơi này sẽ luôn là 1,
-một trạng thái thua, vì ta sẽ không thể đi thêm
-nước đi hợp lệ nào nữa.
+một trạng thái thua, vì không còn nước đi hợp lệ nào nữa.
 Ta phân loại các trạng thái $1 \ldots 9$ như sau:
 
 \begin{center}
@@ -205,7 +202,7 @@ Ta phân loại các trạng thái $1 \ldots 9$ như sau:
 \end{tikzpicture}
 \end{center}
 
-Khá đáng ngạc nhiên là trong trò chơi này,
+Ngạc nhiên thay, trong trò chơi này,
 tất cả trạng thái chẵn là các trạng thái thắng,
 trong khi đó tất cả trạng thái lẻ là các trạng thái thua.
 
@@ -214,29 +211,29 @@ trong khi đó tất cả trạng thái lẻ là các trạng thái thua.
 \index{trò chơi nim}
 
 \key{Trò chơi nim} là một trò chơi đơn giản nhưng
-có một vai trò quan trọng trong lý thuyết trò chơi,
+có vai trò quan trọng trong lý thuyết trò chơi,
 vì rất nhiều trò chơi khác có thể áp dụng
 cùng một chiến thuật tương tự.
 Đầu tiên, ta sẽ tập trung vào nim,
-sau đó ta sẽ tổng quát hóa chiến thuật này
+sau đó ta sẽ tổng quát hóa chiến thuật chơi trò này
 sang các trò chơi khác.
 
-Có $n$ đống diêm trong nim,
-và mỗi đống diêm sẽ chứa một số lượng que diêm nhất định.
+Trong trò chơi nim, có $n$ đống diêm,
+mỗi đống diêm chứa một số lượng que diêm nhất định.
 Hai người chơi sẽ thay phiên nhau chơi theo lượt,
 vào mỗi lượt, người chơi sẽ chọn
-một đống diêm nào đó còn que diêm
+một đống diêm nào đó vẫn còn diêm
 và lấy đi một số que diêm bất kỳ từ đó.
 Người nào lấy được que diêm cuối cùng sẽ là người dành chiến thắng.
 
-Các trạng thái trong nim sẽ có dạng là
+Các trạng thái trong nim có dạng
 $[x_1,x_2,\ldots,x_n]$,
 trong đó $x_k$ chỉ số lượng que diêm còn lại trong đống diêm thứ $k$.
 Ví dụ, $[10,12,5]$ là một trạng thái
-có 3 đống diêm chứa 10, 12 và 5 que diêm.
+tương ứng với ba đống diêm chứa 10, 12 và 5 que diêm.
 Trạng thái $[0,0,\ldots,0]$ là một trạng thái thua,
-vì ta sẽ không thể lấy đi bất kỳ que diêm nào,
-và đây sẽ luôn là trạng thái cuối cùng.
+vì ta không thể lấy đi bất kỳ que diêm nào,
+và đây luôn là trạng thái cuối cùng.
 
 \subsubsection{Phân tích}
 \index{tổng nim}
@@ -253,8 +250,8 @@ $[10,12,5]$ là $10 \oplus 12 \oplus 5 = 3$,
 nên trạng thái này là một trạng thái thắng.
 
 Nhưng tổng nim liên quan gì đến trò chơi nim?
-Ta có thể giải thích điều này bằng cách xem xét
-cách tổng nim thay đổi khi trạng thái nim thay đổi.
+Ta có thể giải thích điều này bằng cách quan sát
+sự thay đổi của tổng nim khi trạng thái của trò chơi nim thay đổi.
 
 \textit{Trạng thái thua:}
 
@@ -272,14 +269,7 @@ Trong trường hợp này, ta có thể lấy đi một vài que diêm từ
 đống diêm thứ $k$ sao cho sau đó nó có $x_k \oplus s$ que diêm.
 Lúc này ta đã chuyển sang được một trạng thái thua.
 Sẽ luôn luôn tồn tại một đống diêm $x_k$ nào đó
-có một bit ở vị trí bit 1 trái nhất của $s$.
-
-As an example, consider the state $[10,12,5]$.
-This state is a winning state,
-because its nim sum is 3.
-Thus, there has to be a move which
-leads to a losing state.
-Next we will find out such a move.
+có bit một tại vị trí bit một trái nhất của $s$.
 
 Ta xét trạng thái $[10,12,5]$ làm ví dụ.
 Đây là một trạng thái thắng,
@@ -301,7 +291,7 @@ Tổng nim của trạng thái này được tính như sau:
 \end{center}
 
 Trong trường hợp này, đống diêm có 10 que diêm
-là đống diêm duy nhất có một bit
+là đống diêm duy nhất có bit một
 ở vị trí bit một trái nhất của tổng nim:
 
 \begin{center}
@@ -335,16 +325,16 @@ một trạng thái thua.
 \index{trò chơi misère}
 
 Trong \key{trò chơi misère}, mục tiêu của người chơi
-sẽ đi ngược với trò chơi nim tiêu chuẩn:
+đối ngược so với trò chơi nim:
 người chơi nào lấy đi que diêm cuối cùng sẽ là người
 thua cuộc.
-Thực tế, trò chơi misère nim có thể chơi một cách tối ưu
-gần như y hệt cách chơi trò chơi nim tiêu chuẩn.
+Có thể chơi trò chơi misère nim một cách tối ưu
+gần giống cách chơi trò chơi nim tiêu chuẩn.
 
 Đầu tiên ta sẽ chơi trò chơi misère
-như một trò chơi tiêu chuẩn, sau đó thay đổi chiến thuật
+như một trò chơi nim tiêu chuẩn, sau đó thay đổi chiến thuật
 ở cuối trò chơi.
-Chiến thuật của chúng ta sẽ bắt đầu thay đổi khi mà ở mỗi
+Ta áp dụng chiến thuật mới khi mà ở mỗi
 đống diêm còn nhiều nhất một que diêm sau nước đi tiếp theo.
 
 Ở trò chơi tiêu chuẩn, ta nên chọn nước đi sao cho
@@ -364,24 +354,25 @@ tổng nim sẽ khác 0.
 
 \key{Định lý Sprague–Grundy}\footnote{Định lý này được nghiên cứu 
 độc lập bởi R. Sprague \cite{spr35} và P. M. Grundy \cite{gru39}.} tổng quát hóa 
-strategy used in nim to all games that fulfil
 chiến thuật dùng trong trò chơi nim cho tất cả các các trò chơi
 thỏa mãn những điều kiện sau:
 
 \begin{itemize}[noitemsep]
-\item Có hai người chơi và họ chơi theo lượt.
+\item Có hai người chơi, họ chơi theo lượt.
 \item Trò chơi có thể chia thành các trạng thái, và các nước đi 
-hợp lệ ở một trạng thái không phụ thuộc vào việc đang là lượt của ai.
-\item Trò chơi kết thúc khi một người chơi không tìm ra nước đi hợp lệ.
-\item Trò chơi chắc chắn phải kết thúc.
-\item Người chơi phải có toàn bộ thông tin về các trạng thái
+hợp lệ ở một trạng thái không phụ thuộc vào việc đang là lượt của ai 
+(tức là luôn như nhau bất kể người chơi là ai).
+\item Trò chơi kết thúc khi một người chơi không còn nước đi.
+\item Trò chơi chắc chắn phải kết thúc, dù sớm hay muộn.
+\item Người chơi biết toàn bộ thông tin về các trạng thái
 cũng như các nước đi hợp lệ, và trò chơi không chứa yếu tố ngẫu nhiên.
 \end{itemize}
-Ý tưởng ở đây sẽ là, với mỗi trạng thái trò chơi,
-ta sẽ sẽ tính một số Grundy tương ứng với số lượng
-que diêm trong một đống diêm của trò chơi nim.
+
+Ý tưởng ở đây là, với mỗi trạng thái trò chơi,
+ta tính một con số Grundy, tương ứng với số lượng
+que diêm trong một đống diêm của nim.
 Khi ta biết số Grundy của tất cả các trạng thái,
-ta có thể chơi trò chơi như một trò chơi nim.
+ta có thể chơi trò chơi này giống với nim.
 
 \subsubsection{Số Grundy}
 
@@ -390,7 +381,7 @@ ta có thể chơi trò chơi như một trò chơi nim.
 
 \key{Số Grundy} của một trạng thái trò chơi là
 \[\textrm{mex}(\{g_1,g_2,\ldots,g_n\}),\]
-trong đó $g_1,g_2,\ldots,g_n$ là các số Grundy của
+trong đó $g_1,g_2,\ldots,g_n$ là số Grundy của
 các trạng thái có thể đi tới từ trạng thái hiện tại,
 và hàm mex trả về số nguyên không âm nhỏ nhất
 không nằm trong tập hợp.
@@ -444,7 +435,7 @@ và số Grundy của một trạng thái thắng là một
 số dương.
 
 Số Grundy của một trạng thái tương ứng với
-số lượng que diêm trong một đống diêm trong trò chơi nim.
+số lượng que diêm trong một đống diêm của nim.
 Nếu số Grundy là 0, ta chỉ có thể di chuyển tới
 các trạng thái có số Grundy dương,
 và nếu số Grundy là $x>0$, ta có thể di chuyển
@@ -452,14 +443,14 @@ tới các trạng thái có số Grundy trong khoảng
 $0,1,\ldots,x-1$.
 
 Lấy ví dụ bằng một trò chơi như sau: 
-người chơi sẽ di chuyển một nhân vật trong một ma trận.
+người chơi sẽ di chuyển một nhân vật trong ma trận.
 Mỗi ô vuông trong ma trận sẽ hoặc là sàn nhà hoặc là tường.
 Ở mỗi lượt, người chơi phải di chuyển
 nhân vật đi sang trái hoặc đi lên một số bước.
 Người cuối cùng đi được một nước đi hợp lệ
 sẽ là người dành chiến thắng.
 
-Hình sau đấy cho thấy một trạng thái xuất phát
+Hình sau đây cho thấy một trạng thái xuất phát
 của trò chơi, trong đó @ chỉ nhân vật và *
 chỉ ô vuông mà nhân vật có thể đi tới.
 
@@ -486,9 +477,8 @@ chỉ ô vuông mà nhân vật có thể đi tới.
 \end{tikzpicture}
 \end{center}
 
-Các trạng thái của trò chơi sẽ là tất cả các
-ô sàn nhà của ma trận.
-Xét ma trận ở trên, các số Grundy sẽ như sau:
+Trạng thái của trò chơi sẽ là tất cả các
+ô sàn nhà của ma trận. Trong ma trận trên, ta có các số Grundy như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=.65]
@@ -534,9 +524,9 @@ Xét ma trận ở trên, các số Grundy sẽ như sau:
 \end{tikzpicture}
 \end{center}
 
-Ta có thể thấy mỗi trạng thái của trò chơi
-tương ứng với một trạng thái trong một trò chơi nim.
-Ví dụ, số Grundy cho ô phải dưới là 2,
+Ta có thể thấy mỗi trạng thái của trò chơi trên ma trận này
+tương ứng với một đống diêm trong trò chơi nim.
+Ví dụ, số Grundy tại ô góc phải dưới là 2,
 nên đây là một trạng thái thắng.
 Ta có thể đi tới một trạng thái thua
 và dành chiến thắng bằng cách di chuyển
@@ -552,20 +542,20 @@ trạng thái thua là không thể.
 \subsubsection{Trò chơi con}
 
 Tiếp theo chúng ta sẽ giả sử rằng trò chơi sẽ bao gồm
-nhiều trò chơi con, và trong mỗi lượt, người chơi
-sẽ chọn và thực hiện một nước đi trong một trò chơi con nào đấy.
+nhiều trò chơi con. Trong mỗi lượt, người chơi trước tiên
+chọn một trò chơi con và sau đó thực hiện một nước đi trong đấy.
 Trò chơi kết thúc khi một người chơi không thể đưa ra
-một nước đi hợp lệ nào.
+một nước đi hợp lệ trong bất kỳ tròn chơi con nào.
 
 Trong trường hợp này, số Grundy của một trò chơi
 là tổng nim của các số Grundy của các trò chơi con.
-Ta có thể chơi như một trò chơi nim
+Ta có thể chơi như trò chơi nim bình thường
 bằng cách tính tất cả số Grundy của các trò chơi con
-và tổng nim của chúng.
+rồi tính tổng nim của chúng.
 
 Lấy ví dụ một trò chơi gồm ba ma trận.
 Trong trò chơi này, ở mỗi lượt, người chơi sẽ chọn
-một trong các ma trận và di chuyển nhân vật trong ma trận.
+một trong các ma trận và di chuyển nhân vật trong ma trận đó.
 Giả sử trạng thái xuất phát của trò chơi là như sau:
 
 \begin{center}
@@ -759,14 +749,14 @@ có số Grundy là $a_{k,1},a_{k,2},\ldots,a_{k,m}$.
 \index{Trò chơi của Grundy}
 
 Một ví dụ cụ thể là \key{trò chơi của Grundy}.
-Ban đầu, có một đống diêm gồm $n$ que diêm.
-Ở mỗi lượt, người chơi sẽ chọn một đống diêm và chia
-thành hai đống diêm không rỗng sao cho các đống diêm có
-số lượng khác nhau.
+Ban đầu, có một đống diêm duy nhất gồm $n$ que diêm.
+Ở mỗi lượt, người chơi sẽ chọn một đống diêm và chia nó
+thành hai đống diêm khác rỗng sao cho hai phần có
+kích thước khác nhau.
 Người cuối cùng thực hiện được một cách chia hợp lệ
 là người thắng cuộc.
 
-Gọi $f(n)$ là số Grundy của một đống diêm
+Đặt $f(n)$ là số Grundy của một đống diêm
 gồm $n$ que diêm.
 Số Grundy có thể được tính bằng cách duyệt qua
 tất cả các cách chia đống diêm thành hai đống diêm nhỏ hơn.
@@ -776,7 +766,7 @@ $1+7$, $2+6$ and $3+5$, nên
 
 Trong trò chơi này, giá trị $f(n)$ dựa vào các giá trị
 $f(1),\ldots,f(n-1)$.
-Có hai trường hợp cơ bản là $f(1)=f(2)=0$,
+Các trường hợp cơ sở là $f(1)=f(2)=0$,
 vì ta không thể chia những đống diêm có 1 hay 2
 que diêm được.
 Các số Grundy đầu tiên sẽ là:
