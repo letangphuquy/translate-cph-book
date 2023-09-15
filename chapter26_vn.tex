@@ -1,14 +1,14 @@
 \chapter{Các thuật toán trên xâu}
 
 Chương này sẽ bàn về một số thuật toán xử lý xâu một cách hiệu quả.
-Có nhiều bài toán trên xâu có thể được giải một cách dễ dàng trong thời gian $\mathcal{O}(n^2)$, nhưng điều khó hơn là xây dựng một thuật toán để giảm thời gian chạy xuống $\mathcal{O}(n)$ hoặc $\mathcal{O}(n \log n)$.
+Có nhiều bài toán trên xâu có thể giải được một cách dễ dàng trong thời gian $\mathcal{O}(n^2)$, nhưng điều khó hơn là tìm những thuật toán có thời gian chạy $\mathcal{O}(n)$ hoặc $\mathcal{O}(n \log n)$.
 
 \index{so khớp mẫu}
 
 Ví dụ, một bài toán xử lý xâu kinh điển là bài toán \key{so khớp mẫu}\footnote{Đa số các tài liệu tiếng Việt gọi là \textit{so khớp chuỗi}}: Cho một xâu độ dài $n$ và một xâu mẫu độ dài $m$, việc của chúng ta là phải tìm những vị trí xuất hiện của mẫu trong xâu.
 Ví dụ, mẫu \texttt{ABC} xuất hiện hai lần trong xâu \texttt{ABABCBABC}.
 
-Bài toán so khớp mẫu có thể dàng được giải trong thời gian  $\mathcal{O}(nm)$ bằng thuật toán vét cạn tất cả các vị trí mà mẫu có thể xuất hiện trong xâu.
+Bài toán so khớp mẫu có thể dễ dàng giải được trong thời gian $\mathcal{O}(nm)$ bằng thuật toán vét cạn duyệt qua tất cả các vị trí mà mẫu có thể xuất hiện trong xâu.
 Tuy nhiên, trong chương này, chúng ta sẽ thấy rằng có nhiều thuật toán hiệu quả hơn mà chỉ cần $\mathcal{O}(n+m)$ thời gian.
 
 \index{xâu}
@@ -17,7 +17,7 @@ Tuy nhiên, trong chương này, chúng ta sẽ thấy rằng có nhiều thuậ
 
 \index{bảng chữ cái}
 
-Trong suốt chương này, chúng ta giả sử rằng chỉ số của xâu được đếm từ $0$.
+Trong suốt chương này, chúng ta giả sử rằng xâu được đánh chỉ số từ $0$.
 Vì thế, một xâu $s$ độ dài $n$ bao gồm các ký tự $\texttt{s}[0],\texttt{s}[1],\ldots,\texttt{s}[n-1]$.
 Tập hợp các ký tự có thể xuất hiện trong xâu được gọi là \key{bảng chữ cái}.
 Ví dụ, bảng chữ cái $\{\texttt{A},\texttt{B},\ldots,\texttt{Z}\}$ bao gồm các ký tự Tiếng Anh viết hoa.
@@ -34,7 +34,7 @@ Ví dụ, các xâu con của xâu \texttt{ABCD} là:
 
 \index{dãy con}
 
-Một \key{dãy con} là một dãy các ký tự (không nhất thiết liên tiếp nhau) trong một xâu theo thứ tự ban đầu.
+Một \key{dãy con} là một dãy các ký tự (không nhất thiết liên tiếp nhau) nằm theo thứ tự ban đầu trong một xâu.
 % TODO: change that sentence
 Một xâu độ dài $n$ có $2^n-1$ dãy con.
 Ví dụ, các dãy con của 
@@ -58,20 +58,22 @@ và các hậu tố của \texttt{ABCD} là
 
 \index{xâu xoay}
 
-Một \key{xâu xoay}\footnote{(sẽ bỏ) Thuật ngữ này gần như không tồn tại} có thể được tạo nên bằng cách lần lượt di chuyển các ký tự ở đầu xâu đến cuối xâu (hoặc ngược lại).
-Ví dụ, các xâu xoay của \texttt{ABCD} gồm
+% Hiếu đề xuất "xâu xoay"
+Một \key{hoán vị vòng} có thể được tạo nên bằng cách lần lượt di chuyển các ký tự ở đầu xâu đến cuối xâu (hoặc ngược lại).
+Ví dụ, các hoán vị vòng của \texttt{ABCD} gồm
 \texttt{ABCD}, \texttt{BCDA}, \texttt{CDAB} và \texttt{DABC}.
 
 \index{chu kỳ}
 
-Một \key{chu kỳ} là một tiền tố của một xâu, sao cho xâu đó có thể được dựng lên bằng cách lặp lại tiền tố đó nhiều lần.
-Lần lặp lại cuối cùng có thể không đầy đủ và chỉ chứa một phần tiền tố của chu kỳ đó.
+\key{Chu kỳ} là tiền tố của một xâu, sao cho xâu đó có thể được dựng lên bằng cách lặp lại tiền tố đó nhiều lần.
+Phần lặp lại cuối cùng có thể không đầy đủ và chỉ chứa một vài kí tự đầu của chu kỳ đó.
 Ví dụ, chu kỳ nhỏ nhất của xâu 
 \texttt{ABCABCA} là \texttt{ABC}.
 
 \index{xâu biên}
 
-Một \key{xâu biên}\footnote{(sẽ bỏ) Thuật ngữ này cũng vậy} là một xâu mà vừa là tiền tố và hậu tố của một xâu.
+% \footnote{(sẽ bỏ) Thuật ngữ này cũng vậy}
+Một \key{xâu biên} là một xâu mà vừa là tiền tố và hậu tố của một xâu.
 Ví dụ, các biên của \texttt{ABACABA}
 là \texttt{A}, \texttt{ABA} và \texttt{ABACABA}.
 
@@ -83,7 +85,7 @@ Các xâu được so sánh với nhau thông qua \key{thứ tự từ điển} 
 
 \index{trie}
 
-Một cây \key{trie} là một cây có gốc, dùng để duy trì một tập hợp các xâu.
+\key{Trie} là một cây có gốc, dùng để duy trì một tập hợp các xâu.
 Mỗi xâu trong tập được lưu trữ dưới dạng một chuỗi các ký tự xuất phát từ gốc. 
 Nếu hai xâu có cùng một tiền tố, chúng cũng sẽ trùng một phần chuỗi ban đầu trên cây.
 
@@ -126,11 +128,10 @@ Ký tự * trong một số đỉnh đánh dấu rằng có một xâu trong t�
 Cần có một ký tự đánh dấu như vậy, bởi vì một xâu có thể là tiền tố của một xâu khác. 
 Ví dụ, cũng ở trie trên, \texttt{THE} là một tiền tố của \texttt{THERE}.
 
-Chúng ta có thể kiểm tra trong thời gian $\mathcal{O}(n)$ liệu một trie có chứa một xâu độ dài $n$ hay không, vì chúng ta có thể đi theo chuỗi được xuất phát từ đỉnh gốc.
-Chúng ta cũng có thể thêm một xâu độ dài $n$ vào trie trong thời gian $\mathcal{O}(n)$ bằng cách đi theo chuỗi và thêm các đỉnh mới vào cây khi cần thiết.
+Chúng ta có thể kiểm tra trong thời gian $\mathcal{O}(n)$ liệu một trie có chứa một xâu độ dài $n$ hay không, vì chúng ta có thể đi lần theo từng kí tự của chuỗi xuất phát từ đỉnh gốc.
+Ta cũng có thể thêm một xâu độ dài $n$ vào trie trong thời gian $\mathcal{O}(n)$ bằng cách đi theo chuỗi và thêm các đỉnh mới vào cây khi cần thiết.
 
-Sử dụng một cây trie, chúng ta có thể tìm ra tiền tố dài nhất của một xâu bất kỳ, sao cho tiền tố đó nằm trong tập hợp cho trước trong trie. \footnote{(sẽ bỏ) đoạn này phải dịch dài hơn bản gốc để tránh khó hiểu}
-Hơn nữa, bằng việc lưu trữ thêm thông tin ở mỗi đỉnh, chúng ta có thể tính số lượng xâu có trong tập mà có tiền tố là một xâu cho trước.
+Sử dụng một cây trie, chúng ta có thể tìm ra tiền tố dài nhất của một xâu bất kỳ, sao cho tiền tố đó nằm trong tập hợp các xâu chứa trong trie. Hơn nữa, bằng việc lưu trữ thêm thông tin ở mỗi đỉnh, chúng ta có thể tính số lượng xâu có trong tập mà nhận một xâu cho trước làm tiền tố.
 
 Một cây trie có thể được lưu trữ dưới dạng một mảng hai chiều 
 \begin{minted}{cpp}
@@ -147,15 +148,15 @@ và $\texttt{trie}[s][c]$ là đỉnh tiếp theo được đi đến trong chu�
 \index{băm chuỗi}
 
 \key{Băm chuỗi} là một kỹ thuật giúp chúng ta kiểm tra hai xâu có trùng khớp với nhau hay không một cách hiệu quả\footnote{Kỹ thuật này được phổ biến bởi thuật toán so khớp pattern Karp-Rabin \cite{kar87}.}.
-Ý tưởng của việc băm chuỗi là ta sẽ so sánh các giá trị băm của các chuỗi, thay vì so sánh từng ký tự một.
+Ý tưởng của việc băm chuỗi là ta sẽ so sánh giá trị băm của các chuỗi, thay vì so sánh từng ký tự một của chúng.
 
 \subsubsection*{Tính toán giá trị băm}
 
 \index{giá trị băm}
 \index{băm đa thức}
 
-Một \key{giá trị băm} của một chuỗi là một con số được tính từ các ký tự của một xâu. 
-Nếu hai xâu giống nhau, giá trị băm của hai xâu cũng giống nhau, nên ta có thể so sánh khớp hai xâu thông qua giá trị băm của chúng.
+\key{Giá trị băm} của một chuỗi là một con số tính được từ các ký tự của xâu đó. 
+Nếu hai xâu giống nhau, giá trị băm của hai xâu cũng giống nhau, nên ta có thể so khớp hai xâu thông qua giá trị băm của chúng.
 
 Một cách thường dùng để cài đặt băm xâu là thông qua hàm \key{băm đa thức}, điều đó có nghĩa là giá trị băm của xâu \texttt{s} độ dài $n$ bằng
 \[(\texttt{s}[0] A^{n-1} + \texttt{s}[1] A^{n-2} + \cdots + \texttt{s}[n-1] A^0) \bmod B  ,\]
@@ -188,7 +189,7 @@ Vì thế, nếu $A=3$ và $B=97$, giá trị băm của \texttt{ALLEY} là
 
 Với kỹ thuật băm đa thức, chúng ta có thể tính giá trị băm của bất kỳ xâu con nào của xâu $s$ trong $\mathcal{O}(1)$ sau khi tiền xử lý trong thời gian $\mathcal{O}(n)$.
 Ý tưởng là xây dựng một mảng \texttt{h} sao cho
-$\texttt{h}[k]$ lưu lại giá trị băm lại của tiền tố $\texttt{s}[0 \ldots k]$.
+$\texttt{h}[k]$ lưu lại giá trị băm của tiền tố $\texttt{s}[0 \ldots k]$.
 Các giá trị của mảng có thể được tính thông qua công thức truy hồi sau:
 \[
 \begin{array}{lcl}
@@ -218,16 +219,16 @@ Chúng ta có thể so sánh xâu một cách hiệu quả sử dụng giá tr�
 Nếu giá trị băm bằng nhau, hai xâu \emph{khả năng cao} là bằng nhau, và nếu giá trị băm khác nhau, hai xâu \emph{chắc chắn} khác nhau.
 
 % TODO: check this - "Using hashing, we can often make a brute force algorithm efficient."
-Kỹ thuật băm thường được dùng để cài đặt một thuật toán vét cạn hiệu quả hơn. 
-Ví dụ, xét tới bài toán so khớp mẫu như sau: Cho một xâu $s$ và một xâu mẫu $p$, tìm các vị trí sao cho $p$ xuất hiện trong $s$. 
+Kỹ thuật băm thường được dùng để khiến một thuật toán vét cạn trở nên hiệu quả hơn. 
+Ví dụ, xét bài toán so khớp mẫu như sau: Cho một xâu $s$ và một xâu mẫu $p$, tìm các vị trí mà $p$ xuất hiện trong $s$. 
 Một thuật toán duyệt vét cạn sẽ đi qua tất cả các vị trí mà $p$ có thể xuất hiện, và so sánh các xâu đó theo lần lượt từng ký tự.
 Độ phức tạp thời gian của thuật toán này là $\mathcal{O}(n^2)$.
 
-Chúng ta có thể khiến thuật toán duyệt hiệu quả hơn bằng kỹ thuật băm, vì thuật toán của chúng ta cần so sánh giữa các xâu con của một xâu.
+Chúng ta có thể khiến thuật toán duyệt hiệu quả hơn bằng kỹ thuật băm, vì thuật toán của chúng ta cần so sánh các xâu con của $s$ với $p$.
 Việc băm xâu giúp mỗi phép so sánh chỉ tốn thời gian $\mathcal{O}(1)$, vì ta chỉ sử dụng các giá trị băm để so sánh. Điều này dẫn tới việc thuật toán sẽ chạy trong thời gian $\mathcal{O}(n)$, là độ phức tạp tốt nhất đối với bài này.
 
 Bằng việc kết hợp băm và \emph{tìm kiếm nhị phân}, ta cũng có thể tìm ra thứ tự từ điển của hai xâu trong thời gian logarit.
-Điều này có thể được thực hiện bằng cách tính độ dài của tiền tố chung của các xâu bằng tìm kiếm nhị phân. 
+Điều này có thể được thực hiện bằng cách tính độ dài tiền tố chung của hai xâu bằng tìm kiếm nhị phân. 
 Một khi đã biết được độ dài của tiền tố chung, chúng ta chỉ cần kiểm tra ký tự tiếp theo sau tiền tố đó để quyết định thứ tự trước sau của hai xâu này.
 
 \subsubsection*{Va chạm và tham số modulo}
@@ -246,7 +247,7 @@ B & = & 972663749 \\
 \end{array}
 \]
 
-Khi sử dụng những hằng số như vậy, ta có thể sử dụng kiểu dữ liệu \texttt{long long} để tính giá trị băm, vì hai tích $AB$ và $BB$ sẽ vừa đủ cho \texttt{long long}.
+Khi sử dụng những hằng số như vậy, ta có thể sử dụng kiểu dữ liệu \texttt{long long} để tính giá trị băm, vì hai tích $AB$ và $BB$ sẽ nằm gọn trong giới hạn \texttt{long long}.
 Nhưng liệu có $10^9$ giá trị băm khác nhau đã đủ hay chưa?
 
 Chúng ta hãy cùng nhau xem xét ba trường hợp mà kỹ thuật băm có thể được sử dụng:
@@ -266,7 +267,7 @@ Khả năng xuất hiện một hoặc nhiều lần va chạm là
 Xác suất xảy ra ít nhất một lần va chạm là
 \[ 1 - \frac{B \cdot (B-1) \cdot (B-2) \cdots (B-n+1)}{B^n}.\]
 
-Bảng sau đây cho thấy xác suất va chạm xảy ra khi $n=10^6$ và giá trị của $B$ thay đổi:
+Bảng sau đây cho thấy xác suất va chạm xảy ra khi $n=10^6$ với các giá trị khác nhau của $B$:
 
 \begin{center}
 \begin{tabular}{rrrr}
@@ -282,16 +283,16 @@ $10^{18}$ & $0.000000$ & $0.000000$ & $0.000001$ \\
 \end{center}
 
 Bảng trên cho ta thấy trong trường hợp 1, khả năng xảy ra va chạm không đáng kể khi  $B \approx 10^9$.
-Ở trường hợp 2, khả năng va chạm dù vẫn xảy ra nhưng vẫn nhỏ.
+Ở trường hợp 2, va chạm dù xảy ra nhưng xác suất vẫn nhỏ.
 Tuy nhiên, trong trường hợp 3 mọi thứ đã trở nên khác biệt: gần như chắc chắn sẽ có va chạm khi $B \approx 10^9$.
 
 \index{nghịch lý ngày sinh nhật}
 
 Hiện tượng xảy ra ở trường hợp 3 thường được biết đến bằng cái tên
 \key{nghịch lý ngày sinh nhật}: nếu có $n$ người trong một phòng, khả năng có hai người có cùng ngày sinh nhật khá lớn dù $n$ có nhỏ.
-Tương tự, với kỹ thuật băm, khi tất cả các giá trị băm được so sánh với nhau, khả năng lớn là sẽ xảy ra hai giá trị băm giống nhau.
+Tương tự, với kỹ thuật băm, khi tất cả các giá trị băm được so sánh với nhau, khả năng cao là sẽ xuất hiện hai giá trị băm giống nhau.
 
-Chúng ta có thể khiến xác suất va chạm xảy ra nhỏ hơn bằng cách tính toán \emph{nhiều} giá trị băm sử dụng các hằng số modulo khác nhau. Lúc này, rất khó để xảy ra trường hợp va chạm đồng thời ở tất cả các giá trị băm của mỗi modulo. Ví dụ, việc sử dụng hai giá trị băm với tham số $B \approx 10^9$ sẽ tương đương với một giá trị băm với tham số $B \approx 10^{18}$, khiến khả năng va chạm rất nhỏ.
+Chúng ta có thể khiến xác suất va chạm xảy ra nhỏ hơn bằng cách tính toán \emph{nhiều} giá trị băm vơis các hằng số modulo khác nhau. Lúc này, rất khó để xảy ra trường hợp va chạm đồng thời ở tất cả các giá trị băm của mỗi modulo. Ví dụ, việc sử dụng hai giá trị băm với tham số $B \approx 10^9$ sẽ tương đương với một giá trị băm với tham số $B \approx 10^{18}$, khiến khả năng va chạm rất nhỏ.
 
 Một số người sử dụng các hằng số $B=2^{32}$ và $B=2^{64}$, điều này cũng khá tiện lợi vì các phép toán trên số nguyên 32 và 64 bit được xem như việc tính toán trên modulo $2^{32}$ và $2^{64}$. Tuy nhiên, đây \emph{không} phải là một lựa chọn đúng đắn, vì ta có thể cố ý dựng các giá trị đầu vào để luôn luôn xảy ra va chạm khi sử dụng các hằng số modulo có dạng $2^x$ \cite{pac13}.
 
@@ -300,7 +301,8 @@ Một số người sử dụng các hằng số $B=2^{32}$ và $B=2^{64}$, đi�
 \index{Thuật toán Z}
 \index{Mảng Z}
 
-\key{Mảng Z} của một xâu \texttt{s} (ký hiệu là $z$)\footnote{(sẽ bỏ) note: không thể viết Mảng Z z, nhưng cũng không nên viết thành Mảng-Z z} độ dài $n$ cho biết độ dài của xâu con dài nhất của \texttt{s} bắt đầu từ vị trí $k$ và là tiền tố của \texttt{s} với mỗi $k=0,1,\ldots,n-1$. Vì thế, $\texttt{z}[k]=p$ cho ta biết
+% \footnote{(sẽ bỏ) note: không thể viết Mảng Z z, nhưng cũng không nên viết thành Mảng-Z z}
+\key{Mảng Z} của một xâu \texttt{s} độ dài $n$ (ký hiệu là $z$) lưu độ dài của xâu con dài nhất của \texttt{s} bắt đầu từ vị trí $k$ và là tiền tố của \texttt{s} với mỗi $k=0,1,\ldots,n-1$. Vì thế, $\texttt{z}[k]=p$ cho ta biết
 $\texttt{s}[0 \ldots p-1] = \texttt{s}[k \ldots k+p-1]$.
 Rất nhiều bài toán xử lý xâu có thể được giải quyết hiệu quả bằng mảng Z.
 
@@ -370,14 +372,15 @@ Trong ví dụ này, $\texttt{z}[6]=5$, bởi vì xâu con \texttt{ACBAC} độ 
 
 \subsubsection*{Mô tả thuật toán}
 
-Tiếp theo, ta sẽ mô tả \key{thuật toán Z}\footnote{Thuật toán Z được mô tả trong \cite{gus97} là thuật toán đơn giản nhất cho việc pattern-matching trong thời gian tuyến tính, và ý tưởng ban đầu được cho là từ \cite{mai84}.}, là một thuật toán xây dựng mảng Z một cách hiệu quả trong thời gian $\mathcal{O}(n)$.
+Tiếp theo, ta sẽ mô tả \key{thuật toán Z}\footnote{Thuật toán Z được mô tả trong \cite{gus97} là thuật toán đơn giản nhất cho việc so khớp mẫu trong thời gian tuyến tính, và ý tưởng ban đầu được cho là từ \cite{mai84}.}, là một thuật toán xây dựng mảng Z một cách hiệu quả trong thời gian $\mathcal{O}(n)$.
 Thuật toán tính toán các giá trị của mảng Z từ trái sang phải bằng cách sử dụng cả thông tin đã lưu trữ trước đó trong mảng, lẫn kết quả so sánh các xâu con theo từng ký tự.
 
 Để tính toán mảng Z một cách hiệu quả, thuật toán duy trì một đoạn $[x, y]$ sao cho $\texttt{s}[x \ldots y]$ là một tiền tố của $s$, và $y$ càng lớn càng tốt.
 Vì ta đã biết rằng hai xâu $\texttt{s}[0 \ldots y-x]$ và $\texttt{s}[x \ldots y]$ bằng nhau, nên chúng ta có thể tính các giá trị Z cho các vị trí $x+1, x+2, \ldots, y$.
 
 Với mỗi vị trí $k$, trước tiên ta kiểm tra giá trị của $\texttt{z}[k-x]$. Nếu $k+\texttt{z}[k-x]<y$, thì ta biết rằng $\texttt{z}[k]=\texttt{z}[k-x]$.
-Tuy nhiên, nếu $k+\texttt{z}[k-x] \ge y$, thì $\texttt{s}[0 \ldots y-k]$ bằng $\texttt{s}[k \ldots y]$, và để xác định giá trị của $\texttt{z}[k]$ ta vẫn phải tiếp tục lần lượt so sánh các ký tự nằm ở phía sau $y$. \footnote{(sẽ bỏ) Bản dịch gốc hơi khó hiểu, substring nào?}
+Tuy nhiên, nếu $k+\texttt{z}[k-x] \ge y$, thì $\texttt{s}[0 \ldots y-k]$ bằng $\texttt{s}[k \ldots y]$, và để xác định giá trị của $\texttt{z}[k]$ ta vẫn phải tiếp tục lần lượt so sánh các ký tự nằm ở phía sau $y$. 
+% \footnote{(sẽ bỏ) Bản dịch gốc hơi khó hiểu, substring nào?}
 Mặc dù vậy, thuật toán vẫn chạy trong thời gian $\mathcal{O}(n)$, vì chúng ta bắt đầu so sánh từ vị trí $y-k+1$ và $y+1$.
 
 Ví dụ, chúng ta hãy cùng nhau xây dựng mảng Z sau:
@@ -510,7 +513,7 @@ khoảng $[x,y]$ hiện tại là $[6,10]$:
 \end{tikzpicture}
 \end{center}
 
-Bây giờ chúng ta có thể tính tất cả các giá trị tiếp theo trong mảng Z một cách hiệu quả, vì ta đã biết $\texttt{s}[0 \ldots 4]$ và
+Bây giờ chúng ta có thể tính các giá trị tiếp theo trong mảng Z một cách hiệu quả, vì ta đã biết $\texttt{s}[0 \ldots 4]$ và
 $\texttt{s}[6 \ldots 10]$ bằng nhau.
 Đầu tiên, vì $\texttt{z}[1] = \texttt{z}[2] = 0$,
 nên ngay lập tức ta cũng biết rằng $\texttt{z}[7] = \texttt{z}[8] = 0$:
@@ -798,7 +801,7 @@ nên đoạn $[x,y]$ mới là $[9,15]$:
 \end{tikzpicture}
 \end{center}
 
-Lúc này, tất cả các giá trị còn lại của mảng Z đều có thể được tính bằng các thông tin đã lưu từ trước đó trong mảng Z:
+Lúc này, tất cả các giá trị còn lại của mảng Z đều có thể được tính bằng các thông tin đã lưu từ trước đó trong mảng:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -932,13 +935,13 @@ mảng Z sẽ trông giống như sau:
 \end{tikzpicture}
 \end{center}
 
-Vị trí 5 và 10 chứa giá trị 3, điều đó có nghĩa là mẫu \texttt{ATT} xuất hiện ở hai vị trí này trong xâu \texttt{HATTIVATTI}.
+Vị trí 5 và 10 chứa giá trị 3, điều đó có nghĩa là mẫu \texttt{ATT} xuất hiện ở hai vị trí tương ứng trong xâu \texttt{HATTIVATTI}.
 
 Độ phức tạp thời gian của thuật toán vừa nêu trên là tuyến tính, vì ta chỉ cần xây dựng mảng Z và duyệt các giá trị trong đó.
 
 \subsubsection{Cài đặt}
 
-Đây là một đoạn ngắn cách cài đặt hàm Z, nó trả về một vector tương ứng với mảng Z.
+Đây là một cách cài đặt hàm Z ngắn gọn, nó trả về một vector tương ứng với mảng Z.
 
 \begin{lstlisting}
 vector<int> z(string s) {
