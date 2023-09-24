@@ -292,7 +292,7 @@ Hiện tượng xảy ra ở trường hợp 3 thường được biết đến 
 \key{nghịch lý ngày sinh nhật}: nếu có $n$ người trong một phòng, khả năng có hai người có cùng ngày sinh nhật khá lớn dù $n$ có nhỏ.
 Tương tự, với kỹ thuật băm, khi tất cả các giá trị băm được so sánh với nhau, khả năng cao là sẽ xuất hiện hai giá trị băm giống nhau.
 
-Chúng ta có thể khiến xác suất va chạm xảy ra nhỏ hơn bằng cách tính toán \emph{nhiều} giá trị băm vơis các hằng số modulo khác nhau. Lúc này, rất khó để xảy ra trường hợp va chạm đồng thời ở tất cả các giá trị băm của mỗi modulo. Ví dụ, việc sử dụng hai giá trị băm với tham số $B \approx 10^9$ sẽ tương đương với một giá trị băm với tham số $B \approx 10^{18}$, khiến khả năng va chạm rất nhỏ.
+Chúng ta có thể khiến xác suất va chạm xảy ra nhỏ hơn bằng cách tính toán \emph{nhiều} giá trị băm với các hằng số modulo khác nhau. Lúc này, rất khó để xảy ra trường hợp va chạm đồng thời ở tất cả các giá trị băm của mỗi modulo. Ví dụ, việc sử dụng hai giá trị băm với tham số $B \approx 10^9$ sẽ tương đương với một giá trị băm với tham số $B \approx 10^{18}$, khiến xác suất va chạm rất nhỏ.
 
 Một số người sử dụng các hằng số $B=2^{32}$ và $B=2^{64}$, điều này cũng khá tiện lợi vì các phép toán trên số nguyên 32 và 64 bit được xem như việc tính toán trên modulo $2^{32}$ và $2^{64}$. Tuy nhiên, đây \emph{không} phải là một lựa chọn đúng đắn, vì ta có thể cố ý dựng các giá trị đầu vào để luôn luôn xảy ra va chạm khi sử dụng các hằng số modulo có dạng $2^x$ \cite{pac13}.
 

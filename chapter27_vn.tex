@@ -2,23 +2,22 @@
 
 \index{Thuật toán chia căn}
 
-\key{Thuật toán chia căn} là một thuật toán có độ phức tạp tính toán là căn bậc hai.
-Căn bậc hai có độ phức tạp là
-$O(\sqrt n)$ tốt hơn $O(n)$
-nhưng tệ hơn $O(\log n)$.
-Trong nhiều trường hợp, các thuật toán chia căn chạy nhanh và hữu dụng trong thực tế.
+\key{Thuật toán chia căn} là một thuật toán mà độ phức tạp thời gian của nó có chứa căn bậc hai.
+Độ phức tạp $O(\sqrt n)$ tốt hơn $O(n)$ nhưng tệ hơn $O(\log n)$.
+Nhưng chắc chắn rằng, nhiều thuật toán chia căn chạy nhanh và có tính thực tiễn cao.
 
-Ví dụ, xem xét vấn đề tạo một cấu trúc dữ liệu hỗ trợ hai thao tác nhất định trên mảng:
-sửa đổi một phần tử tại vị trí nhất định và tính tổng các phần tử trên một đoạn.
-Chúng ta có thể giải quyết vấn đề này bằng cách sử dụng Segment Tree hay Fenwick Tree,
-với độ phức tạp là $O(\log n)$.
-Tuy nhiên, bây giờ chúng ta sẽ giải quyết vấn đề bằng cách sử dụng thuật toán 
-chia căn cho phép sửa đổi phần tử trong $O(1)$ và tính tổng trong $O(\sqrt n)$.
+Ví dụ, xét bài toán dựng một cấu trúc dữ liệu hỗ trợ hai thao tác sau trên mảng:
+thay đổi giá trị một phần tử tại vị trí bất kì và 
+tính tổng các giá trị thuộc một đoạn con liên tiếp.
+Trong các chương trước, chúng ta đã giải quyết bài toán này bằng cây phân đoạn và cây chỉ số nhị phân,
+với độ phức tạp mỗi thao tác là $O(\log n)$.
+Tuy nhiên, bây giờ ta sẽ giải bài toán này bằng cách khác là sử dụng 
+một cấu trúc "chia căn" cho phép chỉnh sửa phần tử trong $O(1)$ và tính tổng trong $O(\sqrt n)$.
 
 Ý tưởng là chia mảng thành \emph{các khối}
-có kích thước $\sqrt n$ mà mỗi khối ghi lại 
+có kích thước $\sqrt n$ và mỗi khối lưu trữ 
 tổng các phần tử trong nó.
-Ví dụ, một mảng có có 16 phần tử sẽ được chia thành các khối chứa 4 phần tử như sau:
+Ví dụ, một mảng có 16 phần tử sẽ được chia thành các khối chứa 4 phần tử như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -54,15 +53,14 @@ Ví dụ, một mảng có có 16 phần tử sẽ được chia thành các kh�
 \end{tikzpicture}
 \end{center}
 
-Trong cấu trúc này,
-nó sẽ rất dễ để chỉnh sửa phần tử,
-bởi vì chúng ta chỉ cần chỉnh sửa
-tổng của một khối riêng lẻ
-sau mỗi thao tác,
-điều mà có thể thực hiện trong độ phức tạp $O(1)$.
-Ví dụ, ảnh dưới đây mô tả
-giá trị các phần tử và
-tổng của các khối tương ứng:
+Trong cấu trúc này, việc cập nhật phần tử rất dễ, 
+vì ta chỉ cần chỉnh sửa tổng của một khối duy nhất sau mỗi thao tác,
+điều này có thể thực hiện trong độ phức tạp $O(1)$.
+Ví dụ, hình dưới đây mô tả 
+sự thay đổi 
+giá trị một phần tử 
+và của
+tổng của khối tương ứng chứa nó:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -100,8 +98,8 @@ tổng của các khối tương ứng:
 \end{tikzpicture}
 \end{center}
 
-Sau đó để tính tổng các phần tử trong một đoạn,
-chúng ta chia đoạn đó thành ba phần là các phần tử riêng biệt và tổng của các block giữa chúng:
+Để tính tổng các phần tử trong một đoạn,
+chúng ta chia tổng đó thành ba phần, gồm một vài phần tử riêng biệt (nằm ở hai đầu) và xen giữa chúng là các khối:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -145,31 +143,33 @@ chúng ta chia đoạn đó thành ba phần là các phần tử riêng biệt 
 \end{center}
 
 Bởi vì số lượng phần tử riêng lẻ là $O(\sqrt n)$
-và số lượng block cũng là $O(\sqrt n)$,
+và số lượng khối cũng là $O(\sqrt n)$,
 nên truy vấn tính tổng mất thời gian là $O(\sqrt n)$.
-Việc đặt kích thước khối là $\sqrt n$ giúp \emph{cân bằng} two things:
+Việc đặt kích thước khối là $\sqrt n$ giúp \emph{cân bằng} hai yếu tố:
 mảng được chia thành $\sqrt n$ khối,
-mỗi khối chứa $\sqrt n$ phần tử.
+mỗi khối chứa $\sqrt n$ phần tử (Hai yếu tố số lượng khối và số phần tử trong mỗi khối đã được cân bằng).
 
-Trên thực tế, không cần dùng chính xác giá trị $\sqrt n$ như một tham số,
-thay vào đó ta có thể dùng tham số $k$ và $n/k$ trong đó $k$ khác với $\sqrt n$.
-Tham số tối ưu phụ thuộc vào vấn đề và input.
-Ví dụ, nếu thuật toán thường xuyên duyệt qua
-các khối nhưng hiếm khi kiểm tra các giá trị riêng biệt trong các khối,
-nó sẽ tốt hơn nếu chia mảng thành 
+Trên thực tế, không cần lấy chính xác giá trị $\sqrt n$ làm tham số,
+thay vào đó ta có thể dùng tham số $k$ và $n/k$ trong đó $k$ có thể khác với $\sqrt n$.
+Tham số tối ưu phụ thuộc vào bài toán và dữ liệu đầu vào.
+Ví dụ, nếu thuật toán thường xuyên duyệt qua các khối 
+nhưng hiếm khi kiểm tra từng giá trị riêng biệt trong đó,
+có thể sẽ tốt hơn nếu ta chia mảng thành 
 $k < \sqrt n$ khối, mỗi khối chứa $n/k > \sqrt n$
 phần tử.
 
 \section{Kết hợp thuật toán}
 
-Trong phần này chúng ta sẽ thảo luận về hai thuật toán chia căn dựa trên việc kết hợp hai thuật toán thành một. 
-Trong cả hai trường hợp, chúng ta có thể sử dụng riêng lẻ mỗi thuật toán 
-mà không kết hợp thuật toán còn lại
-và giải quyết vấn đề trong độ phức tạp $O(n^2)$.
-Tuy nhiên với việc kết hợp thuật toán thì
+Trong phần này chúng ta sẽ thảo luận về hai thuật toán chia căn, mỗi thuật này đều được xây dựng dựa trên việc kết hợp hai thuật toán thành một. 
+% In both cases
+Trong cả hai trường hợp được giới thiệu dưới đây, 
+nếu chỉ sử dụng riêng lẻ một thuật toán
+mà không kết hợp với thuật toán còn lại,
+ta có thể giải bài toán với độ phức tạp $O(n^2)$.
+Tuy nhiên, bằng việc kết hợp chúng,
 độ phức tạp chỉ còn $O(n \sqrt n)$.
 
-\subsubsection{Xử lí trường hợp}
+\subsubsection{Xử lí theo trường hợp}
 
 Giả sử ta có một lưới hai chiều
 bao gồm $n$ ô.
@@ -203,52 +203,51 @@ Ví dụ, xét bảng sau:
 \end{center}
 Ở đây, khoảng cách bé nhất là 2 giữa hai ô chứa kí tự 'E'.
 
-Chúng ta có thể giải quyết vấn đề này bằng cách xét từng kí tự riêng biệt.
-Với cách tiếp cận này, vấn đề mới là tính khoảng cách tối thiểu 
-giữa hai ô chứa kí tự \emph{cố định} letter $c$.
-We focus on two algorithms for this:
+Chúng ta có thể giải quyết vấn đề này bằng cách xét riêng từng kí tự.
+Với cách tiếp cận này, vấn đề mới bây giờ là tính khoảng cách tối thiểu 
+giữa hai ô chứa kí tự $c$ \emph{cố định}.
+Xét hai thuật toán:
 
-\emph{Thuật toán 1 1:} Duyệt qua mọi cặp ô chứa kí tự $c$,
+\emph{Thuật toán 1:} Duyệt qua mọi cặp ô chứa kí tự $c$,
 và tính khoảng cách tối thiểu của chúng.
 Cách này sẽ tốn độ phức tạp là $O(k^2)$ trong đó $k$ là số lượng ô chứa kí tự $c$.
 
-\emph{Thuật toán 2:} Sử dụng thuật toán BFS bắt đầu đồng thời tại mỗi ô chứa kí tự $c$. Khoảng cách tối thiểu giữa hai ô chứa kí tự 
-$c$ sẽ được tính toán trong độ phức tạp $O(n)$.
+\emph{Thuật toán 2:} Sử dụng thuật toán duyệt theo chiều rộng bắt đầu đồng thời tại mọi ô chứa kí tự $c$. Khoảng cách tối thiểu giữa hai ô chứa kí tự 
+$c$ sẽ tính được trong độ phức tạp $O(n)$.
 
-Một cách để giải quyết vấn đề là chọn một thuật toán và sử dụng nó cho tất cả chữ cái.
-Nếu ta dùng thuật toán thứ nhất thì độ phức tạp sẽ là $O(n^2)$,
-bởi vì tất cả mọi ô đều có thể chứa chung một chữ cái,
-và khi đó $k=n$.
-Tương tự nếu ta dùng thuật toán thứ hai, độ phức tạp sẽ là $O(n^2)$,
-bởi vì tất cả mọi ô đều có thể chứa kí tự khác nhau,
-và khi đó sẽ cần $n$ lần chạy BFS.
+Một cách để giải bài toán là chọn một trong hai thuật toán và áp dụng nó cho mọi chữ cái.
+Nếu ta dùng thuật toán thứ nhất, độ phức tạp là $O(n^2)$,
+bởi vì có trường hợp tất cả mọi ô đều chứa cùng một chữ cái, khi đó $k=n$.
+Tương tự nếu ta dùng thuật toán thứ hai, độ phức tạp cũng là $O(n^2)$,
+bởi vì có thể tất cả mọi ô đều chứa kí tự khác nhau, 
+khi đó ta sẽ cần tới $n$ lần duyệt BFS.
 
 Tuy nhiên, ta có thể \emph{kết hợp} hai thuật toán và
-dùng mỗi thuật toán cho mỗi kí tự 
-tùy theo kí tự đó xuất hiện bao nhiêu lần trên bảng.
-Cho rằng kí tự $c$ xuất hiện $k$ lần.
+với mỗi kí tự ta sẽ lựa chọn thuật toán phù hợp để áp dụng
+tùy thuộc vào số lần xuất hiện kí tự đó trên bảng.
+Giả sử rằng kí tự $c$ xuất hiện $k$ lần.
 Nếu $k \le \sqrt n$, ta dùng thuật toán 1, ngược lại nếu $k > \sqrt n$,
 ta dùng thuật toán 2.
-Có thể chỉ ra rằng bằng cách làm này, tổng độ phức tạp của 
-thuật toán này chỉ là $O(n \sqrt n)$.
+Bằng cách làm này, tổng thời gian chạy của 
+thuật toán chỉ rơi vào $O(n \sqrt n)$.
 
-Đầu tiên, giả định rằng ta dùng thuật toán 1 cho kí tự $c$.
+Đầu tiên, giả sử rằng ta dùng thuật toán 1 cho kí tự $c$.
 Vì $c$ xuất hiện nhiều nhất $\sqrt n$ lần trên bảng,
-ta so sánh mỗi ô với kí tự $c$ $O(\sqrt n)$ lần
+ta so sánh mỗi ô chứa kí tự $c$ tối đa $O(\sqrt n)$ lần
 với các ô khác.
-Do đó, độ phức tạp dùng cho việc tính toán cho tất cả ô như vậy là $O(n \sqrt n)$.
-Sau đó, giả định rằng ta dùng thuật toán 2 cho kí tự $c$.
+Do đó, độ phức tạp dùng cho việc tính toán tất cả ô như vậy là $O(n \sqrt n)$.
+Trường hợp khác, giả sử rằng ta dùng thuật toán 2 cho kí tự $c$.
 Vì có nhiều nhất là $\sqrt n$ kí tự như vậy,
 nên việc tính toán cho tất cả kí tự này cũng mất độ phức tạp $O(n \sqrt n)$.
 
 \subsubsection{Xử lí hàng loạt}
 
-Vấn đề tiếp theo chúng ta sẽ giải quyết
+Bài toán tiếp theo mà ta xem xét cũng liên quan tới
 một bảng 2 chiều gồm $n$ ô.
-Ban đầu, Tất cả mọi ô đều là màu trắng, ngoại trừ một ô không phải.
-Ta thực hiện $n-1$ thao tác, ban đầu mỗi thao tác sẽ yêu cầu 
-tính khoảng cách tối thiểu từ một ô trắng cho trước
-tới một ô đen, và sau đó tô màu cho ô đó thành đen.
+Ban đầu, tất cả mọi ô đều là màu trắng, trừ một ô.
+Ta thực hiện $n-1$ thao tác, mỗi thao tác trước tiên 
+sẽ yêu cầu tính khoảng cách tối thiểu từ một ô trắng cho trước
+tới một ô đen, và sau đó tô màu đen cho ô trắng này.
 
 Ví dụ, xem xét thao tác dưới đây:
 
@@ -279,62 +278,61 @@ Tiếp đến, ta tô màu ô đó thành đen:
 
 Xem xét hai thuật toán dưới đây:
 
-\emph{Thuật toán 1:} Dùng thuật toán BFS
-để tính toán
-khoảng cách tối thiểu đến một ô đen cho mỗi ô trắng.
-Điều này sẽ tốn độ phức tạp $O(n)$, và sau mỗi lần tìm kiếm,
-ta có thể lấy khoảng cách tối thiểu tới một ô đen của bất kì ô trắng nào 
+\emph{Thuật toán 1:} Dùng duyệt theo chiều sâu
+để tính cho mỗi ô trắng khoảng cách tới ô đen gần nó nhất.
+Điều này tốn độ phức tạp $O(n)$, và sau khi duyệt,
+ta có thể biết khoảng cách tối thiểu từ một ô trắng bất kì tới một ô đen
 trong độ phức tạp $O(1)$.
 
 \emph{Thuật toán 2:} Duy trì danh sách của các ô đã được tô đen, 
-duyệt qua danh sách này trong mỗi thao tác 
-và thêm ô đen mới vào danh sách.
+tại mỗi thao tác ta duyệt qua toàn bộ danh sách này 
+rồi sau đó thêm ô đen mới vào danh sách.
 Mỗi thao tác sẽ mất độ phức tạp $O(k)$ trong đó $k$ là độ dài danh sách.
 
 Chúng ta hợp nhất hai thuật toán trên bằng cách
 chia các thao tác thành 
-$O(\sqrt n)$ \emph{khối}, mỗi cái bao gồm
+$O(\sqrt n)$ \emph{nhóm}, mỗi cái bao gồm
 $O(\sqrt n)$ thao tác.
-Vào đầu mỗi khối,
+Vào lúc bắt đầu mỗi nhóm,
 ta thực hiện thuật toán 1.
 Sau đó, ta dùng thuật toán 2 để tính toán cho mỗi thao tác
-trong khối.
-Ta sẽ xóa danh sách của thuật toán 2 sau khi duyệt qua mỗi khối.
+trong nhóm.
+Ta sẽ xóa danh sách tạo bởi thuật toán 2 mỗi khi xử lý xong một nhóm.
 Trong mỗi thao tác,
 khoảng cách tối thiểu tới một ô đen
-là kết quả của thuật toán 1
+phải là kết quả của thuật toán 1
 hoặc là kết quả của thuật toán 2.
 
-Thuật toán cuối cùng hoạt động trong thời gian
+Thuật toán kết hợp có độ phức tạp
 $O(n \sqrt n)$.
-Đầu tiên, thuật toán 1 được thực thi $O(\sqrt n)$ lần,
+Lí do thứ nhất là, thuật toán 1 được thực thi $O(\sqrt n)$ lần,
 và mỗi lần như vậy tốn thời gian $O(n)$.
-Thứ hai, khi dùng thuật toán 2 trong mỗi khối,
+Thứ hai, khi dùng thuật toán 2 trong mỗi nhóm,
 danh sách chỉ bao gồm $O(\sqrt n)$ ô
-(bởi vì ta xóa danh sách sau khi xử lí xong mỗi khối)
-và mỗi thao tác sẽ tốn thời gian $O(\sqrt n)$.
+(bởi vì ta xóa danh sách sau khi xử lí xong mỗi nhóm)
+do đó mỗi thao tác sẽ chỉ tốn thời gian $O(\sqrt n)$.
 
-\section{Phân vùng số nguyên}
+% Integer Partition
+\section{Tổng các số nguyên}
 
-Vài thuật toán chia căn có thể dựa trên sự quan sát:
-nếu một số nguyên dương $n$ được đại diện cho tổng của nhiều số nguyên dương,
-như vậy mỗi tổng luôn chứa nhiều nhất
+Một vài thuật toán chia căn được xây dựng dựa trên quan sát:
+nếu một số nguyên dương $n$ được biểu diễn thành tổng của các số nguyên dương,
+tổng như thế sẽ chứa nhiều nhất
 $O(\sqrt n)$ số \emph{phân biệt}. 
-lý do cho điều này là để xây dựng 
-một tổng chứa số lượng số tối đa, ta nên chọn những số \emph{nhỏ}.
-Nếu ta chọn những số $1,2,\ldots,k$, 
-kết quả tổng sẽ là
+Lý do cho điều này là để xây dựng 
+một tổng chứa nhiều giá trị khác nhau nhất, ta nên chọn những số \emph{nhỏ}.
+Nếu ta chọn những số $1,2,\ldots,k$, tổng tạo được sẽ là
 \[\frac{k(k+1)}{2}.\]
-Do đó, số lượng số tối đa có thể là $k = O(\sqrt n)$.
-Tiếp sau chúng ta sẽ bàn luận về hai vấn đề có thể giải quyết hiệu quả dựa trên sự quan sát này.
+Do đó, số lượng giá trị phân biệt tối đa là $k = O(\sqrt n)$.
+Tiếp sau đây, chúng ta sẽ thảo luận hai bài toán có thể giải được hiệu quả dựa vào quan sát này.
 
 \subsubsection{Bài toán cái túi}
 
-Giả sử rằng ta có một danh sách cái số ghi cân nặng
-mà có tổng là $n$.
-Nhiệm vụ là tìm ra tất cả tổng có thể hình thành bằng việc dùng một tập hợp con của danh sách. 
+Giả sử ta được cho một danh sách các vật có khối lượng nguyên,
+mà tổng cân nặng là $n$.
+Nhiệm vụ là tìm ra tất cả tổng khối lượng có thể tạo được từ một tập con của những vật trên. 
 Ví dụ, nếu danh sách là
-$\{1,3,3\}$, các tổng có thể hình thành là:
+$\{1,3,3\}$, các tổng có thể tạo được là:
 
 \begin{itemize}[noitemsep]
 \item $0$ (tập hợp rỗng)
@@ -345,39 +343,40 @@ $\{1,3,3\}$, các tổng có thể hình thành là:
 \item $1+3+3=7$
 \end{itemize}
 
-Sử dụng cách tiếp cận của bài toán cái túi (xem Chapter 7.4),
+Sử dụng cách tiếp cận của bài toán cái túi (xem Chương 7.4),
 vấn đề có thể được giải quyết như sau:
 ta định nghĩa hàm $\texttt{possible}(x,k)$ có giá trị là 1
-nếu tổng $x$ có thể được hình thành dựa trên $k$ trọng số cân nặng đầu tiên,
+nếu tổng $x$ có thể tạo được chỉ từ $k$ vật đầu tiên,
 và 0 nếu ngược lại.
 Bởi vì tổng cân nặng là $n$,
-có nhiều nhất $n$ cân nặng và
-mọi giá trị của hàm có thể được tính toán trong thời gian $O(n^2)$ bằng cách sử dụng quy hoạch động.
+có nhiều nhất $n$ vật do đó
+mọi giá trị của hàm có thể tính được trong thời gian $O(n^2)$ bằng quy hoạch động.
 
 Tuy nhiên, ta có thể làm thuật toán hiệu quả hơn 
-bằng việc sử dụng sự thật rằng có nhiều nhất $O(\sqrt n)$
+bằng cách tận dụng thực tế rằng có nhiều nhất $O(\sqrt n)$
 cân nặng \emph{khác nhau}. 
-Vì vậy, chúng ta có thể xử lý các trọng số trong
-các nhóm bao gồm các trọng số tương tự.
-Ta có thể xử lí mỗi nhóm trong thời gian $O(n)$, và sẽ cho ra thuật toán có thời gian $O(n \sqrt n)$.
+Vì vậy, ta có thể xử lý theo từng nhóm, 
+mỗi nhóm chứa các vật có khối lượng bằng nhau.
+Ta có thể xử lí mỗi nhóm trong $O(n)$, từ đó cho ra thuật toán có độ phức tạp $O(n \sqrt n)$.
 
-Ý tưởng là sử dụng một mảng ghi tổng các trọng số
-có thể được hình thành bằng cách sử dụng các nhóm được xử lý cho đến nay. 
+Ý tưởng là sử dụng một mảng lưu lại tổng các trọng số
+có thể tạo được từ các nhóm đã được xử lý trước đó. 
 Mảng chứa chứa $n$ phần tử: phần tử $k$ là 1 nếu tổng
-$k$ có thể hình thành và 0 nếu ngược lại.
-Để xử lý một nhóm, chúng ta quét mảng từ trái sang phải và ghi lại tổng các trọng số mới
-có thể được hình thành bằng cách sử dụng nhóm này và các nhóm trước đó.
+$k$ có thể tạo được và 0 nếu ngược lại.
+Để xử lý một nhóm, chúng ta quét mảng từ trái sang phải và ghi nhận 
+những tổng trọng số mới
+có thể tạo được bằng việc kết hợp nhóm này với các nhóm trước đó.
 
 \subsubsection{Xây dựng xâu}
 
 Cho một xâu \texttt{s} có độ dài $n$
 và một tập hợp các xâu $D$ có tổng độ dài là $m$,
-xem xét vấn đề là đếm số lượng cách mà
-\texttt{s} có thể được hình thành như là phép nối xâu trong $D$.
+xét bài toán đếm số cách tạo nên
+\texttt{s} từ việc nối các xâu trong $D$.
 Ví dụ,
-Nếu $\texttt{s}=\texttt{ABAB}$ và
+nếu $\texttt{s}=\texttt{ABAB}$ và
 $D=\{\texttt{A},\texttt{B},\texttt{AB}\}$,
-Có 4 cách:
+ta có 4 cách:
 
 \begin{itemize}[noitemsep]
 \item $\texttt{A}+\texttt{B}+\texttt{A}+\texttt{B}$
@@ -386,55 +385,53 @@ Có 4 cách:
 \item $\texttt{AB}+\texttt{AB}$
 \end{itemize}
 
-Chúng ta có thể giải quyết vấn đề bằng quy hoạch động:
-Xem $\texttt{count}(k)$ biểu thị số cách để xây dựng tiền tố
-$\texttt{s}[0 \ldots k]$ bằng cách sử dụng các xâu trong $D$.
-Bây giờ $\texttt{count}(n-1)$ chính là đáp án của vấn đề,
-và chúng ta có thể giải quyết vấn đề trong thời gian $O(n^2)$ bằng cách
-dùng cấu trúc trie.
+Chúng ta có thể giải bài toán này bằng quy hoạch động:
+Đặt $\texttt{count}(k)$ là số cách để xây dựng tiền tố
+$\texttt{s}[0 \ldots k]$ từ các xâu trong $D$. Lúc này
+$\texttt{count}(n-1)$ cho ta biết đáp án bài toán,
+và ta có thể giải nó trong $O(n^2)$ sử dụng cấu trúc trie.
 
-Tuy nhiên, ta có thể giải quyết một cách hiệu quả hơn bằng việc dùng hash và sự thật rằng có nhiều nhất 
-$O(\sqrt m)$ độ dài có thể có của các xâu trong $D$.
+Tuy nhiên, ta có thể giải quyết một cách hiệu quả hơn sử dụng kĩ thuật
+băm chuỗi (hash) và tận dụng thực tế rằng có nhiều nhất 
+$O(\sqrt m)$ độ dài xâu khác nhau trong $D$.
 Đầu tiên, ta xây dựng một tập $H$ bao gồm tất cả
 giá trị hash của các xâu trong $D$.
 Sau đó, khi tính giá trị của $\texttt{count}(k)$,
 ta duyệt qua tất cả giá trị $p$
 sao cho tồn tại một xâu có độ dài $p$ trong $D$,
 tính toán giá trị hash của $\texttt{s}[k-p+1 \ldots k]$
-và kiểm tra nếu nó thuộc $H$.
+và kiểm tra xem nó có thuộc $H$ không.
 Bởi vì có nhiều nhất $O(\sqrt m)$ độ dài xâu khác nhau,
-kết quả cho ra một thuật toán có độ phức tạp là $O(n \sqrt m)$.
+cách làm này dẫn tới một thuật toán có độ phức tạp là $O(n \sqrt m)$.
 
 \section{Thuật toán Mo}
 
 \index{Thuật toán Mo}
 
-\key{Thuật toán Mo}\footnote{According to \cite{cod15}, thuật toán này được đặt tên theo Mo Tao, một lập trình viên Trung Quốc, tuy nhiên
-kĩ thuật này có thể đã xuất hiện sớm hơn trong tác phẩm \cite{ken06}.}
-có thể được sử dụng trong nhiều vấn đề đòi hỏi phạm vi xử lý
-truy vấn trong một mảng \emph{tĩnh}, i.e., giá trị mảng không đổi giữa các truy vấn.
+\key{Thuật toán Mo}\footnote{Theo \cite{cod15}, thuật toán này được đặt tên theo Mo Tao, một lập trình viên thi đấu người Trung Quốc, tuy nhiên
+kĩ thuật này đã xuất hiện từ trước trong các văn bản \cite{ken06}.}
+có thể được áp dụng trong những bài toán yêu cầu xử lý
+các truy vấn trên đoạn con trong một mảng \emph{tĩnh}, tức là, giá trị mảng không đổi giữa các truy vấn.
 Trong mỗi truy vấn, ta được cho một khoảng $[a,b]$,
-và ta nên tính toán giá trị dựa trên
-các phần tử từ khoảng $a$ tới $b$.
-Bởi vì mảng không đổi,
-truy vấn có thể được tính toán theo bất kì thứ tự nào,
-và thuật toán Mo 
-xử lý các truy vấn theo thứ tự đặc biệt để đảm bảo
-rằng thuật toán hoạt động hiệu quả.
+và cần phải tính toán một giá trị nào đó dựa trên
+các phần tử nằm trong đoạn từ vị trí $a$ tới $b$ này.
+Bởi vì mảng tĩnh,
+các truy vấn có thể được tính toán theo bất kì thứ tự nào.
+Thuật toán Mo xử lý các truy vấn theo thứ tự đặc biệt, 
+thứ tự này đảm bảo thuật toán sẽ hoạt động hiệu quả.
 
 Thuật toán Mo duy trì một \emph{phạm vi hoạt động}
-của mảng, và câu trả lời cho một truy vấn
-liên quan đến phạm vi hoạt động được biết đến tại mỗi thời điểm.
-Thuật toán xử lí từng truy vấn lần lượt,
-và luôn di chuyển đến các điểm cuối của 
-phạm vi hoạt động bằng cách chèn và loại bỏ các phần tử.
+của mảng, và tại mỗi thời điểm ta biết được 
+câu trả lời cho truy vấn ứng với phạm vi hoạt động này.
+Thuật toán xử lí lần lượt từng truy vấn,
+và luôn di chuyển hai đầu mút của phạm vi hoạt động 
+bằng cách chèn thêm và loại bớt các phần tử.
 Độ phức tạp thời gian của thuật toán là
-$O(n \sqrt n f(n))$ khi mảng chứa
-$n$ phần tử, có $n$ truy vấn 
-và mỗi lần chèn và xóa một phần tử
-mất thời gian $O(f(n))$.
+$O(n \sqrt n f(n))$ trong đó $n$ là kích thước mảng, có $n$ truy vấn 
+và độ phức tạp mỗi thao tác chèn và xóa một phần tử
+là $O(f(n))$.
 
-Thủ thuật trong thuật toán Mo là thứ tự các truy vấn được xử lý:
+Thủ thuật trong thuật toán Mo chính là thứ tự xử lý các truy vấn:
 Mảng được chia thành các khối gồm $k=O(\sqrt n)$
 phần tử, và truy vấn $[a_1,b_1]$
 được tính toán trước truy vấn $[a_2,b_2]$ 
@@ -444,31 +441,32 @@ khi
 \item $\lfloor a_1/k \rfloor = \lfloor a_2/k \rfloor$ và $b_1 < b_2$.
 \end{itemize}
 
-Do đó, tất cả các truy vấn có điểm cuối bên trái trong
-trong một khối nhất định được xử lý lần lượt
-theo sự sắp xếp theo các điểm cuối bên phải của chúng.
-Với thứ tự này, thuật toán chỉ mất độ phức tạp là $O(n \sqrt n)$,
-bởi vì điểm bên trái di chuyển
+Do đó, tất cả các truy vấn có đầu mút trái nằm trong
+trong cùng một khối được xử lý lần lượt
+theo thứ tự tăng dần của đầu mút bên phải.
+Với thứ tự này, thuật toán chỉ thực hiện $O(n \sqrt n)$ thao tác,
+bởi vì đầu mút trái di chuyển
 $O(n)$ lần với mỗi lần đi $O(\sqrt n)$ bước,
-và điểm bên phải di chuyển
-$O(\sqrt n)$ lần với mỗi lần đi $O(n)$ bước. Do đó, cả hai điểm di chuyển tổng cộng $O(n \sqrt n)$ lần.
+và đầu mút phải di chuyển
+$O(\sqrt n)$ lần với mỗi lần đi $O(n)$ bước. 
+Do đó, chúng di chuyển tổng cộng $O(n \sqrt n)$ lần xuyên suốt thuật toán.
 
 \subsubsection*{Ví dụ}
 
-Ví dụ, xem xét một vấn đề
-nơi chúng ta được cung cấp một tập hợp các truy vấn,
-mỗi truy vấn tương ứng với một khoảng trong mảng,
-và nhiệm vụ của chúng ta là tính số lượng phần tử \emph{khác nhau} trong mỗi khoảng.
+Ví dụ, xét bài toán trong đó
+ta được cho trước một tập các truy vấn,
+mỗi truy vấn tương ứng với một khoảng trong mảng.
+Nhiệm vụ của ta là với mỗi truy vấn, đếm số lượng giá trị \emph{khác nhau} trong khoảng đó.
 
 Trong thuật toán Mo, các truy vấn luôn được sắp xếp 
-theo cách giống nhau, nhưng nó phụ thuộc vào vấn đề 
-làm thế nào câu trả lời cho truy vấn được duy trì.
-Trong vấn đề này, ta có thể duy trì một mảng
+theo cách giống nhau, nhưng phụ thuộc vào bài toán mà
+ta có cách lưu trữ khác nhau để tìm ra câu trả lời cho mỗi truy vấn.
+Trong bài toán này, ta có thể duy trì một mảng
 \texttt{count} trong đó $\texttt{count}[x]$
 cho biết số lần giá trị $x$
 xuất hiện trong phạm vi hoạt động.
 
-Khi chúng tôi chuyển từ truy vấn này sang truy vấn khác, phạm vi hoạt động sẽ thay đổi.
+Khi ta chuyển từ truy vấn này sang truy vấn khác, phạm vi hoạt động sẽ thay đổi.
 Ví dụ, nếu phạm vi hiện tại là
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -502,20 +500,20 @@ và phạm vi tiếp theo là
 \end{tikzpicture}
 \end{center}
 sẽ có ba bước:
-điểm cuối bên trái di chuyển một bước sang phải,
-và điểm cuối bên phải di chuyển hai bước sang phải.
+đầu mút trái di chuyển một bước sang phải,
+và đầu mút phải di chuyển hai bước sang phải.
 
 Sau mỗi bước, mảng \texttt{count}
-cần được update.
+cần được cập nhật.
 Sau khi thêm vào giá trị $x$,
 ta tăng giá trị 
 $\texttt{count}[x]$ lên 1,
-và nếu $\texttt{count}[x]=1$ sau đó,
+và nếu sau đó $\texttt{count}[x]=1$,
 ta sẽ tăng đáp án cho truy vấn hiện tại thêm 1.
 Tương tự, sau khi xóa giá trị $x$,
 ta giảm giá trị
 $\texttt{count}[x]$ đi 1,
-và nếu $\texttt{count}[x]=0$ sau đó,
+và nếu sau đó $\texttt{count}[x]=0$,
 ta giảm đáp án hiện tại đi 1.
 
-Trong vấn đề này, thời gian để thực hiện mỗi bước là $O(1)$, cho nên độ phức tạp tổng thể là $O(n \sqrt n)$.
+Trong bài toán này, thời gian để thực hiện mỗi bước là $O(1)$, cho nên độ phức tạp tổng thể của thuật toán là $O(n \sqrt n)$.
