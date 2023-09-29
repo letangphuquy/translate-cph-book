@@ -1,16 +1,15 @@
-\chapter{Cây Phân Đoạn Xem Xét Lại ????}
+\chapter{Cây phân đoạn}
 
-\index{Cây Phân Đoạn}
+\index{Cây phân đoạn}
 
 Cây phân đoạn là một cấu trúc dữ liệu linh hoạt có thể được dùng để 
-giải quyết rất nhiều bài toán.Tuy nhiên, vẫn còn nhiều chủ đề liên quan đến
-các cây phân đoạn mà ta chưa biết. Bây giờ là lúc để bàn về một số 
-biến thể nâng cao của cây phân đoạn.
+giải quyết rất nhiều bài toán. Tuy nhiên, vẫn còn nhiều chủ đề 
+liên quan đến nó mà ta chưa bàn tới. 
+Trong chương này, ta sẽ xem xét một số biến thể nâng cao của cây phân đoạn.
 
-Cho đến nay , chúng ta đã triển khai các truy vấn
-trên cây phân đoạn bằng cách \emph{đi từ dưới lên trên} 
-của cây.
-Ví dụ , ta đã tính tổng của một đoạn như sau(Chương 9.3) :
+Cho đến nay, chúng ta đã triển khai các thao tác
+trên cây phân đoạn bằng cách \emph{đi từ dưới lên trên} cây.
+Ví dụ, ta đã tính tổng của một đoạn như sau (Chương 9.3):
 \begin{lstlisting}
 int sum(int a, int b) {
     a += n; b += n;
@@ -23,10 +22,10 @@ int sum(int a, int b) {
     return s;
 }
 \end{lstlisting}
-Tuy nhiên , trong nhiều cây phân đoạn nâng cao ,
-việc triển khai các truy vấn bằng cách khác thường rất 
-cần thiết , bằng cách \emph{đi từ trên xuống dưới}.
-Sử dụng cách tiếp cận này , hàm trên sẽ trở thành :
+Tuy nhiên, trong những cây phân đoạn nâng cao hơn,
+thường ta sẽ cần triển khai các thao tác theo cách khác, 
+theo thứ tự \emph{đi từ trên xuống dưới}.
+Theo hướng tiếp cận này, hàm trên sẽ được cài đặt như sau:
 
 \begin{lstlisting}
 int sum(int a, int b, int k, int x, int y) {
@@ -37,36 +36,36 @@ int sum(int a, int b, int k, int x, int y) {
 }
 \end{lstlisting}
 
-Bây giờ chúng ta có thể tính bất kỳ giá trị $\texttt{sum}_q(a,b)$
-(tổng của đoạn con $[a,b]$ trong  mảng) như sau :
+Lúc này, ta có thể tính bất kỳ giá trị $\texttt{sum}_q(a,b)$
+(tổng các số thuộc đoạn con $[a,b]$ của mảng) như sau:
 
 \begin{lstlisting}
 int s = sum(a, b, 1, 0, n-1);
 \end{lstlisting}
 
-Tham số $k$ cho biết vị trí hiện tại 
-trong \texttt{cây}.
-Khởi tạo $k$ bằng 1 , bởi vì chúng ta 
-bắt đầu ở nút gốc của cây.
+Tham số $k$ cho biết vị trí nút hiện tại 
+trong \texttt{tree} (tên mảng lưu cây phân đoạn).
+Ban đầu $k$ bằng 1, bởi vì chúng ta 
+bắt đầu từ nút gốc của cây.
 Đoạn $[x, y]$ tương ứng với nút $k$ và 
-được khởi tạo là $[0,n-1]$.
-Khi tính toán tổng , 
-nếu đoạn $[x , y]$ ở ngoài đoạn $[a , b]$,
+lúc đầu bằng $[0,n-1]$.
+Khi tính toán tổng, 
+nếu đoạn $[x, y]$ nằm ngoài đoạn $[a, b]$,
 thì tổng là 0,
 và nếu đoạn $[x,y]$ nằm hoàn toàn bên trong đoạn $[a,b]$,
-tổng có thể được tìm thấy trong \texttt{cây}.
-Nếu  đoạn $[x,y]$ chỉ có một phần thuộc đoạn $[a,b]$,
-quá trình tìm kiếm tiếp tục một cách đệ quy 
-tới nửa trái và nửa phải của đoạn $[x,y]$.
+tổng có thể lấy được từ \texttt{tree}.
+Nếu đoạn $[x,y]$ có một phần giao với đoạn $[a,b]$,
+ta tiếp tục tìm kiếm một cách đệ quy 
+trong nửa trái và nửa phải của đoạn $[x,y]$.
 Nửa trái là đoạn $[x,d]$
-và nửa phải là đoạn $[d+1 ,y]$ 
-mà ở đó $d=\lfloor \frac{x+y}{2} \rfloor$.
+và nửa phải là đoạn $[d+1,y]$ 
+với $d=\lfloor \frac{x+y}{2} \rfloor$.
 
-
-Ảnh sau thể hiện quá trình tìm kiếm diễn ra
-khi tính các giá trị của $\texttt{sum}_q(a,b)$.
-Nút màu xám chỉ ra nút mà quá trình đệ quy dừng lại
-và có thể tính tổng trong \texttt{cây}.
+Hình sau thể hiện quá trình tìm kiếm trên cây
+khi tính giá trị $\texttt{sum}_q(a,b)$.
+Nút màu xám là những nút mà tại đó đệ quy dừng lại,
+không gọi xuống sâu hơn nữa vì 
+có thể lấy trực tiếp tổng từ \texttt{tree}.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -161,54 +160,50 @@ và có thể tính tổng trong \texttt{cây}.
 \end{tikzpicture}
 \end{center}
 
-Và trong cách thực hiện này ,
+Trong cách cài đặt này,
 các truy vấn sẽ mất độ phức tạp thời gian là $O(\log n)$
-bởi vì tổng các nút phải thăm là $O(\log n)$
+vì tổng số lượng nút được thăm là $O(\log n)$
 
-\section{Cập Nhật Lười Biếng}
+\section{Lan truyền thông minh}
 
 \index{lazy propagation}
 \index{lazy segment tree}
 
-Sử dụng thuật toán \key{cập nhật lười biếng},ta có thể 
-dựng một cây phân đoạn hỗ trợ \emph{cả hai} thao tác cập nhật đoạn
-và truy vấn trên đoạn trong độ phức tạp thời gian $O(\log n)$.
-Ý tưởng là xử lý các thao tác cập nhật và truy vấn từ trên xuống dưới và 
-xử lý các thao tác cập nhật \emph{một cách lười biếng} để chúng truyền thông tin dần
-xuống khi và chỉ khi nó thật sự cần thiết.
+Sử dụng kĩ thuật \key{lan truyền thông minh} (thuật ngữ gốc: \key{lazy propagation}),  
+ta có thể dựng một cây phân đoạn hỗ trợ \emph{cả hai} thao tác cập nhật đoạn con
+và truy vấn trên đoạn con trong độ phức tạp thời gian $O(\log n)$.
+Ý tưởng là thực hiện các thao tác cập nhật và truy vấn theo thứ tự từ trên xuống và 
+với các thao tác cập nhật, ta xử lý \emph{một cách "lười biếng"},
+tức chỉ lan truyền thông tin xuống các nút con chỉ khi thật sự cần thiết.
 
-Trong một cây phân đoạn lười , các nút của cây chứa hai loại
+Trong một cây phân đoạn "lười", các nút của cây chứa hai loại
 thông tin.
-Như một cây phân đoạn thông thường ,các nút chứa tổng hoặc 
+Như trong một cây phân đoạn thông thường, các nút chứa tổng hoặc 
 một số các giá trị khác liên quan đến đoạn con tương ứng.
-Ngoài ra , nút có thể chứa thông tin liên quan đến
-cập nhật lười mà chưa được truyền xuống cho các
-con của nó.
+Ngoài ra, nút có thể chứa thông tin liên quan đến những
+cập nhật "lười", tức những cập nhật chưa được lan truyền 
+xuống các nút con của nó.
 
-
-Có 2 loại cập nhật đoạn :
-mỗi giá trị của mảng trong đoạn có thể 
-được \emph{tăng} một số đơn vị hoặc được 
-\emph{gán} một số giá trị.
-Cả hai loại cập nhật đều có thể được triển khai sử 
-dụng những ý tưởng tương tự , và có thể
-tạo ra một cây hỗ trợ cả hai loại cập nhật cùng một lúc.
-
-\subsubsection{Cây Phân Đoạn Lười Biếng}
-
-Xét ví dụ mà mục tiêu đặt ra là tạo ra một cây phân đoạn
-có thể hỗ trợ hai thao tác : tăng từng giá trị trong đoạn $[a,b]$
-lên một hằng số và tính tổng của các giá trị trong 
+Có hai loại cập nhật đoạn:
+mỗi giá trị có thể 
+được \emph{tăng} thêm một vài đơn vị hoặc
+được \emph{gán} một giá trị nào đó.
+Cả hai loại cập nhật đều có thể được triển khai bằng 
+những ý tưởng tương tự nhau. Thậm chí ta có thể
+dựng một cây hỗ trợ cùng một lúc cả hai loại thao tác này.
+\subsubsection{Cây lười}
+Ví dụ, ta cần phải tạo ra một cây phân đoạn
+có thể hỗ trợ hai thao tác: tăng từng phần tử trong đoạn $[a,b]$
+lên cùng một giá trị (hằng), và tính tổng các số trong 
 đoạn $[a,b]$.
 
-Ta sẽ dựng một cây và mỗi nút chứa 
+Ta sẽ dựng một cây, mà trong đố mỗi nút chứa 
 hai giá trị $s/z$:
-$s$ biểu diễn tổng của các giá trị trong đoạn ,
-và $z$ biểu diễn các giá trị của một thao tác cập nhật lười ,
-nghĩa là các giá trị trong đoạn 
-sẽ được tăng lên $z$.
-Trong cây sau , $z=0$ trong tất cả các nút , 
-nên không có cập nhật lười.
+$s$ ký hiệu cho tổng các giá trị trong đoạn,
+và $z$ là giá trị của một thao tác cập nhật lười,
+nghĩa là các giá trị trong đoạn cần được tăng lên $z$.
+Trong cây sau, $z=0$ trong tất cả các nút, 
+tức đang không có cập nhật lười nào.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -284,17 +279,17 @@ nên không có cập nhật lười.
 
 Khi mà các phần tử trong đoạn $[a,b]$ được tăng lên $u$ 
 ta đi từ nút gốc tới các nút lá 
-và biến đổi các nút trong cây như sau :
+và thay đổi các nút trong cây như sau:
 Nếu đoạn $[x,y]$ của nút nằm hoàn toàn 
 trong đoạn $[a,b]$, 
 ta tăng giá trị $z$ của nút lên $u$ và dừng lại.
-Nếu đoạn $[x , y]$  chỉ thuộc một phần của đoạn $[a,b]$ ,
-ta tăng giá trị $s$ lên $hu$
-với $h$ là độ dài đoạn giao nhau của đoạn $[a,b]$
-và đoạn $[x,y]$ , và tiếp tục như thế một cách đệ quy trên cây.
+Nếu đoạn $[x, y]$ chỉ có một phần thuộc vào đoạn $[a,b]$,
+ta tăng giá trị $s$ lên $hu$,
+trong đó $h$ là độ dài phần giao nhau giữa hai đoạn $[a,b]$
+và $[x,y]$, và gọi đệ quy để tiếp tục đi xuống cây.
 
-Ví dụ, hình sau biểu diễn một cây sau khi
-đã tăng các phần tử trong đoạn $[a,b]$ lên 2:
+Ví dụ, hình sau biểu diễn một cây sau khi 
+tăng các phần tử trong đoạn $[a,b]$ lên 2:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -391,19 +386,20 @@ Ta cũng có thể tính tổng của các phần tử trong đoạn $[a,b]$
 bằng cách đi từ trên xuống dưới trong cây.
 Nếu đoạn $[x,y]$ của nút nằm hoàn toàn 
 trong đoạn $[a,b]$, ta thêm giá trị $s$ của nút vào tổng.
-Còn không , ta tiếp tục tìm kiếm bằng cách đệ quy xuống
+Còn không, ta tiếp tục tìm kiếm bằng cách đệ quy xuống
 dưới cây.
 
 Trong cả hai thao tác cập nhật và truy vấn,
-giá trị của một thao tác cập nhật lười biếng luôn được 
-truyền đến các con của nút trước
-khi thực hiện trên nút.
-Ý tưởng là thao tác cập nhật sẽ được truyền xuống
-khi và chi khi nó thật sự cần thiết,
-vì thế các thao tác chắc chắn luôn hiệu quả.
+giá trị của thao tác cập nhật lười luôn được 
+truyền đến các nút con trước
+khi tính toán, xử lý nút đó.
+Ý tưởng đằng sau việc này là 
+thao tác cập nhật sẽ được truyền xuống
+chỉ khi thật sự cần thiết,
+giúp đảm bảo hiệu quả.
 
-Ảnh sau cho biết sự thay đổi của cây 
-khi ta tính toán giá trị của $\texttt{sum}_a(a,b)$.
+Ảnh sau cho thấy sự thay đổi của cây 
+khi ta tính toán giá trị $\texttt{sum}_a(a,b)$.
 Các nút được bọc trong hình chữ nhật là các nút mà giá trị của nó bị thay đổi
 do thao tác cập nhật lười đã truyền thông tin đi xuống dưới.
 
@@ -494,80 +490,82 @@ do thao tác cập nhật lười đã truyền thông tin đi xuống dưới.
 \end{tikzpicture}
 \end{center}
 
-Chú ý rằng đôi lúc ta cần kết hợp các thao tác cập nhật lười biếng.
-Vấn đề này xảy ra khi một nút đã sẵn có một thao tác cập nhật lười biếng
-được gán thêm thao tác cập nhật lười biếng khác.
-Khi tính tổng , sẽ rất dễ để kết hợp các thao tác cập nhật lười biếng
-bởi vì sự kết hợp của hai thao tác $z_1$ và $z_2$ 
-tương đương với việc cập nhật $z_1+z_2$.
+Chú ý rằng đôi lúc ta cần kết hợp nhiều thao tác cập nhật lười.
+Vấn đề này xảy ra khi một nút đã sẵn có một cập nhật lười,
+lại được gán thêm một cập nhật lười khác.
+Trong trường hợp tính tổng, việc kết hợp rất dễ, 
+vì sự kết hợp của hai thao tác $z_1$ và $z_2$ 
+tương đương với một cập nhật $z_1+z_2$.
 
-\subsubsection{Cây Phân Đoạn Đa Thức}
+\subsubsection{Cập nhật đa thức}
 
-Các thao tác cập nhật lười có thể được khái quát hóa để 
-có thể cập nhật đoạn bằng các đa thức có dạng:
+Ta có thể tổng quát hóa các thao tác cập nhật "lười" 
+để cập nhật đoạn theo các đa thức có dạng:
 \[p(u) = t_k u^k + t_{k-1} u^{k-1} + \cdots + t_0.\]
 
-Trong trường hợp này , giá trị cập nhật của một vị trí $i$ 
-trong đoạn $[a , b]$ là $p(i-a)$.
-Ví dụ như , cộng đa thức $p(u) = u +1$ 
-cho đoạn $[a,b]$ nghĩa là giá trị ở vị trí $a$ 
-tăng lên 1 , giá trị ở vị trí $a+1$ 
-tăng lên 2 , và cứ như vậy.
+Trong trường hợp này, giá trị cập nhật của giá trị tại vị trí thứ $i$ 
+trong đoạn $[a, b]$ là $p(i-a)$.
+Ví dụ như, cộng đa thức $p(u) = u +1$ 
+vào đoạn $[a,b]$ nghĩa là giá trị ở vị trí $a$ 
+tăng lên 1, giá trị ở vị trí $a+1$ 
+tăng lên 2, và cứ như vậy.
 
-Để hỗ trợ các thao tác cập nhật đa thức ,
+Để hỗ trợ các thao tác cập nhật đa thức,
 mỗi nút được gán $k+2$ giá trị 
-với $k$  bằng bậc của đa thức.
-Giá trị $s$ là tổng của các phần tử trong đoạn , 
+với $k$ bằng bậc của đa thức.
+Giá trị $s$ là tổng của các phần tử trong đoạn, 
 và các giá trị $z_0,z_1,\ldots,z_k$ là hệ số 
-của một đa thức tương ứng với một thao tác cập nhật lười.
+của đa thức tương ứng với thao tác cập nhật lười.
 
-Bây giờ , tổng của các giá trị trong đoạn $[x , y]$ bằng
+Lúc này, tổng của các giá trị trong đoạn $[x, y]$ sẽ bằng
 \[s+\sum_{u=0}^{y-x} z_k u^k + z_{k-1} u^{k-1} + \cdots + z_0.\]
 
-Giá trị của một tổng như vậy 
-có thể tính toán một cách hiệu quả bằng cách sử dụng các công thức tổng.
-Ví dụ , $z_0$ tương ứng với tổng $(y-x+1)z_0$ và $z_1 u$ tương ứng với tổng 
+Giá trị của tổng như trên 
+có thể tính được một cách hiệu quả bằng cách sử dụng các công thức tổng.
+Ví dụ, hạng tử $z_0$ tương ứng với tổng $(y-x+1)z_0$ và 
+hạng tử $z_1 u$ tương ứng với tổng 
 \[z_1(0+1+\cdots+y-x) = z_1 \frac{(y-x)(y-x+1)}{2} .\]
 
-
-Khi truyền một thao tác cập nhật trong cây,
+Khi lan truyền một thao tác cập nhật đi xuống trong cây,
 các chỉ số của $p(u)$ thay đổi,
-vì với mỗi giá trị trong đoạn $[x,y]$,
-các giá trị được tính toán cho $u=0,1,\ldots,y-x$.
-Tuy nhiên , đây không phải là trở ngại , bởi vì 
+vì trong mỗi đoạn $[x,y]$ khác nhau,
+ta lại đi tính giá trị đa thức $p(u)$ tại các điểm $u=0,1,\ldots,y-x$.
+Tuy nhiên, ta vẫn có thể khắc phục được điều này, bởi vì 
 $p'(u)=p(u+h)$ là một đa thức ngang bậc với $p(u)$.
-Ví dụ như , nếu $p(u)=t_2 u^2+t_1 u-t_0$ thì 
+Ta sẽ "tịnh tiến"  các giá trị $p(0), p(1), \ldots, p(y-x)$ của nút con bên phải
+thành các giá trị $p(h), p(h+1), \ldots, p(h+y-x)$. 
+Ví dụ như, nếu $p(u)=t_2 u^2+t_1 u-t_0$ thì 
 \[p'(u)=t_2(u+h)^2+t_1(u+h)-t_0=t_2 u^2 + (2ht_2+t_1)u+t_2h^2+t_1h-t_0.\]
 
-\section{Cây Phân Đoạn Động}
+\section{Cây động}
 
 \index{dynamic segment tree}
 
-Một cây phân đoạn thông thường là tĩnh 
-tức là với mỗi nút sẽ có một vị trí cố định
-trong mảng và cây cần
+Một cây phân đoạn thông thường có tính "tĩnh", 
+tức là mỗi nút có một vị trí cố định
+trong mảng và cây luôn cần
 một lượng bộ nhớ cố định.
 Trong một \key{cây phân đoạn động},
-bộ nhớ chỉ được phân bổ cho các nút 
+bộ nhớ chỉ được cấp phát cho các nút 
 thực sự được truy cập trong thuật toán
-và điều này tiết kiệm được một lượng lớn bộ nhớ.
+và điều này có thể tiết kiệm được một lượng lớn bộ nhớ.
 
-Các nút của một cây phân đoạn động có thể được biểu diễn dưới dạng các struct :
+Các nút của một cây phân đoạn động có thể được biểu diễn bằng struct sau:
 \begin{lstlisting}
 struct node {
     int value;
     int x, y;
     node *left, *right;
-    node(int v, int x, int y) : value(v), x(x), y(y) {}
+    node(int v, int x, int y): value(v), x(x), y(y) {}
 };
 \end{lstlisting}
 
-Ở đây \texttt{value} nghĩa là giá trị của nút ,
-$[\texttt{x},\texttt{y}]$ là đoạn tương ứng , 
-và \texttt{left} và \texttt{right} chỉ vào nút trái 
+Ở đây \texttt{value} là giá trị của nút,
+$[\texttt{x},\texttt{y}]$ là đoạn tương ứng mà nút đó quản lý, 
+\texttt{left} và \texttt{right} trỏ vào nút trái 
 và nút phải của cây con.
 
-Sau đó, các nút có thể được tạo như sau :
+Sau đó, các nút có thể được tạo như sau:
 
 \begin{lstlisting}
 // create new node
@@ -576,24 +574,24 @@ node *x = new node(0, 0, 15);
 x->value = 5;
 \end{lstlisting}
 
-\subsubsection{Cây Phân Đoạn Thưa}
+\subsubsection{Cây thưa}
 
 \index{sparse segment tree}
 
 Một cây phân đoạn động rất hữu dụng khi
-mảng bên dưới là \emph{thưa thớt},hay có thể hiểu là
-đoạn $[0,n-1]$ của các chỉ số được phép là lớn,
+mảng lưu trữ nó \emph{thưa thớt}, tức là
+đoạn $[0,n-1]$ của các chỉ số được cho phép tuy lớn,
 nhưng phần lớn giá trị của mảng vẫn bằng 0.
 Trong khi một cây phân đoạn thông thường sử dụng $O(n)$ bộ nhớ,
 thì một cây phân đoạn động chỉ sử dụng $O(k \log n)$ bộ nhớ với 
 $k$ là tổng số thao tác được thực hiện.
 
-Một \key{cây phân đoạn thưa thớt} ban đầu
-chỉ có một nút $[0,n-1]$ mà giá trị của nó bằng 0 , 
+Một \key{cây phân đoạn thưa} ban đầu
+chỉ có một nút $[0,n-1]$ mà giá trị của nó bằng 0, 
 hay tất cả các giá trị trong mảng đều bằng 0.
-Sau khi cập nhật , các nút mới sẽ được thêm vào 
+Sau khi cập nhật, các nút mới sẽ được thêm vào 
 cây một cách linh động.
-Ví dụ , nếu $n=16$ và các phần tử ở
+Ví dụ, nếu $n=16$ và các phần tử ở
 vị trí 3 và 10 đã được sửa đổi thì cây
 sẽ chứa các nút như sau:
 
@@ -625,39 +623,39 @@ sẽ chứa các nút như sau:
 Bất kỳ đường đi nào từ nút gốc tới nút lá đều chứa $O(\log n)$ nút 
 nên với mỗi thao tác ta tạo thêm nhiều nhất là $O(\log n)$ 
 nút mới cho cây.
-Vì thế , sau $k$ thao tác , cây sẽ có 
+Vì thế, sau $k$ thao tác, cây sẽ có 
 nhiều nhất $O(k \log n)$ nút.
 
-Chú ý rằng nếu chúng ta biết tất cả các phần tử được cập nhật
-ban đầu của thuật toán, 
-một cây phân đoạn động sẽ không thực sự cần thiết 
-bởi vì ta có thể dùng một cây phân đoạn thông thường với
+Lưu ý rằng nếu chúng ta biết trước 
+tất cả các phần tử cần được cập nhật
+ngay lúc bắt đầu thuật toán, 
+không cần thiết sử dụng một cây phân đoạn động,
+bởi vì ta có thể dùng một cây thông thường kết hợp với
 phương pháp nén chỉ số (Chương 9.4).
-Tuy nhiên , cách này không khả thi khi các chỉ số được
-tạo ra trong suốt quá trình của thuật toán.
+Tuy nhiên, cách này không khả thi khi các chỉ số được
+tạo mới trong suốt quá trình chạy thuật toán.
 
-\subsubsection{Persistent segment trees}
+% đang có 1 số tên: "cây bền bỉ", "cây dai nhách", "cây kiên nhẫn 🙂 ", "persistent", "cây phiên bản"
+\subsubsection{Cây phiên bản}
 
 \index{persistent segment tree}
 
-
-Sử dụng một cách triển khai linh động, 
-ta cũng có thể tạo ra một \key{persistent segment tree} 
+Áp dụng cách cài đặt cây động như trên, 
+ta cũng có thể tạo ra một \key{cây phiên bản} (thuật ngữ gốc là \key{persistent segment tree})
 lưu lại \emph{lịch sử thay đổi} của một cây. 
-Bằng cách triển khai như vậy , ta có thể
-truy cập vào tất cả phiên bản của cây tồn tại trong suốt 
-thuật toán.
+Trong cách cài đặt này, ta có thể
+truy cập vào tất cả phiên bản của cây từng tồn tại trong suốt 
+thuật toán một cách hiệu quả.
 
-Khi lịch sử thay đổi có sẵn,
+Khi đã có lịch sử thay đổi,
 chúng ta có thể thực hiện các truy vấn trong 
 bất kỳ cây nào tồn tại trước đó như trong một cây phân đoạn thông thường,
-bởi vì tất cả cấu trúc của mỗi cây đều được lưu lại.
+bởi vì toàn bộ cấu trúc của mỗi cây đều được lưu lại.
 Chúng ta cũng có thể tạo ra các cây mới dựa trên các phiên bản
 trước của cây và sửa đổi chúng một cách độc lập.
 
-Xem xét trình tự cập nhật sau đây ,các nút màu
+Xét các cập nhật sau đây, trong đó các nút màu
 đỏ thay đổi và các nút khác vẫn giữ nguyên:
-
 
 \begin{center}
 \begin{tikzpicture}[scale=0.8]
@@ -709,12 +707,11 @@ Xem xét trình tự cập nhật sau đây ,các nút màu
 \end{tikzpicture}
 \end{center}
 
-Sau mỗi thao tác cập nhật, phần lớn các nút của cây hầu như
-vẫn giữ nguyên, 
-vì vậy một cách hiệu quả để lưu trữ lịch sử sửa đổi 
-là đại diện cho mỗi cây trong lịch sử một tổ hợp 
-các nút mới và cây con mới từ các cây phiên bản trước.
-Trong ví dụ này , lịch sử sửa đổi có thể được lưu trữ
+Sau mỗi thao tác cập nhật, phần lớn các nút của cây giữ nguyên. 
+Vì thế, một cách hiệu quả để lưu trữ lịch sử chỉnh sửa 
+là biểu diễn mỗi phiên bản của cây dưới dạng tổ hợp 
+giữa những nút mới và những cây con từ phiên bản trước đó.
+Trong ví dụ này, lịch sử chỉnh sửa có thể được lưu trữ
 như sau:
 
 \begin{center}
@@ -757,32 +754,31 @@ như sau:
 
 \path[draw,thick,->] (3c) -- (7c);
 
-\node at (3,-3) {step 1};
-\node at (3+5,-3) {step 2};
-\node at (3+10,-3) {step 3};
+\node at (3,-3) {bước 1};
+\node at (3+5,-3) {bước 2};
+\node at (3+10,-3) {bước 3};
 \end{tikzpicture}
 \end{center}
 
-Cấu trúc của mỗi cây trước có thể được
-dựng lại bằng cách đi theo các con trỏ từ
-các nút gốc tương ứng.
-Vì mỗi thao tác chỉ thêm $O(\log n)$ nút mới vào cây , 
-nên nó có thể lưu trữ toàn bộ lịch sử sửa đổi của cây.
+Cấu trúc của bất kì cây nào trước đó có thể được
+dựng lại bằng cách đi lần theo con trỏ tương ứng
+với nút gốc tại phiên bản đó.
+Vì mỗi thao tác chỉ thêm $O(\log n)$ nút mới vào cây, 
+ta có thể lưu trữ toàn bộ lịch sử chỉnh sửa của cây.
 
+\section{Kết hợp với Cấu trúc dữ liệu khác}
 
-\section{Các Cấu Trúc Dữ Liệu}
-
-Thay vì các giá trị đơn lẻ, các nút trong một cây phân đoạn
+Thay vì chứa các giá trị đơn lẻ, các nút trong một cây phân đoạn
 còn có thể chứa \emph{các cấu trúc dữ liệu} duy trì thông tin
-về các đoạn tương ứng.
-Trong một cây như vậy , các thao tác thường tốn
-$O(f(n) \log n)$ thời gian với $f(n)$ là 
-thời gian cần thiết để xử lý một nút duy nhất trong một thao tác.
+về đoạn tương ứng mà nó quản lí.
+Trong một cây như vậy, các thao tác thường có độ phức tạp
+$O(f(n) \log n)$ với $f(n)$ là 
+thời gian cần thiết để xử lý mỗi nút trong một thao tác.
 
-Ví dụ , xét một cây phân đoạn 
+Ví dụ, xét một cây phân đoạn 
 hỗ trợ các truy vấn có dạng ''Phần tử $x$ xuất hiện bao nhiêu lần 
 trong đoạn $[a,b]$?''
-Ví dụ,  phần tử 1 xuất hiện 3 lần trong đoạn sau:
+Ví dụ, phần tử 1 xuất hiện 3 lần trong đoạn sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -801,14 +797,12 @@ Ví dụ,  phần tử 1 xuất hiện 3 lần trong đoạn sau:
 \end{center}
 
 Để hỗ trợ các truy vấn như vậy, ta dựng một cây phân đoạn
-mà các nút được gán một cấu trúc dữ liệu có thể trả lời
-số lần xuất hiện của bất kì phần tử $x$ nào trong đoạn tương ứng.
-Sử dụng cây này,
-câu trả lời cho mỗi truy vấn có thể được tính 
-bằng cách kết hợp các kết quả của các nút 
-thuộc về đoạn.
+mà trong đó mỗi nút được gán một cấu trúc dữ liệu có thể cho biết
+số lần xuất hiện của bất kì phần tử $x$ nào trong đoạn nó quản lí.
+Sử dụng cây này, có thể tính được câu trả lời cho mỗi truy vấn 
+bằng cách tổng hợp kết quả của các nút nằm trong đoạn truy vấn.
 
-Ví dụ , với cây phân đoạn sau tương ứng với mảng trên :
+Ví dụ, cây phân đoạn sau tương ứng với mảng trên:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -953,30 +947,28 @@ Ví dụ , với cây phân đoạn sau tương ứng với mảng trên :
 \end{tikzpicture}
 \end{center}
 
-Ta có thể dựng cây sao cho
-mỗi nút chứa một cấu trúc \texttt{ánh xạ}.
+Ta có thể dựng cây mà
+mỗi nút của nó chứa một cấu trúc \texttt{map} (ánh xạ).
 Trong trường hợp này, thời gian cần thiết để xử lý 
 từng nút là $O(\log n)$, nên tổng độ phức tạp thời gian
 của một truy vấn là $(\log^2 n)$.
 Cây sử dụng $O(n \log n)$ bộ nhớ,
 bởi vì có tất cả $O(\log n)$ tầng và 
-mỗi tần chứa $O(n)$ phần tử.
+mỗi tầng chứa $O(n)$ phần tử.
 
+\section{Cây hai chiều}
 
-
-\section{Cây Phân Đoạn Hai chiều}
-
-\index{Cây Phân Đoạn Hai Chiều}
+\index{Cây phân đoạn hai chiều}
 
 Một cây \key{cây phân đoạn hai chiều} hỗ trợ
-các truy vấn liên quan đến mảng con hình 
+các truy vấn liên quan đến bảng con hình 
 chữ nhật của một mảng hai chiều.
-Một cây như vậy có thể được triển khai
-như các cây phân đoạn lồng nhau: một cây lớn tương ứng với
-các hàng của mảng, và các nút chứa một cây nhỏ tương
-ứng với một cột.
+Một cây như vậy có thể được cài đặt
+theo kiểu cây phân đoạn bao chứa nhau: 
+một cây lớn quản lý các hàng của mảng, 
+và mỗi nút chứa một cây nhỏ quản lý các cột.
 
-Ví vụ, trong mảng sau
+Ví dụ, trong mảng sau
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1003,9 +995,9 @@ Ví vụ, trong mảng sau
 \node[anchor=center] at (3.5, 3.5) {6};
 \end{tikzpicture}
 \end{center}
-Tổng của bất kì mảng 
+Tổng của bất kì bảng 
 con nào có thể được tính
-từ cây phân đoạn sau :
+bằng cây phân đoạn sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.4]
@@ -1152,8 +1144,8 @@ từ cây phân đoạn sau :
 \end{tikzpicture}
 \end{center}
 
-Các thao tác của một cây phân đoạn hai chiều 
-tốn $O(\log^2 n)$ thời gian , bởi vì cây lớn 
+Các thao tác trong một cây phân đoạn hai chiều 
+tốn $O(\log^2 n)$ thời gian, bởi vì cây lớn 
 và mỗi cây nhỏ bao gồm $O(\log n)$ tầng.
 Cây cần $O(n ^2)$ bộ nhớ, bởi vì 
 mỗi cây nhỏ chứa $O(n)$ giá trị.
