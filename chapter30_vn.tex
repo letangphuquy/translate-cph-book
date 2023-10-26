@@ -1,27 +1,27 @@
-\chapter{Thuật toán Quét đường}
+\chapter{Thuật toán đường quét}
 
-\index{sweep line}
+\index{đường quét}
 
-Nhiều bài toán hình học có thể được giải quyết bằng việc sử dụng thuật toán
-\key{Quét đường}.
+Nhiều bài toán hình học có thể được giải được bằng các thuật toán
+\key{đường quét}.
 Ý tưởng của thuật toán là biểu diễn 
-trường hợp của vấn đề dưới dạng một tập hợp các sự kiện tương ứng
-đến các điểm trong mặt phẳng.
+vấn đề dưới dạng một tập các sự kiện tương ứng
+với các điểm trong mặt phẳng.
 Các sự kiện được xử lý theo thứ tự tăng dần
 theo tọa độ x hoặc y của chúng.
 
-Cho một ví dụ, ta hãy xem phép vấn đề sau đây:
+Ví dụ, xét bài toán sau:
 Có một công ty gồm $n$ nhân viên,
 và ta biết thời gian mỗi nhân viên đến và rời đi
-vào một ngày nhất định.
-Nhiệm vụ của chúng ta là tính toán số lượng tối đa 
-nhân viên đang ở trong văn phòng cùng một lúc.
+trong ngày.
+Nhiệm vụ của chúng ta là tính toán số 
+nhân viên nhiều nhất cùng ở trong văn phòng tại một thời điểm.
 
-Vấn đề này có thể được giải quyết bằng cách mô phỏng tình huống
-là mỗi nhân viên được chỉ định 2 sự kiện 
+Vấn đề này có thể được giải quyết bằng cách mô hình hóa 
+lại bài toán, trong đó mỗi nhân viên được gán 2 sự kiện 
 tương ứng với thời gian đến và đi của họ.
-Sau khi sắp xếp các sự kiện, ta đi qua các sự kiện đó
-và theo dõi số lượng người trong căn phòng.
+Sau khi sắp xếp các sự kiện, ta duyệt qua chúng
+và quản lý số lượng người trong văn phòng.
 
 \begin{center}
 \begin{tabular}{ccc}
@@ -59,12 +59,12 @@ tương ứng với các sự kiện sau:
 \end{center}
 Chúng ta duyệt các sự kiện từ trái sang phải
 và duy trì một biến đếm.
-Mọi lúc có một người đến, chúng ta tăng
+Mỗi khi có một người đến, ta tăng
 giá trị của biến đếm lên một,
 và khi một người rời đi,
-chúng ta giảm giá trị của biến đếm xuống một.
-Câu trả lời cho bài toán là giá trị tối đa
-của biến đếm trong quá trình thực hiện thuật toán.
+ ta giảm giá trị của biến đếm xuống một.
+Đáp án của bài toán là giá trị lớn nhất
+của biến đếm trong quá trình.
 
 Ở ví dụ trên, các sự kiện được xử lý như sau:
 \begin{center}
@@ -118,21 +118,21 @@ của biến đếm trong quá trình thực hiện thuật toán.
 \node at (13,-8) {$1$};
 \end{tikzpicture}
 \end{center}
-Các ký hiệu $+$ và $-$ xác định khi nào thì
+Các ký hiệu $+$ và $-$ cho thấy khi nào thì
 giá trị của biến đếm tăng hoặc giảm,
 và giá trị của biến đếm được thể hiện phía dưới.
-Giá trị lớn nhất của biến đếm là 3
-giữa khoảng thời gian mà John xuất hiện và Maria rời đi.
+Giá trị lớn nhất của biến đếm là 3 
+trong khoảng thời gian sau khi John đến và trước lúc Maria rời đi.
 
-Thời gian chạy của thuật toán là $O(n \log n)$,
- $O(n \log n)$ thời gian và phần còn lại của thuật toán mất $O(n)$ thời gian.
+Thời gian chạy của thuật toán là $O(n \log n)$, vì sắp xếp tốn
+ $O(n \log n)$  và phần còn lại của thuật toán mất $O(n)$.
 
 \section{Bài toán giao điểm}
 
 \index{Giao điểm}
 
 Cho một tập hợp gồm $n$ đoạn thẳng, mỗi đoạn có thể
-nằm ngang hoặc nằm dọc, xem xét bài toán
+nằm ngang hoặc nằm dọc, xét bài toán
 đếm tổng số giao điểm.
 Ví dụ, khi các đoạn thằng là
 \begin{center}
@@ -160,23 +160,23 @@ có ba giao điểm:
 \end{tikzpicture}
 \end{center}
 
-Chúng ta có thể dễ dàng giải quyết bài toán trong $O(n^2)$ thời gian,
+Chúng ta có thể dễ dàng giải quyết bài toán trong $O(n^2)$,
 bởi vì chúng ta có thể duyệt qua tất cả các cặp đoạn thẳng 
 và kiểm tra chúng có cắt nhau hay không.
 Tuy nhiên, ta có thể giải quyết bài toán một cách hiệu quả hơn
-trong $O(n \log n)$ thời gian sử dụng thuật toán quét đường 
-và một cấu trúc dữ liệu truy vấn phạm vi.
+trong độ phức tạp $O(n \log n)$ sử dụng thuật toán đường quét 
+cùng với một cấu trúc dữ liệu truy vấn phạm vi.
 
 Ý tưởng là xử lý các điểm cuối của các
 đoạn thẳng từ trái sang phải và
 tập trung vào 3 loại sự kiện:
 \begin{enumerate}[noitemsep]
-\item[(1)] đoạn ngang bắt đầu
-\item[(2)] đoạn ngang kết thúc
-\item[(3)] đoạn thẳng đứng
+\item[(1)] bắt đầu đoạn ngang
+\item[(2)] kết thúc đoạn ngang
+\item[(3)] đoạn dọc
 \end{enumerate}
 
-Các sự kiện sau đây là một ví dụ tương ứng:
+Các sự kiện sau đây tương ứng với ví dụ ở trên:
 \begin{center}
 \begin{tikzpicture}[scale=0.6]
 \path[draw,dashed] (0,2) -- (5,2);
@@ -198,32 +198,32 @@ Các sự kiện sau đây là một ví dụ tương ứng:
 \end{center}
 
 Chúng ta duyệt qua các sự kiện từ trái sang phải
-và sử dụng cấu trúc dữ liệu duy trì một tập hợp
-các tọa độ y nơi có một đoạn ngang đang hoạt động.
-Tại sự kiện 1, chúng ta thêm tọa độ y của đoạn 
-vào tập hợp và tại sự kiện 2, chúng ta xóa
-tọa độ y từ tập hợp
+và sử dụng cấu trúc dữ liệu để duy trì một tập hợp
+các tọa độ y của những đoạn ngang đang hoạt động.
+Với sự kiện loại 1, chúng ta thêm tọa độ y của đoạn 
+vào tập hợp và với sự kiện loại 2, chúng ta xóa
+tọa độ y khỏi tập hợp
 
-Điểm giao nhau được tính ở sự kiện 3.
-Khi có một đoạn thẳng đứng giữa 
-$y_1$ và $y_2$, chúng ta đếm số lượng các đoạn nằm ngang
-đang hoạt động có tọa độ y nằm giữa
-$y_1$ và $y_2$, cộng con số này vào tổng số giao điểm.
+Số điểm giao được tính ở sự kiện 3.
+Khi có một đoạn thẳng nằm từ $y_1$ tới $y_2$, 
+ta sẽ đếm số lượng các đoạn nằm ngang
+đang hoạt động mà có tọa độ y thuộc đoạn từ
+$y_1$ tới $y_2$, rồi cộng con số này vào tổng số giao điểm.
 
 Để lưu tọa độ y của các đoạn nằm ngang,
-chúng ta có thể sử dụng cây phân đoạn hoặc cây fenwick,
-có thể nén các tọa độ.
+chúng ta có thể sử dụng cây phân đoạn hoặc cây chỉ số nhị phân,
+có thể sẽ cần nén các tọa độ.
 Khi các cấu trúc như vậy được sử dụng, việc xử lý từng sự kiện
 mất $O(\log n)$ thời gian, vì vậy tổng 
-thời gian chạy của thuật toán là $O(n \log n)$ thời gian.
+thời gian chạy của thuật toán là $O(n \log n)$.
 
 \section{Bài toán cặp điểm gần nhất}
 
 \index{Cặp điểm gần nhất}
 
-Cho một tập hợp gồm $n$ điểm, bài toán tiếp theo của chúng ta là
+Cho một tập hợp gồm $n$ điểm, vấn đề tiếp theo của chúng ta là
 tìm 2 điểm có khoảng cách Euclid nhỏ nhất.
-Ví dụ, có các điểm như sau
+Ví dụ, nếu có các điểm như sau
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -269,35 +269,35 @@ Chúng ta nên tìm những điểm sau:
 \end{center}
 \end{samepage}
 
-Đây là một ví dụ khác về bài toán
-có thể được giải quyết trong $O(n \log n)$ thời gian
-sử dụng thuật toán quét đường\footnote{Bên cạnh cách tiếp cận này,
-còn có một thuật toán chia để trị trong
-$O(n \log n)$ thời gian \cite{sha75}
-bằng việc chia các điểm thành hai tập hợp và đệ quy
-giải quyết vấn đề cho cả hai tập hợp.}.
+Đây là một bài toán khác
+có thể giải được trong độ phức tạp $O(n \log n)$ 
+sử dụng thuật toán đường quét\footnote{Bên cạnh cách tiếp cận này,
+còn có một thuật toán chia để trị với độ phức tạp
+$O(n \log n)$ \cite{sha75}. Thuật này
+chia các điểm thành hai tập con rồi đệ quy
+để giải quyết giải bài toán với mỗi tập đó.}.
 Chúng ta duyệt qua các điểm từ trái sang phải
 và duy trì một giá trị $d$: khoảng cách tối thiểu
-giữa hai điểm đã tìm thấy cho đến hiện tại.
-Tại mỗi điểm, ta tìm điểm bên trái gần nhất.
+giữa hai điểm bất kì tính đến hiện tại.
+Tại mỗi điểm, ta tìm điểm gần nhất ở bên trái.
 Nếu khoảng cách nhỏ hơn $d$, thì nó là 
-khoảng cách tối thiểu mới và chúng ta cập nhật
+khoảng cách tối thiểu mới, ta cập nhật
 giá trị của $d$.
 
 Nếu điểm hiện tại mà ta đang xét là $(x,y)$
 và có một điểm ở bên trái với 
 khoảng cách đến điểm hiện tại nhỏ hơn $d$,
-tọa độ x của một điểm như vậy phải
-nằm giữa $[x-d,x]$ và tọa độ y
-phải nằm giữa $[y-d,y+d]$.
+tọa độ x của một điểm đó phải
+nằm trong $[x-d,x]$ và tọa độ y
+phải nằm trong $[y-d,y+d]$.
 Như vậy, ta chỉ cần xét các điểm
 nằm trong phạm vi đó, 
 điều này làm cho thuật toán trở nên hiệu quả.
 
 Ví dụ, trong hình ảnh sau đây,
 khu vực được đánh dấu bằng các đường nét đứt chứa
-các điểm có thể nằm trong khoảng cách $d$
-từ điểm đang xét:
+các điểm có thể nằm trong bán kính $d$
+tính từ điểm đang xét:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -330,25 +330,23 @@ từ điểm đang xét:
 \end{tikzpicture}
 \end{center}
 
-Hiệu quả của thuật toán dựa trên thực tế
-rằng khu vực luôn chứa
-chỉ $O(1)$ các điểm.
-Chúng ta có thể đi qua những điểm đó trong $O(\log n)$ thời gian
+Thuật toán hiệu quả vì phạm vi ta xét luôn chứa $O(1)$ điểm!
+Ta có thể duyệt qua những điểm đó trong $O(\log n)$
 bằng cách duy trì một tập hợp các điểm có tọa độ x
-nằm trong khoảng $[x-d,x]$, theo thứ tự tăng dần của
-tọa độ y thuộc về các điểm.
+nằm trong khoảng $[x-d,x]$, 
+và được sắp tăng dần theo tọa độ y của mỗi điểm.
 
-Độ phức tạp của thuật toán là $O(n \log n)$ thời gian,
+Độ phức tạp của thuật toán là $O(n \log n)$,
 bởi vì chúng ta duyệt qua $n$ điểm và
-tìm cho mỗi điểm một điểm gần nhất bên trái
-trong $O(\log n)$ thời gian.
+với mỗi điểm tìm cho nó một điểm gần nhất bên trái
+trong $O(\log n)$.
 
-\section{Bài Toán Bao lồi}
+\section{Bài Toán bao lồi}
 
 \key{Bao lồi} là đa giác lồi nhỏ nhất
-chứa tất cả các diểm thuộc tập hợp đã cho.
-Độ lồi có nghĩa là một đoạn thẳng giữa 
-hai đỉnh bất kỳ của đa giác thì hoàn toàn
+chứa tất cả các điểm của một tập cho trước.
+Lồi có nghĩa là đoạn thẳng nối giữa giữa 
+hai đỉnh bất kỳ của đa giác hoàn toàn
 nằm bên trong đa giác.
 
 \begin{samepage}
@@ -372,7 +370,7 @@ Ví dụ, cho các điểm sau:
 \end{tikzpicture}
 \end{center}
 \end{samepage}
-Bao lồi được thể hiện như sau
+Bao lồi trông như sau
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0)--(4,-1)--(7,1)--(6,3)--(2,4)--(0,2)--(0,0);
@@ -394,31 +392,29 @@ Bao lồi được thể hiện như sau
 \end{tikzpicture}
 \end{center}
 
-\index{thuật toán của Andrew}
+\index{thuật toán Andrew}
 
-\key{thuật toán của Andrew} \cite{and79} cung cấp
-một cách dễ dàng để
+\key{Thuật toán Andrew} \cite{and79} là 
+một cách làm dễ dàng để
 xây dựng bao lồi cho một tập hơp các điểm
-trong $O(n \log n)$ thời gian.
+trong độ phức tạp $O(n \log n)$.
 Bước đầu tiên của thuật toán là xác định vị trí các điểm ngoài cùng bên trái
 và các điểm ngoài cùng bên phải, và sau đó 
-xây dựng bao lồi trong 2 phần:
-phần đầu tiên là thân trên và phần thứ 2 là thân dưới.
-Cả hai phần đều giống nhau, vì vậy chúng ta có thể tập trung vào
-xây dựng phần phía trên của bao lồi.
+xây dựng bao lồi gồm 2 phần:
+đầu tiên là phần thân trên và tiếp đến là phần thân dưới.
+Hai phần tương tự nhau, nên ta sẽ tập trung vào
+xây dựng phần thân trên trước.
 
-Đầu tiên, chúng ta sắp xếp các điểm chủ yếu theo
-tọa độ x rồi đến tọa độ y.
-Sau đó, chúng ta đi qua các điểm và
+Đầu tiên, chúng ta sắp xếp các điểm theo hai tiêu chí
+lần lượt là tọa độ x và tọa độ y.
+Sau đó, ta duyệt qua các điểm và
 thêm từng điểm vào bao.
-Mọi lúc sau khi thêm một điểm vào bao,
-chúng ta đảm bảo rằng đoạn thẳng cuối cùng
-trong bao không rẽ trái.
-Chừng nào nó vẫn rẻ trái, chúng ta lặp lại việc loại bỏ
-điểm cuối cùng thứ hai từ bao.
+Mỗi khi thêm một điểm vào bao,
+chúng ta đảm bảo rằng đoạn thẳng cuối cùng không rẽ trái.
+Chừng nào mà đoạn cuối này vẫn rẻ trái, ta vẫn cứ loại bỏ
+điểm thứ hai kể từ cuối
 
-Những hình ảnh sau đây cho thấy 
-Thuật toán của Andrew hoạt động như thế nào:
+Những hình ảnh sau đây minh họa cách hoạt động của thuật toán Andrew:
 \\
 \begin{tabular}{ccccccc}
 \\
