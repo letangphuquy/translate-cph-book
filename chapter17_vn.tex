@@ -8,7 +8,7 @@ cho nên ngay cả khi đồ thị là liên thông,
 điều này không đảm bảo rằng sẽ tồn tại đường đi 
 từ một đỉnh này đến một đỉnh khác.
 Vì vậy, ta cần định nghĩa một khái niệm mới 
-để cụ thể hóa tính liên thông.
+"mạnh" hơn tính liên thông.
 
 Một đồ thị được gọi là \key{liên thông mạnh}
 nếu tồn tại đường đi từ một đỉnh bất kì 
@@ -48,17 +48,11 @@ bởi vì, ví dụ, từ đỉnh 2 không có đường đi
 \index{đồ thị thành phần liên thông}
 
 Các \key{thành phần liên thông mạnh} của một đồ thị
-chia đồ thị thành các phần liên thông mạnh sao cho mỗi phần
-càng nhiều đỉnh càng tốt.
+chia nó thành các phần liên thông mạnh sao cho mỗi phần
+gồm nhiều đỉnh nhất có thể.
 Các thành phần liên thông mạnh tạo thành 
-một \key{đồ thị thành phần liên thông} không chu trình,
-biểu diễn cấu trúc sâu xa của đồ thị gốc.
-The \key{strongly connected components}
-of a graph divide the graph into strongly connected
-parts that are as large as possible.
-The strongly connected components form an
-acyclic \key{component graph} that represents
-the deep structure of the original graph.
+một \key{đồ thị thành phần} phi chu trình,
+biểu diễn cấu trúc \textit{ẩn} của đồ thị gốc.
 
 Ví dụ, với đồ thị
 \begin{center}
@@ -127,33 +121,33 @@ các thành phần liên thông mạnh của đồ thị là:
 \end{tikzpicture}
 \end{center}
 Các thành phần liên thông là $A=\{1,2\}$,
-$B=\{3,6,7\}$, $C=\{4\}$ and $D=\{5\}$.
+$B=\{3,6,7\}$, $C=\{4\}$ và $D=\{5\}$.
 
-Một đồ thị thành phần liên thông là một đồ thị có hướng,
-không chu trình, khiến việc xử lí dễ dàng hơn đồ thị gốc.
+Đồ thị thành phần liên thông là một đồ thị có hướng,
+phi chu trình, do đó khiến việc xử lí dễ dàng hơn đồ thị gốc.
 Do đồ thị không chứa chu trình, ta luôn có thể
 xác định một thứ tự sắp xếp topo, và ứng dụng 
 kĩ thuật quy hoạch động như đã mô tả ở Chương 16.
 
-\section{Thuật toán của Kosaraju}
+\section{Thuật toán Kosaraju}
 
-\index{thuật toán của Kosaraju}
+\index{thuật toán Kosaraju}
 
-\key{Thuật toán của Kosaraju}\footnote{Theo \cite{aho83},
+\key{Thuật toán Kosaraju}\footnote{Theo \cite{aho83},
 S. R. Kosaraju đã phát minh ra thuật toán này vào năm 1978 nhưng 
-không công bố. Đến năm 1981, một thuật toán tương tự 
+không công bố. Đến năm 1981, chính thuật toán đó 
 đã được tìm ra và công bố bởi M. Sharir \cite{sha81}.} 
 là một phương pháp hiệu quả để xác định các thành phần 
 liên thông mạnh của một đồ thị có hướng.
 
-Thuật toán thực hiện hai lần tìm kiếm theo chiều sâu (DFS):
-lần tìm kiếm đầu tiên lập một danh sách các đỉnh 
-dựa trên cấu trúc của đồ thị, và lần tìm kiếm thứ hai 
+Thuật toán thực hiện hai lần duyệt theo chiều sâu (DFS):
+lần duyệt đầu tiên lập một danh sách các đỉnh 
+dựa trên cấu trúc của đồ thị, và lần duyệt thứ hai 
 xác định các thành phần liên thông mạnh.
 
-\subsubsection{Tìm kiếm lần 1}
+\subsubsection{Lần duyệt thứ 1}
 
-Pha đầu tiên trong thuật toán của Kosaraju là 
+Pha đầu tiên trong thuật toán Kosaraju là 
 lập một danh sách các đỉnh theo thứ tự mà 
 thuật tìm kiếm theo chiều sâu DFS duyệt chúng.
 Thuật toán duyệt qua các đỉnh và thực hiện DFS
@@ -197,7 +191,7 @@ theo thứ tự sau:
 Kí hiệu $x/y$ có nghĩa là đỉnh bắt đầu 
 được xử lí tại thời điểm $x$ và hoàn tất 
 tại thời điểm $y$.
-Do đó, danh sách tương ứng được lập như sau:
+Từ đó, lập được danh sách tương ứng như sau:
 
 \begin{tabular}{ll}
 \\
@@ -217,13 +211,13 @@ Do đó, danh sách tương ứng được lập như sau:
 % the nodes will be processed
 % in reverse order: $[3,7,6,1,2,5,4]$.
 
-\subsubsection{Tìm kiếm lần 2}
+\subsubsection{Lần duyệt thứ 2}
 
 Pha thứ hai của thuật toán sẽ xác định
 các thành phần liên thông mạnh của đồ thị.
 Đầu tiên, thuật toán đảo tất cả các cạnh 
 của đồ thị.
-Điều này đảm bảo trong lượt DFS thứ hai, 
+Điều này đảm bảo trong lượt duyệt thứ hai, 
 ta luôn xác định các thành phần 
 liên thông mạnh mà không bị dư đỉnh.
 
@@ -253,13 +247,12 @@ trở thành:
 \end{center}
 
 Sau đó, thuật toán duyệt qua danh sách các đỉnh 
-vừa được tạo ra từ lượt DFS đầu tiên, theo thứ tự 
+vừa được tạo ra từ lượt đầu tiên, theo thứ tự 
 \emph{ngược lại}.
 Nếu một đỉnh chưa thuộc thành phần liên thông
 nào, thuật toán sẽ tạo một thành phần mới 
 và bắt đầu DFS để thêm tất cả các đỉnh tìm được 
-trong quá trình duyệt vào thành phần liên thông
-mới.
+trong quá trình duyệt vào thành phần mới này.
 
 Trong đồ thị ví dụ, thành phần đầu tiên 
 bắt đầu tại đỉnh 3:
@@ -363,8 +356,7 @@ xác định các thành phần liên thông còn lại.
 \end{samepage}
 
 Độ phức tạp thời gian của thuật toán là $O(n+m)$,
-vì thuật toán thực hiện hai lần tìm kiếm theo chiều sâu
-(DFS).
+vì thuật toán thực hiện hai lần duyệt theo chiều sâu.
 
 \section{Bài toán 2SAT}
 
@@ -373,23 +365,23 @@ vì thuật toán thực hiện hai lần tìm kiếm theo chiều sâu
 Tính liên thông mạnh cũng được ứng dụng trong
 \key{bài toán 2SAT}\footnote{Thuật toán được trình bày ở đây 
 đã được giới thiệu tại \cite{asp79}.
-Ngoài ra, còn có một thuật toán nổi tiếng khác \cite{eve75}
-dựa trên quay lui.}
+Ngoài ra, còn có một thuật toán nổi tiếng có độ phức tạp tuyến tính 
+khác \cite{eve75} dựa trên quay lui.}
 
-Trong bài toán này, ta được cho một công thức logic
+Trong bài toán này, ta được cho một biểu thức logic
 \[
 (a_1 \lor b_1) \land (a_2 \lor b_2) \land \cdots \land (a_m \lor b_m),
 \]
-trong đó, $a_i$ và $b_i$ đều là biến logic
+trong đó, $a_i$ và $b_i$ hoặc là biến logic
 ($x_1,x_2,\ldots,x_n$)
-hoặc phủ định của một biến logic
+hoặc là phủ định của một biến logic
 ($\lnot x_1, \lnot x_2, \ldots, \lnot x_n$).
 Các kí hiệu ''$\land$'' và ''$\lor$'' thể hiện 
 các toán tử logic ''and'' và ''or''.
 Nhiệm vụ của ta là gán mỗi biến một giá trị sao cho
-công thức đúng hoặc cho biết điều này bất khả thi.
+biểu thức đúng hoặc cho biết điều này bất khả thi.
 
-Ví dụ, công thức
+Ví dụ, biểu thức
 \[
 L_1 = (x_2 \lor \lnot x_1) \land
       (\lnot x_1 \lor \lnot x_2) \land
@@ -397,7 +389,7 @@ L_1 = (x_2 \lor \lnot x_1) \land
       (\lnot x_2 \lor \lnot x_3) \land
       (x_1 \lor x_4)
 \]
-công thức đúng khi các biến được gán như sau:
+biểu thức đúng khi các biến được gán như sau:
 
 \[
 \begin{cases}
@@ -408,7 +400,7 @@ x_4 = \textrm{true} \\
 \end{cases}
 \]
 
-Tuy nhiên, công thức
+Tuy nhiên, biểu thức
 \[
 L_2 = (x_1 \lor x_2) \land
       (x_1 \lor \lnot x_2) \land
@@ -432,7 +424,7 @@ $\lnot a_i \to b_i$ và $\lnot b_i \to a_i$.
 Điều này cho biết nếu $a_i$ không thỏa mãn,
 thì $b_i$ bắt buộc thỏa, và ngược lại.
 
-Đồ thị tương ứng với công thức
+Đồ thị tương ứng với biểu thức
 $L_1$ là:
 \\
 \begin{center}
@@ -458,7 +450,7 @@ $L_1$ là:
 \path[draw,thick,->] (7) -- (5);
 \end{tikzpicture}
 \end{center}
-Và đồ thị cho công thức $L_2$ là:
+Và đồ thị cho biểu thức $L_2$ là:
 \\
 \begin{center}
 \begin{tikzpicture}[scale=1.0,minimum size=2pt]
@@ -481,7 +473,7 @@ Và đồ thị cho công thức $L_2$ là:
 \end{center}
 
 Cấu trúc của đồ thị cho ta biết ta có thể
-gán các giá trị cho các biến để thỏa mãn công thức
+gán các giá trị cho các biến để thỏa mãn biểu thức
 hay không.
 Thật ra, ta luôn có thể xác định 
 được cách gán thỏa mãn khi không tồn tại 
@@ -491,17 +483,17 @@ mạnh.
 Nếu hai đỉnh như vậy tồn tại, 
 đồ thị sẽ chứa một đường đi từ $x_i$
 đến $\lnot x_i$ và một đường đi từ $\lnot x_i$
-đến $x_i$, do đó cả $x_i$ lẫn $\lnot x_i$ 
-bắt buộc phải thỏa mãn, điều này là bất khả thi.
+đến $x_i$, vì vậy cả $x_i$ lẫn $\lnot x_i$ 
+đều phải đúng, điều này là bất khả thi.
 
-Trong đồ thị của công thức $L_1$, 
+Trong đồ thị của biểu thức $L_1$, 
 không có cặp đỉnh $x_i$ và $\lnot x_i$
 nào thuộc cùng một thành phần liên thông mạnh,
-do đó tồn tại lời giải cho công thức.
-Trong đồ thị của công thức $L_2$, 
+do đó tồn tại lời giải cho biểu thức.
+Trong đồ thị của biểu thức $L_2$, 
 tất cả các nút đều nằm trong cùng một thành phần
 liên thông mạnh, do đó không tồn tại lời giải
-cho công thức.
+cho biểu thức.
 
 Nếu một lời giải tồn tại, ta có thể tìm giá trị 
 cho các biến bằng cách duyệt các đỉnh của đồ thị 
@@ -516,7 +508,7 @@ giá trị của chúng sẽ được giữ nguyên.
 Quá trình xử lí tiếp tục đến khi các biến 
 đều được gán giá trị.
 
-Đồ thị thành phần cho công thức $L_1$ như sau:
+Đồ thị thành phần cho biểu thức $L_1$ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=1.0]
 \node[draw, circle] (1) at (0,0) {$A$};
@@ -546,19 +538,19 @@ Toàn bộ các biến đều đã được gán giá trị,
 do đó các thành phần còn lại là $A$ và $B$
 sẽ không thay đổi giá trị các biến.
 
-Lưu ý rằng phương pháp này hoạt động được, 
+Lưu ý rằng, phương pháp này đúng đắn, 
 bởi vì đồ thị có một cấu trúc đặc biệt:
 nếu tồn tại đường đi từ đỉnh $x_i$ đến đỉnh $x_j$
 và từ đỉnh $x_j$ đến đỉnh $\lnot x_j$, thì 
 đỉnh $x_i$ sẽ không bao giờ đúng.
-Lý do là đồ thị cũng sẽ tồn tại đường đi 
+Lý do là nếu vậy, thì đồ thị cũng sẽ tồn tại đường đi 
 từ đỉnh $\lnot x_j$ đến đỉnh $\lnot x_i$,
-và cả $x_i$ và $x_j$ sẽ thành sai.
+và cả $x_i$ và $x_j$ sẽ được gán thành sai.
 
 \index{Bài toán 3SAT}
 
 Một phiên bản khó hơn của bài toán là \key{bài toán 3SAT},
-trong đó các điều kiện trong công thức có dạng 
+trong đó các điều kiện trong biểu thức có dạng 
 $(a_i \lor b_i \lor c_i)$.
-Đây là một bài toán NP-khó, do đó không có thuật toán 
+Đây là một bài toán NP-khó, vì thế chưa có thuật toán 
 hiệu quả nào được tìm ra.
