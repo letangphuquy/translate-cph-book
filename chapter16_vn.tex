@@ -4,25 +4,25 @@ Chương này sẽ tập trung vào hai lớp đồ thị có hướng:
 \begin{itemize}
 \item \key{Đồ thị không có chu trình (Acyclic graph)}:
 Không tồn tại chu trình trong đồ thị,
-vì vậy không tồn tại đường đi từ một đỉnh đến chính nó\footnote{Đồ thị có hướng không có chu trình
+vì vậy không tồn tại đường đi từ một đỉnh đến chính nó\footnote{Đồ thị có hướng phi chu trình
 đôi khi được gọi là DAG}.
 \item \key{Đồ thị mặt trời (Successor graph)}:
 Bậc ra của mỗi đỉnh là 1,
 vì vậy mỗi đỉnh đều có đúng một đỉnh kế tiếp duy nhất.
 \end{itemize}
-Từ hai trường hợp này có thể
-thiết kế ra những thuật toán hiệu quả dựa vào
-các tính chất đặc biệt của những đồ thị này.
+Trong cả hai loại đồ thị này, ta có thể
+thiết kế ra những thuật toán hiệu quả dựa trên
+các tính chất đặc biệt của chúng.
 
 \section{Sắp xếp Tô-pô}
 
 \index{topological sorting}
 \index{cycle}
 
-\key{Sắp xếp Tô-pô (topological sort)} là một cách sắp xếp
+\key{Sắp xếp Tô-pô} (topological sort) là một cách sắp xếp
 các đỉnh của một đồ thị có hướng
 sao cho nếu tồn tại một đường đi từ đỉnh $a$ đến đỉnh $b$,
-thì đỉnh $a$ xuất hiện trước đỉnh $b$ trong thứ tự sắp xếp.
+thì đỉnh $a$ phải xuất hiện trước đỉnh $b$ trong thứ tự sắp xếp.
 Ví dụ, cho đồ thị
 
 \begin{center}
@@ -64,19 +64,19 @@ $[4,1,5,2,3,6]$:
 \end{tikzpicture}
 \end{center}
 
-Một đồ thị có hướng không có chu trình luôn có ít nhất một thứ tự sắp xếp Tô-pô.
-Nhưng nếu một đồ thị có hướng có ít nhất một chu trình,
-thì không thể nào tạo ra được một thứ tự Tô-pô,
+Một đồ thị có hướng phi chu trình luôn có ít nhất một thứ tự sắp xếp Tô-pô.
+Nhưng nếu đồ thị có chứa chu trình,
+không thể tạo được một thứ tự Tô-pô,
 vì không có đỉnh nào trong chu trình có thể xuất hiện
 trước những đỉnh khác cùng nằm trong chu trình đó trong thứ tự sắp xếp.
-Thuật toán duyệt theo chiều sâu (depth-first search) có thể được sử dụng
+Ta có thể dùng thuật toán duyệt theo chiều sâu
 để vừa kiểm tra một đồ thị có hướng có chứa chu trình hay không, vừa
 xây dựng một thứ tự sắp xếp Tô-pô nếu đồ thị đó không có chu trình.
 
 \subsubsection{Thuật toán}
 
-Ý tưởng là duyệt qua các đỉnh trong đồ thị
-và luôn bắt đầu duyệt theo chiều sâu từ đỉnh hiện tại
+Ý tưởng là xét qua từng đỉnh trong đồ thị
+và bắt đầu duyệt theo chiều sâu từ một đỉnh nào đó
 nếu nó chưa được duyệt đến.
 Trong quá trình duyệt đồ thị, các đỉnh có một trong ba trạng thái sau:
 
@@ -89,18 +89,18 @@ Trong quá trình duyệt đồ thị, các đỉnh có một trong ba trạng t
 Ban đầu, trạng thái mỗi đỉnh là 0.
 Khi một đỉnh được duyệt đến lần đầu tiên,
 trạng thái của đỉnh đó trở thành 1.
-Cuối cùng, sau khi tất cả các đỉnh kế tiếp
+Cuối cùng, sau khi tất cả các đỉnh kế tiếp nó
 đã được duyệt xong, trạng thái của đỉnh đó trở thành 2.
 
-Nếu như đồ thị có chứa chu trình, quá trình duyệt
-sẽ phát hiện điều đó, bởi vì sẽ có một thời điểm
+Nếu như đồ thị có chứa chu trình, ta sẽ phát hiện được
+trong quá trình duyệt, bởi vì sẽ có một thời điểm
 một đỉnh có trạng thái 1 được xét đến.
 Trong trường hợp này không thể nào xây dựng được một thứ tự sắp xếp Tô-pô.
 
 Nếu đồ thị không chứa chu trình, thứ tự sắp xếp Tô-pô có thể 
 được xây dựng bằng cách 
-thêm từng đỉnh vào danh sách khi trạng thái đỉnh trở thành 2.
-Thứ tự đảo ngược của danh sách này là một thứ tự sắp xếp Tô-pô.
+thêm từng đỉnh vào danh sách ngay khi trạng thái đỉnh đó trở thành 2.
+Đảo ngược danh sách, ta được một thứ tự sắp xếp Tô-pô.
 
 \subsubsection{Ví dụ 1}
 
@@ -175,9 +175,9 @@ Lần duyệt tiếp theo bắt đầu tại đỉnh 4:
 \end{center}
 
 Như vậy, danh sách sau cùng là $[6,3,2,1,5,4]$.
-Tất cả các đỉnh đã được duyệt, vậy nên thứ tự sắp xếp Tô-pô
-đã được tìm ra.
-Thứ tự sắp xếp Tô-pô là thứ tự đảo ngược của danh sách là 
+Tất cả các đỉnh đã được duyệt, nên ta đã dựng 
+được một thứ tự sắp xếp Tô-pô.
+Thứ tự sắp xếp Tô-pô là danh sách sau khi đảo ngược
 $[4,5,1,2,3,6]$:
 
 \begin{center}
@@ -200,12 +200,12 @@ $[4,5,1,2,3,6]$:
 \end{center}
 
 Lưu ý rằng thứ tự sắp xếp Tô-pô không phải là duy nhất,
-mà có thể có nhiều thứ tự sắp xếp Tô-pô khác nhau trong cùng một đồ thị.
+mà có thể có nhiều thứ tự sắp xếp Tô-pô khác nhau cho cùng một đồ thị.
 
 \subsubsection{Ví dụ 2}
 
-Bây giờ, xét một đồ thị mà
-không thể xây dựng được một thứ tự Tô-pô nào,
+Bây giờ, xét một đồ thị mà ta
+không thể xây dựng được một thứ tự Tô-pô nào cho nó,
 bởi vì đồ thị đó có chứa chu trình:
 
 \begin{center}
@@ -246,7 +246,7 @@ Quá trình duyệt diễn ra như sau:
 \path[draw=red,thick,->,line width=2pt] (5) -- (2);
 \end{tikzpicture}
 \end{center}
-Đỉnh 2 hiện tại có trạng thái 1 được xét đến,
+Quá trình duyệt xét đến đỉnh 2 có trạng thái 1,
 điều này có nghĩa là đồ thị có chứa chu trình.
 Ở ví dụ này, có một chu trình là
 $2 \rightarrow 3 \rightarrow 5 \rightarrow 2$.
@@ -254,16 +254,16 @@ $2 \rightarrow 3 \rightarrow 5 \rightarrow 2$.
 \section{Quy hoạch động}
 
 Nếu một đồ thị có hướng không có chu trình,
-quy hoạch động có thể được áp dụng cho đồ thị này.
+ta có thể áp dụng quy hoạch động cho đồ thị này.
 Ví dụ, ta có thể giải quyết một cách hiệu quả 
 những bài toán xét các đường đi từ một đỉnh xuất phát
 đến một đỉnh kết thúc:
 
 \begin{itemize}
 \item có bao nhiêu đường đi khác nhau như thế?
-\item đường đi ngắn/dài nhất là gì?
-\item số lượng cạnh ít/nhiều nhất là gì?
-\item có những đỉnh nào xuất hiện ở tất cả các đường đi?
+\item đường đi ngắn/dài nhất?
+\item số lượng cạnh ít/nhiều nhất trên một đường đi là bao nhiêu?
+\item những đỉnh nào chắc chắn xuất hiện trong mọi đường đi?
 \end{itemize}
 
 \subsubsection{Đếm số lượng đường đi}
@@ -298,15 +298,15 @@ Có tổng cộng ba đường đi thoả mãn:
 
 Gọi $\texttt{paths}(x)$ là số lượng đường đi từ
 đỉnh 1 đến đỉnh $x$.
-Ban đầu, $\texttt{paths}(1)=1$.
+Trường hợp gốc của quy hoạch động là $\texttt{paths}(1)=1$.
 Sau đó, để tính các giá trị khác của $\texttt{paths}(x)$,
-ta có thể sử dụng đệ quy
+ta có thể sử dụng hệ thức truy hồi
 \[\texttt{paths}(x) = \texttt{paths}(a_1)+\texttt{paths}(a_2)+\cdots+\texttt{paths}(a_k)\]
 với $a_1,a_2,\ldots,a_k$ là các đỉnh có 
 cạnh nối đến $x$.
 Bởi vì đồ thị không có chu trình, các giá trị của $\texttt{paths}(x)$
 có thể được tính theo một thứ tự Tô-pô.
-Một thứ tự Tô-pô cho đồ thị trên là như sau:
+Có một thứ tự Tô-pô cho đồ thị trên, như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -325,7 +325,7 @@ Một thứ tự Tô-pô cho đồ thị trên là như sau:
 \path[draw,thick,->,>=latex] (3) -- (6);
 \end{tikzpicture}
 \end{center}
-Vì vậy, số lượng đường đi là như sau:
+Vì vậy, số lượng đường đi tới từng đỉnh là:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -353,18 +353,18 @@ Vì vậy, số lượng đường đi là như sau:
 \end{center}
 
 Ví dụ, để tính được giá trị của $\texttt{paths}(3)$,
-có thể sử dụng công thức là $\texttt{paths}(2)+\texttt{paths}(5)$,
+có thể sử dụng công thức $\texttt{paths}(2)+\texttt{paths}(5)$,
 bởi vì có các cạnh nối từ đỉnh 2 và 5 
 đến đỉnh 3.
-Vì $\texttt{paths}(2)=2$ và $\texttt{paths}(5)=1$, có thể kết luận được rằng $\texttt{paths}(3)=3$.
+Vì $\texttt{paths}(2)=2$ và $\texttt{paths}(5)=1$, ta kết luận $\texttt{paths}(3)=3$.
 
 \subsubsection{Thuật toán Dijkstra mở rộng}
 
 \index{Dijkstra's algorithm}
 
-Một sản phẩm phụ của thuật toán Dijkstra là một đồ thị có hướng, không chu trình
-mà trong đó có thể chỉ ra các đường đi ngắn nhất đến mỗi đỉnh của đồ thị ban đầu 
-từ đỉnh bắt đầu.
+Một sản phẩm phụ của thuật toán Dijkstra là một đồ thị có hướng, phi chu trình
+có thể dùng để chỉ ra các đường đi ngắn nhất đến mỗi đỉnh của đồ thị ban đầu 
+từ một đỉnh bắt đầu.
 Quy hoạch động có thể được áp dụng vào đồ thị này.
 Ví dụ, trong đồ thị
 
@@ -385,7 +385,7 @@ Ví dụ, trong đồ thị
 \path[draw,thick,-] (2) -- node[font=\small,label=above:2] {} (3);
 \end{tikzpicture}
 \end{center}
-những đường đi ngắn nhất từ đỉnh 1 có thể dùng các cạnh sau đây:
+những đường đi ngắn nhất từ đỉnh 1 có thể đi qua các cạnh sau đây:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -403,7 +403,7 @@ những đường đi ngắn nhất từ đỉnh 1 có thể dùng các cạnh s
 \end{tikzpicture}
 \end{center}
 
-Ví dụ, tính số lượng 
+Ví dụ, bây giờ ta có thể tính số lượng 
 đường đi ngắn nhất từ đỉnh 1 đến đỉnh 5
 bằng cách sử dụng quy hoạch động:
 \begin{center}
@@ -432,19 +432,19 @@ bằng cách sử dụng quy hoạch động:
 \subsubsection{Biểu diễn bài toán thành đồ thị}
 
 Thực ra, bất kỳ bài toán quy hoạch động nào
-cũng có thể được biểu diễn như một đồ thị có hướng, không chu trình.
+cũng có thể được biểu diễn thành một đồ thị có hướng, không chu trình.
 Trong đồ thị như vậy, mỗi đỉnh tương ứng với một trạng thái quy hoạch động
 và các cạnh cho biết các trạng thái phụ thuộc lẫn nhau như thế nào.
 
 Ví dụ, xét bài toán
-tạo ra một tổng số tiền $n$
-bằng các đồng xu
+tạo ra tổng tiền $n$
+từ các đồng xu
 $\{c_1,c_2,\ldots,c_k\}$.
 Trong bài toán này, ta có thể xây dựng một đồ thị
-trong đó mỗi đỉnh tương ứng với một tổng số tiền,
+trong đó mỗi đỉnh tương ứng với một lượng tiền,
 và các cạnh cho biết cách chọn các đồng xu.
 Ví dụ, với các đồng xu $\{1,3,4\}$ và $n=6$,
-đồ thị sẽ như sau:
+đồ thị trông như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (0) at (0,0) {$0$};
@@ -475,11 +475,11 @@ Ví dụ, với các đồng xu $\{1,3,4\}$ và $n=6$,
 
 Sử dụng cách biểu diễn này,
 đường đi ngắn nhất từ đỉnh 0 đến đỉnh $n$
-tương ứng với một lời giải với số lượng đồng xu nhỏ nhất,
+tương ứng với một cách chọn với số lượng đồng xu nhỏ nhất,
 và tổng số đường đi từ đỉnh 0 đến đỉnh $n$
-tương ứng với tổng số lời giải.
+tương ứng với tổng số cách tạo.
 
-\section{Đường đi kế tiếp}
+\section{Đồ thị mặt trời}
 
 \index{successor graph}
 \index{functional graph}
@@ -488,16 +488,16 @@ Trong phần còn lại của chương này,
 ta sẽ tập trung vào \textit{đồ thị mặt trời}.
 Trong đồ thị này,
 bậc ra của mỗi đỉnh là 1, tức là,
-có chính xác một cạnh bắt đầu từ mỗi đỉnh.
-Một đồ thị mặt trời bao gồm một hoặc nhiều thành phần,
-mỗi thành phần chứa một chu trình và một số đường đi dẫn đến nó.
+có chính xác một cạnh bắt đầu tại mỗi đỉnh.
+Một đồ thị mặt trời bao gồm một hoặc nhiều thành phần liên thông,
+mỗi thành phần chứa một chu trình và một vài đường đi dẫn đến nó.
 
 Đồ thị mặt trời đôi khi được gọi là
 \textit{đồ thị hàm}.
 Lý do cho điều này là bất kỳ đồ thị mặt trời nào
-cũng tương ứng với một hàm xác định các cạnh của đồ thị.
+cũng tương ứng với một hàm định nghĩa cạnh của đồ thị.
 Tham số cho hàm là một đỉnh của đồ thị,
-và hàm cho ra đỉnh kế tiếp của đỉnh đó.
+và hàm trả về đỉnh kế tiếp của đỉnh đó.
 
 Ví dụ, hàm
 \begin{center}
@@ -534,8 +534,8 @@ $\texttt{succ}(x)$ & 3 & 5 & 7 & 6 & 2 & 2 & 1 & 6 & 3 \\
 
 Bởi vì mỗi đỉnh của một đồ thị mặt trời có
 duy nhất một đỉnh kế tiếp, có thể định nghĩa một hàm $\texttt{succ}(x,k)$
-cho biết đỉnh sẽ đến nếu 
-như bắt đầu từ đỉnh $x$ và đi $k$ bước tiếp theo.
+cho biết đỉnh ta sẽ đến được nếu 
+như bắt đầu từ đỉnh $x$ và đi $k$ bước theo cạnh đồ thị.
 Ví dụ, trong đồ thị trên, $\texttt{succ}(4,6)=2$,
 vì ta sẽ đến đỉnh 2 sau 6 bước đi từ đỉnh 4:
 
@@ -559,15 +559,15 @@ vì ta sẽ đến đỉnh 2 sau 6 bước đi từ đỉnh 4:
 \end{center}
 
 Một cách đơn giản để tính giá trị của $\texttt{succ}(x,k)$
-là bắt đầu từ đỉnh $x$ và đi $k$ bước tiếp theo, mất $O(k)$ thời gian.
+là mô phỏng lại việc đi $k$ bước bắt đầu từ đỉnh $x$ theo đúng định nghĩa, trong $O(k)$.
 Tuy nhiên, sử dụng tiền xử lý, bất kỳ giá trị nào của $\texttt{succ}(x,k)$
-cũng có thể được tính trong độ phức tạp $O(\log k)$.
+cũng có thể tính được chỉ trong độ phức tạp $O(\log k)$.
 
-Ý tưởng là sử dụng tiền xử lý để tính toán tất cả các giá trị của $\texttt{succ}(x,k)$
-trong đó $k$ là một lũy thừa của hai và không vượt quá $u$, trong đó $u$ là
-số bước tối đa có thể đi.
+Ý tưởng là sử dụng tiền xử lý để tính toán tất cả các giá trị $\texttt{succ}(x,k)$
+mà tại đó $k$ là một lũy thừa của hai và không vượt quá $u$, với $u$ là
+số bước đi tối đa.
 Việc tính toán này có thể được thực hiện một cách hiệu quả bằng
-đệ quy như sau:
+hệ thức truy hồi sau:
 
 \begin{equation*}
     \texttt{succ}(x,k) = \begin{cases}
@@ -578,7 +578,7 @@ Việc tính toán này có thể được thực hiện một cách hiệu qu�
 
 Tiền xử lý những giá trị này tốn độ phức tạp $O(n \log u)$,
 vì có $O(\log u)$ giá trị được tính cho mỗi đỉnh.
-Trong đồ thị trên, các giá trị đầu tiên là như sau:
+Trong đồ thị trên, ta có một vài giá trị đầu tiên như sau:
 
 \begin{center}
 \begin{tabular}{r|rrrrrrrrr}
@@ -592,17 +592,17 @@ $\cdots$ \\
 \end{tabular}
 \end{center}
 
-Sau đó, bất kỳ giá trị nào của $\texttt{succ}(x,k)$ có thể được tính
+Sau đó, có thể tính được giá trị $\texttt{succ}(x,k)$ bất kỳ
 bằng cách biểu diễn số bước $k$ dưới dạng tổng các lũy thừa của hai.
 Ví dụ, nếu muốn tính giá trị của $\texttt{succ}(x,11)$,
 trước tiên biểu diễn $11=8+2+1$.
-bằng cách này,
+Từ đó ta có,
 \[\texttt{succ}(x,11)=\texttt{succ}(\texttt{succ}(\texttt{succ}(x,8),2),1).\]
 Ví dụ, trong đồ thị trên
 \[\texttt{succ}(4,11)=\texttt{succ}(\texttt{succ}(\texttt{succ}(4,8),2),1)=5.\]
 
 Một biểu diễn như thế luôn bao gồm
-$O(\log k)$ phần tử, vì vậy tính giá trị của $\texttt{succ}(x,k)$
+$O(\log k)$ số hạng, vì vậy việc tính giá trị $\texttt{succ}(x,k)$
 có độ phức tạp là $O(\log k)$.
 
 \section{Phát hiện chu trình}
@@ -612,9 +612,9 @@ có độ phức tạp là $O(\log k)$.
 
 Xét một đồ thị mặt trời chỉ chứa 
 một đường đi kết thúc trong một chu trình.
-Có thể đặt ra các câu hỏi sau:
-nếu bắt đầu từ đỉnh xuất phát,
-đỉnh đầu tiên trong chu trình là gì
+Ta có thể hỏi những câu như sau:
+nếu bắt đầu đi từ đỉnh xuất phát,
+thì gặp đỉnh đầu tiên thuộc chu trình là đỉnh nào,
 và chu trình có bao nhiêu đỉnh?
 
 Ví dụ, trong đồ thị
@@ -641,18 +641,16 @@ bắt đầu đi từ đỉnh 1,
 3 đỉnh (4, 5 và 6).
 
 Một cách đơn giản để phát hiện chu trình là đi
-trong đồ thị và theo dõi
-tất cả các đỉnh đã được thăm. Một khi một đỉnh được thăm
+dọc theo đồ thị và theo dõi
+tất cả các đỉnh đã được thăm. Ngay khi phát hiện một đỉnh được thăm
 lần thứ hai, ta có thể kết luận rằng đỉnh đó là đỉnh đầu tiên trong chu trình.
-Phương pháp này hoạt động trong $O(n)$ thời gian và sử dụng
-$O(n)$ bộ nhớ.
+Phương pháp này có độ phức tạp thời gian và bộ nhớ đều là $O(n)$.
 
 Tuy nhiên, có các thuật toán tốt hơn để phát hiện chu trình.
-Độ phức tạp thời gian của các thuật toán như vậy vẫn là $O(n)$,
+Độ phức tạp thời gian của các thuật này vẫn là $O(n)$,
 nhưng chúng chỉ sử dụng $O(1)$ bộ nhớ.
 Đây là một cải tiến quan trọng nếu $n$ lớn.
-Phần tiếp theo là thuật toán Floyd 
-sẽ có những tính chất này.
+Phần tiếp theo sẽ giới thiệu thuật toán Floyd thỏa mãn những tính chất này.
 
 \subsubsection{Thuật toán Floyd}
 
@@ -660,14 +658,14 @@ sẽ có những tính chất này.
 
 Thuật toán Floyd\footnote{Ý tưởng của thuật toán được đề cập trong \cite{knu982}
 và được ghi nhận là của R. W. Floyd; tuy nhiên, không biết Floyd có thực sự
-phát hiện ra thuật toán này hay không.} đi theo đồ thị bằng hai con trỏ $a$ và $b$.
+phát hiện ra thuật toán này hay không.} đi lần theo đồ thị bằng hai con trỏ $a$ và $b$.
 Cả hai con trỏ bắt đầu từ một đỉnh $x$ 
 là đỉnh xuất phát của đồ thị.
 Sau đó, ở mỗi lượt, con trỏ $a$ đi 
 một bước và con trỏ $b$ 
 đi hai bước.
-Quá trình tiếp tục cho đến khi 
-các con trỏ gặp nhau:
+Quá trình lặp lại cho đến khi 
+hai con trỏ gặp nhau:
 \begin{lstlisting}
 a = succ(x);
 b = succ(succ(x));
@@ -681,8 +679,8 @@ while (a != b) {
 và con trỏ $b$ đã đi $2k$ bước,
 vì vậy độ dài của chu trình phải chia hết cho $k$.
 Do đó, đỉnh đầu tiên trong chu trình 
-có thể được tìm thấy bằng cách di chuyển con trỏ $a$ đến đỉnh $x$
-và di chuyển cả hai con trỏ 
+có thể được tìm thấy bằng cách dời con trỏ $a$ đến đỉnh $x$
+và tịnh tiến cả hai con trỏ 
 từng bước một cho đến khi chúng gặp nhau.
 \begin{lstlisting}
 a = x;
