@@ -2,10 +2,10 @@
 
 \index{cây khung}
 
-Một \key{cây khung} của một đồ thị bao gồm
-tất cả các đỉnh và một số cạnh của đồ thị sao cho có một đường đi
+\key{Cây khung} của một đồ thị bao gồm
+tất cả các đỉnh và một số cạnh của đồ thị đó sao cho có một đường đi
 giữa hai đỉnh bất kỳ.
-Giống như cây nói chung, cây khung là một thành phần
+Giống như cây nói chung, cây khung có các đỉnh
 liên thông và không chứa chu trình.
 Thông thường có nhiều cách để xây dựng một cây khung.
 
@@ -53,7 +53,7 @@ $3+5+9+3+2=22$.
 
 Một \key{cây khung nhỏ nhất}
 là một cây khung có trọng số nhỏ nhất có thể.
-Trọng số của cây khung nhỏ nhất cho đồ thị ví dụ
+Trọng số của cây khung nhỏ nhất cho đồ thị trong ví dụ
 là 20, và một cây như vậy có thể được xây dựng như sau:
 
 \begin{center}
@@ -77,7 +77,7 @@ là 20, và một cây như vậy có thể được xây dựng như sau:
 
 Hiểu theo cách tương tự, một \key{cây khung lớn nhất}
 là một cây khung có trọng số lớn nhất có thể.
-trọng số của cây khung lớn nhất cho đồ thị ví dụ
+Trọng số của cây khung lớn nhất cho đồ thị trên
 là 32:
 
 \begin{center}
@@ -124,16 +124,16 @@ vào cây khung nếu nó không tạo thành chu trình.
 Thuật toán duy trì các thành phần 
 của cây.
 Ban đầu, mỗi đỉnh của đồ thị
-thuộc về một thành phần.
+thuộc vào một thành phần riêng biệt.
 Khi một cạnh được thêm vào cây,
 hai thành phần sẽ được gộp lại.
 Cuối cùng, tất cả các đỉnh thuộc về cùng một thành phần
-và một cây khung nhỏ nhất đã được tìm thấy.
+và như vậy ta đã tìm thấy được một cây khung nhỏ nhất .
 
-\subsubsection{Example}
+\subsubsection{Ví dụ}
 
 \begin{samepage}
-Hãy xem cách thuật toán Kruskal xử lý
+Ta cùng xem thuật toán Kruskal xử lý như thế nào với
 đồ thị sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -223,7 +223,7 @@ bằng cách gộp hai thành phần $\{5\}$ và $\{6\}$:
 %\path[draw,thick,-] (3) -- node[font=\small,label=left:3] {} (6);
 \end{tikzpicture}
 \end{center}
-Sau đó, các cạnh 1--2, 3--6 và 1--5 được thêm vào tương tự:
+Sau đó, các cạnh 1--2, 3--6 và 1--5 được thêm vào tương tự như trên:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -284,7 +284,7 @@ và có một đường đi giữa hai đỉnh bất kỳ.
 Đồ thị thu được là một cây khung nhỏ nhất
 với trọng số $2+3+3+5+7=20$.
 
-\subsubsection{Tại sao thuật toán này hoạt động?}
+\subsubsection{Tại sao thuật toán này đúng?}
 
 Đó là một câu hỏi hay. Tại sao thuật toán Kruskal hoạt động?
 Tại sao phương pháp tham lam đảm bảo rằng ta sẽ tìm thấy
@@ -292,11 +292,11 @@ một cây khung nhỏ nhất?
 
 Hãy xem điều gì sẽ xảy ra nếu cạnh có trọng số nhỏ nhất của 
 đồ thị \emph{không} được bao gồm trong cây khung.
-Ví dụ, giả sử rằng một cây khung 
+Ví dụ, giả sử rằng có một cây khung 
 trong đồ thị đã cho mà không chứa 
 cạnh có trọng số nhỏ nhất 5--6.
 Ta không biết được cấu trúc chính xác của một cây khung như vậy,
-nhưng trong mọi trường hợp nó phải chứa một số cạnh nào đó.
+nhưng dù gì nó cũng phải chứa một số cạnh nào đó.
 Giả sử rằng cây có cấu trúc như sau:
 
 \begin{center}
@@ -341,18 +341,17 @@ trong cây và thay thế nó bằng cạnh có trọng số nhỏ nhất 5--6.
 \end{center}
 
 Vì lý do này, việc bao gồm cạnh có trọng số nhỏ nhất
-trong cây luôn tối ưu để tạo ra một cây khung nhỏ nhất.
+vào để tạo ra cây khung nhỏ nhất luôn là phương án tối ưu.
 Sử dụng lập luận tương tự, ta có thể chứng minh rằng
 việc thêm cạnh tiếp theo theo thứ tự tăng dần về trọng số
 vào cây cũng tối ưu, và cứ tiếp tục như vậy.
-Do đó, thuật toán Kruskal hoạt động chính xác và
+Do đó, thuật toán Kruskal chính xác và
 luôn tạo ra một cây khung nhỏ nhất.
 
 \subsubsection{Cài đặt}
 
 Khi cài đặt thuật toán Kruskal,
-ta có thể sử dụng 
-cách biểu diễn danh sách cạnh của đồ thị.
+ta sử dụng danh sách cạnh để biểu diễn đồ thị nhằm thuận tiện hơn.
 Giai đoạn đầu tiên của thuật toán là sắp xếp các
 cạnh trong danh sách trong $O(m \log m)$.
 Sau đó, giai đoạn thứ hai của thuật toán
@@ -365,23 +364,23 @@ for (...) {
 \end{lstlisting}
 
 Vòng lặp duyệt qua các cạnh trong danh sách
-và luôn xử lý một cạnh $a$--$b$
-trong đó $a$ và $b$ là hai đỉnh.
+và xử lý từng cạnh $a$--$b$
+(với $a$ và $b$ là hai đỉnh).
 Cần hai hàm:
 hàm \texttt{same} kiểm tra
-nếu $a$ và $b$ nằm trong cùng một thành phần,
+xem $a$ và $b$ có nằm trong cùng một thành phần không,
 và hàm \texttt{unite}
 gộp thành phần chứa $a$ và thành phần chứa $b$.
 
 Vấn đề là làm thế nào để cài đặt hiệu quả
 hai hàm \texttt{same} và \texttt{unite}.
 Một cách là cài đặt hàm 
-\texttt{same} như một hàm duyệt đồ thị và kiểm tra nếu 
+\texttt{same} bằng cách duyệt đồ thị và kiểm tra xem
 ta có thể đi từ đỉnh $a$ đến đỉnh $b$.
 Tuy nhiên, độ phức tạp của hàm này 
 sẽ là $O(n+m)$
 và thuật toán sẽ chạy chậm
-vì hàm \texttt{same} sẽ được gọi cho mỗi cạnh trong đồ thị.
+vì hàm \texttt{same} sẽ được gọi với mỗi cạnh trong đồ thị.
 
 Ta sẽ giải bài toán bằng cách sử dụng một cấu trúc dữ liệu các tập không giao nhau
 mà thực hiện cả hai hàm trong $O(\log n)$.
@@ -393,23 +392,22 @@ sẽ là $O(m \log n)$ sau khi sắp xếp danh sách cạnh.
 \index{cấu trúc dữ liệu các tập không giao nhau}
 
 Một \key{cấu trúc dữ liệu các tập không giao nhau} duy trì
-một tập hợp các tập.
+một danh sách các tập hợp.
 Các tập này không giao nhau, do đó không có phần tử
 nào thuộc nhiều hơn một tập.
-Hai thao tác có độ phức tạp $O(\log n)$ được hỗ trợ:
+Hai thao tác có độ phức tạp $O(\log n)$ được hỗ trợ là:
 thao tác \texttt{unite} gộp hai tập,
 và thao tác \texttt{find} tìm đại diện
 của tập chứa một phần tử cho trước\footnote{Cấu trúc được trình bày ở đây
 được giới thiệu vào năm 1971 bởi J. D. Hopcroft và J. D. Ullman \cite{hop71}.
 Sau đó, vào năm 1975, R. E. Tarjan nghiên cứu một biến thể phức tạp hơn
-của cấu trúc \cite{tar75} được đề cập trong nhiều sách giáo khoa
-về thuật toán ngày nay.}.
+của cấu trúc \cite{tar75} được đề cập trong nhiều giáo trình thuật toán ngày nay.}.
 
 \subsubsection{Cấu trúc}
 
-Trong một cấu trúc các tập không giao nhau, một phần tử trong mỗi tập
-được chọn là đại diện của tập và luôn có một đường đi từ bất kỳ phần tử nào khác của tập
-đến phần tử đại diện.
+Trong một cấu trúc các tập không giao nhau, mỗi tập có một phần tử
+được chọn làm đại diện và luôn có một đường đi từ mọi phần tử khác của tập
+đến phần tử đại diện đó.
 Ví dụ, giả sử các tập là
 $\{1,4,7\}$, $\{5\}$ và $\{2,3,6,8\}$:
 \begin{center}
@@ -434,17 +432,17 @@ $\{1,4,7\}$, $\{5\}$ và $\{2,3,6,8\}$:
 \end{center}
 Trong trường hợp này, các phần tử đại diện
 của các tập là 4, 5 và 2.
-Ta có thể tìm phần tử đại diện của của bất kỳ phần tử nào
+Ta có thể tìm đại diện của của bất kỳ phần tử nào
 bằng cách đi theo đường đi bắt đầu từ phần tử đó.
-Ví dụ, phần tử 2 là phần tử đại diện 
+Ví dụ, phần tử 2 là đại diện 
 của phần tử 6 vì
 ta có thể đi $6 \rightarrow 3 \rightarrow 2$.
 Hai phần tử thuộc cùng một tập khi và chỉ khi
-phần tử đại diện của chúng là như nhau.
+chúng có chung đại diện.
 
-Hai tập có thể được gộp bằng cách nối 
-phần tử đại diện của một tập
-với phần tử đại diện của tập kia.
+Hai tập có thể được gộp với nhau bằng cách nối 
+đại diện của tập này
+vào đại diện của tập kia.
 Ví dụ, hai tập
 $\{1,4,7\}$ và $\{2,3,6,8\}$
 có thể được gộp như sau:
@@ -472,20 +470,20 @@ có thể được gộp như sau:
 Tập thu được chứa các phần tử
 $\{1,2,3,4,6,7,8\}$.
 Từ đây, phần tử 2 là phần tử đại diện
-của cả tập và phần tử đại diện cũ là 4
+của cả tập và phần tử đại diện cũ là 4 sẽ
 trỏ tới phần tử 2.
 
 Độ hiệu quả của cấu trúc dữ liệu các tập không giao nhau phụ thuộc vào
-cách mà các tập được gộp lại.
+cách gộp các tập.
 Hoá ra ta có thể áp dụng một chiến lược đơn giản như sau:
 luôn nối phần tử đại diện của 
 tập \emph{nhỏ hơn} với phần tử đại diện của tập \emph{lớn hơn}
 (hoặc nếu hai tập có cùng kích thước,
 ta có thể chọn một cách tùy ý).
-Sử dụng chiến lược này, độ dài của bất kỳ đường đi nào
-sẽ là $O(\log n)$, do đó ta có thể
-tìm phần tử đại diện của bất kỳ phần tử nào
-một cách hiệu quả bằng cách đi theo đường đi tương ứng.
+Sử dụng chiến lược này, độ dài của mọi đường đi
+cũng là $O(\log n)$, do đó ta có thể
+tìm đại diện của bất kỳ phần tử nào
+một cách hiệu quả bằng cách lần theo đường đi tương ứng.
 
 \subsubsection{Cài đặt}
 
@@ -506,7 +504,7 @@ for (int i = 1; i <= n; i++) size[i] = 1;
 
 Hàm \texttt{find} trả về 
 phần tử đại diện của phần tử $x$.
-Phần tử đại diện có thể được tìm bằng cách đi theo
+Phần tử đại diện có thể tìm được bằng cách đi theo
 đường đi bắt đầu từ $x$.
 
 \begin{lstlisting}
@@ -518,7 +516,7 @@ int find(int x) {
 
 Hàm \texttt{same} kiểm tra xem hai phần tử $a$ và $b$
 có thuộc cùng một tập hay không.
-Điều này có thể được thực hiện dễ dàng bằng cách sử dụng
+Điều này có thể làm được dễ dàng bằng cách sử dụng
 hàm \texttt{find}:
 
 \begin{lstlisting}
@@ -561,13 +559,13 @@ là $O(\log n)$ bằng cách nối tập nhỏ hơn vào tập lớn hơn.
 \key{Thuật toán Prim}\footnote{Thuật toán được 
 đặt theo tên R. C. Prim, người đã công bố thuật toán này vào năm 1957 \cite{pri57}. 
 Tuy nhiên, thuật toán này đã được tìm ra từ năm 1930 
-bởi V. Jarník.} là một phương pháp thay thế 
+bởi V. Jarník.} là một phương pháp khác 
 để tìm cây khung nhỏ nhất.
 Đầu tiên thuật toán thêm một đỉnh tùy ý 
 vào cây. Sau đó, thuật toán luôn chọn một cạnh có trọng số nhỏ nhất mà 
 có thể thêm một nút mới vào cây. 
 Cuối cùng, tất cả các nút đã được thêm vào cây 
-và một cây khung nhỏ nhất đã được tìm thấy.
+và ta đã tìm thấy một cây khung nhỏ nhất.
 
 Thuật toán Prim giống với thuật toán Dijkstra.
 Sự khác biệt duy nhất là thuật toán Dijkstra luôn chọn một cạnh
@@ -577,7 +575,7 @@ mà có thể thêm một đỉnh mới vào cây.
 
 \subsubsection{Ví dụ}
 
-Hãy xem cách thuật toán Prim hoạt động
+Hãy xem thuật toán Prim hoạt động như thế nào
 trong đồ thị sau:
 
 \begin{center}
@@ -690,13 +688,12 @@ Quá trình tiếp tục cho đến khi tất cả các đỉnh được bao g�
 Giống như thuật toán Dijkstra, thuật toán Prim có thể được
 cài đặt một cách hiệu quả bằng cách sử dụng hàng đợi ưu tiên.
 Hàng đợi ưu tiên chứa tất cả các đỉnh
-nối với thành phần hiện tại bằng
-một cạnh duy nhất, theo thứ tự tăng dần về trọng số
-của các cạnh tương ứng.
+có thể được nối vào thành phần hiện tại thông qua
+một cạnh, xếp theo thứ tự tăng dần về trọng số
+của cạnh nối tương ứng.
 
 Độ phức tạp của thuật toán Prim là
 $O(n + m \log m)$ bằng với độ phức tạp của thuật toán Dijkstra.
 Trong thực tế, thuật toán Prim và Kruskal đều hiệu quả,
-và việc lựa chọn thuật toán nào là vấn đề
-về sở thích.
+và việc lựa chọn thuật toán nào là tùy vào sở thích.
 Tuy nhiên, hầu hết mọi người đều dùng thuật toán Kruskal.
