@@ -1,8 +1,8 @@
 \chapter{Đồ thị cơ bản}
 
-Rất nhiều bài toán lập trình có thể được giải bằng
+Rất nhiều bài toán lập trình có thể giải được bằng
 cách mô hình hóa thành một bài toán đồ thị.
-Một ví dụ điển hình của đồ thị là một mạng lưới
+Ví dụ điển hình của đồ thị là một mạng lưới
 gồm các đường đi và thành phố trong một quốc gia.
 Đôi lúc, mô hình đồ thị sẽ bị giấu đi và sẽ không dễ
 để nhận ra hướng giải này.
@@ -10,9 +10,9 @@ gồm các đường đi và thành phố trong một quốc gia.
 Trong phần này, ta sẽ nói về các thuật toán đồ thị
 và tập trung chủ yếu vào các chủ đề quan trọng 
 trong lập trình thi đấu.
-Ở chương này, ta sẽ đi qua các khái niệm
+Ở chương này, ta sẽ tìm hiểu các khái niệm
 liên quan tới đồ thị, 
-và học các cách khác nhau để biểu diễn đồ thị 
+và các cách khác nhau để biểu diễn đồ thị 
 trong các thuật toán.
 
 \section{Các thuật ngữ của đồ thị}
@@ -21,10 +21,10 @@ trong các thuật toán.
 \index{đỉnh}
 \index{cạnh}
 
-Một \key{đồ thị} gồm các \key{đỉnh}
-và các \key{cạnh}. Trong cuốn sách này,
-biến $n$ sẽ chỉ số lượng đỉnh
-trong một đồ thị, và biến $m$ chỉ
+Một \key{đồ thị} bao gồm các \key{đỉnh}
+và các \key{cạnh}. Trong sách này, ta quy ước
+biến $n$ là số lượng đỉnh
+trong một đồ thị, và biến $m$ là
 số lượng cạnh.
 Các đỉnh sẽ được đánh số
 bằng các số nguyên $1,2,\ldots,n$.
@@ -168,10 +168,10 @@ $\{8\}$.
 
 \index{cây}
 
-Một \key{cây} là một đồ thị liên thông
+\key{Cây} là một đồ thị liên thông
 gồm $n$ đỉnh và $n-1$ cạnh.
 Tồn tại duy nhất một đường đi giữa hai đỉnh
-bất kỳ của một cây.
+bất kỳ trong cây.
 Ví dụ, đồ thị sau đây là một cây:
 
 \begin{center}
@@ -339,11 +339,11 @@ Một cách \key{tô màu} đồ thị là một cách
 gán cho mỗi đỉnh một màu sao cho
 không có hai đỉnh kề nào có màu giống nhau.
 
-Một đồ thị \key{hai phía} là một đồ thị
-tồn tại cách tô màu với chỉ hai màu.
+Một đồ thị là \key{hai phía} nếu
+tồn tại cách tô màu đồ thị đó chỉ với hai màu.
 Người ta chứng minh được rằng,
 một đồ thị là đồ thị hai phía khi và chỉ khi
-nó không chứa bất kỳ chu trình độ dài lẻ nào.
+nó không chứa bất kỳ chu trình nào có độ dài lẻ.
 Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -425,8 +425,8 @@ chu trình gồm 3 đỉnh sau chỉ bằng hai màu:
 \index{đơn đồ thị}
 
 Một \key{đơn đồ thị} là đồ thị mà
-không có cạnh nào có đỉnh bắt đầu và kết thúc trùng nhau,
-và không có nhiều cạnh khác nhau giữa hai đỉnh bất kỳ.
+không có cạnh nào có điểm đầu trùng với điểm cuối,
+và không có nhiều cạnh khác nhau cùng nối giữa hai đỉnh bất kỳ.
 Thông thường ta sẽ xem như các đồ thị đều là đơn đồ thị.
 Ví dụ, đồ thị sau đây \emph{không phải} đơn đồ thị:
 \begin{center}
@@ -454,22 +454,22 @@ Ví dụ, đồ thị sau đây \emph{không phải} đơn đồ thị:
 
 \section{Biểu diễn đồ thị}
 
-Có rất nhiều cách để biểu diễn đồ thị trong
+Có nhiều cách để biểu diễn đồ thị trong
 các thuật toán.
 Việc lựa chọn cấu trúc dữ liệu nào
 sẽ dựa vào kích cỡ của đồ thị và
-cách thuật toán hoạt động.
-Tiếp theo chúng ta sẽ đi qua 3 cách biểu diễn thông dụng.
+cách hoạt động của thuật toán.
+Tiếp theo chúng ta sẽ tìm hiểu 3 cách biểu diễn thông dụng.
 
 \subsubsection{Biểu diễn bằng danh sách kề}
 
 \index{Danh sách kề}
 
-Với cách biểu diễn bằng danh sách kề,
+Với cách biểu diễn này,
 mỗi đỉnh $x$ trong đồ thị sẽ có một \key{danh sách kề}
-gồm các đỉnh tồn tại cạnh nối từ $x$ tới các đỉnh này.
+chứa các đỉnh mà có cạnh nối từ $x$ tới nó.
 Biểu diễn bằng danh sách kề là cách phổ biến nhất
-để biểu diễn đồ thị, và có thể áp dụng cách này để
+để biểu diễn đồ thị, và ta có thể áp dụng cách này để
 cài đặt hiệu quả phần lớn các thuật toán.
 
 Ta có thể lưu trữ các danh sách kề một cách thuận tiện
@@ -478,7 +478,7 @@ bằng cách khai báo một mảng chứa các vector như sau:
 vector<int> adj[N];
 \end{lstlisting}
 
-Hằng số $N$ sẽ được chọn sao cho
+Hằng số $N$ sẽ được chọn sao cho đủ
 lưu trữ được tất cả các danh sách kề.
 Ví dụ, đồ thị
 
@@ -516,7 +516,7 @@ vector<pair<int,int>> adj[N];
 \end{lstlisting}
 
 Ở đây, danh sách kề của đỉnh $a$
-sẽ chứa cặp $(b,w)$ khi có một cạnh từ đỉnh $a$ tới đỉnh $b$
+sẽ chứa cặp $(b,w)$ nếu có một cạnh nối từ đỉnh $a$ tới đỉnh $b$
 với trọng số $w$. Ví dụ, đồ thị
 
 \begin{center}
@@ -559,8 +559,8 @@ for (auto u : adj[s]) {
 
 Một \key{ma trận kề} là một mảng hai chiều
 cho biết đồ thị chứa những cạnh nào.
-Ta có thể thông qua ma trận kề mà kiểm tra sự tồn tại
-của cạnh giữa hai đỉnh một cách hiệu quả.
+Ta có thể thông qua ma trận kề mà kiểm tra nhanh
+sự tồn tại của cạnh bất kỳ.
 Ma trận kề có thể được lưu trữ dưới dạng một mảng
 \begin{lstlisting}
 int adj[N][N];
@@ -740,7 +740,7 @@ Ví dụ, đồ thị
 \end{tikzpicture}
 \end{center}
 \begin{samepage}
-can be represented as follows\footnote{Trong một số trình dịch cũ, ta phải sử dụng hàm
+có thể biểu diễn như sau\footnote{Trong một số trình dịch cũ, ta phải sử dụng hàm
 \texttt{make\_tuple} thay cho dấu ngoặc nhọn (ví dụ,
 \texttt{make\_tuple(1,2,5)} thay cho \texttt{\{1,2,5\}}).}:
 \begin{lstlisting}
