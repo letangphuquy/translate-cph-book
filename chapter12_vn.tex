@@ -1,26 +1,26 @@
 \chapter{Duyệt đồ thị}
 
-Chương này chúng ta sẽ thảo luận về hai thuật toán đồ thị cơ bản và phổ biến:
-thuật tuán tìm kiếm theo chiều sâu (DFS) và tìm kiếm theo chiều rộng (BFS).
-Hai thuật toán này đều xuất phát từ một đỉnh trên đồ thị 
-và thăm tất cả các đỉnh có thể đến từ đỉnh xuất phát. 
-Sự khác nhau của hai thuật toán này là thứ tự thăm các đỉnh.
+Trong chương này, chúng ta sẽ thảo luận về hai thuật toán nền tảng trong đồ thị:
+thuật toán duyệt theo chiều sâu (DFS) và thuật toán duyệt theo chiều rộng (BFS).
+Hai thuật toán này đều nhận đầu vào là một đỉnh xuất phát trên đồ thị 
+và thăm tất cả những đỉnh có thể đến được từ đỉnh này. 
+Sự khác nhau giữa hai thuật toán này là thứ tự thăm các đỉnh.
 
-\section{Tìm kiếm theo chiều sâu (DFS)}
+\section{Duyệt theo chiều sâu}
 
-\index{Tìm kiếm theo chiều sâu (DFS)}
+\index{duyệt theo chiều sâu}
 
-\key{Tìm kiếm theo chiều sâu} (DFS)
+\key{Duyệt theo chiều sâu}
 là một kỹ thuật duyệt đồ thị đơn giản.
 Thuật toán bắt đầu từ một đỉnh trên đồ thị,
 và đi thăm qua tất cả các đỉnh khác mà có thể đến từ đỉnh bắt đầu bằng cách đi qua các cạnh của đồ thị.
-Tìm kiếm theo chiều sâu luôn đi theo một đường đơn trong đồ thị miễn là nó tìm thấy một đỉnh chưa được thăm.
-Sau đó, nó quay trở lại đỉnh trước đó và bắn đầu tìm một đỉnh khác chưa được thăm trên đồ thị. 
-Thuật toán này đánh dấu lại các đỉnh đã đi qua, vì vậy mỗi đỉnh chỉ thăm đúng một lần.
+Duyệt chiều sâu luôn đi theo một đường đi đơn trong đồ thị chừng nào vẫn còn tìm thấy một đỉnh chưa được thăm.
+Sau đó, nó quay trở về những đỉnh liền trước và bắt đầu duyệt những phần khác của đồ thị.
+Thuật toán này đánh dấu lại các đỉnh đã đi qua, vì vậy chỉ thăm mỗi đỉnh đúng một lần.
 
 \subsubsection*{Ví dụ}
 
-Chúng ta hãy cùng xem tìm kiếm theo chiều sâu (DFS) thực hiện như thế nào qua đồ thị sau:
+Hãy xem cách hoạt động của duyệt chiều sâu trong đồ thị sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (1) at (1,5) {$1$};
@@ -36,7 +36,7 @@ Chúng ta hãy cùng xem tìm kiếm theo chiều sâu (DFS) thực hiện như 
 \path[draw,thick,-] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-Chúng ta có thể bắt đầu từ một đỉnh bất kì ở trên đồ thị; chúng ta sẽ bắt đầu từ đỉnh số 1.
+Chúng ta có thể bắt đầu từ một đỉnh bất kì ở trên đồ thị, ta sẽ bắt đầu từ đỉnh 1.
 Đầu tiên chúng ta tìm thấy đỉnh 2:
 \begin{center}
 \begin{tikzpicture}
@@ -78,7 +78,7 @@ Sau đó, đỉnh 3 và 5 sẽ được thăm:
 
 Đỉnh kề cạnh với đỉnh 5 là đỉnh 2 và 3,
 nhưng cả 2 đỉnh chúng ta đều đã thăm,
-vì vậy chúng ta sẽ quay lại đỉnh mà mình thăm trước đó,
+vì vậy chúng ta sẽ quay lại đỉnh được thăm trước đó,
 5 quay lại 3, đỉnh kề với 3 chúng ta cũng đã thăm vì vậy ta lại quay về 2,
 tương tự đỉnh kề 2 cũng đã thăm hết ta quay lại 1, 
 đỉnh 4 kề với 1 chưa được thăm nên ta sẽ đến thăm đỉnh 4:
@@ -100,16 +100,15 @@ tương tự đỉnh kề 2 cũng đã thăm hết ta quay lại 1,
 \end{tikzpicture}
 \end{center}
 
-Sau đó, tìm kiếm kết thúc bởi vì tất cả đỉnh đã được thăm qua.
-Độ phức tạp của thuật toán tìm kiếm theo chiều sâu (DFS) là $O(n+m)$ , ở đây $n$ là số đỉnh và $m$ là số cạnh của đồ thị,
+Sau đó, tìm kiếm kết thúc bởi vì tất cả đỉnh đã được thăm.
+Độ phức tạp của thuật toán duyệt theo chiều sâu là $O(n+m)$ , ở đây $n$ là số đỉnh và $m$ là số cạnh của đồ thị,
 bởi vì mỗi đỉnh và mỗi cạnh của đồ thị chỉ duyệt qua một lần.
 
 \subsubsection*{Cài đặt}
 
-
-Tìm kiếm theo chiều sâu (DFS) có thể cài đặt đơn giản bằng đệ quy.
-Theo dõi hàm \texttt{dfs} bắt đầu tìm kiếm theo chiều sâu từ một đỉnh được cho.
-Giả định rằng các cạnh của đồ thị được lưu bằng một mảng danh sách kề
+Duyệt theo chiều sâu có thể cài đặt đơn giản bằng đệ quy.
+Hàm \texttt{dfs} sau bắt đầu duyệt chiều sâu từ một đỉnh cho trước.
+Giả sử rằng đồ thị được lưu dưới dạng một mảng các danh sách kề.
 
 \begin{lstlisting}
 vector<int> adj[N];
@@ -118,11 +117,11 @@ và cần duy trì mảng
 \begin{lstlisting}
 bool visited[N];
 \end{lstlisting}
-nó sẽ giúp mình đánh dấu các đỉnh nào đã thăm hay chưa.
-Ban đầu, mỗi giá trị của mảng là \texttt{false},
+đánh dấu những đỉnh đã thăm.
+Ban đầu, toàn bộ giá trị đều là \texttt{false},
 và khi ta đến thăm đỉnh $s$,
 giá trị của \texttt{visited}[$s$] trở thành \texttt{true}.
-Hàm có thể được cài đặt như sau:
+Có thể cài đặt như sau:
 \begin{lstlisting}
 void dfs(int s) {
     if (visited[s]) return;
@@ -134,24 +133,23 @@ void dfs(int s) {
 }
 \end{lstlisting}
 
-\section{Tìm kiếm theo chiều rộng (BFS)}
+\section{Duyệt theo chiều rộng}
 
-\index{Tìm kiếm theo chiều rộng (BFS)}
+\index{duyệt theo chiều rộng}
 
 
-\key{Tìm kiếm theo chiều rộng (BFS)} sẽ thăm các đỉnh theo thứ tự tăng dần của
-khoảng cách giữa các đỉnh mình thăm và đỉnh mình chọn để bắt đầu.
-Do đó, chúng ta cần phải tính toán khoảng cách giữa đỉnh bắt đầu và tất cả các đỉnh trong đồ thị 
-khi chúng ta tìm kiếm theo chiều rộng (BFS).
-Tuy nhiên, tìm kiếm theo chiều rộng (BFS) cài đặt khó hơn tìm kiếm theo chiều sâu (DFS). 
+\key{Duyệt theo chiều rộng} sẽ thăm các đỉnh theo thứ tự tăng dần về khoảng cách so với đỉnh bắt đầu.
+Vì thế, ta có thể tính được khoảng cách từ đỉnh bắt đầu tới mọi đỉnh khác bằng phép duyệt theo chiều rộng.
+Tuy nhiên, duyệt theo chiều rộng khó cài đặt hơn so với duyệt theo chiều sâu. 
 
-Tìm kiếm theo chiều rộng (BFS) ban đầu sẽ xuất phát từ đỉnh bắt đầu
-sau đó sẽ tìm đỉnh có khoảng cách với đỉnh bắt đầu là nhỏ nhất mà chưa thăm
-và thăm nó cứ như vậy cho đến khi thăm hết tất cả các đỉnh có thể đến từ đỉnh bắt đầu.
+Duyệt chiều rộng duyệt qua các đỉnh theo từng mức. Đầu tiên, thuật toán
+sẽ duyệt qua những đỉnh có khoảng cách tới đỉnh bắt đầu là 1, sau đó 
+là những đỉnh có khoảng cách là 2, cứ như vậy... 
+Quá trình này lặp lại cho tới khi mọi đỉnh đều đã được thăm.
 
 \subsubsection*{Ví dụ}
 
-Chúng ta hãy cùng xem tìm kiếm theo chiều rộng (BFS) thực hiện như thế nào qua đồ thị sau:
+Hãy xem cách hoạt động của duyệt theo chiều rộng qua đồ thị sau:
 
 \begin{center}
 \begin{tikzpicture}
@@ -171,7 +169,7 @@ Chúng ta hãy cùng xem tìm kiếm theo chiều rộng (BFS) thực hiện nh�
 \end{tikzpicture}
 \end{center}
 Giả sử đỉnh bắt đầu là 1.
-Đầu tiên, chúng ta thăm các đỉnh có khoảng cách với 1 là 1 (các đỉnh kề với 1):
+Đầu tiên, ta thăm tất cả đỉnh có thể tới từ đỉnh 1 chỉ qua 1 cạnh duy nhất (khoảng cách là 1):
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -197,7 +195,7 @@ Giả sử đỉnh bắt đầu là 1.
 \path[draw=red,thick,->,line width=2pt] (1) -- (4);
 \end{tikzpicture}
 \end{center}
-Sau đó, Chúng ta sẽ đến thăm đỉnh 3 và 5 bởi vì 3 và 5 là đỉnh chưa được thăm có khoảng cách đến đỉnh 1 (đỉnh bắt đầu) nhỏ nhất:
+Sau đó, ta thăm đỉnh 3 và 5:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -223,7 +221,7 @@ Sau đó, Chúng ta sẽ đến thăm đỉnh 3 và 5 bởi vì 3 và 5 là đ�
 \path[draw=red,thick,->,line width=2pt] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-Cuối cùng, chúng ta sẽ đến thăm đỉnh 6:
+Cuối cùng, ta thăm đỉnh 6:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (1) at (1,5) {$1$};
@@ -249,8 +247,8 @@ Cuối cùng, chúng ta sẽ đến thăm đỉnh 6:
 \path[draw=red,thick,->,line width=2pt] (5) -- (6);
 \end{tikzpicture}
 \end{center}
-Bây giờ chúng ta có khoảng cách giữa đỉnh bắt đầu và tất cả các đỉnh trên đồ thị.
-Cùng theo dõi bảng khoảng các dưới đây:
+Bây giờ chúng ta đã tính được khoảng cách từ đỉnh bắt đầu tới toàn bộ đỉnh trên đồ thị.
+Xem bảng sau:
 
 \begin{tabular}{ll}
 \\
@@ -265,18 +263,19 @@ Cùng theo dõi bảng khoảng các dưới đây:
 \\
 \end{tabular}
 
-Giống như tìm kiếm theo chiều sâu (DFS),
- độ phức tạp của thuật toán tìm kiếm theo chiều rộng (BFS) là $O(n+m)$ , ở đây $n$ là số đỉnh và $m$ là số cạnh của đồ thị.
+Giống như duyệt theo chiều sâu,
+độ phức tạp của thuật toán duyệt theo chiều rộng là $O(n+m)$, 
+trong đó $n$ là số đỉnh và $m$ là số cạnh của đồ thị.
 
 \subsubsection*{Cài đặt}
 
-Tìm kiếm theo chiều rộng (BFS) cài đặt khó hơn nhiều so với tìm kiếm theo chiều sâu (DFS),
-bởi vì thuật toán thăm các đỉnh ở các vị trí khác nhau trên đồ thị.
-Một cách cài đặt điển hình là sử dụng hàng đợi (queue) để lưu lại các đỉnh.
+Duyệt theo chiều rộng khó cài đặt hơn so với duyệt theo chiều sâu,
+bởi vì thuật toán có thể thăm các đỉnh nằm ở nhiều phần khác nhau trên đồ thị.
+Một cách cài đặt điển hình là sử dụng hàng đợi để lưu lại các đỉnh.
 Ở mỗi bước, đỉnh tiếp theo trong hàng đợi sẽ được thăm.
 
-Đoạn mã giả dưới đây cho biết các cạnh của đồ thị được lưu dưới dạng danh sách kề
-và được sử dụng cấu trúc dữ liệu như sau:
+Giả sử đồ thị được lưu dưới dạng danh sách kề, 
+đoạn mã dưới đây sử dụng các cấu trúc dữ liệu sau:
 
 \begin{lstlisting}
 queue<int> q;
@@ -285,16 +284,14 @@ int distance[N];
 \end{lstlisting}
 
 Hàng đợi \texttt{q}
-chứa các đỉnh chưa được xử lý,
-khoảng cách của các đỉnh trong hàng đợi với đỉnh bắt đầu sẽ xếp tăng dần.
-Đỉnh mới luôn luôn được thêm vào cuối của hàng đợi, và đỉnh đầu tiền của hàng đợi
+chứa các nút cần được xử lý theo thứ tự khoảng cách tăng dần.
+Đỉnh mới luôn luôn được thêm vào cuối của hàng đợi, và đỉnh đầu tiên
 sẽ là đỉnh tiếp theo được thăm.
 Mảng \texttt{visited} cho biết các đỉnh đã được thăm hay chưa,
 và mảng \texttt{distance} 
-sẽ bao gồm khoảng cách giữa đỉnh bắt đầu và tất cả các đỉnh trên đồ thị.
+sẽ lưu khoảng cách từ đỉnh bắt đầu tới toàn bộ đỉnh trên đồ thị.
 
-Việc tìm kiếm theo chiều rộng (BFS) có thể được thực hiện như sau,
-bắt đầu từ đỉnh $x$:
+Duyệt theo chiều rộng có thể cài đặt như sau (bắt đầu duyệt từ đỉnh $x$):
 \begin{lstlisting}
 visited[x] = true;
 distance[x] = 0;
@@ -313,21 +310,19 @@ while (!q.empty()) {
 
 \section{Ứng dụng}
 
-Sử dụng các thuật toán duyệt đồ thị, chúng ta có thể kiểm tra nhiều tính chất của đồ thị.
-Thông thường,chúng ta sử dụng hai thuật toán tìm kiếm theo chiều sâu (DFS) và tìm kiếm theo chiều rông (BFS),
-Nhưng thực tế, tìm kiếm theo chiều sâu (DFS) 
-được sử dụng nhiều hơn, bởi vì nó dễ cài đặt hơn.
-Trong các ứng dụng sau giả định rằng chúng ta sẽ sử dụng đồ thị
-có cạnh là vô hướng.
+Sử dụng các thuật toán duyệt trên, chúng ta có thể kiểm tra nhiều tính chất của đồ thị.
+Thông thường chúng ta có thể sử dụng cả duyệt theo chiều sâu và duyệt theo chiều rộng.
+Nhưng trong thực tế, dùng duyệt theo chiều sâu sẽ tốt hơn, bởi vì nó dễ cài đặt hơn.
+Trong những ứng dụng sau, ta giả sử rằng đồ thị vô hướng.
 
 \subsubsection{Kiểm tra liên thông}
 
 \index{đồ thị liên thông}
 
 Đồ thị được gọi là liên thông nếu 
-giữa 2 đỉnh bất kì trên đồ thị luôn có đường đi giữa chúng.
+luôn tồn tại đường đi giữa hai đỉnh bất kì trên đồ thị.
 Như vậy, chúng ta có thể kiểm tra xem đồ thị có liên thông không 
-bằng cách bắt đầu tại một đỉnh bất kì và tìm xem chúng ta có thể đi được hết tất cả các
+bằng cách bắt đầu tại một đỉnh bất kì và xem thử ta có thể đi tới được tất cả những
 đỉnh khác hay không.
 
 Ví dụ, trong đồ thị
@@ -345,7 +340,7 @@ Ví dụ, trong đồ thị
 \path[draw,thick,-] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-tìm kiếm theo chiều sâu (DFS) bắt đầu từ đỉnh số 1 
+duyệt theo chiều sâu bắt đầu từ đỉnh 1 
 và đi thăm các đỉnh như sau:
 \begin{center}
 \begin{tikzpicture}
@@ -366,21 +361,21 @@ và đi thăm các đỉnh như sau:
 \end{tikzpicture}
 \end{center}
 
-Vì tìm kiếm không thăm được tất cả các đỉnh, 
+Vì không thăm được tất cả các đỉnh, 
 chúng ta có thể kết luận rằng đồ thị không phải là đồ thị liên thông.
 Tương tự, chúng ta có thể tìm được tất cả thành phần liên thông của đồ thị
-bằng cách duyệt qua các đỉnh nếu đỉnh đó chưa thuộc thành phần liên thông nào 
-thì bắt đầu tìm kiếm chiều sâu từ đỉnh đó.
+bằng cách lặp qua mọi đỉnh, nếu đỉnh đó chưa thuộc thành phần liên thông nào 
+thì bắt đầu tìm kiếm chiều sâu từ đó.
 
 \subsubsection{Tìm chu trình}
 
-\index{Chi trình}
+\index{chu trình}
 
-Một đồ thị chứa một chu trình nếu trong quá trình thăm qua các đỉnh
-chúng ta tìm được một đỉnh kề (khác với đỉnh kề vừa mới thăm ngay trước đó)
-đã được thăm.
+Một đồ thị chứa chu trình nếu trong quá trình duyệt qua các đỉnh
+chúng ta tìm thấy một đỉnh có đỉnh kề (khác với đỉnh liền trước trên đường đi)
+đã được thăm từ trước.
 
-Ví dụ, Đồ thị
+Ví dụ, đồ thị
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle] (2) at (7,5) {$2$};
@@ -397,7 +392,7 @@ Ví dụ, Đồ thị
 \path[draw,thick,-] (3) -- (5);
 \end{tikzpicture}
 \end{center}
-chứa 2 chu trình và chúng ta có thể tìm ra một trong hai chu trình như sau:
+chứa 2 chu trình và chúng ta có thể tìm ra một trong số chúng như sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=lightgray] (2) at (7,5) {$2$};
@@ -422,30 +417,30 @@ chứa 2 chu trình và chúng ta có thể tìm ra một trong hai chu trình n
 Sau khi đi từ đỉnh 2 đến đỉnh 5 chúng ta nhận thấy rằng
 đỉnh 3 kề với 5 đã được thăm trước đó.
 Vì vậy, đồ thị chứa một chu trình đi qua đỉnh 3,
-ví dụ, $3 \rightarrow 2 \rightarrow 5 \rightarrow 3$.
+đó là, $3 \rightarrow 2 \rightarrow 5 \rightarrow 3$.
 
-Một cách khác để tìm hiểu xem đồ thị có chứa một chu trình 
-hay không chỉ đơn giản là tính toán số đỉnh và cạnh trong mọi thành phần liên thông.
+Một cách khác để kiểm tra xem đồ thị có chứa chu trình 
+hay không chỉ đơn giản là tính số lượng đỉnh và cạnh trong mỗi thành phần liên thông.
 Nếu một thành phần liên thông chứa $c$ đỉnh và không có chu trình,
 nó phải chưa chính xác $c-1$ cạnh  
-(vì vậy nó phải là một cái cây).
-Nếu có $c$ cạnh hoặc nhiều cạnh hơn, thành phần liền thông đó chắc chắn chứa chu trình.
+(tức nó phải là một cây).
+Nếu có $c$ cạnh hoặc  hơn, thành phần liên thông đó chắc chắn chứa chu trình.
 
 \subsubsection{Kiểm tra tính hai phía}
 
-\index{Dồ thị hai phía}
+\index{đồ thị hai phía}
 
-Một đồ thị là hai phía nếu nó có thể được tô màu
-bằng cách sử dụng 2 màu khác nhau sao cho không có hai đỉnh kề nhau có cùng màu.
+Một đồ thị là hai phía nếu nó có thể được tô
+bằng hai màu khác nhau sao cho không có hai đỉnh kề nhau có cùng màu.
 
-Thật dễ dàng để kiêm tra xem một đồ thị là một đồ thị hai phía
-bằng cách sử dụng các thuật toán duyệt đồ thị.
+Thật ra việc kiểm tra xem một đồ thị có phải là đồ thị hai phía hay không 
+rất dễ, nếu sử dụng các thuật toán duyệt đồ thị.
 
-Ý tưởng là tô đỉnh bắt đầu bằng màu xanh, và tất cả các đỉnh kề bằng màu đỏ,
-và tô màu xanh với các đỉnh kề với đỉnh có màu đỏ,...
-Nếu trong quá trình duyệt có một số đỉnh có đỉnh kề cùng màu với nó thì đây không
+Ý tưởng là tô đỉnh bắt đầu bằng màu xanh, và tất cả các đỉnh kề nó bằng màu đỏ,
+lại tô màu xanh cho những đỉnh kề cận tiếp theo (kề với đỉnh có màu đỏ),...
+Nếu trong quá trình duyệt ta bắt gặp hai đỉnh kề nhau có cùng màu thì đây không
 phải là đồ thị hai phía.
-Ngược lại đây là đồ thị hai phía và tìm thấy một cách tô màu.
+Ngược lại đây là đồ thị hai phía và ta đã tìm được một cách tô màu.
 
 Ví dụ, đồ thị
 \begin{center}
@@ -464,7 +459,7 @@ Ví dụ, đồ thị
 \path[draw,thick,-] (5) -- (3);
 \end{tikzpicture}
 \end{center}
-không phải là hai phía, vì bắt đầu từ đỉnh 1 và được duyệt theo quá trình như sau:
+không phải là hai phía, vì phép duyệt bắt đầu từ đỉnh 1 sẽ diễn ra như sau:
 \begin{center}
 \begin{tikzpicture}
 \node[draw, circle,fill=red!40] (2) at (5,5) {$2$};
@@ -486,15 +481,16 @@ không phải là hai phía, vì bắt đầu từ đỉnh 1 và được duyệ
 \path[draw=red,thick,->,line width=2pt] (5) -- (2);
 \end{tikzpicture}
 \end{center}
-Chúng ta nhận ra rằng màu của hai đỉnh 2 và 5 là màu đỏ, nhưng 
-chúng kề với nhau trong đồ thị.
+Chúng ta nhận ra rằng màu của hai đỉnh 2 và 5 là đỏ, trong khi 
+chúng lại kề nhau trong đồ thị.
 Vì vậy, đây không phải là đồ thị hai phía.
 
-Thuật toán này luôn hoạt động, bởi vì khi chỉ cần có 2 màu bất kì thì màu của đỉnh ban đầu
-trong một thành phần liên thông luôn xác định được màu của các đỉnh còn lại trong thành phần liền thông đó.
-Đỉnh bắt đầu có màu xanh hoặc đỏ không ảnh hưởng đến thuật toán.
+Thuật toán này luôn đúng, bởi khi chỉ có 2 màu có thể tô được thì màu của đỉnh đầu tiên
+trong một thành phần liên thông sẽ quyết định màu của mọi đỉnh còn lại trong thành phần đó.
+Đỉnh bắt đầu có màu xanh hoặc đỏ đều không ảnh hưởng đến thuật toán.
 
-Lưu ý rằng trong trường hợp tổng quát,
-nó rất khó để tìm ra cách tô $k$ màu vào đồ thị mà không có
-2 đỉnh kề cùng màu. Kể cả khi $k=3$, không có thuật toán nào hiệu quả hơn được biết
-tới ngoài NP-hard.
+Lưu ý rằng trong trường hợp tổng quát, 
+rất khó để kiểm tra xem các đỉnh của đồ thị có thể được tô bằng $k$ màu hay không 
+sao cho không có hai đỉnh kề nào có cùng màu.
+Kể cả khi $k=3$, chưa ai biết tới thuật toán nào hiệu quả hơn,
+bài toán đó là NP-hard.
