@@ -2,41 +2,40 @@
 
 \index{Đường đi ngắn nhất}
 
-Tìm đường đi ngắn nhất giữa 2 đỉnh của một đồ thị
-là một bài toán quan trọng có nhiều áp dụng thực tiễn.
-Ví dụ, một bài toán liên quan đến hệ thống đường đi là 
-tính khoảng cách nhỏ nhất của một đường đi giữa hai thành phố,
-biết độ dài của các quãng đường.
+Tìm đường đi ngắn nhất giữa hai đỉnh của một đồ thị
+là một bài toán quan trọng có nhiều ứng dụng thực tiễn.
+Ví dụ, trong một mạng lưới giao thông, có một bài toán tự nhiên
+là tính độ dài đường đi ngắn nhất giữa hai thành phố,
+khi đã biết trước độ dài mỗi con đường.
 
 Trong một đồ thị không trọng số, độ dài của một đường đi
-bằng với số lượng cạnh mà chúng đi qua, và chúng ta
-có thể đơn giản sử dụng BFS (tìm kiếm theo chiều rộng) 
+bằng với số lượng cạnh đi qua, vậy chúng ta
+có thể chỉ đơn giản sử dụng duyệt theo chiều rộng
 để tìm đường đi ngắn nhất.
 Tuy nhiên, trong chương này chúng ta tập trung 
-vào đồ thị có trọng số, nơi mà các thuật toán phức tạp 
-hơn được sử dụng để tìm đường đi ngắn nhất
+vào đồ thị có trọng số nên cần các thuật toán phức tạp 
+hơn để tìm đường đi ngắn nhất
 
 \section{Thuật toán Bellman–Ford}
 
-\index{Thuật toán Bellman–Ford}
+\index{thuật toán Bellman–Ford}
 
 \key{Thuật toán Bellman–Ford}\footnote{Thuật toán được đặt tên dựa trên
 R. E. Bellman and L. R. Ford, hai người đã xuất bản bài báo độc lập với nhau
 vào năm 1958 và 1956, \cite{bel58,for56a}.} tìm đường đi ngắn nhất từ một đỉnh sang
-tất cả có đỉnh khác trong đồ thị. Thuật toán có thể xử lí 
-mọi loại đồ thị nếu như trong đồ thị không chứa một chu trình có tổng trọng số âm.
-Nếu chu trình có tổng trọng số âm thì thuật toán có thể xác định được.
+tất cả đỉnh khác trong đồ thị. Thuật toán có thể xử lí 
+mọi loại đồ thị nếu như trong đồ thị không chứa chu trình có tổng trọng số âm.
+Nếu đồ thị có chứa chu trình âm, thuật toán này có thể phát hiện điều đó.
 
-Thuật toán kiểm soát những khoảng cách từ đỉnh bắt đầu đến 
+Thuật toán lưu lại khoảng cách từ đỉnh bắt đầu đến 
 tất cả các đỉnh. Khi bắt đầu, khoảng cách đến đỉnh bắt đầu là 0 
 và khoảng cách đến tất cả các đỉnh còn lại là vô cùng. Thuật
-toán sẽ giảm các khoảng cách bằng cách tìm các cạnh có thể giảm 
-trọng số các đường đi cho đến khi không thể giảm bất kỳ khoảng cách nào nữa.
+toán sẽ giảm các khoảng cách bằng cách tìm các cạnh có thể 
+rút ngắn đường đi cho đến khi không thể giảm nữa.
 
 \subsubsection{Ví dụ}
 
-Chúng ta sẽ xem xét cách thuật toán Bellman-Ford hoạt
-động với đồ thị sau: 
+Ta hãy xem cách hoạt động của thuật toán Bellman-Ford trong đồ thị sau: 
 
 \begin{center}
 \begin{tikzpicture}
@@ -61,8 +60,8 @@ Chúng ta sẽ xem xét cách thuật toán Bellman-Ford hoạt
 \end{center}
 
 Mỗi đỉnh trong đồ thị được gán một khoảng cách.
-Đầu tiên, khonagr cách đến đỉnh bắt đầu là 0,
-và khoảng cách đến tất cả các đỉnh còn lại là vô cùng 
+Ban đầu, khoảng cách đến đỉnh bắt đầu là 0,
+và khoảng cách đến tất cả các đỉnh còn lại là vô cùng.
 
 Thuật toán sẽ tìm các cạnh có thể giảm khoảng cách. 
 Đầu tiên, các cạnh từ nút 1 có thể giảm khoảng cách 
@@ -151,7 +150,7 @@ Có nghĩa là các khoảng cách đã được xác định, và chúng
 ta hoàn thành việc tính toán đường đi ngắn nhất từ đỉnh xuất phát đến
 các đỉnh khác trong đồ thị.
 
-Ví dụ, đường đi có độ dài 3 từ đỉnh 1 đến đỉnh 5 tương ứng với đường đi sau:
+Ví dụ, một đường đi ngắn nhất từ đỉnh 1 đến đỉnh 5, gồm 3 cạnh:
 
 \begin{center}
 \begin{tikzpicture}
@@ -183,15 +182,15 @@ Ví dụ, đường đi có độ dài 3 từ đỉnh 1 đến đỉnh 5 tương
 
 Phần cài đặt của thuật toán Bellman-Ford xác định các đường đi 
 ngắn nhất từ đỉnh $x$ đến tất cả các đỉnh khác trong đồ thị.
-Phần code giả định rằng đồ thị được chứa bằng một mảng các cạnh \texttt{edge}
-chứa các dãy số có dạng $(a, b, w)$, nghĩa là có một cạnh từ
+Đoạn mã sau giả định rằng đồ thị được lưu dưới dạng một danh sách cạnh \texttt{edge}
+chứa các bộ số có dạng $(a, b, w)$, nghĩa là có một cạnh nối từ
 đỉnh $a$ đến đỉnh $b$ với trọng số $w$ 
 
-Thuật toán bao gồm $n-1$ lần lặp, và mỗi lần lặp thuật toán duyệt qua 
+Thuật toán bao gồm $n-1$ lần lặp, và trong mỗi lần lặp thuật toán duyệt qua 
 tất cả các cạnh trên đồ thị và thử rút ngắn khoảng cách.
 Thuật toán sẽ xây dựng mảng \texttt{distance} chứa các khoảng cách từ $x$ 
 đến tất cả các đỉnh trên đồ thị.
-Hằng số \texttt{INF} có nghĩa là khoảng cách vô cùng 
+Hằng số \texttt{INF} tượng trưng cho khoảng cách vô cùng. 
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) distance[i] = INF;
@@ -207,13 +206,13 @@ for (int i = 1; i <= n-1; i++) {
 
 Độ phức tạp của thuật toán là là $O(nm)$, bởi vì
 thuật toán bao gồm $n-1$ lần lặp và mỗi lần duyệt 
-quá toàn bộ $m$ cạnh trong một lần lặp.
-Nếu như không có chu trình với tổng trọng số âm trong đồ thị, 
+qua toàn bộ $m$ cạnh trong một lần lặp.
+Nếu như không có chu trình âm trong đồ thị, 
 mọi khoảng cách sẽ chính xác sau $n-1$ lần lặp, bởi
 vì mọi đường đi ngắn nhất chỉ gồm tối đa $n-1$ cạnh.
 
 Trên thực tế, các khoảng cách chính xác thường 
-sẽ được tìm thấy nhanh hơn $n-1$ lần lặp. 
+sẽ được tìm thấy nhanh hơn, trước khi đủ $n-1$ lần lặp. 
 Vì vậy, một cách để khiến thuật toán hiệu quả hơn chính là
 dừng thuật toán nếu không còn khoảng cách nào có thể giảm được trong một lần lặp.
 
@@ -222,7 +221,7 @@ dừng thuật toán nếu không còn khoảng cách nào có thể giảm đư
 \index{chu trình âm}
 
 Thuật toán Bellman-ford còn có thể được sử dụng để kiểm
-tra xem đồ thị có bao gồm chu trình âm hay không. Ví dụ, đồ thị
+tra xem đồ thị có chứa chu trình âm hay không. Ví dụ, đồ thị
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -244,74 +243,74 @@ $2 \rightarrow 3 \rightarrow 4 \rightarrow 2$
 với độ dài $-4$.
 
 Nếu như đồ thị chứa một chu trình âm, chúng ta có thể 
-giảm vô số lần các cạnh chứa chu trình bằng cách lặp lại
-chu trình liên tục.
+giảm độ dài mọi đường đi chứa chu trình đó vô hạn lần 
+bằng cách đi lặp lại theo chu trình liên tục.
 Vì vậy, khái niệm đường đi ngắn nhất không 
 có ý nghĩa trong trường hợp này.
 
 Một chu trình âm có thể được xác định 
 sử dụng thuật toán Bellman-Ford bằng cách 
 chạy thuật toán với $n$ lần lặp.
-Nếu như ở vòng lặp cuối cùng làm giảm
-một khoảng cách đến một đỉnh nào đó, đồ 
-thị chứa một chu trình âm.
+Nếu như trong vòng lặp cuối cùng, 
+thuật toán làm giảm khoảng cách đến một đỉnh nào đó thì đồ 
+thị chứa chu trình âm.
 Lưu ý rằng thuật toán này có thể tìm kiếm chu
 trình âm trên toàn bộ đồ thị bất kể đỉnh xuất phát là đỉnh nào.
 
 \subsubsection{Thuật toán SPFA}
 
-\index{SPFA algorithm}
+\index{thuật toán SPFA}
 
-\key{thuật toán SPFA} (''Thuật toán tìm đường đi ngắn nhất nhanh hơn (Shortest Path Faster Algorithm)'') \cite{fan94}
-là một biến thể của thuật toán Bell-man Ford,
+\key{Thuật toán SPFA} (''Thuật toán tìm đường đi ngắn nhất nhanh hơn (Shortest Path Faster Algorithm)'') \cite{fan94}
+là một biến thể của thuật toán Bellman-Ford,
 nó thường tối ưu hơn thuật toán gốc.
 Thuật toán SPFA không duyệt qua tất cả các cạnh ở mỗi lần lặp, 
 tuy nhiên thay vào đó, nó chọn các cạnh để xét một cách
 thông minh hơn.
 
-Thuật lưu giữ một hàng đợi các đỉnh có thể
+Thuật toán lưu giữ một hàng đợi các đỉnh có thể
 được sử dụng để giảm khoảng cách. Đầu tiên,
 thuật toán thêm đỉnh xuất phát $x$ vào hàng đợi.
 Sau đó, thuật toán luôn luôn xử lý đỉnh đầu tiên 
 trong hàng đợi, và khi có một cạnh $a \rightarrow b$ làm 
 giảm khoảng cách, đỉnh $b$ được thêm vào hàng đợi.
 
+% Redundant chatGPT content
+% Phần cài đặt dưới đây sử dụng 
+% \texttt{hàng đợi} \texttt{q}.
+% Thêm vào đó, một mảng \texttt{inqueue} cho biết
+% nếu như một đỉnh đã nằm sẵn trong hàng đợi, trong 
+% trường hợp đó thuật toán không thêm đỉnh đó 
+% vào hàng đợi thêm một lần nữa.
 
-Phần cài đặt dưới đây sử dụng 
-\texttt{hàng đợi} \texttt{q}.
-Thêm vào đó, một mảng \texttt{inqueue} cho biết
-nếu như một đỉnh đã nằm sẵn trong hàng đợi, trong 
-trường hợp đó thuật toán không thêm đỉnh đó 
-vào hàng đợi thêm một lần nữa.
-
-\begin{lstlisting}
-for (int i = 1; i <= n; i++) distance[i] = INF;
-distance[x] = 0;
-q.push(x);
-while (!q.empty()) {
-    int a = q.front(); q.pop();
-    inqueue[a] = false;
-    for (auto b : v[a]) {
-        if (distance[a]+b.second < distance[b.first]) {
-            distance[b.first] = distance[a]+b.second;
-            if (!inqueue[b]) {q.push(b); inqueue[b] = true;}
-        }
-    }
-}
-\end{lstlisting}
+% \begin{lstlisting}
+% for (int i = 1; i <= n; i++) distance[i] = INF;
+% distance[x] = 0;
+% q.push(x);
+% while (!q.empty()) {
+%     int a = q.front(); q.pop();
+%     inqueue[a] = false;
+%     for (auto b : v[a]) {
+%         if (distance[a]+b.second < distance[b.first]) {
+%             distance[b.first] = distance[a]+b.second;
+%             if (!inqueue[b]) {q.push(b); inqueue[b] = true;}
+%         }
+%     }
+% }
+% \end{lstlisting}
 
 Tốc độ của thuật toán SPFA phụ thuộc vào 
 cấu trúc của đồ thị:
 thuật toán thường sẽ tốt nhưng trong trường hợp 
-tệ nhất thì độ phức tạp thuật toán vẫn là $O(nm)$
-và có thể tạo ra những đồ thị khiến cho thuật toán 
+tệ nhất thì độ phức tạp thuật toán vẫn là $O(nm)$.
+Có thể tạo ra những đồ thị khiến cho thuật toán 
 chạy chậm ngang với thuật toán Bellman-Ford gốc.
 
 \section{Thuật toán Dijkstra}
 
 \index{Thuật toán Dijkstra}
 
-\key{Thuật toán Dijkstra}\footnote{E. W. Dijkstra đã đăng thuật toán vào năm 1959 \cite{dij59};
+\key{Thuật toán Dijkstra}\footnote{E. W. Dijkstra đã công bố thuật toán vào năm 1959 \cite{dij59};
 tuy nhiên, trong bài báo gốc của ông đã không nhắc đến cách để cài đặt thuật toán một cách hiệu quả.}
 tìm đường đi ngắn nhất từ đỉnh xuất phát điến toàn bộ các đỉnh khác trên đồ thị,
 giống như thuật toán Bellman-Ford. 
@@ -321,16 +320,17 @@ Tuy nhiên, thuật toán yêu cầu rằng không tồn tại cạnh với
 trọng số âm trong đồ thị. 
 
 Giống như thuật toán Bellman-Ford, 
-thuật toán Dijkstra lưu giữ các khoảng cách đến các
+thuật toán Dijkstra lưu khoảng cách đến các
 đỉnh và giảm chúng trong lúc tìm kiếm. 
 Thuật toán Dijkstra chạy nhanh, là bởi vì
-nó chỉ xử lý các cạnh trên đồ thị một lần duy nhất, 
-sử dụng tính chất rằng không có cạnh trọng số âm.
+nó chỉ xử lý mỗi cạnh trên đồ thị một lần duy nhất, 
+tận dụng tính chất đồ thị không có cạnh trọng số âm.
 
 \subsubsection{Ví dụ}
 
-Hãy xem làm cách nào để thuật toán Dijkstra
-hoạt động trên đồ thị sau đây khi đỉnh xuất phát là đỉnh 1.
+Hãy xem thuật toán Dijkstra
+hoạt động như thế nào 
+trên đồ thị sau đây khi đỉnh xuất phát là đỉnh 1.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -355,16 +355,16 @@ hoạt động trên đồ thị sau đây khi đỉnh xuất phát là đỉnh 
 \end{tikzpicture}
 \end{center}
 
-Giống như thuật toán Bell-man Ford, 
+Giống như thuật toán Bellman-Ford, 
 đầu tiên khoảng cách đến đỉnh bắt đầu là 0
 và khoảng cách đến tất cả các đỉnh còn lại là vô cùng.
 
 Ở mỗi bước, thuật toán Dijkstra chọn một đỉnh
-chưa được xử lý và khoảng cách đến nó nhỏ nhất có thể.
+chưa được xử lý sao cho khoảng cách đến đỉnh đó nhỏ nhất có thể.
 Đỉnh đầu tiên như vậy sẽ là đỉnh 1 với khoảng cách 0.
 
 Khi một đỉnh được chọn, thuật toán duyệt qua toàn bộ các cạnh 
-mà từ đỉnh đó và có thể làm giảm các khoảng cách của các đỉnh khác.
+bắt đầu từ đỉnh đó mà có thể làm giảm các khoảng cách của các đỉnh khác.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -426,7 +426,7 @@ các đỉnh 2, 4 và 5, khoảng cách của chúng bây giờ là 5, 9 và 1.
 \end{center}
 
 Sau đó, đỉnh tiếp theo là đỉnh 4, giảm khoảng cách 
-đến đỉnh 3 xuống 9" 
+đến đỉnh 3 xuống 9:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -486,8 +486,8 @@ và các khoảng cách cuối cùng như sau:
 
 \subsubsection{Cạnh âm}
 
-Tốc độ chạy nhanh của thuật toán Dijkstra là 
-dựa vào tinh chất rằng đồ thị không chứa 
+Thuật toán Dijkstra có tính hiệu quả cao 
+dựa vào tính chất: đồ thị không chứa 
 bất kỳ cạnh âm nào.
 Nếu như có một cạnh âm, thuật toán có thể
 đưa ra đáp án sai. Ví dụ, xét đồ thị sau:
@@ -509,31 +509,31 @@ Nếu như có một cạnh âm, thuật toán có thể
 
 Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là
 $1 \rightarrow 3 \rightarrow 4$
-và độ dài là 1. 
+có độ dài là 1. 
 Tuy nhiên, thuật toán Dijkstra tìm đường
 $1 \rightarrow 2 \rightarrow 4$
 bằng cách theo cạnh với giá trị nhỏ nhất.
-Thuật toán không tính đến việc còn đường đi khác, 
+Thuật toán không tính đến việc trên đường đi khác, 
 trọng số $-5$ đã bù trừ vào trọng số lớn $6$ ở phía trước.
 
 \subsubsection{Cài đặt}
 
 Phần cài đặt sau đây của thuật toán Dijkstra tính 
-các khoảng cách nhỏ nhất từ đỉnh $x$ đến các đỉnh khác trên đồ thị.
+đường đi ngắn nhất từ đỉnh $x$ đến các đỉnh khác trên đồ thị.
 Đồ thị được lưu dưới dạng danh sách kề sao 
 cho \texttt{adj[$a$]} chứa một cặp $(b, w)$ 
-khi tồn tại một cạnh từ đỉnh $a$ đến đỉnh $b$ với
+nếu tồn tại một cạnh nối từ đỉnh $a$ đến đỉnh $b$ với
 trọng số $w$. 
 
 Một cách cài đặt hiệu quả của thuật toán Dijkstra
-yêu cầu rằng nó phải có thể tìm nhanh đỉnh với khoảng
-cách nhỏ nhất chưa được xử lý.
+yêu cầu rằng nó phải có thể tìm nhanh đỉnh có khoảng
+cách nhỏ nhất mà chưa được xử lý.
 Một cấu trúc dữ liệu thích hợp cho điều này là một
-hàng đợi ưu tiên chứa các đỉnh theo thứ tự bởi khoảng cách
+hàng đợi ưu tiên chứa các đỉnh xếp theo thứ tự là khoảng cách
 của chúng. Sử dụng một hàng đợi ưu tiên, đỉnh tiếp theo
-cần được xử lý có thể được lấy trong thời gian logarit.
+cần được xử lý có thể lấy ra được trong thời gian logarit.
 
-Trong phần code sau đây, hàng đợi ưu tiên \texttt{q} chứa các 
+Trong đoạn mã sau đây, hàng đợi ưu tiên \texttt{q} chứa các 
 cặp với dạng $(-d, x)$, có nghĩa rằng khoảng cách
 hiện tại đến đỉnh $x$ là $d$. 
 Mảng $\texttt{distance}$ chứa khoảng cách 
@@ -561,7 +561,7 @@ while (!q.empty()) {
 \end{lstlisting}
 
 Lưu ý rằng hàng đợi ưu tiên chứa khoảng cách \emph{âm}
-đến ác đỉnh.
+đến các đỉnh.
 Lý do cho việc này là bởi vì 
 hàng đợi ưu tiên mặc định của C++ tìm phần tử lớn nhất,
 trong khi đó chúng ta cần tìm phần tử nhỏ nhất.
@@ -570,35 +570,34 @@ chúng ta có thể trực tiếp sử dụng hàng đợi ưu tiên mặc đị
 \footnote{Tất
 nhiên, chúng ta cũng có thể khai báo hàng đợi ưu tiên như Chương 4.5
 và sử dụng khoảng cách dương, tuy nhiên phần cài đặt sẽ dài hơn một chút.}.
-Cũng lưu ý rằng có thể sẽ có vài cặp của cùng một đỉnh trong hàng đợi ưu tiên; tuy nhiên,
-chỉ duy nhất cặp với đỉnh nhỏ nhất sẽ được xử lý.
+Cũng lưu ý rằng có thể sẽ có một đỉnh xuất hiện nhiều lần trong hàng đợi ưu tiên; tuy nhiên,
+chỉ duy nhất lần xuất hiện với khoảng cách nhỏ nhất sẽ được xử lý.
 
 Độ phức tạp của phần cài đặt trên là $O(n+m \log m)$, bởi
-vì thuật toán duyệt qua toàn bộ các đỉnh của đồ thị và thêm
-mỗi cạnh tối đa một cặp khoảng cách - đỉnh vào hàng đợi ưu tiên.
+vì thuật toán duyệt qua toàn bộ các đỉnh của đồ thị và với mỗi cạnh, 
+nó thêm vào tối đa một phần tử vào hàng đợi ưu tiên.
 
 \section{Thuật toán Floyd–Warshall}
 
 \index{thuật toán Floyd–Warshall}
 
 \key{Thuật toán Floyd–Warshall}\footnote{
-Thuật toán được đặt tên sau R. W. Floyd và S. Warshall, 
+Thuật toán được đặt theo tên R. W. Floyd và S. Warshall, 
 họ đã đăng bài báo độc lập vào năm 1962 \cite{flo62,war62}.}
-cung cấp một cách khác để tiếp cận bài toán tìm đường đi ngắn nhất.    
+là một cách khác để tiếp cận bài toán tìm đường đi ngắn nhất.    
 Không giống như các thuật toán khác trong chương này, 
-nó tìm tất cả các đường đi ngắn nhất giữa các đỉnh trong
+nó tìm đường đi ngắn nhất giữa mọi cặp đỉnh trong
 một lần chạy. 
 
-Thuật toán bao gồm một mảng hai chiều chứa các khoảng
-cách đến các đỉnh. Đầu tiên, các khoảng cách 
-được tính toán chỉ dựa vào cạnh trực tiếp đến các đỉnh, 
+Thuật toán duy trì một mảng hai chiều chứa khoảng
+cách giữa các đỉnh. Đầu tiên, khoảng cách 
+được tính chỉ dựa vào các cạnh nối trực tiếp, 
 và sau đó, thuật toán giảm các khoảng cách bằng cách sử dụng 
 các đỉnh trung gian trên các đường đi.
 
 \subsubsection{Ví dụ}
 
-Hãy xét cách mà thuật toán Floyd-Warshall hoạt
-động trong đồ thị sau: 
+Hãy xem cách hoạt động của thuật toán Floyd-Warshall trong đồ thị sau: 
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -619,10 +618,10 @@ Hãy xét cách mà thuật toán Floyd-Warshall hoạt
 
 Đầu tiên, khoảng cách từ mỗi đỉnh đến chính nó là $0$, 
 và khoảng cách giữa đỉnh $a$ và $b$ là $x$
-nếu như có một cạnh giữa đỉnh $a$ và $b$ với trọng số $x$. 
+nếu như có một cạnh nối đỉnh $a$ và $b$ với trọng số $x$. 
 Tất cả cách khoảng cách còn lại là vô cùng.
 
-Trong đồ thị này, mảng bắt đầu là như sau:
+Trong đồ thị này, mảng ban đầu sẽ như sau:
 \begin{center}
 \begin{tabular}{r|rrrrr}
  & 1 & 2 & 3 & 4 & 5 \\
@@ -636,8 +635,8 @@ Trong đồ thị này, mảng bắt đầu là như sau:
 \end{center}
 \vspace{10pt}
 
-Thuật toán bao gồm các lần lặp liên tiếp.
-Ở mỗi lần lặp, thuật toán chọn một đỉnh mới 
+Thuật toán bao gồm nhiều lượt.
+Tại mỗi lượt, thuật toán chọn một đỉnh mới 
 có thể được chọn là một đỉnh trung gian trên các đường đi,
 và các khoảng cách được giảm thông qua đỉnh này.
 
@@ -692,9 +691,9 @@ Có một đường đi mới giữa đỉnh 2 và 4:
 \vspace{10pt}
 
 Thuật toán tiếp tục như vậy,
-cho đến khi tất cả các đỉnh đã được chọn là đỉnh trung gian.
-Sau khi thuật toán kết thúc, mảng chứa các khoảng
-cách nhỏ nhất giữa hai đỉnh bất kỳ.
+cho đến khi tất cả các đỉnh đều đã được chọn là đỉnh trung gian.
+Sau khi thuật toán kết thúc, mảng chứa khoảng
+cách nhỏ nhất giữa mỗi cặp hai đỉnh bất kỳ.
 
 \begin{center}
 \begin{tabular}{r|rrrrr}
@@ -708,8 +707,8 @@ cách nhỏ nhất giữa hai đỉnh bất kỳ.
 \end{tabular}
 \end{center}
 
-Ví dụ, mảng cho ta biết rằng khoảng cách nhỏ nhất giữa đỉnh 2 và 4 là 8.
-Điều này tương ứng với đường đi sau:
+Ví dụ, mảng trên cho ta biết rằng khoảng cách nhỏ nhất giữa đỉnh 2 và 4 là 8,
+tương ứng với đường đi sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -736,8 +735,8 @@ Ví dụ, mảng cho ta biết rằng khoảng cách nhỏ nhất giữa đỉnh
 
 Lợi thế của thuật toán Floyd-Warshall chính ở
 việc dễ cài đặt.
-Phần code sau đây xây dựng một 
-ma trận khoảng cách $\texttt{distance}[a][b]$
+Đoạn mã sau đây xây dựng một 
+ma trận khoảng cách, $\texttt{distance}[a][b]$
 là khoảng cách nhỏ nhất giữa hai đỉnh $a$ và $b$. 
 Đầu tiên, thuật toán khởi tạo \texttt{distance} 
 sử dụng ma trận kề \texttt{adj} của đồ thị: 
@@ -751,7 +750,7 @@ for (int i = 1; i <= n; i++) {
     }
 }
 \end{lstlisting}
-Sau đó, các khoảng cách nhỏ nhất được tìm như sau: 
+Sau đó, các khoảng cách nhỏ nhất sẽ được tính như sau: 
 \begin{lstlisting}
 for (int k = 1; k <= n; k++) {
     for (int i = 1; i <= n; i++) {
@@ -768,8 +767,8 @@ bởi vì nó gồm ba vòng lặp lồng nhau
 duyệt qua các đỉnh của đồ thị.
 
 Bởi vì phần cài đặt của Floyd-Warshall đơn giản,
-thuật toán có thể là một lựa chọn tốt kể cả khi nó chỉ cần tìm
+thuật toán có thể là một lựa chọn tốt kể cả khi ta chỉ cần tìm
 một đường đi ngắn nhất trên đồ thị.
 Tuy nhiên, thuật toán chỉ có thể được sử dụng khi đồ thị
-nhỏ ở mức độ một độ phức tạp lập phương là đủ nhanh.
+đủ nhỏ để độ phức tạp lập phương đủ nhanh.
 
