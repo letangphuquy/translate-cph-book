@@ -3,10 +3,10 @@
 \index{Số học}
 
 \key{Số học} là một nhánh của toán học
-nghiên cứu về số nguyên.
-Số học là một lĩnh vực hấp dẫn,
-bởi vì nhiều câu hỏi liên quan đến số nguyên
-rất khó giải quyết ngay cả khi thoạt nhìn thì thấy đơn giản.
+chuyên nghiên cứu về số nguyên.
+Số học là một lĩnh vực thú vị,
+bởi vì có nhiều câu hỏi rất khó liên quan đến số nguyên
+dù thoạt nhìn thì thấy đơn giản.
 
 Ví dụ, xét phương trình sau:
 \[x^3 + y^3 + z^3 = 33\]
@@ -21,6 +21,7 @@ y = \sqrt[3]{3}, \\
 z = \sqrt[3]{3}.\\
 \end{array}
 \]
+% open problem
 Tuy nhiên, đây là một bài toán mở trong Số học -
 bài toán kiểm tra xem có tồn tại ba số \emph{nguyên}
 $x$, $y$ và $z$ thỏa mãn phương trình hay không \cite{bec07}.
@@ -34,9 +35,9 @@ Xuyên suốt chương này, ta sẽ giả sử rằng tất cả các số
 
 \index{tính chia hết}
 \index{ước số}
-\index{factor}
-\index{divisor}
-
+% \index{factor}
+% \index{divisor}
+% how should I distinguish these 2 terms in VN-ese?
 Số $a$ được gọi là \key{ước} của số $b$ (thuật ngữ: \key{factor}, \key{divisor})
 nếu $b$ chia hết cho $a$.
 Nếu $a$ là ước của $b$,
@@ -71,7 +72,7 @@ Các ước số là
 
 \key{Tổng các ước số} của $n$ bằng
 \[\sigma(n)=\prod_{i=1}^k (1+p_i+\ldots+p_i^{\alpha_i}) = \prod_{i=1}^k \frac{p_i^{a_i+1}-1}{p_i-1},\]
-trong đó phần sau dựa trên công thức của cấp số nhân.
+trong đó phần sau của phương trình biến đổi dựa trên công thức của cấp số nhân.
 Ví dụ, tổng ước số của 84 là
 \[\sigma(84)=\frac{2^3-1}{2-1} \cdot \frac{3^2-1}{3-1} \cdot \frac{7^2-1}{7-1} = 7 \cdot 4 \cdot 8 = 224.\]
 
@@ -104,8 +105,8 @@ phải là vô hạn.
 
 \subsubsection{Mật độ các số nguyên tố}
 
-Mật độ của các số nguyên tố có nghĩa là các số nguyên tố xuất hiện
-thường xuyên ở mức độ như thế nào trong tất cả số nguyên.
+Mật độ của số nguyên tố là mức độ thường xuyên xuất hiện của
+chúng trong các số nguyên.
 Đặt $\pi(n)$ là số lượng số nguyên tố từ $1$ tới $n$.
 Ví dụ, $\pi(10)=4$, vì có 4 số nguyên tố từ $1$ tới $10$: 2, 3, 5 và 7.
 
@@ -128,7 +129,7 @@ Ví dụ, các giả thuyết sau khá nổi tiếng:
     \item \key{Giả thuyết Goldbach}:
     Mọi số chẵn $n>2$ đều có thể biểu diễn dưới dạng $n=a+b$,
     trong đó $a$ và $b$ là các số nguyên tố.
-\index{Số nguyên tố sinh đôi}
+\index{số nguyên tố sinh đôi}
     \item \key{Giả thuyết số nguyên tố sinh đôi}:
     Có vô hạn cặp số có dạng $\{p,p+2\}$,
     trong đó cả $p$ và $p+2$ đều là số nguyên tố.
@@ -144,7 +145,7 @@ Nếu $n$ không phải là số nguyên tố,
 nó có thể được biểu diễn dưới dạng tích $a \cdot b$,
 trong đó $a \le \sqrt n$ hoặc $b \le \sqrt n$,
 nên chắc chắn nó có một ước số nằm trong đoạn từ $2$ tới $\lfloor \sqrt n \rfloor$.
-Bằng quan sát này, ta có thể kiểm tra
+Từ sự quan sát này, ta có thể kiểm tra
 một số có phải là số nguyên tố không và phân tích nó ra thừa số nguyên tố
 trong độ phức tạp $O(\sqrt n)$.
 
@@ -165,7 +166,7 @@ bool prime(int n) {
 \noindent
 Hàm \texttt{factors} sau đây xây dựng một vector 
 chứa phân tích thừa số nguyên tố của $n$.
-Hàm này chia $n$ cho các ước số nguyên tố của nó,
+Hàm này lấy $n$ chia cho các ước số nguyên tố của nó,
 rồi thêm chúng vào vector.
 Quá trình này kết thúc khi số $n$ còn lại không có ước số nào
 nằm trong đoạn từ $2$ tới $\lfloor \sqrt n \rfloor$.
@@ -266,8 +267,8 @@ Ví dụ, nếu $n=20$, mảng trông như sau:
 \end{center}
 
 Đoạn mã sau cài đặt sàng Eratosthenes.
-Đoạn mã giả định rằng mỗi phần tử của mảng
-\texttt{sieve} ban đầu đều là 0.
+Trong đoạn mã này, ta giả định mỗi phần tử của mảng
+\texttt{sieve} trước đó đều bằng 0.
 
 \begin{lstlisting}
 for (int x = 2; x <= n; x++) {
@@ -399,8 +400,8 @@ $O(\log n)$ bằng cách sử dụng công thức truy hồi sau:
            \end{cases}
 \end{equation*}
 
-Một sự thật quan trọng là trong trường hợp $n$ chẵn,
-giá trị $x^{n/2}$ được tính một lần.
+Cần đặc biệt lưu tâm trong trường hợp $n$ chẵn,
+giá trị $x^{n/2}$ chỉ được tính một lần.
 Điều này đảm bảo rằng độ phức tạp của
 thuật toán là $O(\log n)$, vì $n$ luôn bị chia đôi
 khi nó là số chẵn.
@@ -459,8 +460,9 @@ Ví dụ, nếu $x=2$ và $m=4$, thì phương trình
 \[ x x^{-1} \bmod m = 1 \]
 không có nghiệm, vì mọi bội của 2 đều chẵn
 và phần dư không bao giờ là 1 khi $m=4$.
-Hóa ra rằng, giá trị của $x^{-1} \bmod m$
-có thể tính được khi $x$ và $m$ nguyên tố cùng nhau.
+Giá trị $x^{-1} \bmod m$
+luôn tính được khi $x$ và $m$ nguyên tố cùng nhau. 
+% dịch "it turned out that" = "hóa ra là, té ra ..." trong chỗ này thì rất sượng phải không ạ?
 
 Nếu tồn tại nghịch đảo đồng dư, nó có thể được tính
 bằng công thức
@@ -482,7 +484,7 @@ vì thế các số $x^{-1}$ và $x^{\varphi(m)-1}$ bằng nhau.
 \subsubsection{Số học của máy tính}
 
 Trong lập trình, số nguyên không dấu được biểu diễn
-theo modulo $2^k$, 
+dưới dạng số dư khi chia cho $2^k$, 
 trong đó $k$ là số lượng bit của kiểu dữ liệu.
 Một hệ quả thường thấy là số sẽ "cuộn vòng"
 nếu nó trở nên quá lớn.
@@ -504,7 +506,7 @@ cout << x*x << "\n"; // 2537071545
 
 \subsubsection*{Phương trình Diophantine}
 
-\index{Phương trình Diophantine}
+\index{phương trình Diophantine}
 
 \key{Phương trình Diophantine} là
 %\footnote{Diophantus nước Alexandria là một nhà toán học Hy Lạp sống vào thế kỷ 3.}
@@ -518,7 +520,7 @@ $5x+2y=11$ là $x=3$ và $y=-2$.
 
 \index{Thuật toán Euclid mở rộng}
 
-Ta có thể giải một Phương trình Diophantine một cách hiệu quả
+Ta có thể giải phương trình Diophantine một cách hiệu quả
 bằng cách sử dụng thuật toán Euclid.
 Hóa ra rằng, ta có thể mở rộng thuật toán Euclid
 để nó tìm được các số $x$ và $y$ thỏa mãn
@@ -534,7 +536,8 @@ Ví dụ, hãy tìm các số $x$ và $y$ thỏa mãn phương trình sau:
 \[ 39x + 15y = 12 \]
 Phương trình này có nghiệm vì
 $\textrm{gcd}(39,15)=3$ và $3 \mid 12$.
-Khi thuật toán Euclid tính, nó sẽ tạo ra
+Khi thuật toán Euclid tính ước chung lớn nhất
+của 39 và 15, nó sẽ tạo ra
 chuỗi các lời gọi hàm sau:
 \[ \textrm{gcd}(39,15) = \textrm{gcd}(15,9)
 = \textrm{gcd}(9,6) = \textrm{gcd}(6,3)
@@ -581,7 +584,7 @@ trong đó $m_1,m_2,\ldots,m_n$ đôi một nguyên tố cùng nhau.
 
 Gọi $x^{-1}_m$ là nghịch đảo của $x$ theo modulo $m$,
 và \[ X_k = \frac{m_1 m_2 \cdots m_n}{m_k}.\]
-Sử dụng các ký hiệu này, một nghiệm của hệ phương trình là
+Ta sử dụng các ký hiệu này để biểu diễn một nghiệm của hệ phương trình:
 \[x = a_1 X_1 {X_1}^{-1}_{m_1} + a_2 X_2 {X_2}^{-1}_{m_2} + \cdots + a_n X_n {X_n}^{-1}_{m_n}.\]
 Trong nghiệm này, với mỗi $k=1,2,\ldots,n$,
 \[a_k X_k {X_k}^{-1}_{m_k} \bmod m_k = a_k,\]
@@ -590,11 +593,6 @@ vì
 Vì tất cả các số khác trong tổng đều chia hết cho $m_k$,
 nên chúng không ảnh hưởng đến phần dư,
 và $x \bmod m_k = a_k$.
-
-Let $x^{-1}_m$ be the inverse of $x$ modulo $m$, and
-\[ X_k = \frac{m_1 m_2 \cdots m_n}{m_k}.\]
-Using this notation, a solution to the equations is
-\[x = a_1 X_1 {X_1}^{-1}_{m_1} + a_2 X_2 {X_2}^{-1}_{m_2} + \cdots + a_n X_n {X_n}^{-1}_{m_n}.\]
 
 Ví dụ, một nghiệm của hệ
 \[
@@ -630,20 +628,19 @@ dưới dạng tổng $8^2+5^2+5^2+3^2$.
 \subsubsection{Định lý Zeckendorf}
 
 \index{Định lý Zeckendorf}
-\index{Số Fibonacci}
+\index{số Fibonacci}
 
 \key{Định lý Zeckendorf}
 %\footnote{E. Zeckendorf công bố định lý này vào năm 1972 \cite{zec72}; tuy nhiên, đây không phải là một kết quả mới.}
 phát biểu rằng mọi số nguyên dương
 có một biểu diễn duy nhất dưới dạng tổng các số Fibonacci
-sao cho không có hai số nào bằng nhau hoặc là hai số Fibonacci liên tiếp.
+sao cho không có hai số nào bằng nhau và không có hai số Fibonacci liên tiếp.
 Ví dụ, số 74 có thể biểu diễn
 dưới dạng tổng $55+13+5+1$.
 
-
 \subsubsection{Bộ ba Pythagore}
 
-\index{Bộ ba Pythagore}
+\index{bộ ba Pythagore}
 \index{Công thức Euclid}
 
 \key{Bộ ba Pythagore} là bộ ba số nguyên dương $(a,b,c)$
