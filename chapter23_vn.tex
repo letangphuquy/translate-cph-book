@@ -23,8 +23,8 @@ $A[2,3]=8$ và $A[3,1]=9$.
 
 \index{vector}
 
-Một trường hợp đặc biệt của ma trận là \key{véc-tơ},
-véc-tơ là một ma trận một chiều có kích thước $n \times 1$.
+Một trường hợp đặc biệt của ma trận là \key{vector},
+vector là một ma trận một chiều có kích thước $n \times 1$.
 Ví dụ,
 \[
 V =
@@ -34,7 +34,7 @@ V =
 5 \\
 \end{bmatrix}
 \]
-là một véc-tơ chứa 3 phần tử.
+là một vector chứa 3 phần tử.
 
 \index{transpose}
 
@@ -220,7 +220,7 @@ không làm thay đổi ma trận đó. Ví dụ,
   1 & 4 \\
   3 & 9 \\
   8 & 6 \\
- \end{bmatrix} \hspace{10px} \textrm{and} \hspace{10px}
+ \end{bmatrix} \hspace{10px} \textrm{và} \hspace{10px}
  \begin{bmatrix}
   1 & 4 \\
   3 & 9 \\
@@ -333,7 +333,7 @@ Hệ số phụ được tính bằng công thức
 \[C[i,j] = (-1)^{i+j} \det(M[i,j]),\]
 trong đó $M[i,j]$ là ma trận thu được
 bằng cách loại bỏ hàng $i$ và cột $j$ của $A$.
-Do hệ số $(-1)^{i+j}$ trong công thức,
+Do hệ số $(-1)^{i+j}$ có trong công thức,
 nên mọi định thức khác có giá trị dương 
 hoặc âm.
 Ví dụ,
@@ -702,7 +702,7 @@ Ví dụ, xét đồ thị sau:
 Ta xây dựng một ma trận kề mà trong đó 
 nếu ô $(i,j)$ bằng $\infty$ tức nghĩa là 
 không tồn tại cạnh $(i,j)$,
-ngược lại thì trọng số cạnh $(i,j)$ chính bằng giá trị trong ô đó
+ngược lại thì trọng số cạnh $(i,j)$ chính bằng giá trị trong ô đó.
 Ma trận kề của đồ thị này là
 \[
 V= \begin{bmatrix}
@@ -808,7 +808,7 @@ ta xây dựng một \key{ma trận Laplace} $L$,
 trong đó $L[i,i]$ là bậc của đỉnh $i$
 và $L[i,j]=-1$ nếu có cạnh nối giữa
 đỉnh $i$ và $j$, ngược lại $L[i,j]=0$.
-Ma trận Laplacean của đồ thị trên là:
+Ma trận Laplace của đồ thị trên là:
 \[
 L= \begin{bmatrix}
   3 & -1 & -1 & -1 \\

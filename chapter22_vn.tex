@@ -68,9 +68,9 @@ có công thức dạng đóng là:
 f(n)=2^{n-1},
 \]
 
-dựa trên việc có $n-1$ 
+rút ra từ thực tế rằng có $n-1$ 
 vị trí có thể đặt dấu + trong tổng
-và ta có thể chọn đặt vào bất kỳ tập con nào của những vị trí này.
+và ta có thể chọn bất kỳ tập con nào của những vị trí này để đặt vào.
 
 \section{Hệ số nhị thức}
 
@@ -106,7 +106,7 @@ Trường hợp cơ sở là
 \]
 bởi vì chỉ có đúng 
 một cách để xây dựng một tập con rỗng
-và một tập con chứa tất cả các phần tử.
+hoặc một tập con chứa tất cả các phần tử.
 
 \subsubsection{Công thức 2}
 
@@ -129,17 +129,19 @@ Trong hệ số nhị thức,
 \[
 {n \choose k}  =  {n \choose n-k},
 \]
-vì thực ra, ta chia một tập có $n$ phần tử thành
-hai tập con: tập con đầu tiên chứa $k$ phần tử
-và tập con thứ hai chứa $n-k$ phần tử.
+vì thực ra, khi ta chọn $k$ phần tử vào một tập con,
+điều đó cũng tương đương với việc ta chọn ra $n-k$ phần tử còn lại để loại ra khỏi tập con đó.
+% vì thực ra, ta chia một tập có $n$ phần tử thành
+% hai tập con: tập con đầu tiên chứa $k$ phần tử
+% và tập con thứ hai chứa $n-k$ phần tử.
 
 Tổng của các hệ số nhị thức là
 \[
 {n \choose 0}+{n \choose 1}+{n \choose 2}+\ldots+{n \choose n}=2^n.
 \]
 
-Lý do cho tên gọi ''hệ số nhị thức''
-có thể thấy được khi xét luỹ thừa bậc $n$ của $(a+b)$:
+Có thể thấy được lý do đằng sau tên gọi ''hệ số nhị thức''
+khi ta xét luỹ thừa bậc $n$ của $(a+b)$:
 
 \[ (a+b)^n =
 {n \choose 0} a^n b^0 + 
@@ -182,7 +184,7 @@ giá trị ở trên:
 \subsubsection{Hộp và bóng}
 
 ''Hộp và bóng'' là một mô hình hữu ích mà
-trong đó ta đếm số cách để 
+trong đó, ta đếm số cách để 
 đặt $k$ quả bóng vào $n$ hộp.
 Ta xét ba trường hợp:
 
@@ -283,7 +285,7 @@ Do đó, số cách đặt bóng là
 ${k+n-1 \choose k}$.
 
 \textit{Trường hợp 3}: Mỗi hộp chỉ có thể chứa tối đa một quả bóng,
-và không có hai hộp liên tiếp nào có thể cùng chứa một quả bóng.
+và không có hai hộp liên tiếp nào cùng chứa bóng.
 Ví dụ, với $n=5$ và $k=2$,
 có 6 cách:
 
@@ -348,12 +350,12 @@ công thức của hệ số nhị thức.
 $C_n$ là 
 số cách đặt các dấu ngoặc
 để tạo thành một dãy đúng
-gồm $n$ dấu ngoặc trái và $n$ dấu ngoặc phải.
+gồm $n$ dấu ngoặc mở và $n$ dấu ngoặc đóng.
 
 Ví dụ, $C_3=5$ bởi vì 
 ta có thể tạo ra các dãy
 ngoặc đúng sau đây bằng cách sử dụng 
-ba dấu ngoặc trái và ba dấu ngoặc phải:
+ba dấu ngoặc mở và ba dấu ngoặc đóng:
 
 \begin{itemize}[noitemsep]
 \item \texttt{()()()}
@@ -369,23 +371,23 @@ ba dấu ngoặc trái và ba dấu ngoặc phải:
 
 \emph{Dãy ngoặc đúng} thực chất là gì?
 Dãy ngoặc đúng là một dãy ngoặc được 
-xây dựng dựa trên quy tắc sau:
+xây dựng dựa trên các quy tắc sau:
 
 \begin{itemize}
 \item Dãy rỗng là một dãy ngoặc đúng.
-\item Nếu một dãy ngoặc $A$ là một dãy ngoặc đúng,
-thì dãy ngoặc \texttt{(}$A$\texttt{)} cũng là một dãy ngoặc đúng.
-\item Nếu dãy ngoặc $A$ và $B$ là hai dãy ngoặc đúng,
-thì dãy ngoặc $AB$ cũng là một dãy ngoặc đúng.
+\item Nếu $A$ là một dãy ngoặc đúng,
+thì \texttt{(}$A$\texttt{)} cũng là một dãy ngoặc đúng.
+\item Nếu $A$ và $B$ là hai dãy ngoặc đúng,
+thì dãy $AB$ cũng là một dãy ngoặc đúng.
 \end{itemize}
 
 Một cách khác để mô tả 
 các dãy ngoặc đúng là nếu
-ta chọn bất kỳ tiền tố nào của một dãy ngoặc đúng,
-số lượng dấu ngoặc trái phải ít nhất
-bằng số lượng dấu ngoặc phải.
-Ngoài ra, dãy ngoặc đúng phải chứa
-cùng số lượng dấu ngoặc trái và phải.
+ta chọn bất kỳ tiền tố nào của nó,
+số lượng ngoặc mở phải lớn hơn hoặc
+bằng số lượng ngoặc đóng.
+Ngoài ra, dãy ngoặc đúng phải có 
+số lượng ngoặc đóng và số lượng ngoặc mở bằng nhau.
 
 \subsubsection{Công thức 1}
 
@@ -422,15 +424,14 @@ Công thức này có thể được giải thích như sau:
 
 Có tổng cộng ${2n \choose n}$ cách
 để tạo ra một dãy ngoặc (không nhất thiết phải đúng)
-chứa $n$ dấu ngoặc trái 
-và $n$ dấu ngoặc phải.
+chứa $n$ dấu ngoặc mở 
+và $n$ dấu ngoặc đóng.
 Ta sẽ tính số lượng 
 các dãy ngoặc không đúng.
 
 Nếu một dãy ngoặc không đúng,
 ta có thể tìm được một tiền tố
-chứa số lượng dấu ngoặc phải nhiều hơn
-số lượng dấu ngoặc trái.
+chứa nhiều ngoặc đóng nhiều hơn ngoặc mở.
 Ý tưởng là đảo ngược mỗi dấu ngoặc
 trong tiền tố này.
 Ví dụ, dãy \texttt{())()(} chứa tiền tố \texttt{())},
@@ -438,7 +439,7 @@ và sau khi đảo ngược tiền tố này,
 dãy trở thành \texttt{)((()(}.
 
 Dãy thu được chứa $n+1$ 
-dấu ngoặc trái và $n-1$ dấu ngoặc phải.
+dấu ngoặc mở và $n-1$ dấu ngoặc đóng.
 Số lượng các dãy ngoặc như vậy là ${2n \choose n+1}$,
 bằng với số lượng các 
 dãy ngoặc không đúng.
@@ -632,7 +633,7 @@ vì vậy chỉ cần tính kích thước của phần hợp.
 Sử dụng bao hàm-loại trừ, bài toán đưa về
 tính kích thước của các phần giao, điều này có thể được
 thực hiện một cách hiệu quả.
-$|X_1 \cup X_2 \cup X_3|$ is
+$|X_1 \cup X_2 \cup X_3|$ bằng
 \[
 \begin{array}{lcl}
  & & |X_1| + |X_2| + |X_3| - |X_1 \cap X_2|  - |X_1 \cap X_3|  - |X_2 \cap X_3| + |X_1 \cap X_2 \cap X_3| \\
@@ -642,11 +643,11 @@ $|X_1 \cup X_2 \cup X_3|$ is
 \]
 vậy số lượng hoán vị không bất động là $3!-4=2$.
 
-Hoá ra bài toán này cũng có thể giải được
+Bài toán này cũng có thể giải được
 mà không cần sử dụng bao hàm-loại trừ.
 Gọi $f(n)$ là số lượng hoán vị không bất động
 của $\{1,2,\ldots,n\}$. Ta có thể sử dụng 
-công thức đệ quy sau:
+công thức sau:
 
 \begin{equation*}
     f(n) = \begin{cases}
