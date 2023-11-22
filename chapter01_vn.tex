@@ -1,27 +1,25 @@
 \chapter{Giới thiệu}
 
-Lập trình thi đấu (CP) là sự kết hợp của hai chủ đề chính: 
+Lập trình thi đấu (Competitive Programming) là sự kết hợp của hai chủ đề chính: 
 (1) thiết kế thuật toán và (2) cài đặt thuật toán
 
-\key{Thiết kế thuật toán} bao gồm kỹ năng giải quyết vấn đề và tư duy toán học.
-Các kĩ năng phân tích bài toán và giải quyết bài toán sáng tạo là đặc biệt 
-cần thiết trong lập trình thi đấu.
-Một thuật toán dùng để giải quyết một bài toán phải vừa đúng vừa hiệu quả.
-Trong lập trình thi đấu, quan trọng là tìm một thuật toán hiệu quả.
+\key{Thiết kế thuật toán} bao gồm các kỹ năng giải quyết vấn đề và suy luận toán học.
+Kĩ năng phân tích bài toán và đưa ra giải pháp sáng tạo là đặc biệt 
+cần thiết.
+Một thuật toán dùng để giải quyết bài toán phải vừa đúng vừa hiệu quả,
+và điều cốt lõi của việc giải bài, thường là tìm ra thuật toán phù hợp.
 
-Trong lập trình thi đấu, bạn cần nắm rõ 
+Trong lập trình thi đấu, ta cần nắm rõ 
 các kiến thức về thuật toán.
-Thông thường, các bạn cần kết hợp các hiểu biết về thuật toán nổi tiếng và các kiến thức 
-khác để có được một thuật toán cần thiết để giải quyết bài toán.
+Thông thường, lời giải cho một bài toán là sự kết hợp của một vài kỹ thuật phố biến với những ý tưởng, nhận xét mới. Các kỹ thuật, thuật toán xuất hiện trong lập trình thi đấu cũng góp phần hình thành nền tảng cho các nghiên cứu khoa học về thuật toán.
 
 \key{Cài đặt thuật toán} đòi hỏi kĩ năng lập trình tốt.
-Trong lập trình thi đấu, thuật toán được được đánh giá thông qua bộ test.
-Do đó, ý tưởng thuật toán đúng là chưa đủ, bạn phải cài đặt chính xác mới được.
+Trong lập trình thi đấu, lời giải được đánh giá bằng cách kiểm thử cài đặt của thuật toán thông qua các bộ dữ liệu thử.
+Do đó, ý tưởng thuật toán đúng là chưa đủ, mà việc cài đặt cũng cần phải chính xác.
 
-Phong cách lập trình được khuyến nghị là ngắn gọn và trực tiếp.
-Với thời lượng giới hạn trong cuộc thi đòi hỏi bạn phải viết chương trình nhanh nhất có thể.
-Không giống như lập trình làm dự án thực tế, thông thường mỗi bài tối đa chỉ vài trăm dòng lệnh
-và không cần phải bảo trì code.
+Ngắn gọn và trực tiếp là một phong cách lập trình tốt trong thi đấu.
+Vì thời lượng của cuộc thi có hạn, cần lập trình nhanh.
+Không giống như khi lập trình phần mềm trong thực tế, các bài thi rất ngắn (mỗi chương trình giải dài nhất thường chỉ gồm vài trăm dòng mã), và không cần được bảo trì sau mỗi kỳ thi.
 
 \section{Ngôn ngữ lập trình}
 
@@ -29,31 +27,31 @@ và không cần phải bảo trì code.
 Ở thời điểm hiện tại, các ngôn ngữ lập trình phổ biến nhất được sử dụng trong các cuộc thi
 là C++, Python và Java.
 Ví dụ, ở Google Code Jam 2017,
-trong 3000 thí sinh tốt nhất,
+trong số 3000 thí sinh tốt nhất,
 79 \% sử dụng C++,
 16 \% sử dụng Python và
 8 \% sử dụng Java\cite{goo17}
 Một số thí sinh sử dụng vài ngôn ngữ khác nhau cùng lúc.
 
-Nhiều người nghĩ rằng C++ là lựa chọn tốt nhất cho lập trình thi đấu, và C++
-thường xuyên là ngôn ngữ có sẵn trong các hệ thống thi.
-Lợi ích của C++ đó là:
-là một ngôn ngữ cực kì hiệu quả và thư viện của C++ cung cấp sẵn nhiều cấu trúc dữ liệu và thuật toán.
+Nhiều người nghĩ rằng C++ là lựa chọn tốt nhất cho lập trình thi đấu, C++ gần như luôn có sẵn trong các hệ thống thi đấu.
+Sử dụng C++ có hai lợi ích: đây là một ngôn ngữ cực kỳ hiệu quả, và thư viện chuẩn của C++ cung cấp sẵn rất nhiều cấu trúc dữ liệu và thuật toán.
 
-Bạn cũng nên thành thạo một vài ngôn ngữ lập trình và hiểu rõ về điểm mạnh 
+Tuy nhiên, bạn cũng nên thành thạo một vài ngôn ngữ lập trình và hiểu rõ về điểm mạnh 
 của mỗi ngôn ngữ để có những lựa chọn phù hợp trong nhiều tình huống.
-Ví dụ, nếu cần xử lí số nguyên lớn thì NNLT Python là một lựa chọn tốt,
-bởi vì Python cung cấp sẵn các phép toán hỗ trợ tính toán số nguyên lớn.
+Ví dụ, nếu cần xử lí số nguyên lớn thì Python là một lựa chọn tốt,
+bởi vì ngôn ngữ này cung cấp sẵn các phép toán hỗ trợ tính toán số nguyên lớn.
+Dẫu vậy, đa số bài toán trong các cuộc thi lập trình đều được ban ra đề tính toán, 
+để tránh việc sử dụng một ngôn ngữ nào đó có lợi thế hơn hẳn các ngôn ngữ khác, tránh bất công.
 
 Tất cả các ví dụ mẫu trong sách này đều được viết bằng C++,
-và sử dụng các cấu trúc dữ liệu, thuật toán trong thư viện chuẩn STLC++.
+và thường xuyên sử dụng các cấu trúc dữ liệu, thuật toán trong thư viện chuẩn STL C++.
 Các chương trình được viết theo chuẩn C++11,
-đây là chuẩn được sử dụng thường xuyên trong các cuộc thi.
-Nếu bạn chưa thể lập trình băng C++, hãy bắt đầu học ngay đi nào.
+đa phần các cuộc thi ngày nay đều hỗ trợ chuẩn này.
+Nếu bạn chưa thể lập trình bằng C++, hãy bắt đầu học ngay nhé.
 
-\subsubsection{C++ code template}
+\subsubsection{Khung sườn chương trình C++}
 
-Một mẫu chương trình C++ dành cho lập trình thi đấu như thế này:
+Một mẫu chương trình C++ dùng trong lập trình thi đấu trông như thế này:
 
 
 \begin{lstlisting}
@@ -66,36 +64,37 @@ int main() {
 }
 \end{lstlisting}
 
-Dòng \texttt{\#include} ở đầu chương trình là một tính năng của trình biên dịch \texttt{g++},
-trình biên dịch \texttt{g++} cho phép sử dụng toàn bộ các thư viện chuẩn.
-Do đó, không cần phải khai báo các thư viện một cách rời rạc như là \texttt{iostream},
-\texttt{vector} và \texttt{algorithm}, mà đã tự động được khai báo đầy đủ thông qua câu lệnh trên.
+Dòng \texttt{\#include} ở đầu chương trình là một tính năng của trình biên dịch \texttt{g++}
+cho phép ta sử dụng toàn bộ các thư viện chuẩn.
+Do đó, không cần phải khai báo từng thư viện như \texttt{iostream},
+\texttt{vector} và \texttt{algorithm}, mà các thư viện này đều được tự động khai báo đầy đủ thông qua câu lệnh trên.
 
-Dòng \texttt{using} khai báo các lớp, hàm của thư viện chuẩn có thể được sử dụng một cách trực tiếp trong mã lệnh
-Nếu không dùng \texttt{using} thì chúng ta phải viết thế này  \texttt{std::cout}, trong khi nếu dùng ta chỉ cần viết thế này
-\texttt{cout}
+Dòng \texttt{using} 
+giúp ta sử dụng trực tiếp
+các lớp và hàm của thư viện chuẩn trong mã nguồn.
+Chẳng hạn, nếu không dùng \texttt{using} thì chúng ta phải viết \texttt{std::cout}, trong khi nếu dùng ta chỉ cần viết \texttt{cout}
  
-Lệnh dưới đây sẽ cho phép dịch chương trình thành mã nhị phân:
+Lệnh dưới đây sẽ biên dịch mã nguồn:
 
 \begin{lstlisting}
 g++ -std=c++11 -O2 -Wall test.cpp -o test
 \end{lstlisting}
 
-Lệnh này sẽ sinh ra một tệp nhị phân \texttt{test}
-từ chương trình nguồn \texttt{test.cpp}.
-Chương trình dịch sẽ theo chuẩn C++11 (\texttt{-std=c++11}),
+Lệnh này sẽ sinh ra một chương trình \texttt{test}
+từ đoạn mã nguồn nguồn \texttt{test.cpp}.
+Trình biên dịch sẽ theo chuẩn C++11 (\texttt{-std=c++11}),
 tối ưu các lệnh (\texttt{-O2})
 và hiện các thông báo về các lỗi có thể có (\texttt{-Wall}).
 
-\section{Input and output}
+\section{Nhập và xuất}
 
 \index{input and output}
 
-Trong hầu hết các contest, sử dụng luồng vào, ra chuẩn để đọc và ghi dữ liệu.
-Trong C++, luồng vào ra dữ liệu là \texttt{cin} dành cho input và \texttt{cout} dành cho output.
-Thêm vào đó, các hàm C \texttt{scanf} và \texttt{printf} cũng có thể được sử dụng.
+Trong hầu hết các kỳ thi, luồng nhập xuất chuẩn được dùng để đọc và ghi dữ liệu.
+Trong C++, luồng vào chuẩn là \texttt{cin} và luồng ra chuẩn là \texttt{cout}.
+Ngoài ra, ta cũng có thể sử dụng các hàm \texttt{scanf} và \texttt{printf} của C.
 
-Input thường gồm dữ liệu số, xâu được phân cách bởi dấu cách hoặc dấu xuống dòng.
+Đầu vào thường gồm dữ liệu số và xâu kí tự được phân cách bởi dấu cách hoặc dấu xuống dòng.
 Dữ liệu được đọc vào bằng lệnh \texttt{cin} như sau:
 
 \begin{lstlisting}
@@ -104,8 +103,8 @@ string x;
 cin >> a >> b >> x;
 \end{lstlisting}
 
-Code này luôn hoạt động đúng khi có ít nhất một dấu cách hay dầu xuống dòng giữa mỗi
-phần tử trong input. 
+Cách viết này luôn đúng khi có ít nhất một dấu cách hay dấu xuống dòng giữa mỗi
+phần tử nhập vào. 
 Lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đây:
 
 \begin{lstlisting}
@@ -116,37 +115,37 @@ Lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đâ
 monkey
 \end{lstlisting}
 
-Luồng ra \texttt{cout} được sử dụng dành cho output như sau:
+Luồng ra \texttt{cout} được dùng để in ra như sau:
 
-as follows:
 \begin{lstlisting}
 int a = 123, b = 456;
 string x = "monkey";
 cout << a << " " << b << " " << x << "\n";
 \end{lstlisting}
 
-Các dòng dưới đây bắt đầu chương trình sẽ
-giúp cho việc input, output hiệu quả hơn (nhanh hơn):
+Nhập và xuất đôi lúc là "nút thắt cổ chai" khiến chương trình chạy chậm.
+Ta thêm vào các dòng dưới đây ở đầu chương trình để việc nhập xuất được hiệu quả hơn:
 
 \begin{lstlisting}
 ios::sync_with_stdio(0);
 cin.tie(0);
 \end{lstlisting}
 
-Lưu ý: lệnh xuống dòng \texttt{"\textbackslash n"}
-nhanh hơn \texttt{endl}, 
+Lưu ý: sử dụng ký tự xuống dòng \texttt{"\textbackslash n"}
+nhanh hơn \texttt{endl}, vì \texttt{endl} bao gồm thêm cả thao tác "flush" 
+\footnote{Thao tác flush giúp đảm bảo nội dung truyền vào luồng \texttt{cout} được in ra ngay lập tức. Nếu không flush, C++ sẽ sử dụng một bộ đệm (buffer). Khi nội dung cần in ra đạt tới kích thước của buffer, lúc này chúng mới được in ra một lần. Điều này giúp cho các thao I/O được nhanh vì chỉ cần in ít lần. }
 
-Hàm C \texttt{scanf}
-và \texttt{printf} tương tự như \texttt{cin, cout} chuẩn của C++.
+Hàm \texttt{scanf}
+và \texttt{printf} của C tương tự như luồng \texttt{cin, cout} chuẩn của C++.
 Thường những lệnh này nhanh hơn một chút \texttt{cin, cout}, nhưng chúng khó sử dụng hơn.
-Các lệnh dưới đây đọc vào 2 số nguyên từ input:
+Các lệnh dưới đây đọc vào 2 số nguyên:
 
 \begin{lstlisting}
 int a, b;
 scanf("%d %d", &a, &b);
 \end{lstlisting}
 
-Đoạn code dưới đây in ra hai số nguyên:
+Đoạn mã dưới đây in ra hai số nguyên:
 
 \begin{lstlisting}
 int a = 123, b = 456;
@@ -161,7 +160,7 @@ string s;
 getline(cin, s);
 \end{lstlisting}
 
-Nếu dữ liệu không rõ số lượng phần tử, hãy dùng vòng lặp dạng sau:
+Nếu không biết trước số lượng phần tử cần nhập vào, hãy dùng vòng lặp như sau:
 
 \begin{lstlisting}
 while (cin >> x) {
@@ -169,18 +168,19 @@ while (cin >> x) {
 }
 \end{lstlisting}
 
-Vòng lặp này đọc lần lượt từng phần tử cho tới khi không còn phần tử nào trong input.
+Vòng lặp này đọc lần lượt từng phần tử cho tới khi không còn phần tử nào trong đầu vào.
 
 Một số hệ thống chấm yêu cầu nhập xuất bằng tệp.
-Sử dụng luồng nhập xuất file chuẩn như dưới đây:
+Một giải pháp dễ dàng là ta vẫn sử dụng các luồng nhập xuất chuẩn như thông thường,
+nhưng thêm những dòng sau vào đầu chương trình.
 
 \begin{lstlisting}
 freopen("input.txt", "r", stdin);
 freopen("output.txt", "w", stdout);
 \end{lstlisting}
 
-Sau những dòng code này, chương trình cho phép đọc dữ liệu từ 
-tệp ''input.txt'' và ghi dữ liệu ra lên tệp ''output.txt''
+Nhờ đoạn mã trên, chương trình giờ sẽ đọc vào 
+tệp ''input.txt'' và ghi ra tệp ''output.txt''
 
 \section{Làm việc với số}
 
