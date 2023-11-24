@@ -190,22 +190,22 @@ tệp ''input.txt'' và ghi ra tệp ''output.txt''
 
 Kiểu số nguyên thường được dùng trong lập trình thi đấu nhất là 
 \texttt{int}, đây là kiểu dữ liệu 32-bit với giá trị trong miền $-2^{31} \ldots 2^{31}-1$
-hoặc khoảng $-2 \cdot 10^9 \ldots 2 \cdot 10^9$.
+, xấp xỉ với $-2 \cdot 10^9 \ldots 2 \cdot 10^9$.
 Nếu kiểu dữ liệu \texttt{int} không đủ để lưu trữ,
-có thể sử dụng kiểu số nguyên 64-bit \texttt{long long}.
-Loại này có miền giá trị trong $-2^{63} \ldots 2^{63}-1$
-hoặc khoảng $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
+ta có thể sử dụng kiểu số nguyên 64-bit \texttt{long long}.
+Kiểu dữ liệu này có miền giá trị là $-2^{63} \ldots 2^{63}-1$
+, tương đương $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
 
 Đoạn chương trình dưới đây định nghĩa một biến \texttt{long long}:
 \begin{lstlisting}
 long long x = 123456789123456789LL;
 \end{lstlisting}
 
-\texttt{LL} nghĩa là kiểu của giá trị số là \texttt{long long}.
+Hậu tố \texttt{LL} chỉ định rõ kiểu dữ liệu của giá trị số là \texttt{long long}.
 
-Một lỗi thường gặp khi sử dụng kiểu \texttt{long long}
-đó là ở chỗ nào đó ta vẫn dùng kiểu \texttt{int}
-và nó gây ra một số lỗi như ví dụ dưới đây:
+Một lỗi thường gặp khi sử dụng \texttt{long long}
+đó là ở chỗ khác trong chương trình ta vẫn dùng xen lẫn \texttt{int}.
+Điều này gây ra một lỗi khó phát hiện, như ví dụ dưới đây:
 
 \begin{lstlisting}
 int a = 123456789;
@@ -215,41 +215,39 @@ cout << b << "\n"; // -1757895751
 
 Mặc dù biến \texttt{b} có kiểu \texttt{long long},
 cả hai số trong biểu thức \texttt{a*a}
-đều kiểu \texttt{int} và kết quả của \texttt{a*a} là kiểu \texttt{int}.
-Chính vì thế, biến \texttt{b} sẽ chứa kết quả sai
-Bài toán có thể sửa đúng bằng cách thay đổi kiểu của \texttt{a} thành \texttt{long long} hoặc
+đều là kiểu \texttt{int} và kết quả của \texttt{a*a} cũng là kiểu \texttt{int}.
+Chính vì thế, biến \texttt{b} sẽ chứa kết quả sai.
+Ta có thể sửa lỗi này bằng cách thay đổi kiểu của \texttt{a} thành \texttt{long long} hoặc
 bằng cách thay đổi biểu thức thành \texttt{(long long)a*a}.
 
-Thông thường, các bài toán trong cuộc thi thì để kiểu \texttt{long long} là đủ.
-Tuy nhiên, bạn nên biết rằng trình biên dịch
+Thông thường, dùng kiểu \texttt{long long} là đủ để làm phần lớn các bài trong kỳ thi.
+Tuy nhiên, cũng nên biết thêm rằng trình biên dịch
 \texttt{g++} còn cung cấp một kiểu dữ liệu 128-bit đó là 
 \texttt{\_\_int128\_t}
 với miền giá trị trong 
-$-2^{127} \ldots 2^{127}-1$ or about $-10^{38} \ldots 10^{38}$.
+$-2^{127} \ldots 2^{127}-1$, tương đương với $-10^{38} \ldots 10^{38}$.
 Tuy nhiên, kiểu dữ liệu này không có sẵn trên mọi hệ thống
-chấm bài
+chấm bài.
 
-\subsubsection{Phép toán modulo}
+\subsubsection{Đồng dư thức}
 
-\index{Phần dư}
-\index{phép toán modulo}
+\index{phần dư}
+\index{đồng dư thức}
 
 Ta kí hiệu $x \bmod m$ là phần dư
-khi $x$ chia cho $m$.
+khi chia $x$ cho $m$.
 Ví dụ, $17 \bmod 5 = 2$,
 vì $17 = 3 \cdot 5 + 2$.
 
 Đôi khi kết quả của bài toán là một số nguyên rất lớn
-nhưng chỉ cần in ra ''modulo $m$'', i.e.,
+nhưng chỉ cần in ra ''theo mod $m$'', tức là,
 phần dư của phép chia kết quả cho $m$
-(ví dụ, ''modulo $10^9+7$'').
-Ý tưởng là, kể cả kết quả là một 
+(ví dụ, ''mod $10^9+7$'').
+Mục đích là, kể cả kết quả là một 
 giá trị số rất lớn ta cũng chỉ cần sử dụng kiểu 
 \texttt{int} và \texttt{long long} là đủ.
 
-Một thuộc tính quan trọng của số dư là
-trong phép cộng, trừ, nhân,
-phép mod có thể có được trước khi thực hiện phép toán chính:
+Một tính chất quan trọng của số dư là trong các phép cộng, trừ và nhân, có thể chia lấy dư cho từng số trước khi thực hiện phép tính.
 
 \[
 \begin{array}{rcr}
@@ -259,11 +257,11 @@ phép mod có thể có được trước khi thực hiện phép toán chính:
 \end{array}
 \]
 
-Do đó, chúng ta có thể lấy giá trị số dư sau mỗi phép toán
-và khi đó giá trị các số sẽ không bao giờ bị quá lớn.
+Do đó, chúng ta có thể chia lấy dư ngay sau mỗi phép toán
+để giá trị các số không bao giờ bị lớn quá.
 
 Ví dụ, đoạn chương trình sau tính $n!$,
-giai thừa của $n$, modulo $m$:
+giai thừa của $n$, theo mod $m$:
 \begin{lstlisting}
 long long x = 1;
 for (int i = 2; i <= n; i++) {
@@ -272,34 +270,33 @@ for (int i = 2; i <= n; i++) {
 cout << x%m << "\n";
 \end{lstlisting}
 
-Thường chúng ta muốn phần dư có giá trị giữa 
+Thường chúng ta muốn phần dư có giá trị trong 
 $0\ldots m-1$.
 Tuy nhiên, trong C++ và các ngôn ngữ khác
-phần dư của một số mod số âm có thể là một số âm hoặc là 0
-Để không có giá trị phần dư
-là số âm ta làm như sau: đầu tiên tính phần dư theo cách thông thường
-sau đó công thêm vào một lượng $m$ nếu như kết quả là số âm:
+khi chia lấy dư một số âm thì kết quả sẽ là một số âm hoặc là số 0.
+Để không tính ra số dư âm ta làm như sau: đầu tiên cứ tính phần dư theo cách thông thường
+sau đó cộng vào kết quả thêm $m$ nếu như nó là số âm:
 
 \begin{lstlisting}
 x = x%m;
 if (x < 0) x += m;
 \end{lstlisting}
 
-Tuy nhiên, điều này chỉ cần thiết khi chương trình có thể tính phần dư là một số âm.
+Tuy nhiên, điều này chỉ cần thiết nếu xuất hiện phép trừ trong mã nguồn, khi đó số dư có thể âm.
 
 \subsubsection{Số thực}
 
 \index{số thực}
 
 Kiểu số thực thông dụng trong lập trình thi đấu là 
-số thực 64-bit \texttt{double}
-và, một kiểu mở rộng của trình biên dịch \texttt{g++},
-là 80-bit \texttt{long double}.
+số thực 64-bit \texttt{double},
+và một kiểu mở rộng của trình biên dịch \texttt{g++}
+là \texttt{long double} với 80-bit.
 Trong đa số các trường hợp thì kiểu \texttt{double} là đủ,
 nhưng \texttt{long double} có độ chính xác cao hơn.
 
-Trong yêu cầu thường đề cập tới độ chính xác của kết quả. 
-Một cách đơn giản để đưa ra kết quả số thực là sử dụng 
+Đề bài thường cho ta biết độ chính xác cần đạt được của kết quả đưa ra.
+Một cách đơn giản để in ra số thực là sử dụng 
 hàm \texttt{printf}
 và chỉ định rõ số lượng chữ số phần thập phân
 trong xâu định dạng.
@@ -310,9 +307,10 @@ giá trị của $x$ với 9 số phần thập phân:
 printf("%.9f\n", x);
 \end{lstlisting}
 
-Một vấn đề thường gặp khi dùng số thực là không biểu diễn chính xác giá trị của nó.
-và có lỗi trong quá trình làm tròn số.
-Ví dụ, kết quả của đoạn code dưới đây rất bất ngờ:
+Một vấn đề thường gặp khi dùng số thực là một vài giá trị sẽ không thể biểu diễn
+được một cách chính xác,
+và sẽ có sai lệch do làm tròn số.
+Ví dụ, đoạn mã dưới đây cho ra kết quả không như mong đợi:
 
 \begin{lstlisting}
 double x = 0.3*3+0.1;
@@ -323,16 +321,16 @@ Do lỗi làm tròn,
 giá trị của \texttt{x} nhỏ hơn 1 một chút
 trong khi giá trị đúng phải là 1.
 
-Khi thực hiện việc so sánh các số thực bằng phép \texttt{==},
-có thể gặp chút khó khăn 
-vì có thể giá trị có thể bằng nhau thật nhưng do
-lỗi làm tròn mà gây kết quả so sánh bị sai.
-Một phương án so sánh số thực: hai số được xem là bằng nhau 
-nếu khác biệt giữa chúng nhỏ hơn $\varepsilon$,
+Không nên so sánh các số thực bằng phép toán \texttt{==},
+vì có thể giá trị của hai số bằng nhau nhưng do
+lỗi làm tròn mà kết quả so sánh ra khác nhau.
+Một phương án tốt hơn để so sánh số thực là
+ta xem như hai số bằng nhau 
+nếu chênh lệch giữa chúng nhỏ hơn $\varepsilon$,
 với $\varepsilon$ là một giá trị đủ nhỏ.
 
-Trong thực tế, khi so sánh các số có thể 
-sử dụng giá trị($\varepsilon=10^{-9}$):
+Trong thực tế, ta có thể so sánh số thực như sau
+($\varepsilon=10^{-9}$):
 
 \begin{lstlisting}
 if (abs(a-b) < 1e-9) {
@@ -340,14 +338,14 @@ if (abs(a-b) < 1e-9) {
 }
 \end{lstlisting}
 
-Lưu ý rằng, trong khi số thực thường không chính xác
-nhưng các số nguyên có giá trị lớn  
-vẫn được biểu diễn một cách chính xác.
+Lưu ý rằng, trong khi các số thực nhìn chung không được biểu diễn chính xác, 
+các số nguyên có giá trị nằm trong giới hạn của kiểu dữ liệu vẫn có thể được lưu 
+chính xác trong các biến số thực.
 Ví dụ, sử dụng kiểu \texttt{double},
-có thể biểu diễn mọi số nguyên có giá trị
-tuyệt đối tới là $2^{53}$.
+ta có thể biểu diễn chính xác mọi số nguyên có giá trị
+tuyệt đối không quá $2^{53}$.
 
-\section{Làm ngắn gọn code}
+\section{Rút gọn mã}
 
 Code ngắn là một khuyến nghị trong lập trình thi đấu,
 vì trong thời gian cho phép, chương trình phải được hoàn thành theo cách nhanh nhất có thể.
