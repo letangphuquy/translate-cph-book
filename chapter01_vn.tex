@@ -347,31 +347,30 @@ tuyệt đối không quá $2^{53}$.
 
 \section{Rút gọn mã}
 
-Code ngắn là một khuyến nghị trong lập trình thi đấu,
-vì trong thời gian cho phép, chương trình phải được hoàn thành theo cách nhanh nhất có thể.
-Vì điều này, các thí sinh lập trình thi đấu thường định nghĩa
-những tên ngắn hơn cho các kiểu dữ liệu và những phần khác của chương trình.
+Mã nguồn ngắn là một điều lý tưởng trong lập trình thi đấu, 
+vì chương trình cần phải được hoàn thành nhanh nhất có thể.
+Vì vậy, thí sinh thường định nghĩa
+những tên gọi ngắn gọn hơn cho kiểu dữ liệu và các thành phần khác của chương trình.
 
 \subsubsection{Tên kiểu}
 \index{tuppdef@\texttt{typedef}}
-Sử dụng lệnh \texttt{typedef}
-có thể định nghĩa tên mới ngắn hơn cho
-một kiểu dữ liệu.
+Lệnh \texttt{typedef} có thể được sử dụng để định nghĩa
+tên mới ngắn hơn cho kiểu dữ liệu.
 
 Ví dụ, tên \texttt{long long} là một tên dài,
-do đó ta có thể gắn tên ngắn hơn cho nó thành \texttt{ll} bằng:
+do đó ta có thể gắn tên ngắn hơn cho nó thành \texttt{ll} bằng cú pháp:
 \begin{lstlisting}
 typedef long long ll;
 \end{lstlisting}
 
-Sau đó, đoạn code này:
+Nhờ đó, đoạn mã này:
 \begin{lstlisting}
 long long a = 123456789;
 long long b = 987654321;
 cout << a*b << "\n";
 \end{lstlisting}
 
-Có thể viết theo cách ngắn hơn như này:
+Có thể rút gọn như sau:
 \begin{lstlisting}
 ll a = 123456789;
 ll b = 987654321;
@@ -379,9 +378,10 @@ cout << a*b << "\n";
 \end{lstlisting}
 
 Lệnh \texttt{typedef}
-có thể được dùng cho các kiểu dữ liệu phức tạp hơn.
-Ví dụ, đoạn code dưới đây đặt tên \texttt{vi} cho kiểu vector số nguyên
-và tên \texttt{pi} cho kiểu pair gồm hai số nguyên.
+có thể được dùng với những kiểu dữ liệu phức tạp hơn.
+Ví dụ, đoạn mã dưới đây đặt tên \texttt{vi} cho kiểu dữ liệu
+vector chứa các số nguyên và tên \texttt{pi} cho 
+kiểu pair gồm hai số nguyên.
 \begin{lstlisting}
 typedef vector<int> vi;
 typedef pair<int,int> pi;
@@ -389,14 +389,14 @@ typedef pair<int,int> pi;
 
 \subsubsection{Macros}
 \index{macro}
-Một cách khác để viết code ngắn hơn là định nghĩa các
-\key{macros}.
-Một macro hiểu là một xâu kí tự trong code sẽ được thay thế trước khi 
-biên dịch chương trình.
-Trong C++, macro được định nghĩa bằng từ khóa
-\texttt{\#define} keyword.
+Một cách khác để rút ngắn mã là định nghĩa các
+\key{macro}. Macro tương tự như một từ viết tắt.
+Những macro xuất hiện trong mã nguồn sẽ được thay thế
+trước khi biên dịch.
+Trong C++, ta định nghĩa macro bằng từ khóa
+\texttt{\#define}.
 
-Ví dụ, chúng ta có thể định nghĩa macro như ví dụ dưới đây:
+Ví dụ, ta có thể định nghĩa các macro sau:
 \begin{lstlisting}
 #define F first
 #define S second
@@ -404,65 +404,64 @@ Ví dụ, chúng ta có thể định nghĩa macro như ví dụ dưới đây:
 #define MP make_pair
 \end{lstlisting}
 
-Sau đó, chương trình thế này:
+Đoạn mã sau:
 \begin{lstlisting}
 v.push_back(make_pair(y1,x1));
 v.push_back(make_pair(y2,x2));
 int d = v[i].first+v[i].second;
 \end{lstlisting}
-sẽ được viết theo cách ngắn gọn như sau:
+sẽ được rút gọn như sau:
 \begin{lstlisting}
 v.PB(MP(y1,x1));
 v.PB(MP(y2,x2));
 int d = v[i].F+v[i].S;
 \end{lstlisting}
 
-Một macro có thể chứa tham số
-các tham số có thể làm cho các đoạn chương trình lặp 
-hay cấu trúc dữ liệu trở nên ngắn gọn hơn
+Macro có thể chứa tham số,
+nhờ đó ta có thể rút ngắn vòng lặp hoặc các cấu trúc khác.
 Ví dụ, chúng ta có thể định nghĩa một macro như dưới đây:
 
 \begin{lstlisting}
 #define REP(i,a,b) for (int i = a; i <= b; i++)
 \end{lstlisting}
-Sau đoạn này, chương trình này
+Nhờ vậy, dòng lệnh
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {
     search(i);
 }
 \end{lstlisting}
-Có thể được viết ngắn gọn như sau:
+có thể viết gọn như sau:
 \begin{lstlisting}
 REP(i,1,n) {
     search(i);
 }
 \end{lstlisting}
-Đôi khi các macro có thể gây ra lỗi, khi đó việc xác định lỗi trở nên khó khăn.
-Ví dụ, một macro sau tính căn bậc hai của một số:
+Đôi khi các macro có thể gây ra những lỗi khó phát hiện.
+Ví dụ, xét một macro tính bình phương của một số như sau:
 \begin{lstlisting}
 #define SQ(a) a*a
 \end{lstlisting}
 
-Macro này \emph{không} thường xuyên hoạt động như chúng ta mong đợi.
-Ví dụ, đoạn code sau
+Macro này \emph{không phải} lúc nào cũng hoạt động đúng như ta mong đợi.
+Ví dụ, đoạn mã sau
 \begin{lstlisting}
 cout << SQ(3+3) << "\n";
 \end{lstlisting}
 
-tương ứng với đoạn:
+tương đương với:
 \begin{lstlisting}
 cout << 3+3*3+3 << "\n"; // 15
 \end{lstlisting}
-Một cách viết khác của macro này như sau:
+Ta có một cách viết tốt hơn:
 \begin{lstlisting}
 #define SQ(a) (a)*(a)
 \end{lstlisting}
 
-Khi đó, chương trình sẽ thế này
+Khi đó,
 \begin{lstlisting}
 cout << SQ(3+3) << "\n";
 \end{lstlisting}
-tương ứng với đoạn code sau:
+sẽ trở thành
 \begin{lstlisting}
 cout << (3+3)*(3+3) << "\n"; // 36
 \end{lstlisting}
