@@ -654,7 +654,7 @@ Biểu thức $A \land B$ đúng nếu cả $A$ và $B$
 đều đúng,
 biểu thức $A \lor B$ đúng nếu $A$, $B$ hoặc cả hai đúng.
 Biểu thức $A \Rightarrow B$ đúng
-nếu mỗi khi $A$ đúng thì $B$ cũng đúng.
+nếu hễ mà $A$ đúng thì $B$ cũng đúng. % polished 'whenever'
 Biểu thức $A \Leftrightarrow B$ đúng
 nếu $A$ và $B$ cùng đúng hoặc cùng sai.
 
@@ -727,10 +727,12 @@ f(1) & = & 1 \\
 f(n) & = & f(n-1)+f(n-2) \\
 \end{array}
 \]
+
+
 Một vài số Fibonacci đầu tiên
 \[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \ldots\]
 Có một công thức dạng đóng dùng để tính số Fibonacci, 
-có tên là \index{Công thức Binet}:
+có tên là \index{công thức Binet} \key{công thức Binet}:
 \[f(n)=\frac{(1 + \sqrt{5})^n - (1-\sqrt{5})^n}{2^n \sqrt{5}}.\]
 
 \subsubsection{Logarithm}
@@ -765,7 +767,7 @@ Logarit của thương:
 Công thức chuyển đổi cơ số
 \[\log_u(x) = \frac{\log_k(x)}{\log_k(u)},\]
 
-và sử dụng công thức này ta có thể tính được logarit 
+sử dụng công thức này ta có thể tính được logarit 
 ở cơ số bất kì nếu có cách tính logarit theo một cơ số cố định nào đó.
 
 \index{logarit tự nhiên}
@@ -779,107 +781,113 @@ Ví dụ, biểu diễn số
 $123$ trong cơ số $2$ là 1111011, đúng với công thức
 $\lfloor \log_2(123)+1 \rfloor = 7$.
 
-\section{Contests and resources}
+\section{Kỳ thi và tài nguyên}
 
 \subsubsection{IOI}
 
-The International Olympiad in Informatics (IOI)
-là kì thi lập trình hàng năm dành cho học sinh trung học.
-Mỗi quốc gia được gửi một đội gồm 4 thành viên tham gia.
-Thường có khoảng 300 thi sinh tham gia từ 80 quốc gia khác nhau.
+Kỳ thi Olympic Tin học Quốc tế - International Olympiad in Informatics (IOI)
+là kì thi lập trình thường niên dành cho học sinh trung học.
+Mỗi quốc gia được phép cử một đội gồm 4 thành viên tham gia.
+Thường sẽ có khoảng 300 thí sinh tham dự đến từ 80 quốc gia.
 
-Kì thi IOI gồm 2 contest, mỗi contest kéo dài 5 tiếng.
-Ở cả hai bài thi, thí sinh được yêu cầu giải 3 bài toán với độ khó khác nhau.
-Các bài thường được chia thành nhiều subtasks, 
-mỗi subtask được một số điểm nào đó.
-Dù thí sinh tham gia thi theo đội, nhưng cũng có thể tham gia với tư cách cá nhân.
+Kì thi IOI gồm 2 ngày thi, mỗi ngày thi kéo dài 5 tiếng.
+Ở mỗi ngày thi, thí sinh được yêu cầu giải 3 bài toán với độ khó khác nhau.
+Các bài thường được chia thành nhiều subtask, 
+mỗi subtask được gán một lượng điểm thành phần.
+Mặc dù các thí sinh được chia theo đội, từng cá nhân lại thi đấu độc lập.
 
-Hầu hết các chủ đề trong sách này là những 
-chủ đề thường gặp trong các kì thi IOI.
+Đề cương IOI \cite{iois} quy định những dạng bài có thể xuất hiện trong đề bài.
+Đa phần các chủ đề trong đề cương đều được trình bày trong sách này.
 
-Các thí sinh IOI được lựa chọn thông qua
-các cuộc thi cấp quốc gia.
-TRước khi diễn ra IOI, có thể nhiều cuộc 
-thi cấp khu vực được tổ chức,
-như BOI, CEOI, APIO.
+Thí sinh tham dự IOI được tuyển chọn thông qua
+các kỳ thi cấp quốc gia.
+Trước khi diễn ra IOI, nhiều kỳ thi cấp khu vực được tổ chức,
+như Olympic Tin học vùng Ban-tích -- Baltic Olympiad in Informatics (BOI), 
+Olympic Tin học Trung Âu -- Central European Olympiad in Informatics (CEOI), 
+Olympic Tin học Châu Á - Thái Bình Dương -- Asia-Pacific Informatics Olympiad (APIO).
 
-Một số quốc gia tổ chức thi online
-dành cho các thí sinh IOI tương lai.
-như COCI, USACO.
-Thêm vào đó, nhiều bài toán online từ cuộc thi của Ba Lan \cite{main}.
+Một số nước tổ chức các cuộc thi trực tuyến
+dành các thí sinh IOI tương lai luyện tập,
+như Cuộc thi Tin học Mở Croatia -- Croatian Open Competition in Informatics (COCI)
+\cite{coci} và Olympic Tin học Mỹ -- USA Computing Olympiad \cite{usaco}.
+Hơn nữa, nhiều bài toán online từ cuộc thi của Ba Lan \cite{main}.
 
 \subsubsection{ICPC}
 
-ICPC là cuộc thi hàng năm dành cho sinh viên
-các trường Đại học. 
-Mỗi đội tham gia thi gồm có 3 sinh viên,
-không giống như cuộc thi IOI, các sinh viên
-làm việc chung với nhau, và chỉ có duy nhất
-một máy tính dành cho mỗi đội.
+Cuộc thi Lập trình Sinh viên Quốc tế -- International Collegiate Programming Contest
+(ICPC) là cuộc thi lập trình thường niên dành cho sinh viên. 
+Mỗi đội tham gia thi gồm 3 sinh viên, 
+và khác với IOI, các sinh viên sẽ làm việc chung với nhau, 
+chỉ có duy nhất một máy tính dành cho mỗi đội.
 
-ICPC gồm nhiều pha thi, cuối cùng đội tốt nhất
-được mời tham dự vòng chung kết thế giới.
-Trong khi có hàng chục nghìn thí sinh tham gia cuộc thi
-và chỉ có một số lượng nhỏ được vào vòng chung kết.
-Vào 2017, có 133 thí sinh tham gia vòng cuối cùng.
+ICPC gồm nhiều vòng thi, và sau cùng những đội tốt nhất
+được mời tham dự vòng Chung kết Thế giới.
+Trong khi có hàng chục nghìn thí sinh tham gia cuộc thi,
+chỉ có rất ít suất \footnote{Số lượng tham dự chung kết thay đổi qua từng năm.
+Năm 2017, có 133 thí sinh tham dự.}
+ tham dự Chung kết, vì thế chỉ riêng việc tiến vào
+vòng chung kết này đã là một thành tựu to lớn ở một số khu vực.
 
-Trong mỗi cuộc thi ICPC, các đội có 5 tiếng để 
-giải quyết khoảng 10 bài toán.
-Một phương án thuật toán đúng được chấp nhận (AC) chỉ khi
-nó chạy đúng tất cả các test một cách hiệu quả.
-Trong quá trình thi, các thí sinh có thể xem kết quả của các đội khác,
-nhưng giờ cuối cùng, bảng điểm bị đóng băng và 
-các đội không thể xem kết quả của lượt nộp bài cuối cùng.
+Trong mỗi cuộc thi ICPC, các đội thi có năm tiếng để 
+giải quyết hơn mười bài toán.
+Một lời giải chỉ được coi là đúng (ACcepted) chỉ khi
+nó giải đúng tất cả các testcase một cách hiệu quả. % testcase
+Trong quá trình thi, các thí sinh có thể xem kết quả nộp bài của các đội khác,
+nhưng trong một tiếng cuối cùng, bảng điểm bị đóng băng và 
+các đội không thể xem kết quả bài nộp của đội khác trong giai đoạn cuối này.
 
 Các chủ đề có thể xuất hiện trong ICPC 
-không rõ ràng như các bài toán trong IOI.
-Trong mọi trường hợp, rõ ràng cần rất nhiều kiến thức cho ICPC,
-đặc biệt là các kiến thức, kĩ năng toán học.
+không được liệt kê rõ ràng như trong IOI.
+Dù sao đi nữa, ta dễ thấy rằng lượng kiến thức cần thiết cho ICPC nhiều hơn hẳn,
+đặc biệt là các kiến thức toán.
 
-\subsubsection{Online contests}
+\subsubsection{Kỳ thi trực tuyến}
 
-Có nhiều cuộc thi online được tổ chức thường xuyên
-dành cho mọi người.
-Tại thời điểm này, các trang thi online nổi bật có thể kể đến là
-Codeforces, ở đây các cuộc thi được tổ chức hàng tuần.
-Ở Codeforces, các thí sinh được chia làm 2 mức độ (division):
-các thí sinh mới (div2) và các thí sinh có nhiều kinh nghiệm hơn (Div1).
-Các trang khác như AtCoder, CS Academy, HackerRank và Topcoder.
+Có nhiều cuộc thi trực tuyến rộng mở cho mọi người cùng tham gia.
+Hiện tại, trang tổ chức kỳ thi sôi nổi nhất là Codeforces,
+tại đây các cuộc thi được tổ chức hàng tuần.
+Ở Codeforces, các thí sinh được chia làm hai bảng thi (division):
+các thí sinh mới (Div2) và các thí sinh có nhiều kinh nghiệm hơn (Div1).
+Có những trang khác như AtCoder, CS Academy, HackerRank và Topcoder.
 
-Một số công thi cũng tổ chức các cuộc thi online 
-và vòng chung kết là thi trực tiếp (onsite).
-Ví dụ như Facebook Hacker Cup,
+Một số công ty cũng tổ chức các kỳ thi trực tuyến 
+với vòng chung kết là thi trực tiếp tại điểm thi.
+Ví dụ như Meta Hacker Cup \footnote{Trước đó, kì thi có tên Facebook Hacker Cup},
 Google Code Jam và Yandex.Algorithm.
-Tất nhiên, các công ti cũng sử dụng các cuộc thi này để tuyển nhân viên:
-kết quả tốt trong cuộc thi thể hiện 
-một cách khá chính xác về kĩ năng của một người.
+Tất nhiên, các công ty cũng tận dụng các kỳ thi này để tuyển dụng:
+thể hiện tốt trong kì thi là một cách để chứng minh kĩ năng cá nhân tương đối chính xác.
 
-\subsubsection{Books}
+\subsubsection{Sách}
 
-Có một số cuốn tài liệu (bên cạnh cuốn này)
-tập trung vào mảng lập trình thi đấu và giải quyết vấn đề thuật toán như:
+Có một số sách (khác sách này)
+tập trung vào mảng lập trình thi đấu và giải bài tập thuật toán, như:
 
 \begin{itemize}
-\item S. S. Skiena and M. A. Revilla:
+\item S. S. Skiena và M. A. Revilla:
 \emph{Programming Challenges: The Programming Contest Training Manual}\cite{ski03}
-\item S. Halim and F. Halim:
+(tựa đề tạm dịch \emph{Thử thách lập trình: Hướng dẫn luyện tập cho các kỳ thi})
+\item S. Halim và F. Halim:
 \emph{Competitive Programming 3: The New Lower Bound of Programming Contests}\cite{hal13}
-\item K. Diks et al.: \emph{Looking for a Challenge? The Ultimate Problem Set from
-the University of Warsaw Programming Competitions}\cite{dik12}
+(tựa đề tạm dịch \emph{Lập trình Thi đấu tập 3: Tiêu chuẩn mới cho các kỳ thi lập trình})
+\item K. Diks và cộng sự: \emph{Looking for a Challenge? The Ultimate Problem Set from
+the University of Warsaw Programming Competitions}\cite{dik12} 
+(tựa đề tạm dịch \emph{Tìm kiếm thách thức? Bộ bài tập Tuyệt vời từ cuộc thi lập trình nội bộ của Đại học Warsaw})
 \end{itemize}
 
 Hai cuốn sách đầu tiên dành cho người mới,
-còn cuốn cuối cùng là tài liệu mở rộng, nâng cao hơn.
+quyển cuối cùng chứa nhiều tài liệu nâng cao hơn.
 
-Các cuốn sách thuật toán chung nhìn chung phù hợp với
-các thí sinh lập trình thi đấu.
-Một số cuốn phổ biến như:
+Đương nhiên, những sách viết về thuật toán chung chung cũng phù hợp với
+các lập trình thi đấu. Một số đầu sách phổ biến:
 
 \begin{itemize}
 \item T. H. Cormen, C. E. Leiserson, R. L. Rivest and C. Stein:
 \emph{Introduction to Algorithms}\cite{cor09}
+(tựa đề tạm dịch \emph{Nhập môn Thuật toán})
 \item J. Kleinberg and É. Tardos:
 \emph{Algorithm Design}\cite{kle05}
+(tựa đề tạm dịch \emph{Thiết kế Giải thuật})
 \item S. S. Skiena:
 \emph{The Algorithm Design Manual}\cite{ski08}
+(tựa đề tạm dịch \emph{Hướng dẫn Thiết kế Thuật toán})
 \end{itemize}
