@@ -467,56 +467,55 @@ cout << (3+3)*(3+3) << "\n"; // 36
 \end{lstlisting}
 
 
-\section{Mathematics}
-Toán học đóng một vai trò quan trọng trong lập trình thi đấu, 
-bạn không thể trở thành một lập trình viên giỏi mà thiếu kĩ năng toán học. 
-Phần này bàn về một số nội dung toán học quan trọng
-và một số công thức cần thiết được dùng ở phần sau của cuốn sách.
+\section{Toán học}
+Toán học đóng vai trò quan trọng trong lập trình thi đấu. 
+Không thể trở thành một thí sinh xuất sắc nếu không có nền tảng toán tốt. 
+Phần này trình bày một số khái niệm và công thức toán học quan trọng,
+cần thiết cho các chương sau.
 
 \subsubsection{Công thức tổng}
-Mỗi tổng đều có dạng
+Mỗi tổng có dạng
 \[\sum_{x=1}^n x^k = 1^k+2^k+3^k+\ldots+n^k,\]
-với $k$ là một số nguyên dương. Có một công thức dạng đóng là một đa thức bậc $k+1$
+với $k$ là một số nguyên dương luôn có một công thức dạng đóng là một đa thức bậc $k+1$
 
-Ví dụ \footnote{\index{Công thức Faulhaber}}
-Một công thức tổng nổi tiếng được gọi là \key{công thức Faulhaber}.
-Công thức này rất phức tạp, khó thể hiện được ở đây, 
+Ví dụ \footnote{\index{Công thức Faulhaber}
+Thậm chí có cả công thức tổng quát cho tổng như trên, có tên là
+\key{công thức Faulhaber} nhưng quá phức tạp nên không trình bày ở đây. }
 \[\sum_{x=1}^n x = 1+2+3+\ldots+n = \frac{n(n+1)}{2}\]
 
 và
 \[\sum_{x=1}^n x^2 = 1^2+2^2+3^2+\ldots+n^2 = \frac{n(n+1)(2n+1)}{6}.\]
 
 \key{Cấp số cộng} là một dãy số 
-thỏa mãn điều kiện  chênh lệch giữa hai phần tử cạnh nhau
-là một hằng số.
+có hiệu giữa hai phần tử liên tiếp là hằng.
 Ví dụ,
 \[3, 7, 11, 15\]
-là một cấp số cộng với hằng số 4 (công sai là 4)
+là một cấp số cộng với \textit{công sai} là 4
 Tổng các phần tử trong cấp số cộng có thể được tính bằng công thức:
-\[\underbrace{a + \cdots + b}_{n \,\, \textrm{numbers}} = \frac{n(a+b)}{2}\]
-với $a$ là số đầu tiên của dãy
-$b$ là số cuối cùng của dãy
+\[\underbrace{a + \cdots + b}_{n \,\, \textrm{số}} = \frac{n(a+b)}{2}\]
+với $a$ là số đầu tiên,
+$b$ là số cuối cùng và
 $n$ là số lượng phần tử.
 Ví dụ:
 \[3+7+11+15=\frac{4 \cdot (3+15)}{2} = 36.\]
-Công thức được chứng minh: tổng gồm $n$ số và
-giá trị của mỗi số trung bình là $(a+b)/2$
+Rút ra được công thức trên, vì ta lấy tổng $n$ số mà 
+giá trị trung bình của mỗi số là $(a+b)/2$
 
 \index{Cấp số nhân}
 Một \key{cấp số nhân} là dãy các số
-thỏa mãn điều kiện tỉ lệ giữa hai phần tử cạnh nhau luôn là một hằng số.
+có tỉ số giữa hai phần tử liên tiếp là hằng.
 Ví dụ,
 \[3,6,12,24\]
-là một cấp số nhân với hằng số là 2 (công bội là 2)
+là một cấp số nhân với \textit{công bội} là 2.
 Tổng các phần tử trong cấp số nhân có thể được tính bằng công thức sau:
 \[a + ak + ak^2 + \cdots + b = \frac{bk-a}{k-1}\]
-với $a$ là số đầu tiên của dãy
-$b$ là số cuối cùng của dãy
-$k$ là số tỉ lệ giữa hai phần tử cạnh nhau.
+với $a$ là số đầu tiên,
+$b$ là số cuối cùng,
+$k$ là tỉ số giữa hai phần tử liên tiếp.
 Ví dụ,
 \[3+6+12+24=\frac{24 \cdot 2 - 3}{2-1} = 45.\]
 
-Công thức này có thể được chứng minh như sau. Gọi
+Công thức này có thể được chứng minh như sau. Đặt
 
 \[ S = a + ak + ak^2 + \cdots + b .\]
 Nhân hai vế với $k$, ta có:
@@ -528,75 +527,72 @@ ta có được công thức ở trên.
 Một trường hợp đặc biệt của cấp số nhân là công thức:
 \[1+2+4+8+\ldots+2^{n-1}=2^n-1.\]
 
-\index{tổng điều hòa - harmonic sum}
+\index{tổng hài hòa}
 
-Một \key{tổng điều hòa - harmonic sum} là tổng có dạng
+Một \key{tổng hài hòa} (harmonic sum) là tổng có dạng
 \[ \sum_{x=1}^n \frac{1}{x} = 1+\frac{1}{2}+\frac{1}{3}+\ldots+\frac{1}{n}.\]
-Giới hạn trên của tổng điều hòa là $\log_2(n)+1$.
-Cụ thể là, chúng ta có thể thay đổi mỗi $1/k$ để $k$ trở thành
-một 2 mũ x sao cho không vượt quá $k$
-Ví dụ, khi $n=6$, chúng ta có thể ước lượng tổng như sau:
+Cận trên của tổng hài hòa là $\log_2(n)+1$.
+Ta có được cận này bằng cách thay mẫu số $k$ của mỗi hạng tử $1/k$
+thành lũy thừa hai lớn nhất không vượt quá $k$, rồi so sánh hai vế.
+Ví dụ, khi $n=6$, ta có thể ước lượng tổng như sau:
 \[ 1+\frac{1}{2}+\frac{1}{3}+\frac{1}{4}+\frac{1}{5}+\frac{1}{6} \le
 1+\frac{1}{2}+\frac{1}{2}+\frac{1}{4}+\frac{1}{4}+\frac{1}{4}.\]
-Giới hạn trên này gồm có $\log_2(n)+1$ phần
-($1$, $2 \cdot 1/2$, $4 \cdot 1/4$, etc.),
-và giá trị của mỗi phần tối đa là 1.
+Về phải gồm $\log_2(n)+1$ phần
+($1$, $2 \cdot 1/2$, $4 \cdot 1/4$, v.v... ),
+giá trị của mỗi phần không quá 1.
 
 \subsubsection{Lý thuyết tập hợp}
 
-\index{Lý thuyết tập hợp}
-\index{Tập hợp}
-\index{Giao hoán - intersection}
-\index{Kết hợp - union}
-\index{Khác biệt - difference}
-\index{Tập con - subset}
-\index{universal set}
-\index{Phần phụ}
+\index{lý thuyết tập hợp}
+\index{tập hợp}
+\index{giao}
+\index{hội}
+\index{hiệu}
+\index{tập con}
+\index{tập vũ trụ}
+\index{phần bù}
 
-Một \key{tập hợp} là bộ các phần tử.
+\key{Tập hợp} là một nhóm các phần tử riêng biệt.
 Ví dụ, tập hợp
 \[X=\{2,4,7\}\]
 chứa các phần tử 2, 4 và 7.
-Biểu tượng $\emptyset$ biểu diễn tập rỗng, 
-và $|S|$ là kích thước của tập hợp $S$,
-chính là số phần tử của tập hợp đó.
-Ví dụ; tập hợp ở ví dụ trên có $|X|=3$
+Ta ký hiệu $\emptyset$ là tập hợp rỗng, 
+và $|S|$ là kích thước của tập $S$,
+tức là số phần tử của tập hợp đó.
+Tập $X$ ở ví dụ trên có $|X|=3$
 
-Nếu một tập hợp $S$ gồm một phần tử $x$, 
+Nếu tập $S$ chứa phần tử $x$, 
 ta viết $x \in S$,
 ngược lại, viết $x \notin S$.
-Ví dụ, ở tập hợp phía trên 
+Ví dụ, với tập $X$
 \[4 \in X \hspace{10px}\textrm{and}\hspace{10px} 5 \notin X.\]
 
 \begin{samepage}
 Các tập hợp mới có thể được tạo thành bằng cách sử dụng các phép toán trên tập hợp: 
 \begin{itemize}
-\item Phép Giao \key{giao} $A \cap B$ bao gồm các phần tử
-thuộc cả $A$ và $B$
+\item \key{Giao} của $A$ và $B$, kí hiệu $A \cap B$, chứa các phần tử thuộc cả $A$ lẫn $B$
 Ví dụ: Nếu $A=\{1,2,5\}$ và $B=\{2,4\}$,
 thì $A \cap B = \{2\}$.
-\item \key{Phép hợp} $A \cup B$ bao gồm các phần tử 
-thuộc $A$ hoặc thuộc $B$ hoặc thuộc cả hai.
+\item \key{Hợp} của $A$ và $B$, kí hiệu $A \cup B$ chứa các phần tử nằm trong $A$, trong $B$ hoặc trong cả hai.
 Ví dụ, nếu $A=\{3,7\}$ và $B=\{2,3,8\}$,
 thì $A \cup B = \{2,3,7,8\}$.
 \item \key{Phần bù} $\bar A$ gồm các phần tử
-không thuộc tập $A$
-Các thành phần của phần bù phụ thuộc vào tập universal
-gồm tất cả các phần tử có thể.
-Ví dụ, nếu $A=\{1,2,5,7\}$ và tập universal là
+không thuộc tập $A$. Để xác định phần bù,
+cần dựa vào \key{tập vũ trụ}, là tập chứa tất cả các phần tử có thể có.
+Ví dụ, nếu $A=\{1,2,5,7\}$ và \key{tập vũ trụ} là
 $\{1,2,\ldots,10\}$, thì $\bar A = \{3,4,6,8,9,10\}$.
-\item \key{Phép trừ} $A \setminus B = A \cap \bar B$
-gồm các phần tử trong $A$ nhưng không có mặt trong $B$.
-Lưu ý rằng $B$B có thể chứa các phần tử không thuộc $A$.
+\item \key{Hiệu} $A \setminus B = A \cap \bar B$
+gồm các phần tử thuộc $A$ nhưng không thuộc $B$.
+Lưu ý rằng $B$ có thể chứa các phần tử không thuộc $A$.
 Ví dụ, nếu $A=\{2,3,7,8\}$ và $B=\{3,5,8\}$,
 thì $A \setminus B = \{2,7\}$.
 \end{itemize}
 \end{samepage}
 
-Nếu mỗi phần tử của $A$ đồng thời cũng thuộc $S$
-chúng ta gọi $A$ là một \key{tập con} của tập $S$,
+Nếu mỗi phần tử của $A$ cũng đồng thời thuộc $S$,
+ta gọi $A$ là một \key{tập con} của tập $S$,
 kí hiệu là $A \subset S$.
-Một tập $S$ luôn có $2^{|S|}$ tập con,
+Một tập $S$ bất kì luôn có $2^{|S|}$ tập con,
 gồm cả tập rỗng.
 Ví dụ, các tập con của tập $\{2,4,7\}$ là
 \begin{center}
@@ -604,43 +600,43 @@ $\emptyset$,
 $\{2\}$, $\{4\}$, $\{7\}$, $\{2,4\}$, $\{2,7\}$, $\{4,7\}$ and $\{2,4,7\}$.
 \end{center}
 
-Một số tập thường được sử dụng:
-$\mathbb{N}$ (Các số tự nhiên),
-$\mathbb{Z}$ (các số nguyên),
-$\mathbb{Q}$ (các số hữu tỉ) và
-$\mathbb{R}$ (các số thực).
+Các tập hợp số thông dụng là
+$\mathbb{N}$ (số tự nhiên),
+$\mathbb{Z}$ (số nguyên),
+$\mathbb{Q}$ (số hữu tỉ) và
+$\mathbb{R}$ (số thực).
 Tập $\mathbb{N}$
 có thể định nghĩa theo 2 cách, tùy theo tình huống:
 $\mathbb{N}=\{0,1,2,\ldots\}$
 hoặc $\mathbb{N}=\{1,2,3,...\}$.
 
-Chúng ta có thể tạo thành một tập hợp sử dụng quy tắc:
+Chúng ta có thể định nghĩa một tập bằng một quy tắc, dưới dạng sau:
 \[\{f(n) : n \in S\},\]
-với $f(n)$ là một hàm nào đó.
-Tập hợp này gồm tất cả các phần tử của $f(n)$,
-với $n$ là một phần tử trong $S$.
+với $f(n)$ là một hàm số.
+Tập hợp này gồm tất cả các phần tử có dạng $f(n)$,
+với $n$ là một phần tử của $S$.
 Ví dụ, tập hợp
 \[X=\{2n : n \in \mathbb{Z}\}\]
-gồm tất cả các số nguyên chẵn.
+chứa tất cả các số chẵn.
 
 \subsubsection{Logic}
 
 \index{logic}
-\index{phủ định - negation}
-\index{hội - conjuction}
-\index{tuyển - disjunction}
-\index{suy ra - implication}
-\index{tương đương - equivalence}
+\index{phủ định} % negation
+\index{hội} % conjunction
+\index{tuyển} % disjunction
+\index{kéo theo} % implication
+\index{tương đương} % equivalence
 
-Giá trị của một biểu thức logic có thể là
-\key{true} (1) hoặc \key{false} (0).
+Giá trị của một biểu thức logic chỉ có thể là
+\key{đúng} (1) hoặc \key{sai} (0).
 Các phép toán logic quan trọng nhất gồm
-$\lnot$ (\key{phủ định - negation}),
-$\land$ (\key{hợp - conjunction}),
-$\lor$ (\key{tuyển - disjunction}),
-$\Rightarrow$ (\key{suy ra - implication}) và
-$\Leftrightarrow$ (\key{tương đương - equivalence}).
-Bảng dưới đây thể hiện ý nghĩa của các phép toán trên:
+$\lnot$ (\key{phủ định}),
+$\land$ (\key{hội}),
+$\lor$ (\key{tuyển}),
+$\Rightarrow$ (\key{kéo theo}) và
+$\Leftrightarrow$ (\key{tương đương}).
+Bảng dưới đây thể hiện ý nghĩa của các toán tử trên:
 
 \begin{center}
 \begin{tabular}{rr|rrrrrrr}
@@ -654,39 +650,37 @@ $A$ & $B$ & $\lnot A$ & $\lnot B$ & $A \land B$ & $A \lor B$ & $A \Rightarrow B$
 \end{center}
 
 Biểu thức $\lnot A$ có giá trị trái ngược với $A$.
-Biểu thức $A \land B$ là true nếu cả hai $A$ và $B$
-đều true,
-biểu thức $A \lor B$ là true nếu $A$ hoặc $B$ hoặc cả hai là true.
-Biểu thức $A \Rightarrow B$ có giá trị true
-nếu $A$ true, và cả $B$ true.
-Biểu thức $A \Leftrightarrow B$ true
-nếu $A$ và $B$ cùng true hoặc cùng false.
+Biểu thức $A \land B$ đúng nếu cả $A$ và $B$
+đều đúng,
+biểu thức $A \lor B$ đúng nếu $A$, $B$ hoặc cả hai đúng.
+Biểu thức $A \Rightarrow B$ đúng
+nếu mỗi khi $A$ đúng thì $B$ cũng đúng.
+Biểu thức $A \Leftrightarrow B$ đúng
+nếu $A$ và $B$ cùng đúng hoặc cùng sai.
 
-\index{vị từ - predicate}
+\index{vị từ} % predicate
 
-Một \key{vị từ} là một biểu thức có giá trị true hoặc false 
+Một \key{vị từ} là một biểu thức nhận giá trị đúng hoặc sai 
 tùy thuộc vào giá trị của tham số.
 Vị từ thường được kí hiệu bằng chữ in hoa.
-Ví dụ, chúng ta có thể định nghĩa một vị từ $P(x)$
-có giá trị true nếu $x$ là số nguyên tố.
-Sử dụng định nghĩa này, $P(7)$ có giá trị true nhưng $P(8)$ có giá trị false.
+Ví dụ, ta có thể định nghĩa một vị từ $P(x)$
+đúng chỉ khi $x$ là số nguyên tố.
+Từ định nghĩa này, ta có $P(7)$ đúng nhưng $P(8)$ sai.
 
-\index{lượng từ - quantifier}
+\index{lượng từ} % quantifier
 
 Một \key{lượng từ} kết nối một biểu thức logic
-với các phần tử của một tập hợp.
-Lượng từ quan trọng thường được sử dụng là
+với các phần tử thuộc một tập hợp.
+Hai lượng từ quan trọng nhất là
 $\forall$ (\key{với mọi}) và $\exists$ (\key{tồn tại}).
 Ví dụ,
 \[\forall x (\exists y (y < x))\]
 nghĩa là với mỗi phần tử $x$ trong tập hợp,
-có một phần tử $y$ trong tập hợp
+tồn tại một phần tử $y$ thuộc tập đó
 thỏa mãn $y$ nhỏ hơn $x$.
-Điều này đúng khi trong tập các phần tử số nguyên nhưng sai trong tập hợp
-các phần tử số tự nhiên.
+Mệnh đề này đúng với tập các số nguyên nhưng sai trong tập các số tự nhiên.
 
-Sử dụng kí hiệu ở trên
-chúng ta có thể biểu diễn nhiều loại mệnh đề logic khác nhau.
+Sử dụng các kí hiệu ở trên, ta có thể biểu diễn nhiều loại mệnh đề logic khác nhau.
 Ví dụ:
 \[\forall x ((x>1 \land \lnot P(x)) \Rightarrow (\exists a (\exists b (a > 1 \land b > 1 \land x = ab))))\]
 nghĩa là nếu một số $x$ lớn hơn 1
@@ -694,25 +688,25 @@ và không phải là số nguyên tố,
 thì tồn tại các số $a$ và $b$ lớn hơn $1$ có tích bằng $x$
 Điều này đúng với tập các số nguyên.
 
-\subsubsection{Hàm-Functions}
+\subsubsection{Hàm}
 Hàm $\lfloor x \rfloor$ làm tròn số $x$
-xuống một số nguyên, và hàm 
-$\lceil x \rceil$ làm tròn số $x$
-lên một số nguyên. Ví dụ,
+xuống số nguyên gần nhất, và hàm 
+$\lceil x \rceil$ làm tròn lên. 
+Ví dụ,
 \[ \lfloor 3/2 \rfloor = 1 \hspace{10px} \textrm{and} \hspace{10px} \lceil 3/2 \rceil = 2.\]
 
 Hàm $\min(x_1,x_2,\ldots,x_n)$
 và hàm $\max(x_1,x_2,\ldots,x_n)$
-trả về giá trị nhỏ nhất, lớn nhất trong cá giá trị 
+trả về giá trị nhỏ nhất, lớn nhất trong các giá trị 
 $x_1,x_2,\ldots,x_n$.
 Ví dụ,
 \[ \min(1,2,3)=1 \hspace{10px} \textrm{and} \hspace{10px} \max(1,2,3)=3.\]
 
-\index{giai thừa - factorial}
+\index{giai thừa}
 
-\key{giai thừa} $n!$ có thể được định nghĩa
+\key{Giai thừa} $n!$ được định nghĩa là
 \[\prod_{x=1}^n x = 1 \cdot 2 \cdot 3 \cdot \ldots \cdot n\]
-hoặc định nghĩa một cách đệ quy:
+hoặc, một cách đệ quy:
 \[
 \begin{array}{lcl}
 0! & = & 1 \\
@@ -720,12 +714,12 @@ n! & = & n \cdot (n-1)! \\
 \end{array}
 \]
 
-\index{Số Fibonacci}
+\index{số Fibonacci}
 
 \key{Số Fibonacci}
 %\footnote{Fibonacci (c. 1175--1250) was an Italian mathematician.}
-xuất hiện ở nhiều tình huống.
-Có thể định nghĩa một cách đệ quy như sau:
+xuất hiện trong nhiều tình huống.
+Có thể định nghĩa bằng hệ thức truy hồi sau: % T/N: recurrence relation vs. recursive, as in chapter 6
 \[
 \begin{array}{lcl}
 f(0) & = & 0 \\
@@ -735,55 +729,54 @@ f(n) & = & f(n-1)+f(n-2) \\
 \]
 Một vài số Fibonacci đầu tiên
 \[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \ldots\]
-\index{Công thức Binet} tính các số Fibonacci:
+Có một công thức dạng đóng dùng để tính số Fibonacci, 
+có tên là \index{Công thức Binet}:
 \[f(n)=\frac{(1 + \sqrt{5})^n - (1-\sqrt{5})^n}{2^n \sqrt{5}}.\]
 
-\subsubsection{Logarithms}
+\subsubsection{Logarithm}
 
-\index{logarithm}
+\index{logarit} % logarithm
 
-
-\key{Logarithm} của một số $x$
-được kí hiệu là $\log_k(x)$, với $k$ là cơ số
-của logarithm.
+\key{Logarit} (logarithm) của một số $x$
+được kí hiệu là $\log_k(x)$, với $k$ là cơ số.
 Theo định nghĩa, 
 $\log_k(x)=a$ khi $k^a=x$.
 
-Một thuộc tính hữu ích của logarithm là 
+Một tính chất hữu ích của logarit là 
 $\log_k(x)$ bằng với số lần ta chia $x$ cho $k$ cho tới khi
 kết quả bằng 1. 
 
 Ví dụ,
 $\log_2(32)=5$
-vì $32$ chia cho $2$ $5$ lần để có kết quả là 1
+vì $32$ cần chia cho $2$ đủ $5$ lần để được kết quả là 1
 
 \[32 \rightarrow 16 \rightarrow 8 \rightarrow 4 \rightarrow 2 \rightarrow 1 \]
 
-Logarithm thường được sử dụng để đánh giá
-các thuật toán ở mỗi bước thực hiện, kích thước dữ liệu giảm một nửa.
-Do đó, ta có thể ước lượng độ hiệu quả của thuật toán sử dụng logarithm.
+Logarit thường được dùng trong khâu phân tích thuật toán,
+vì có nhiều thuật toán hiệu quả chia đôi dữ liệu tại mỗi bước.
+Vì thế, ta có thể ước lượng độ phức tạp của các thuật toán như vậy bằng logarit.
 
-Logarithm của một tích:
+Logarit của tích
 \[\log_k(ab) = \log_k(a)+\log_k(b),\]
-và kết quả là,
+hệ quả là
 \[\log_k(x^n) = n \cdot \log_k(x).\]
-Thêm vào đó, logarithm của một thương:
+Logarit của thương:
 \[\log_k\Big(\frac{a}{b}\Big) = \log_k(a)-\log_k(b).\]
-Một công thức hữu ích:
+Công thức chuyển đổi cơ số
 \[\log_u(x) = \frac{\log_k(x)}{\log_k(u)},\]
 
-và sử dụng công thức này bạn có thể tính được logarithm 
-ở cơ số bất kì nếu có cách tính một số logarithm ở một vài
-cơ số cố định. 
-\index{logarithm-tự-nhiên}
+và sử dụng công thức này ta có thể tính được logarit 
+ở cơ số bất kì nếu có cách tính logarit theo một cơ số cố định nào đó.
 
-\key{logarithm tự nhiên} $\ln(x)$ của một số $x$
-là logarithms cơ số $e \approx 2.71828$.
-một tính chất khác của logarithms là
+\index{logarit tự nhiên}
+
+\key{Logarit tự nhiên} $\ln(x)$ của một số $x$
+là logarit cơ số $e \approx 2.71828$.
+Một tính chất khác của logarit là
 số lượng chữ số của một số nguyên $x$ ở cơ số $b$ chính bằng
 $\lfloor \log_b(x)+1 \rfloor$.
 Ví dụ, biểu diễn số
-$123$ ở cơ số $2$ là 1111011 và do đó
+$123$ trong cơ số $2$ là 1111011, đúng với công thức
 $\lfloor \log_2(123)+1 \rfloor = 7$.
 
 \section{Contests and resources}
