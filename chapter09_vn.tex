@@ -732,43 +732,42 @@ chuyển đến vị trí tiếp theo tốn độ phức tạp $O(1)$.
 
 \index{cây phân đoạn}
 
-Một \key{cây phân đoạn}\footnote{Cách cài đặt bottom-up trong
+Một \key{cây phân đoạn}\footnote{Cách cài đặt từ dưới lên trong
 chương này được đề cập trong \cite{sta06}. Giống với các cấu trúc 
-được sử dụng vào cuối những năm 1970 để giải quyết các vấn đề hình học \cite{ben08}.} là một cấu trúc dữ liệu
-hỗ trợ hai thao tác:
-xử lý một truy vấn đoạn và
+được sử dụng vào cuối những năm 1970 để giải quyết các vấn đề hình học \cite{ben80}.} 
+là một cấu trúc dữ liệu hỗ trợ hai thao tác:
+xử lý truy vấn đoạn và
 cập nhật một giá trị của mảng.
 Cây phân đoạn có thể hỗ trợ
-các truy vấn tính tổng, truy vấn giá trị nhỏ nhất và lớn nhất và nhiều
-truy vấn khác mà cả hai thao tác đều làm việc trong độ phức tạp $(O(\log n)$.
+các truy vấn tính tổng, truy vấn nhỏ nhất, truy vấn lớn nhất và nhiều
+loại truy vấn khác mà với độ phức tạp cả hai thao tác đều là $O(\log n)$.
 
-So sánh với một cây chỉ số nhị phân,
-lợi ích của một cây phân đoạn đó là nó 
+So sánh với cây chỉ số nhị phân,
+ưu điểm là cây phân đoạn 
 là một cấu trúc dữ liệu tổng quát hơn.
-Trong khi những cây chỉ số nhị phân chỉ có thể hỗ trợ
-các truy vấn tính tổng\footnote{Thực ra, sử dụng \emph{hai} cây chỉ số
+Trong khi cây chỉ số nhị phân chỉ hỗ trợ
+các truy vấn tổng\footnote{Thực ra, sử dụng \emph{hai} cây chỉ số
 nhị phân có thể hỗ trợ các truy vấn giá trị nhỏ nhất \cite{dim15},
 nhưng nó phức tạp hơn việc sử dụng một cây phân đoạn.},
-các cây phân đoạn còn hỗ trợ các truy vấn khác.
-Mặt khác, một cây phân đoạn yêu cầu nhiều bộ nhớ hơn và khó hơn
-một chút trong việc cài đặt.
+cây phân đoạn còn hỗ trợ các truy vấn khác.
+Mặt khác, cây phân đoạn yêu cầu nhiều bộ nhớ hơn và khó cài đặt
+hơn một chút. 
 
 \subsubsection{Cấu trúc}
 
-Một cây phân đoạn là một cây nhị phân
-mà các nút ở bậc thấp nhất của cây
+Cây phân đoạn là một cây nhị phân
+mà các nút ở tầng thấp nhất của cây
 ứng với các phần tử của mảng,
-và các nút khác
-chứa thông tin cần thiết cho việc xử lý các truy vấn trên đoạn.
+các nút khác
+chứa thông tin cần thiết cho việc tính toán các truy vấn trên đoạn.
 
 Trong phần này, chúng ta giả định rằng kích thước
 của mảng là một luỹ thừa của hai và được đánh chỉ số từ 0,
-bởi vì điều này sẽ tiện hơn trong việc xây dựng 
-một cây phân đoạn cho mảng đó.
+bởi vì điều này giúp việc dựng cây phân đoạn cho mảng đó tiện hơn.
 Nếu kích thước của mảng không phải là một luỹ thừa của hai,
-ta luôn có thể thêm các phần tử phụ vào cuối nó.
+ta chỉ việc thêm các phần tử phụ vào cuối.
 
-Ta sẽ đầu tiên nói về những cây phân đoạn hỗ trợ các truy vấn tổng.
+Đầu tiên, ta xét cây phân đoạn hỗ trợ các truy vấn tổng.
 Ví dụ, xét mảng sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -834,17 +833,17 @@ Cây phân đoạn tương ứng như sau:
 \end{tikzpicture}
 \end{center}
 
-Mỗi nút bên trong cây
+Mỗi nút trong của cây
 tương ứng với một đoạn của mảng
 có kích thước là một luỹ thừa của hai.
-Trong cây ở trên, giá trị của mỗi nút bên trong
-là một tổng của các giá trị tương ứng của mảng,
-và nó có thể được tính bằng tổng của
-giá trị của nút con trái và phải của nó.
+Trong cây ở trên, giá trị của mỗi nút trong
+là tổng các giá trị trong đoạn tương ứng của mảng.
+Giá trị này có thể được tính bằng cách lấy tổng
+giá trị của các nút con trái và phải của nó.
 
-Nhận thấy rằng bất kỳ đoạn $[a,b]$ nào
+Ta thấy, đoạn $[a,b]$ bất kỳ
 có thể được chia thành $O(\log n)$ đoạn
-có các giá trị được lưu vào các nút của cây.
+có tổng được lưu vào các nút trong cây.
 Ví dụ, xét đoạn [2,7]:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -872,8 +871,7 @@ Ví dụ, xét đoạn [2,7]:
 \end{tikzpicture}
 \end{center}
 Ở đây $\texttt{sum}_q(2,7)=6+3+2+7+2+6=26$.
-Trong trường hợp này, hai nút sau của cây 
-tương ứng với đoạn:
+Trong trường hợp này, đoạn tương ứng với hai nút sau của cây:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -916,20 +914,18 @@ Vì vậy, một cách khác để tính tổng là $9+17=26$.
 
 Khi tổng được tính bằng các nút 
 ở vị trí cao nhất có thể ở trong cây,
-có tối đa hai nút trên mỗi bậc
-của cây là được cần tới.
-Vì vậy, tổng số nút
-là $O(\log n)$
+tại mỗi bậc của cây ta chỉ sử dụng tối đa hai nút.
+Vì vậy, số lượng nút tương ứng với đoạn bất kỳ là $O(\log n)$
 
-Sau một lần cập nhật mảng,
+Sau mỗi lần cập nhật mảng,
 ta cần cập nhật hết các nút
-có giá trị phụ thuộc vào giá trị được cập nhật.
-Điều này có thể làm được bằng cách duyệt trên đường đi
-từ phần tử được cập nhật của mảng đến nút trên cùng
+có giá trị phụ thuộc vào phần tử được thay đổi.
+Chúng ta làm điều này bằng cách duyệt đường đi
+từ phần tử mảng được cập nhật đến nút gốc
 và cập nhật các nút trên đường đi.
 
 Hình ảnh sau đây cho thấy những nút nào của cây 
-thay đổi nếu giá trị 7 của mảng thay đổi:
+thay đổi nếu số 7 thay đổi:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -971,23 +967,23 @@ thay đổi nếu giá trị 7 của mảng thay đổi:
 \end{tikzpicture}
 \end{center}
 
-Đường đi từ vị trí thấp nhất và cao nhất
+Đường đi từ dưới lên trên cùng
 luôn chứa $O(\log n)$ nút,
 vì vậy mỗi lần cập nhật thay đổi $O(\log n)$ nút trong cây.
 
 \subsubsection{Cài đặt}
 
-Ta lưu một cây phân đoạn như một mảng
+Ta lưu cây phân đoạn dưới dạng một mảng
 gồm $2n$ phần tử với $n$ là kích thước của
 mảng ban đầu và là một luỹ thừa của hai.
-Các nút của cây được lưu từ đầu đến cuối:
+Các nút của cây được lưu từ trên xuống dưới:
 $\texttt{tree}[1]$ là nút trên cùng,
 $\texttt{tree}[2]$ và $\texttt{tree}[3]$
 là các con của nó, và cứ như thế.
 Cuối cùng, các giá trị từ $\texttt{tree}[n]$
 đến $\texttt{tree}[2n-1]$ tương ứng với 
-các giá trị của mảng ban đầu
-ở bậc thấp nhất của cây.
+các giá trị của mảng ban đầu, 
+nằm ở bậc thấp nhất của cây.
 
 Ví dụ, cây phân đoạn
 \begin{center}
@@ -1067,16 +1063,16 @@ Ví dụ, cây phân đoạn
 \node at (14.5,1.4) {$15$};
 \end{tikzpicture}
 \end{center}
-Sử dụng các biểu diễn này,
+Sử dụng cách biểu diễn này,
 cha của $\texttt{tree}[k]$
 là $\texttt{tree}[\lfloor k/2 \rfloor]$,
 và các con của nó là $\texttt{tree}[2k]$ 
 và $\texttt{tree}[2k+1]$.
-Lưu ý rằng điều này suy ra rằng vị trí của một nút
+Lưu ý rằng điều này dẫn tới chỉ số của một nút
 là chẵn nếu nó là con trái và lẻ nếu nó là con phải.
 
 Hàm sau đây 
-tính giá trị của $\texttt{sum}_q(a,b)$:
+tính giá trị $\texttt{sum}_q(a,b)$:
 \begin{lstlisting}
 int sum(int a, int b) {
     a += n; b += n;
@@ -1089,15 +1085,13 @@ int sum(int a, int b) {
     return s;
 }
 \end{lstlisting}
-Hàm duy trì một đoạn
-ban đầu là $[a+n,b+n]$.
+Hàm duy trì một đoạn, ban đầu đặt là $[a+n,b+n]$.
 Sau đó, ở mỗi bước, đoạn được dịch chuyển
-đến bậc cao hơn trong cây,
-và trước đó, các giá trị của các nút không
-thuộc về đoạn cao hơn và cộng vào tổng.
+đến bậc cao hơn trong cây.
+Trước khi chuyển lên, giá trị của những nút không
+thuộc vào đoạn cao hơn được cộng vào tổng.
 
-Hàm sau đây tăng giá trị của mảng
-tại vị trí $k$ lên $x$:
+Hàm sau tăng giá trị tại vị trí $k$ của mảng thêm $x$:
 \begin{lstlisting}
 void add(int k, int x) {
     k += n;
@@ -1109,28 +1103,25 @@ void add(int k, int x) {
 \end{lstlisting}
 Đầu tiên hàm cập nhật giá trị
 ở bậc thấp nhất của cây.
-Sau đó, hàm cập nhật các giá trị của tất cả
-các nút bên trong cây, cho đến khi nó đến
-được nút trên cùng của cây.
+Sau đó, hàm cập nhật tất cả giá trị của các nút trong của cây, 
+cho đến khi kết thúc đến tại nút gốc trên cùng.
 
-Cả hai hàm trên làm việc
-trong độ phức tạp $O(\log n)$, bởi vì một cây phân đoạn
-gồm $n$ nút chứa $O(\log n)$ bậc,
-và các hàm dịch lên một bậc cao hơn 
-ở trong cây tại mỗi bước.
+Cả hai hàm trên có độ phức tạp $O(\log n)$, 
+vì một cây phân đoạn $n$ nút có $O(\log n)$ bậc,
+và trong cài đặt, tại mỗi bước các hàm dịch lên một bậc.
 
 \subsubsection{Các truy vấn khác}
 
-Cây phân đoạn có thể hỗ trợ tất cả các truy vấn trên đoạn
-mà nó có thể được chia từ một đoạn thành hai thành phần,
-tính kết quả độc lập cho cả hai phần
-và sau đó kết hợp một cách hiệu quả các kết quả.
-Ví dụ của những truy vấn đó là
-giá trị nhỏ nhất, lớn nhất, ước chung lớn nhất,
-và các phép tính trên bit and, or và xor.
+Cây phân đoạn có thể hỗ trợ mọi loại truy vấn đoạn
+nếu truy vấn đó có thể chia được thành hai phần,
+tính kết quả độc lập cho từng phần
+và có cách làm hiệu quả để kết hợp kết quả các phần lại với nhau.
+Ví dụ của những truy vấn dạng này là
+truy vấn nhỏ nhất, lớn nhất, truy vấn ước chung lớn nhất,
+và các toán tử bit là and, or và xor.
 
 Ví dụ, cây phân đoạn sau đây 
-hỗ trợ các truy vấn giá trị nhỏ nhất:
+hỗ trợ các truy vấn tìm giá trị nhỏ nhất:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1171,25 +1162,25 @@ hỗ trợ các truy vấn giá trị nhỏ nhất:
 \end{tikzpicture}
 \end{center}
 
-Trong trường hợp này, tất cả các nút của cây chúa
+Trong trường hợp này, tất cả các nút của cây chứa
 giá trị nhỏ nhất trong đoạn tương ứng của mảng.
 Nút trên cùng của cây chứa giá trị nhỏ nhất
 của toàn bộ mảng.
 Các thao tác có thể được cài đặt như trước đó,
-nhưng thay vì tổng, ta tính giá trị nhỏ nhất.
+nhưng thay vì tính tổng, ta tính giá trị nhỏ nhất.
 
-Cấu trúc của cây phân đoạn còn cho phép ta
-sử dụng chặt nhị phân.
+Cấu trúc của cây phân đoạn còn cho phép ta tìm kiếm nhị phân
+để xác định vị trí các phần tử.
+Ví dụ, nếu cây hỗ trợ các truy vấn nhỏ nhất,
+ta có thể tìm vị trí của phần tử có giá trị nhỏ nhất đó trong độ phức tạp $O(\log n)$.
 
-Ví dụ, nếu cây hỗ trợ các truy vấn giá trị nhỏ nhất,
-ta có thể tìm vị trí của một phần tử có giá trị nhỏ nhất. Trên cây phân đoạn,
-ta sẽ tìm ra đường đi từ gốc, đến nút lá của một phần tử nhỏ nhất.
-
+Ở cây phân đoạn trên, ta tìm vị trí của phần tử có giá trị nhỏ nhất là 1
+bằng cách lần theo đường đi từ gốc xuống đến nút lá.
+% OK đoạn này bổ sung và giải thích thêm thuật toán
 Tại nút $r$ không phải là lá, có hai nút con là $a$ và $b$. Nếu
-$ \texttt{tree}[a] < \texttt{tree}[b] $ thì ta có lá của phần tử nhỏ nhất sẽ nằm trong cây con nút $a$.
-Trường hợp còn lại ta xét cây con nút $b$.
-
-Độ phức tạp của thuật toán là $O(\log(n))$ do độ cao của cây phân đoạn khoảng $\log_{2}(n)$.
+$ \texttt{tree}[a] < \texttt{tree}[b] $ phần tử nhỏ nhất sẽ nằm trong cây con nút $a$,
+ngược lại ở trong nút $b$. Ta đi xuống nhánh con tương ứng.
+% Độ phức tạp của thuật toán là $O(\log(n))$ do cây phân đoạn có độ cao $\log_{2}(n)$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1234,36 +1225,34 @@ Trường hợp còn lại ta xét cây con nút $b$.
 \end{tikzpicture}
 \end{center}
 
-\section{Các kỹ thuật bổ sung}
+\section{Một số kỹ thuật khác}
 
 \subsubsection{Nén chỉ số}
 
 Một giới hạn trong các cấu trúc dữ liệu được
-xây dựng dựa trên một mảng đó là
+xây dựng dựa trên mảng đó là
 các phần tử được đánh chỉ số bằng
 các số nguyên liên tiếp.
-Khó khăn xảy ra khi các chỉ số lớn 
-được cần đến.
+Vấn đề phát sinh khi cần dùng đến các chỉ số lớn .
 Ví dụ, nếu ta muốn sử dụng chỉ số $10^9$,
-mảng cần chứa $10^9$
-phần tử yêu cầu một lượng lớn bộ nhớ.
+mảng cần chứa được $10^9$ phần tử,
+điều này đòi hỏi một lượng bộ nhớ quá lớn.
 
 \index{nén chỉ số}
 
 Tuy nhiên, ta thường có thể vượt qua giới hạn này
 bằng cách \key{nén chỉ số},
-với các chỉ số ban đầu được thay thế
-bằng các chỉ số $1,2,3,$ v.v.
-Điều này có thể làm được nếu ta biết trước hết tất cả các chỉ số
+trong đó các chỉ số ban đầu được thay thế
+bởi các số $1,2,3,$ v.v.
+Ta chỉ làm được điều này nếu biết trước tất cả các chỉ số
 cần dùng trong thuật toán.
 
-Ý tưởng đó là thay thế mỗi chỉ số ban đầu $x$
-bằng $c(x)$ với $c$ là một hàm 
-nén các chỉ số.
-Ta cần thứ tự của các chỉ số
-không thay đổi, nên nếu $a<b$, thì $c(a)<c(b)$.
-Điều này cho phép ta thực hiện các truy vấn một các thuận tiện
-ngay cả khi các chỉ số được nén.
+Ý tưởng của cách làm này là thay thế mỗi chỉ số ban đầu $x$
+thành $c(x)$ với $c$ là một hàm nén chỉ số.
+Ta cần bảo toàn thứ tự của các chỉ số, 
+nếu $a<b$, thì $c(a)<c(b)$.
+Điều này cho phép ta thực hiện các truy vấn một cách thuận tiện
+ngay cả khi các chỉ số đã được nén.
 
 Ví dụ, nếu các chỉ số ban đầu là
 $555$, $10^9$ và $8$, các chỉ số mới là:
@@ -1283,21 +1272,18 @@ hỗ trợ các truy vấn trên đoạn và cập nhật
 các giá trị riêng lẻ.
 Bây giờ ta xét một tình huống ngược lại,
 khi mà ta cần cập nhật các đoạn và
-lấy các giá trị riêng lẻ.
-Ta tập trung vào một thao tác tăng tất cả
+truy vấn các giá trị riêng lẻ.
+Ta xét thao tác tăng tất cả
 các phần tử trong một đoạn $[a,b]$ lên $x$.
 
-\index{dãy chênh lệch}
+\index{mảng hiệu}
 
-Thật ngạc nhiên, ta có thể sử dụng các cấu trúc dữ liệu
-được trình bày trong chương này cho tình huống này.
-Để làm được điều này, ta xây dựng một \key{mảng chênh lệch}
-có các giá trị chỉ ra
-độ chênh lệch giữa hai giá trị liên tiếp
+Ngạc nhiên thay, ta chỉ cần sử dụng các cấu trúc dữ liệu
+được trình bày trước đó trong chương này cho tình huống này.
+Để làm được điều này, ta xây dựng một \key{mảng hiệu}
+có giá trị là hiệu hai giá trị liên tiếp
 trong mảng ban đầu.
-Vì vậy, mảng ban đầu là 
-mảng tổng tiền tố của
-dãy chênh lệch.
+Do đó, mảng ban đầu chính là mảng tổng tiền tố của mảng hiệu.
 Ví dụ, xét mảng sau đây:
 
 \begin{center}
@@ -1326,7 +1312,7 @@ Ví dụ, xét mảng sau đây:
 \end{tikzpicture}
 \end{center}
 
-Mảng chênh lệch của mảng trên là như sau:
+Mảng hiệu của mảng trên:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -1354,18 +1340,17 @@ Mảng chênh lệch của mảng trên là như sau:
 \end{center}
 
 Ví dụ, giá trị 2 tại vị trí 6 trong mảng ban đầu
-tương ứng với tổng $3-2+4-3=2$ trong mảng chêch lệch.
+tương ứng với tổng $3-2+4-3=2$ trong mảng hiệu.
 
-Lợi ích của mảng chênh lệch đó
+Lợi ích của mảng hiệu đó
 là ta có thể cập nhật một đoạn
 trong mảng ban đầu bằng cách thay đổi
-chỉ hai phần tử trong mảng chênh lệch.
+chỉ hai phần tử trong mảng hiệu.
 Ví dụ, nếu ta muốn tăng các giá trị
-ở giữa vị trí 1 và 4 của mảng ban đầu lên 5,
-nó là đủ để tăng 
-giá trị của mảng chênh lệch ở vị trí 1 lên 5
+ở từ vị trí 1 tới 4 của mảng ban đầu lên 5,
+chỉ cần tăng giá trị của mảng hiệu tại vị trí 1 lên 5
 và giảm giá trị ở vị trí 5 xuống 5.
-Kết quả là như sau:
+Kết quả như sau:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -1395,13 +1380,12 @@ Kết quả là như sau:
 Tổng quát hơn, để tăng các giá trị
 trong đoạn $[a,b]$ lên $x$,
 ta tăng giá trị tại vị trí $a$ lên $x$
-và giảm giá trị tại vị trí $b+1$ xuống $x$.
+và giảm giá trị tại vị trí $b+1$ đi $x$.
 Vì vậy, ta chỉ cần cập nhật các giá trị riêng lẻ
 và xử lý các truy vấn tính tổng,
-vậy nên ta có thể sử dựng một cây chỉ số nhị phân hoặc một cây phân đoạn.
+nên có thể sử dụng cây chỉ số nhị phân hoặc cây phân đoạn.
 
-Một vấn đề khó hơn đó là hỗ trợ cho cả
-các truy vấn trên đoạn và cập nhật đoạn.
-Ở chương 28 ta sẽ thấy điều này hoàn toàn khả thi.
+Một bài toán khó hơn là giải quyết cả truy vấn đoạn lẫn cập nhật đoạn.
+Ở Chương 28 ta sẽ thấy ngay cả điều này vẫn khả thi.
 
 
