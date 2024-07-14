@@ -72,12 +72,13 @@ vector<int> v = {2,4,2,5,1};
 
 Một cách khác dùng để tạo mảng là cho sẵn số lượng phần tử, và giá trị ban đầu của mỗi phần tử:
 
+% // kích thước 10, giá trị ban đầu 0
 \begin{lstlisting}
-// kích thước 10, giá trị ban đầu 0
+// size 10, initial value 0
 vector<int> v(10);
 \end{lstlisting}
 \begin{lstlisting}
-// kích thước 10, giá trị ban đầu 5
+// size 10, initial value 5
 vector<int> v(10, 5);
 \end{lstlisting}
 
@@ -212,7 +213,7 @@ Hàm \texttt{count} kiểm tra xem liệu một khóa có tồn tại trong ánh
 % if a key exists in a map:
 \begin{lstlisting}
 if (m.count("aybabtu")) {
-    // khóa có tồn tại
+    // key exists
 }
 \end{lstlisting}
 Đoạn mã dưới đây in ra toàn bộ các khóa và giá trị của một ánh xạ:

@@ -1,16 +1,20 @@
 \chapter{Truy vấn trên đoạn}
 
-\index{range query}
-\index{sum query}
-\index{minimum query}
-\index{maximum query}
+% \index{range query}
+% \index{sum query}
+% \index{minimum query}
+% \index{maximum query}
+\index{truy vấn trên đoạn}
+\index{truy vấn tổng}
+\index{truy vấn giá trị nhỏ nhất}
+\index{truy vấn giá trị lớn nhất}
 
-Trong chương này, chúng ta sẽ nói về các cấu trúc dữ liệu 
-cho phép xử lý các truy vấn trên đoạn.
+Trong chương này, chúng ta thảo luận các cấu trúc dữ liệu 
+cho phép xử lý các truy vấn đoạn.
 Trong một \key{truy vấn trên đoạn},
 nhiệm vụ của chúng ta là tính toán một giá trị
-dựa vào một mảng con của một mảng.
-Các truy vấn trên đoạn điển hình là:
+từ một đoạn con liên tiếp của mảng cho trước.
+Các truy vấn đoạn điển hình là:
 \begin{itemize}
 \item $\texttt{sum}_q(a,b)$: tính tổng các giá trị trong đoạn $[a,b]$
 \item $\texttt{min}_q(a,b)$: tìm giá trị nhỏ nhất trong đoạn $[a,b]$
@@ -46,7 +50,8 @@ Ví dụ, xét đoạn $[3,6]$ trong dãy sau:
 Trong trường hợp này, $\texttt{sum}_q(3,6)=14$,
 $\texttt{min}_q(3,6)=1$ và $\texttt{max}_q(3,6)=6$.
 
-Một cách đơn giản để xử lý các truy vấn trên đoạn là sử dụng vòng lặp duyệt hết tất cả các giá trị của mảng trong một đoạn.
+Một cách đơn giản để xử lý các truy vấn trên đoạn là sử dụng vòng lặp 
+duyệt hết tất cả các giá trị trong đoạn đó.
 Ví dụ, hàm dưới đây có thể
 được sử dụng để xử lý các truy vấn tổng trên một đoạn:
 
@@ -69,12 +74,12 @@ sẽ bị chậm. Nhưng may mắn là có những cách xử lý các truy vấ
 
 \section{Truy vấn mảng tĩnh}
 
-Chúng ta đầu tiên tập trung vào một tình huống khi mà
-mảng là \emph{tĩnh}, tức là
-các giá trị của mảng không bao giờ được cập nhật ở các truy vấn.
-Trong trường hợp này, một cách đủ tốt đó là xây dựng
-một cấu trúc mảng tĩnh có thể cho chúng ta biết
-kết quả của các truy vấn có thể.
+Chúng ta đầu tiên tập trung vào tình huống khi
+mảng \emph{tĩnh}, tức
+các giá trị của mảng không cập nhật giữa các truy vấn.
+Trong trường hợp này, chỉ cần xây dựng
+một cấu trúc dữ liệu tĩnh có thể cho biết
+đáp án của mọi truy vấn có thể có.
 
 \subsubsection{Truy vấn tổng}
 
@@ -82,9 +87,9 @@ kết quả của các truy vấn có thể.
 
 Chúng ta có thể dễ dàng xử lý các truy vấn tổng trên một mảng tĩnh
 bằng cách xây dựng một \key{mảng tổng tiền tố}.
-Mỗi giá trị của mảng tổng tiền tố bằng
-tổng các giá trị trong mảng ban đầu cho đến vị trí đó,
-tức là, giá trị ở vị trí $k$ là $\texttt{sum}_q(0,k)$.
+Mỗi vị trí trong mảng tổng tiền tố có giá trị bằng với
+tổng các giá trị trong mảng gốc từ vị trí đầu tiên đến vị trí đó.
+Nói cách khác, giá trị ở vị trí $k$ là $\texttt{sum}_q(0,k)$.
 Mảng tổng tiền tố có thể được xây dựng trong độ phức tạp $O(n)$.
 
 Ví dụ, xét mảng sau:
@@ -143,8 +148,8 @@ Mảng tổng tiền tố tương ứng như sau:
 \end{center}
 Bởi vì mảng tổng tiền tố chứa tất cả các giá trị
 của $\texttt{sum}_q(0,k)$,
-chúng ta có thể tính toán bất kỳ giá trị nào của
-$\texttt{sum}_q(a,b)$ trong độ phức tạp $O(1)$ như sau:
+chúng ta có thể tính toán giá trị
+$\texttt{sum}_q(a,b)$ bất kỳ trong độ phức tạp $O(1)$ như sau:
 \[ \texttt{sum}_q(a,b) = \texttt{sum}_q(0,b) - \texttt{sum}_q(0,a-1)\]
 Bằng việc định nghĩa $\texttt{sum}_q(0,-1)=0$,
 công thức trên vẫn đúng khi $a=0$.
@@ -209,9 +214,9 @@ Vì vậy, $\texttt{sum}_q(3,6)=\texttt{sum}_q(0,6)-\texttt{sum}_q(0,2)=27-8=19$
 Việc tổng quát hoá ý tưởng này lên chiều cao hơn 
 là hoàn toàn khả thi.
 Ví dụ, chúng ta có thể xây dựng một mảng tổng tiền tố 
-hai chiều và nó có thể được sử dụng để tính 
+hai chiều có thể được dùng để tính 
 tổng của bất kỳ hình chữ nhật con nào trong độ phức tạp $O(1)$.
-Mỗi tổng trong một mảng tương ứng với một đoạn con
+Mỗi tổng trong mảng này tương ứng với tổng một hình chữ nhật con
 bắt đầu từ góc trái trên của mảng.
 
 \begin{samepage}
@@ -233,8 +238,7 @@ bằng công thức
 \[S(A) - S(B) - S(C) + S(D),\]
 với $S(X)$ là tổng các giá trị
 trong một mảng con hình chữ nhật
-bắt đầu từ góc trái trên
-đến vị trí của $X$.
+nằm từ góc trái trên đến vị trí ô $X$.
 
 \subsubsection{Truy vấn giá trị nhỏ nhất}
 
@@ -245,7 +249,7 @@ hơn các truy vấn tổng.
 Mặc dù vậy, có một phương pháp tiền xử lý
 trong độ phức tạp $O(n \log n)$ khá đơn giản
 và sau đó chúng ta có thể trả lời bất kỳ
-truy vấn giá trị nhỏ nhất nào trong đô phức tạp $O(1)$\footnote{
+truy vấn giá trị nhỏ nhất nào trong độ phức tạp $O(1)$\footnote{
 Kỹ thuật này đã được giới thiệu trong \cite{ben00} và đôi khi
 được gọi là phương pháp \key{bảng thưa}.
 Ngoài ra còn có các kỹ thuật tinh vi hơn \cite{fis06} với
@@ -340,16 +344,16 @@ là các luỹ thừa của hai.
 Các giá trị được tính toán hiệu quả
 bằng công thức truy hồi
 \[\texttt{min}_q(a,b) = \min(\texttt{min}_q(a,a+w-1),\texttt{min}_q(a+w,b)),\]
-void $b-a+1$ là một luỹ thừa của hai và $w=(b-a+1)/2$.
-Tính hết tất cả các giá trị với độ phức tạp $O(n \log n)$.
+với $b-a+1$ là một luỹ thừa của hai và $w=(b-a+1)/2$.
+Việc tính toán tất cả các giá trị có độ phức tạp $O(n \log n)$.
 
-Sau đó, bất kỳ giá trị $\texttt{min}_q(a,b)$ nào đều có thể được tính
-trong độ phức tạp $O(1)$ bằng giá trị nhỏ nhất của hai giá trị tiền xử lý.
+Sau đó, bất kỳ giá trị $\texttt{min}_q(a,b)$ nào đều có thể tính được
+trong độ phức tạp $O(1)$ bằng cách lấy số nhỏ hơn trong hai giá trị đã tiền xử lý.
 Gọi $k$ là luỹ thừa của hai lớn nhất không vượt quá $b-a+1$.
 Chúng ta có thể tính giá trị của $\texttt{min}_q(a,b)$ bằng công thức
 \[\texttt{min}_q(a,b) = \min(\texttt{min}_q(a,a+k-1),\texttt{min}_q(b-k+1,b)).\]
-Trong công thức trên, đoạn $[a,b]$ được xem là hợp bởi
-đoạn $[a,a+k-1]$ và $[b-k+1,b]$, cả hai đoạn đều có độ dài $k$.
+Trong công thức trên, đoạn $[a,b]$ được xem là phần hợp giữa hai
+đoạn $[a,a+k-1]$ và $[b-k+1,b]$, mỗi đoạn đều có độ dài $k$.
 
 Ví dụ, xét đoạn $[1,6]$:
 \begin{center}
@@ -381,7 +385,7 @@ Ví dụ, xét đoạn $[1,6]$:
 và luỹ thừa của hai lớn nhất mà
 không vượt quá 6 là 4.
 Vì vậy đoạn $[1,6]$ là 
-hợp bởi hai đoạn $[1,4]$ và $[3,6]$:
+hợp của hai đoạn $[1,4]$ và $[3,6]$:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \fill[color=lightgray] (1,0) rectangle (5,1);
@@ -439,11 +443,13 @@ ta kết luận rằng $\texttt{min}_q(1,6)=1$.
 \section{Cây chỉ số nhị phân}
 
 \index{cây chỉ số nhị phân}
-\index{Fenwick tree}
+\index{cây Fenwick}
+% \index{Fenwick tree}
 
-Một \key{cây chỉ số nhị phân} hoặc \key{Fenwick tree}\footnote{Cấu trúc cây chỉ số nhị phân được trình bày bởi P. M. Fenwick vào năm 1994\cite{fen94}.}
-có thể thấy một biến thể động của một mảng tổng tiền tố.
-Nó hỗ trợ hai thao tác độ phức tạp $O(\log n)$ trên một mảng:
+Một \key{cây chỉ số nhị phân} hoặc \key{cây Fenwick}
+\footnote{Cấu trúc cây chỉ số nhị phân được đề xuất bởi P. M. Fenwick vào năm 1994\cite{fen94}.}
+có thể được xem như là một biến thể ''động'' của một mảng tổng tiền tố.
+Nó hỗ trợ hai thao tác sau trên mảng với độ phức tạp $O(\log n)$:
 xử lý truy vấn tổng trên một đoạn và cập nhật một giá trị.
 
 Lợi ích của một cây chỉ số nhị phân đó
@@ -461,8 +467,8 @@ Trong phần này ta giả định rằng tất cả các mảng đều được
 đánh chỉ số từ một, bởi vì nó giúp cho việc cài đặt dễ dàng hơn.
 
 Gọi $p(k)$ là luỹ thừa của hai lớn nhất 
-là ước của $k$.
-Ta lưu một cây chỉ số nhị phân như một mảng \texttt{tree} 
+mà là ước của $k$.
+Ta lưu một cây chỉ số nhị phân dưới dạng một mảng \texttt{tree} 
 sao cho
 \[ \texttt{tree}[k] = \texttt{sum}_q(k-p(k)+1,k),\]
 Tức là, mỗi vị trí $k$ chứa tổng của các giá trị
@@ -524,8 +530,10 @@ Cây chỉ số nhị phân tương ứng như sau:
 \end{center}
 
 Hình sau cho thấy rõ hơn
-cách mỗi giá trị trong một cây chỉ số nhị phân
-tương ứng với một đoạn trong mảng ban đầu:
+mối tương quan giữa mỗi phần tử trong cây chỉ số nhị phân 
+với một đoạn con tương ứng trong mảng ban đầu:
+% cách mỗi giá trị trong một cây chỉ số nhị phân
+% tương ứng với một đoạn trong mảng ban đầu:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -571,12 +579,12 @@ tương ứng với một đoạn trong mảng ban đầu:
 \end{center}
 
 Sử dụng cây chỉ số nhị phân,
-bất kỳ giá trị của $\texttt{sum}_q(1,k)$
-có thể được tính trong độ phức tạp $O(\log n)$,
-bởi vì một đoạn $[1,k]$ luôn có thể được chia thành
-$O(\log n)$ đoạn với các tổng được lưu trong cây.
+mọi giá trị $\texttt{sum}_q(1,k)$ đều
+có thể tính được trong độ phức tạp $O(\log n)$,
+bởi vì một đoạn $[1,k]$ bất kỳ luôn có thể được chia thành
+$O(\log n)$ đoạn mà tổng của chúng được lưu trong cây.
 
-Ví dụ, đoạn $[1,7]$ chứa các đoạn sau:
+Ví dụ, đoạn $[1,7]$ tách thành các đoạn nhỏ như sau:
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
 \draw (0,0) grid (8,1);
@@ -623,13 +631,13 @@ Vì vây, ta có thể tính giá trị tổng tương ứng như sau:
 \[\texttt{sum}_q(1,7)=\texttt{sum}_q(1,4)+\texttt{sum}_q(5,6)+\texttt{sum}_q(7,7)=16+7+4=27\]
 
 để tính giá trị $\texttt{sum}_q(a,b)$ với $a>1$,
-ta có thể sử dụng kĩ thuật đã dùng trong mảng tổng tiền tố:
+ta có thể sử dụng một mẹo như đã dùng trong mảng tổng tiền tố:
 \[ \texttt{sum}_q(a,b) = \texttt{sum}_q(1,b) - \texttt{sum}_q(1,a-1).\]
 Vì ta có thể tính cả $\texttt{sum}_q(1,b)$
 và $\texttt{sum}_q(1,a-1)$ trong độ phức tạp $O(\log n)$,
-tổng độ phức tạp là $O(\log n)$.
+độ phức tạp tổng là $O(\log n)$.
 
-Sau đó, sau khi cập nhật một giá trị của mảng ban đầu,
+Do đó, mỗi khi cập nhật một giá trị của mảng ban đầu,
 một vài giá trị trong cây chỉ số nhị phân
 sẽ được cập nhật.
 Ví dụ, nếu giá trị tại vị trí 3 thay đổi,
@@ -677,16 +685,18 @@ giá trị tổng của các đoạn sau sẽ thay đổi:
 \end{tikzpicture}
 \end{center}
 
-Bởi vì mỗi phần tử của mảng thuộc $O(\log n)$
+Bởi vì mỗi phần tử của mảng thuộc vào $O(\log n)$
 đoạn trong cây chỉ số nhị phân,
-các giá trị trong cây được cập nhật trong độ phức tạp $O(\log n)$.
+ta chỉ cần cập nhật $O(\log n)$ giá trị trên cây 
+trong mỗi truy vấn.
+% giá trị trong cây được cập nhật trong độ phức tạp 
 
 \subsubsection{Cài đặt}
 
 Các phép tính trong một cây chỉ số nhị phân có thể
 được cài đặt hiệu quả bằng các phép tính bit.
-Điểm mấu chốt đó là chúng ta có thể
-tính bất kỳ giá trị $p(k)$ bằng công thức
+Điểm mấu chốt cần biết đó là ta có thể
+tính $p(k)$ bất kỳ bằng công thức
 \[p(k) = k \& -k.\]
 
 Hàm sau đây tính giá trị của $\texttt{sum}_q(1,k)$:
@@ -714,8 +724,8 @@ void add(int k, int x) {
 \end{lstlisting}
 
 Độ phức tạp tính toán của cả hai hàm là
-$O(\log n)$, bởi vì các hàm truy cập đến $O(\log n)$
-giá trị của cây chỉ số nhị phân, và mỗi bước
+$O(\log n)$, bởi vì các hàm truy cập $O(\log n)$
+giá trị trên cây chỉ số nhị phân, và mỗi bước
 chuyển đến vị trí tiếp theo tốn độ phức tạp $O(1)$.
 
 \section{Cây phân đoạn}
