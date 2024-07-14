@@ -240,7 +240,7 @@ Trường hợp khác, giả sử rằng ta dùng thuật toán 2 cho kí tự $
 Vì có nhiều nhất là $\sqrt n$ kí tự như vậy,
 nên việc tính toán cho tất cả kí tự này cũng mất độ phức tạp $O(n \sqrt n)$.
 
-\subsubsection{Xử lí (truy vấn) theo từng đợt}
+\subsubsection{Xử lí (truy vấn) theo từng cụm}
 
 Bài toán tiếp theo mà ta xem xét cũng liên quan tới
 một bảng 2 chiều gồm $n$ ô.
@@ -278,26 +278,23 @@ Tiếp đến, ta tô màu ô đó thành đen:
 
 Xem xét hai thuật toán dưới đây:
 
-\emph{Thuật toán 1:} Dùng duyệt theo chiều sâu
-để tính cho mỗi ô trắng khoảng cách tới ô đen gần nó nhất.
-Điều này tốn độ phức tạp $O(n)$, và sau khi duyệt,
-ta có thể biết khoảng cách tối thiểu từ một ô trắng bất kì tới một ô đen
-trong độ phức tạp $O(1)$.
+\emph{Thuật toán 1:} Dùng duyệt theo chiều sâu (với tập đỉnh xuất phát là tất cả ô đen)
+để tính khoảng cách đến ô đen gần nhất cho tất cả các ô trên bảng.
+Thuật toán chạy trong độ phức tạp $O(n)$.
 
 \emph{Thuật toán 2:} Duy trì danh sách của các ô đã được tô đen, 
-tại mỗi thao tác ta duyệt qua toàn bộ danh sách này 
-rồi sau đó thêm ô đen mới vào danh sách.
-Mỗi thao tác sẽ mất độ phức tạp $O(k)$ trong đó $k$ là độ dài danh sách.
+tại mỗi thao tác ta duyệt qua tất cả các ô đen trong danh sách, để tìm ô đen gần nhất.
+Thuật toán chạy trong độ phức tạp $O(k)$ cho mỗi thao tác, trong đó $k$ là độ dài danh sách.
 
 Chúng ta hợp nhất hai thuật toán trên bằng cách
 chia các thao tác thành 
-$O(\sqrt n)$ \emph{nhóm}, mỗi nhóm bao gồm
+$O(\sqrt n)$ \emph{cụm} liên tiếp, mỗi cụm bao gồm
 $O(\sqrt n)$ thao tác.
-Vào lúc bắt đầu mỗi nhóm,
+Vào lúc bắt đầu mỗi cụm,
 ta thực hiện thuật toán 1.
 Sau đó, ta dùng thuật toán 2 để tính toán cho mỗi thao tác
-trong nhóm.
-Ta sẽ xóa danh sách tạo bởi thuật toán 2 mỗi khi xử lý xong một nhóm.
+trong cụm.
+Ta sẽ xóa danh sách tạo bởi thuật toán 2 mỗi khi xử lý xong một cụm liên tiếp.
 Trong mỗi thao tác,
 khoảng cách tối thiểu tới một ô đen
 phải là kết quả của thuật toán 1
@@ -307,23 +304,26 @@ Thuật toán kết hợp có độ phức tạp
 $O(n \sqrt n)$.
 Lí do thứ nhất là, thuật toán 1 được thực thi $O(\sqrt n)$ lần,
 và mỗi lần như vậy tốn thời gian $O(n)$.
-Thứ hai, khi dùng thuật toán 2 trong mỗi nhóm,
+Thứ hai, khi dùng thuật toán 2 trong mỗi cụm,
 danh sách chỉ bao gồm $O(\sqrt n)$ ô
 (bởi vì ta xóa danh sách sau khi xử lí xong mỗi nhóm)
 do đó mỗi thao tác sẽ chỉ tốn thời gian $O(\sqrt n)$.
 
 % Integer Partition
-\section{Tổng các số nguyên (phân biệt)}
+\section{Phân hoạch số}
+
+Sự phân hoạch của một số nguyên dương $n$ là cách viết số đó dưới
+dạng tổng của các số nguyên dương.
 
 Một vài thuật toán chia căn được xây dựng dựa trên quan sát:
-nếu một số nguyên dương $n$ được biểu diễn thành tổng của các số nguyên dương,
-tổng như thế sẽ chứa nhiều nhất
-$O(\sqrt n)$ số \emph{phân biệt}. 
-Lý do cho điều này là để xây dựng 
-một tổng chứa nhiều giá trị khác nhau nhất, ta nên chọn những số \emph{nhỏ}.
-Nếu ta chọn những số $1,2,\ldots,k$, tổng tạo được sẽ là
-\[\frac{k(k+1)}{2}.\]
-Do đó, số lượng giá trị phân biệt tối đa là $k = O(\sqrt n)$.
+phân hoạch của $n$ chỉ tồn tại nhiều nhất $O(\sqrt n)$ số \emph{phân biệt}. 
+
+Dễ dàng chứng minh tính chất này. Giả sử phân hoạch của $n$ có $k$ số phân biệt,
+ta có:
+$$n \ge \frac{k(k+1)}{2}$$
+bởi vì tổng của $k$ số nguyên dương phân biệt không bé hơn tổng của $k$ số nguyên dương đầu tiên.
+Từ đó suy ra, $k \le \sqrt{2n}$.
+
 Tiếp sau đây, chúng ta sẽ thảo luận hai bài toán có thể giải được hiệu quả dựa vào quan sát này.
 
 \subsubsection{Bài toán cái túi}
@@ -348,24 +348,35 @@ vấn đề có thể được giải quyết như sau:
 ta định nghĩa hàm $\texttt{possible}(x,k)$ có giá trị là 1
 nếu tổng $x$ có thể tạo được chỉ từ $k$ vật đầu tiên,
 và 0 nếu ngược lại.
-Bởi vì tổng cân nặng là $n$,
-có nhiều nhất $n$ vật do đó
-mọi giá trị của hàm có thể tính được trong thời gian $O(n^2)$ bằng quy hoạch động.
 
-Tuy nhiên, ta có thể làm thuật toán hiệu quả hơn 
-bằng cách tận dụng thực tế rằng có nhiều nhất $O(\sqrt n)$
-cân nặng \emph{khác nhau}. 
-Vì vậy, ta có thể xử lý theo từng nhóm, 
-mỗi nhóm chứa các vật có khối lượng bằng nhau.
-Ta có thể xử lí mỗi nhóm trong $O(n)$, từ đó cho ra thuật toán có độ phức tạp $O(n \sqrt n)$.
+Ta thấy trong trường hợp xấu nhất có thể có đến $n$ vật.
+Thuật toán chạy trong độ phức tạp $O(n^2)$.
 
-Ý tưởng là sử dụng một mảng lưu lại tổng các trọng số
-có thể tạo được từ các nhóm đã được xử lý trước đó. 
-Mảng chứa chứa $n$ phần tử: phần tử $k$ là 1 nếu tổng
-$k$ có thể tạo được và 0 nếu ngược lại.
-Để xử lý một nhóm, chúng ta quét mảng từ trái sang phải và ghi nhận 
-những tổng trọng số mới
-có thể tạo được bằng việc kết hợp nhóm này với các nhóm trước đó.
+Ta có thuật toán tối ưu hơn bằng cách sử dụng tính chất,
+do tổng khối lượng của tất cả các vật là $n$, nên có nhiều nhất
+$\sqrt{2n}$ cân nặng \emph{phân biệt} trong danh sách.
+
+Với mỗi cân nặng phân biệt, ta chỉ cần lưu lại số lần xuất hiện của nó, và tính toán hàm
+\begin{equation*}
+	f(i, s) = \begin{cases}
+		1, & \quad \text{nếu có thể tạo ra tổng $s$ từ $i$ cân nặng phân biệt đầu tiên}\\
+		0, & \quad \text{trường hợp còn lại}
+	\end{cases}
+\end{equation*}
+
+Gọi $w_i$, $cnt_i$ lần lượt là giá trị và số lần xuất hiện của cân nặng phân biệt thứ $i$ trong danh sách. Ta có công thức truy hồi
+\begin{equation*}
+	\begin{cases}
+		f(0, 0) = 1,\\
+		f(0, s) = 0, & \quad \forall s \ne 0\\
+		f(i, j) = 1, & \quad \exists 0 \le x \le cnt_i ~ \text{sao cho} ~ f(i - 1, j - x w_i) = 1, \quad \forall i > 0
+	\end{cases}
+\end{equation*}
+
+Gọi $g(i, j) = \sum_{x=0}^{cnt_i} f(i - 1, j - x w_i)$, ta có $f(i,j) = 1$ khi và chỉ khi $g(i,j) > 0$.
+Lại có $g(i, j + w_i) = g(i, j) + f(i - 1, j + w_i) - f(i - 1, j - cnt_i w_i)$.
+
+Từ đó ta có thuật toán chạy trong độ phức tạp $O(n \sqrt n)$.
 
 \subsubsection{Xây dựng xâu}
 
