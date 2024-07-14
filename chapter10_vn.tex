@@ -172,9 +172,10 @@ $x$ & = & 29 &   00000000000000000000000000011101 \\
 
 \index{Dịch chuyển bit}
 
-Phép dịch trái bit $x < < k$ chèn thêm $k$
-bit 0 vào cuối số, và phép dịch phải bit
-$x > > k$ bỏ đi $k$ bit cuối của số.
+Phép dịch trái bit $x < < k$ tịnh tiến các bit của $x$ sang trái $k$ bước (các bit cao nhất của số
+sẽ bị xóa sao cho số bit không vượt quá giới hạn của kiểu dữ liệu), và phép dịch phải bit
+$x > > k$ tịnh tiến các bit của $x$ sang phải $k$ bước (xóa $k$ bit cuối của số).
+
 Ví dụ, $14 < < 2 = 56$, bởi vì $14$ và $56$ 
 tương đương với 1110 và 111000.
 Tương tự, $49 > > 3 = 6$,
@@ -186,8 +187,7 @@ việc lấy phần nguyên của phép chia $x$ cho $2^k$.
 
 \subsubsection{Các ứng dụng}
 
-Một số có dạng $1 < < k$ có một bit 1 tại vị trí $k$
-và các bit còn lại đều là 0, vì thế ta có thể dùng 
+Số $1 < < k$ có đúng một bit 1 tại vị trí $k$, vì thế ta có thể dùng 
 các số như vậy để lấy giá trị từng bit trong một số nào đó.
 Cụ thể, bit thứ $k$ của một số là 1 khi và chỉ khi 
 $x$ \& $(1 < < k)$ khác 0. Đoạn code sau in biểu diễn
@@ -599,7 +599,8 @@ for (int x = 0; x < k; x++) {
     total[1<<x][0] = price[x][0];
 }
 \end{lstlisting}
-Then, the recurrence translates into the following code:
+
+Từ công thức truy hồi trên, ta quy hoạch động:
 \begin{lstlisting}
 for (int d = 1; d < n; d++) {
     for (int s = 0; s < (1<<k); s++) {
@@ -753,23 +754,23 @@ Trong trường hợp trên, ta có
 Bởi vì có tổng cộng $2^n$ tập con, ta có thể giải 
 bằng cách duyệt qua tất cả các cặp tập con trong $O(2^{2n})$.
 Tuy nhiên, với quy hoạch động, ta có thể giải bài toán 
-trong $O(2^n n)$. Ý tưởng đó là ràng buộc lại các phần tử
-có thể bỏ khỏi $S$.
+trong $O(2^n n)$.
 
 Gọi $\texttt{partial}(S,k)$ là tổng giá trị của 
-các tập con của $S$ với ràng buộc là chỉ có các phần tử
-$0 \ldots k$ có thể được loại bỏ khỏi $S$.
+các tập con $t$ của $S$, sao cho các phần tử $k + 1 \ldots n - 1$ phải cùng thuộc hoặc không thuộc $S$ và $t$,
+còn các phần tử $0 \ldots k$ có thể không thuộc $t$.
 
 Ví dụ,
 \[\texttt{partial}(\{0,2\},1)=\texttt{value}[\{2\}]+\texttt{value}[\{0,2\}],\]
-vì ta chỉ có thể bỏ các phần tử $0 \ldots 1$.
+
 Ta có thể tính giá trị của mảng \texttt{sum}
 thông qua giá trị của \texttt{partial}, do 
 \[\texttt{sum}(S) = \texttt{partial}(S,n-1).\]
+
 Trường hợp cơ bản của hàm là 
 \[\texttt{partial}(S,-1)=\texttt{value}[S],\]
-do trong trường hợp này, không có phần tử nào có thể 
-bỏ khỏi $S$.
+vì tập con duy nhất thỏa mãn điều kiện trên là $t = S$.
+
 Sau đó, trong trường hợp tổng quát, ta có công thức truy hồi sau:
 \begin{equation*}
     \texttt{partial}(S,k) = \begin{cases}

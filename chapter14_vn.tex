@@ -1,4 +1,4 @@
-\chapter{Các thuật toán trên cây}
+\chapter{Cây}
 
 \index{cây}
 
@@ -159,7 +159,7 @@ void dfs(int s, int e) {
 }
 \end{lstlisting}
 
-\section{Đường kính}
+\section{Đường kính cây}
 
 \index{Đường kính}
 
@@ -357,7 +357,7 @@ chí ít cũng phải cách $x$ một khoảng như vậy.
 Do đó, đỉnh $b$ này luôn là một lựa chọn hợp lý để làm
 đầu cuối của một đường đi tương ứng với đường kính.
 
-\section{Mọi đường đi dài nhất}
+\section{Kĩ thuật đảo cây}
 
 Vấn đề tiếp theo của chúng ta là tính độ dài lớn nhất
 của đường đi bắt đầu từ một đỉnh bất kỳ trong cây, cho mọi đỉnh.
@@ -564,7 +564,7 @@ sau đó xử lý nút gốc, sau đó duyệt cây con phải
 sau đó duyệt cây con phải, sau đó xử lý nút gốc
 \end{itemize}
 
-Với cấy trên, các nút theo thứ tự pre-order là
+Với cây trên, các nút theo thứ tự pre-order là
 $[1,2,4,5,6,3,7]$,
 theo thứ tự in-order là $[4,2,6,5,1,3,7]$
 và theo thứ tự post-order là $[4,6,5,2,7,3,1]$.

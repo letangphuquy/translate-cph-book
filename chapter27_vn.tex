@@ -228,19 +228,19 @@ tùy thuộc vào số lần xuất hiện kí tự đó trên bảng.
 Giả sử rằng kí tự $c$ xuất hiện $k$ lần.
 Nếu $k \le \sqrt n$, ta dùng thuật toán 1, ngược lại nếu $k > \sqrt n$,
 ta dùng thuật toán 2.
-Bằng cách làm này, tổng thời gian chạy của 
-thuật toán chỉ rơi vào $O(n \sqrt n)$.
+Bằng cách làm này, độ phức tạp thời gian của 
+thuật toán là $O(n \sqrt n)$.
 
 Đầu tiên, giả sử rằng ta dùng thuật toán 1 cho kí tự $c$.
 Vì $c$ xuất hiện nhiều nhất $\sqrt n$ lần trên bảng,
 ta so sánh mỗi ô chứa kí tự $c$ tối đa $O(\sqrt n)$ lần
 với các ô khác.
-Do đó, độ phức tạp dùng cho việc tính toán tất cả ô như vậy là $O(n \sqrt n)$.
+Do đó, độ phức tạp thời gian của việc tính toán khoảng cách giữa tất cả ô như vậy là $O(n \sqrt n)$.
 Trường hợp khác, giả sử rằng ta dùng thuật toán 2 cho kí tự $c$.
 Vì có nhiều nhất là $\sqrt n$ kí tự như vậy,
 nên việc tính toán cho tất cả kí tự này cũng mất độ phức tạp $O(n \sqrt n)$.
 
-\subsubsection{Xử lí hàng loạt}
+\subsubsection{Xử lí (truy vấn) theo từng đợt}
 
 Bài toán tiếp theo mà ta xem xét cũng liên quan tới
 một bảng 2 chiều gồm $n$ ô.
@@ -291,7 +291,7 @@ Mỗi thao tác sẽ mất độ phức tạp $O(k)$ trong đó $k$ là độ d�
 
 Chúng ta hợp nhất hai thuật toán trên bằng cách
 chia các thao tác thành 
-$O(\sqrt n)$ \emph{nhóm}, mỗi cái bao gồm
+$O(\sqrt n)$ \emph{nhóm}, mỗi nhóm bao gồm
 $O(\sqrt n)$ thao tác.
 Vào lúc bắt đầu mỗi nhóm,
 ta thực hiện thuật toán 1.
@@ -313,7 +313,7 @@ danh sách chỉ bao gồm $O(\sqrt n)$ ô
 do đó mỗi thao tác sẽ chỉ tốn thời gian $O(\sqrt n)$.
 
 % Integer Partition
-\section{Tổng các số nguyên}
+\section{Tổng các số nguyên (phân biệt)}
 
 Một vài thuật toán chia căn được xây dựng dựa trên quan sát:
 nếu một số nguyên dương $n$ được biểu diễn thành tổng của các số nguyên dương,

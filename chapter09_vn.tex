@@ -460,7 +460,7 @@ nó thường được biểu diễn bằng một mảng.
 Trong phần này ta giả định rằng tất cả các mảng đều được
 đánh chỉ số từ một, bởi vì nó giúp cho việc cài đặt dễ dàng hơn.
 
-Gọi $p(k)$ là luỹ thừa của hai lớn nhất 
+Gọi $p(k)$ là luỹ thừa của hai nhỏ nhất 
 là ước của $k$.
 Ta lưu một cây chỉ số nhị phân như một mảng \texttt{tree} 
 sao cho
@@ -1166,17 +1166,20 @@ giá trị nhỏ nhất trong đoạn tương ứng của mảng.
 Nút trên cùng của cây chứa giá trị nhỏ nhất
 của toàn bộ mảng.
 Các thao tác có thể được cài đặt như trước đó,
-nhưng thay vì tổng, giá trị nhỏ nhất được tính.
+nhưng thay vì tổng, ta tính giá trị nhỏ nhất.
 
-Cấu trúc của một cây phân đoạn còn cho phép ta
-sử dụng chặt nhị phân cho các phần tử ở mảng.
+Cấu trúc của cây phân đoạn còn cho phép ta
+sử dụng chặt nhị phân.
+
 Ví dụ, nếu cây hỗ trợ các truy vấn giá trị nhỏ nhất,
-ta có thể tìm vị trí của một phần tử
-có giá trị nhỏ nhất trong độ phức tạp $O(\log n)$.
+ta có thể tìm vị trí của một phần tử có giá trị nhỏ nhất. Trên cây phân đoạn,
+ta sẽ tìm ra đường đi từ gốc, đến nút lá của một phần tử nhỏ nhất.
 
-Ví dụ, trong cây ở trên, một
-phần tử có giá trị nhỏ nhất 1 có thể được tìm thấy
-bằng cách duyệt đường đi hướng xuống từ nút trên cùng:
+Tại nút $r$ không phải là lá, có hai nút con là $a$ và $b$. Nếu
+$ \texttt{tree}[a] < \texttt{tree}[b] $ thì ta có lá của phần tử nhỏ nhất sẽ nằm trong cây con nút $a$.
+Trường hợp còn lại ta xét cây con nút $b$.
+
+Độ phức tạp của thuật toán là $O(\log(n))$ do độ cao của cây phân đoạn khoảng $\log_{2}(n)$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]

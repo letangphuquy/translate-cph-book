@@ -3,7 +3,7 @@
 \index{Số học}
 
 \key{Số học} là một nhánh của toán học
-chuyên nghiên cứu về số nguyên.
+chuyên nghiên cứu về con số và phép toán.
 Số học là một lĩnh vực thú vị,
 bởi vì có nhiều câu hỏi rất khó liên quan đến số nguyên
 dù thoạt nhìn thì thấy đơn giản.
@@ -481,13 +481,13 @@ Mặt khác, theo định lý Euler,
 \[ x^{\varphi(m)} \bmod m =  xx^{\varphi(m)-1} \bmod m = 1, \]
 vì thế các số $x^{-1}$ và $x^{\varphi(m)-1}$ bằng nhau.
 
-\subsubsection{Số học của máy tính}
+\subsubsection{Số học trong máy tính}
 
 Trong lập trình, số nguyên không dấu được biểu diễn
 dưới dạng số dư khi chia cho $2^k$, 
 trong đó $k$ là số lượng bit của kiểu dữ liệu.
-Một hệ quả thường thấy là số sẽ "cuộn vòng"
-nếu nó trở nên quá lớn.
+Một hệ quả thường thấy là số sẽ "tràn" &
+nếu nó trở nên quá lớn (chỉ giữ lại $k$ bit nhỏ nhất của số).
 
 Ví dụ, trong C++, số kiểu \texttt{unsigned int}
 được biểu diễn theo modulo $2^{32}$.
@@ -566,11 +566,11 @@ Nếu cặp $(x,y)$ là một nghiệm, thì tất cả các cặp
 \[(x+\frac{kb}{\textrm{gcd}(a,b)},y-\frac{ka}{\textrm{gcd}(a,b)})\]
 cũng là nghiệm, trong đó $k$ là một số nguyên bất kỳ.
 
-\subsubsection{Định lý số dư Trung Quốc}
+\subsubsection{Định lý thặng dư Trung Hoa}
 
-\index{Định lý số dư Trung Quốc}
+\index{Định lý thặng dư Trung Hoa}
 
-\key{Định lý số dư Trung Quốc}  giải
+\key{Định lý thặng dư Trung Hoa}  giải
 một hệ phương trình có dạng
 \[
 \begin{array}{lcl}

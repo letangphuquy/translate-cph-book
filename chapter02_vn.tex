@@ -29,9 +29,7 @@ $n$ sẽ là độ dài của chuỗi đó.
 
 \subsubsection*{Thuật toán chứa vòng lặp}
 Khi thuật toán chạy chậm, một lí do phổ biến là 
-do nó chứa quá nhiều vòng lặp lồng nhau duyệt qua bộ dữ liệu vào.
-Càng nhiều vòng lặp lồng nhau thì thuật toán sẽ chạy càng chậm.
-Nếu có $k$ vòng lặp lồng nhau, độ phức tạp thời gian sẽ là $O(n^k)$.
+do nó chứa quá nhiều vòng lặp lồng nhau.
 
 Ví dụ, độ phức tạp thời gian của đoạn mã dưới đây là $O(n)$:
 \begin{lstlisting}
@@ -39,6 +37,8 @@ for (int i = 1; i <= n; i++) {
     // code
 }
 \end{lstlisting}
+
+\pagebreak
 
 Và độ phức tạp thời gian của đoạn mã này là $O(n^2)$:
 \begin{lstlisting}
@@ -96,6 +96,8 @@ tác động đến thời gian chạy của toàn chương trình.
 Ví dụ, chương trình dưới đây gồm ba đoạn
 với độ phức tạp lần lượt là $O(n)$, $O(n^2)$ và $O(n)$.
 Vì vậy, tổng độ phức tạp thời gian sẽ là $O(n^2)$.
+
+\pagebreak
 
 \begin{lstlisting}
 for (int i = 1; i <= n; i++) {

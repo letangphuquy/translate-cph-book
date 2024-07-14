@@ -164,48 +164,50 @@ Trong cách cài đặt này,
 các truy vấn sẽ mất độ phức tạp thời gian là $O(\log n)$
 vì tổng số lượng nút được thăm là $O(\log n)$
 
-\section{Lan truyền thông minh}
+\section{Lan truyền lười}
 
 \index{lazy propagation}
 \index{lazy segment tree}
 
-Sử dụng kĩ thuật \key{lan truyền thông minh} (thuật ngữ gốc: \key{lazy propagation}),  
+Sử dụng kĩ thuật \key{lan truyền lười} (thuật ngữ gốc: \key{lazy propagation}),  
 ta có thể dựng một cây phân đoạn hỗ trợ \emph{cả hai} thao tác cập nhật đoạn con
 và truy vấn trên đoạn con trong độ phức tạp thời gian $O(\log n)$.
+
 Ý tưởng là thực hiện các thao tác cập nhật và truy vấn theo thứ tự từ trên xuống và 
-với các thao tác cập nhật, ta xử lý \emph{một cách "lười biếng"},
+với các thao tác cập nhật, ta không cập nhật phần lớn các nút bị ảnh hưởng bởi thao tác,
 tức chỉ lan truyền thông tin xuống các nút con chỉ khi thật sự cần thiết.
 
-Trong một cây phân đoạn "lười", các nút của cây chứa hai loại
-thông tin.
-Như trong một cây phân đoạn thông thường, các nút chứa tổng hoặc 
-một số các giá trị khác liên quan đến đoạn con tương ứng.
-Ngoài ra, nút có thể chứa thông tin liên quan đến những
-cập nhật "lười", tức những cập nhật chưa được lan truyền 
-xuống các nút con của nó.
+Khi sử dụng kĩ thuật \key{lan truyền lười}, mỗi nút của cây phân đoạn chứa hai loại
+thông tin. Loại đầu tiên là thông tin phục vụ các truy vấn (ví dụ: truy vấn tính tổng đoạn con, thì nút lưu
+tổng các phần tử của đoạn). Loại thứ hai là thông tin phục vụ cho việc \emph{lan truyền}.
 
-Có hai loại cập nhật đoạn:
-mỗi giá trị có thể 
-được \emph{tăng} thêm một vài đơn vị hoặc
-được \emph{gán} một giá trị nào đó.
-Cả hai loại cập nhật đều có thể được triển khai bằng 
-những ý tưởng tương tự nhau. Thậm chí ta có thể
-dựng một cây hỗ trợ cùng một lúc cả hai loại thao tác này.
+Mỗi thao tác cập nhật đoạn $s$, ta phải chỉnh sửa lại giá trị tại các nút quản lí đoạn có giao với đoạn $s$,
+ta thấy số lượng nút cần cập nhật thường rất lớn. Với các thao tác cập nhật đơn giản, ví dụ như cộng các phần tử
+của nút $x$ (quản lí đoạn $[l, r]$) lên $\delta$, ta không nhất thiết phải cập nhật các nút con của $x$ chỉ để biết
+tổng các giá trị trong đoạn $x$ quản lí sau khi cập nhật. Dễ dàng tính được tổng mới của nút $x$:
 
-\subsubsection{Cây lười}
+\begin{lstlisting}[mathescape=true]
+tree[x] += $\delta$ * (r - l + 1);
+\end{lstlisting}
 
-Ví dụ, ta cần phải tạo ra một cây phân đoạn
+Ví dụ sau đây sẽ trình bày một cấu trúc \key{cây phân đoạn} hỗ trợ các thao tác: cộng giá
+trị của các phần tử thuộc một đoạn cho $\delta$, thay đổi giá trị của một phần tử, và
+truy vấn tổng giá trị của một đoạn con.
+
+\subsubsection{Ví dụ với phép toán cộng}
+
+Đầu tiên, ta cần tạo ra một cây phân đoạn
 có thể hỗ trợ hai thao tác: tăng từng phần tử trong đoạn $[a,b]$
-lên cùng một giá trị (hằng), và tính tổng các số trong 
+lên cùng một giá trị, và tính tổng các số trong 
 đoạn $[a,b]$.
 
-Ta sẽ dựng một cây, mà trong đố mỗi nút chứa 
-hai giá trị $s/z$:
-$s$ ký hiệu cho tổng các giá trị trong đoạn,
-và $z$ là giá trị của một thao tác cập nhật lười,
-nghĩa là các giá trị trong đoạn cần được tăng lên $z$.
-Trong cây sau, $z=0$ trong tất cả các nút, 
-tức đang không có cập nhật lười nào.
+Ta sẽ dựng một cây, mà trong đó mỗi nút $x$ chứa 
+hai giá trị \emph{sum}$[x]$ / \emph{prop}$[x]$:
+\emph{sum} là tổng các giá trị trong đoạn,
+và \emph{prop} là giá trị phục vụ cho việc \emph{lan truyền},
+nghĩa là các giá trị trong đoạn $x$ quản lí cần được tăng lên một lượng bằng \emph{prop}$[x]$.
+Ban đầu, \emph{prop}$[x]=0$ trong tất cả các nút, 
+tức là chưa có thao tác cập nhật nào được thực hiện.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -284,9 +286,9 @@ ta đi từ nút gốc tới các nút lá
 và thay đổi các nút trong cây như sau:
 Nếu đoạn $[x,y]$ của nút nằm hoàn toàn 
 trong đoạn $[a,b]$, 
-ta tăng giá trị $z$ của nút lên $u$ và dừng lại.
+ta tăng giá trị \emph{prop} của nút lên $u$ và dừng lại.
 Nếu đoạn $[x, y]$ chỉ có một phần thuộc vào đoạn $[a,b]$,
-ta tăng giá trị $s$ lên $hu$,
+ta tăng giá trị \emph{sum} lên một lượng $h \times u$,
 trong đó $h$ là độ dài phần giao nhau giữa hai đoạn $[a,b]$
 và $[x,y]$, và gọi đệ quy để tiếp tục đi xuống cây.
 
@@ -385,25 +387,24 @@ tăng các phần tử trong đoạn $[a,b]$ lên 2:
 \end{center}
 
 Ta cũng có thể tính tổng của các phần tử trong đoạn $[a,b]$
-bằng cách đi từ trên xuống dưới trong cây.
+bằng cách đi từ gốc xuống lá trong cây.
 Nếu đoạn $[x,y]$ của nút nằm hoàn toàn 
-trong đoạn $[a,b]$, ta thêm giá trị $s$ của nút vào tổng.
+trong đoạn $[a,b]$, ta thêm giá trị \emph{sum} của nút vào kết quả.
 Còn không, ta tiếp tục tìm kiếm bằng cách đệ quy xuống
 dưới cây.
 
 Trong cả hai thao tác cập nhật và truy vấn,
-giá trị của thao tác cập nhật lười luôn được 
+giá trị của thao tác \key{lan truyền lười} luôn được 
 truyền đến các nút con trước
 khi tính toán, xử lý nút đó.
-Ý tưởng đằng sau việc này là 
-thao tác cập nhật sẽ được truyền xuống
-chỉ khi thật sự cần thiết,
-giúp đảm bảo hiệu quả.
+
+Ý tưởng là ta sẽ thực hiện việc cập nhật một nút chỉ khi cần thiết (cần cập nhật hoặc lấy giá trị
+của các nút con).
 
 Ảnh sau cho thấy sự thay đổi của cây 
 khi ta tính toán giá trị $\texttt{sum}_a(a,b)$.
 Các nút được bọc trong hình chữ nhật là các nút mà giá trị của nó bị thay đổi
-do thao tác cập nhật lười đã truyền thông tin đi xuống dưới.
+do thao tác cập nhật đã truyền thông tin đi xuống dưới.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -492,49 +493,63 @@ do thao tác cập nhật lười đã truyền thông tin đi xuống dưới.
 \end{tikzpicture}
 \end{center}
 
-Chú ý rằng đôi lúc ta cần kết hợp nhiều thao tác cập nhật lười.
-Vấn đề này xảy ra khi một nút đã sẵn có một cập nhật lười,
-lại được gán thêm một cập nhật lười khác.
-Trong trường hợp tính tổng, việc kết hợp rất dễ, 
-vì sự kết hợp của hai thao tác $z_1$ và $z_2$ 
-tương đương với một cập nhật $z_1+z_2$.
+Trong một số bài toán, có nhiều loại thao tác cập nhật trên đoạn khác nhau, thực hiện xen kẽ, chồng chéo lên
+nhau. Việc cài đặt \key{lan truyền lười} cũng khó hơn và dễ gặp lỗi hơn.
 
-\subsubsection{Cập nhật đa thức}
+Trong trường hợp chỉ cập nhật cộng một đoạn và tính tổng, việc lan truyền rất dễ.
 
-Ta có thể tổng quát hóa các thao tác cập nhật lười để cập nhật đoạn theo các đa thức có dạng:
+\subsubsection{Cập nhật theo hàm đa thức}
+
+Ta có thể sử dụng các thao tác cập nhật đoạn vừa nêu, để cập nhật các giá trị trên một đoạn dựa vào hàm đa thức:
 \[p(u) = t_k u^k + t_{k-1} u^{k-1} + \cdots + t_0.\]
 
-Trong trường hợp này, giá trị cập nhật của giá trị tại vị trí thứ $i$ 
+Giá trị được cộng thêm của vị trí thứ $i$ 
 trong đoạn $[a, b]$ là $p(i-a)$.
 Ví dụ như, cộng đa thức $p(u) = u +1$ 
 vào đoạn $[a,b]$ nghĩa là giá trị ở vị trí $a$ 
 tăng lên 1, giá trị ở vị trí $a+1$ 
 tăng lên 2, và cứ như vậy.
 
-Để hỗ trợ các thao tác cập nhật đa thức,
-mỗi nút được gán $k+2$ giá trị 
-với $k$ bằng bậc của đa thức.
-Giá trị $s$ là tổng của các phần tử trong đoạn, 
-và các giá trị $z_0,z_1,\ldots,z_k$ là hệ số 
-của đa thức tương ứng với thao tác cập nhật lười.
+Để hỗ trợ các thao tác cập nhật theo hàm đa thức,
+mỗi nút lưu $k+2$ giá trị 
+với $k$ là bậc của đa thức.
+Trong đó giá trị $s$ là tổng của các phần tử trong đoạn, 
+và các giá trị $z_0,z_1,\ldots,z_k$ là các giá trị phục vụ cho việc lan truyền
+(mỗi giá trị $z_i$ tương ứng với một lượng $z_{i} u^{i}$ cần cộng thêm vào tổng).
 
-Lúc này, tổng của các giá trị trong đoạn $[x, y]$ sẽ bằng
+Tổng giá trị của đoạn mà nút quản lí (đoạn $[x, y]$) sẽ bằng
 \[s+\sum_{u=0}^{y-x} z_k u^k + z_{k-1} u^{k-1} + \cdots + z_0.\]
 
 Giá trị của tổng như trên 
 có thể tính được một cách hiệu quả bằng cách sử dụng các công thức tổng.
-Ví dụ, hạng tử $z_0$ tương ứng với tổng $(y-x+1)z_0$ và 
-hạng tử $z_1 u$ tương ứng với tổng 
-\[z_1(0+1+\cdots+y-x) = z_1 \frac{(y-x)(y-x+1)}{2} .\]
 
-Khi lan truyền một thao tác cập nhật đi xuống trong cây,
-các chỉ số của $p(u)$ thay đổi,
-vì trong mỗi đoạn $[x,y]$ khác nhau,
-ta lại đi tính giá trị đa thức $p(u)$ tại các điểm $u=0,1,\ldots,y-x$.
-Tuy nhiên, ta vẫn có thể khắc phục được điều này, bởi vì 
-$p'(u)=p(u+h)$ là một đa thức ngang bậc với $p(u)$.
-Ta sẽ "tịnh tiến"  các giá trị $p(0), p(1), \ldots, p(y-x)$ của nút con bên phải
-thành các giá trị $p(h), p(h+1), \ldots, p(h+y-x)$. 
+\begin{equation*}
+\begin{split}
+	& \sum_{u=0}^{y-x} z_0 = z_0 (y - x + 1), \\
+	& \sum_{u=0}^{y-x} z_1 u = z_1 \frac{(y - x) (y - x + 1)}{2}, \\
+	& \sum_{u=0}^{y-x} z_2 u^2 = z_2 \frac{(y-x)(y-x+1)(2y-2x + 1)}{6}.
+\end{split}
+\end{equation*}
+
+Hoặc ta có thể tính trước $s_{t,n} = \sum_{u=0}^{n} u^{t}$ với mọi $n, t$ trong
+độ phức tạp $O(nk)$. Từ đó ta có:
+
+\begin{equation*}
+\begin{split}
+	\sum_{u=0}^{y-x} z_k u^k = z_k s_{k, y-x}
+\end{split}
+\end{equation*}
+
+Để lan truyền thao tác cập nhật này trên cây phân đoạn, cần phải làm được việc
+sau: cộng đoạn $[l, r]$ cho đa thức $p(u)$, sao cho giá trị được cộng thêm của
+vị trí thứ $i$ là $p(i - a + h)$ ($h$ là một số nguyên bất kì).
+
+Ta thấy việc trên tương đương với, cộng đoạn $[l, r]$ cho đa thức $p'(u) = p(u + h)$, sao
+cho giá trị được cộng thêm của
+vị trí thứ $i$ là $p'(i - a)$.
+
+Với mọi $h$, ta dễ dàng tìm được các hệ số của $p'(u)$ bằng cách tìm các hệ số của $(u + h)^k$.
+
 Ví dụ như, nếu $p(u)=t_2 u^2+t_1 u-t_0$ thì 
 \[p'(u)=t_2(u+h)^2+t_1(u+h)-t_0=t_2 u^2 + (2ht_2+t_1)u+t_2h^2+t_1h-t_0.\]
 
