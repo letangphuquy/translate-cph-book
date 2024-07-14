@@ -4,7 +4,7 @@
 
 \key{Quy hoạch động}
 là một kĩ thuật kết hợp được tính đúng đắn của
-duyệt đầy đủ và tính hiệu quả của các thuật tham.
+duyệt toàn bộ và tính hiệu quả của các thuật tham.
 Quy hoạch động có thể được áp dụng nếu bài toán 
 có thể chia thành các bài toán con 
 mà chúng có thể giải riêng, không phụ thuộc nhau.
@@ -20,13 +20,13 @@ Ta muốn tìm một đáp số lớn nhất hoặc nhỏ nhất có thể.
 Ta muốn tính tổng số cách có thể có.
 \end{itemize}
 
-Trước hết, ta sẽ xem cách dùng Quy hoạch động để tìm một lời giải tối ưu,
+Trước hết, ta sẽ xem cách dùng quy hoạch động để tìm một lời giải tối ưu,
 sau đó ta sẽ dùng ý tưởng đấy để đếm số lời giải.
 
-Hiểu được Quy hoạch động là một cột mốc quan trọng
+Hiểu được quy hoạch động là một cột mốc quan trọng
 trong sự nghiệp của mỗi lập trình viên thi đấu.
 Trong khi ý tưởng cơ bản rất đơn giản,
-thử thách nằm ở việc áp dụng Quy hoạch động vào các bài toán khác.
+thử thách nằm ở việc áp dụng quy hoạch động vào các bài toán khác.
 Chương này giới thiệu một số bài toán cổ điển
 để bắt đầu.
 
@@ -55,27 +55,17 @@ nó sử dụng \emph{memoization} và tính toán
 
 \subsubsection{Hệ thức truy hồi}
 
-Ý tưởng chính của Quy hoạch động là 
+Ý tưởng chính của quy hoạch động là 
 phát biểu bài toán một cách đệ quy
 để đáp án của nó có thể tính được
 từ đáp án của các bài toán con.
-Trong bài toán đồng xu, có một vấn đề đệ quy là:
+Trong bài toán đồng xu, có một câu hỏi mang tính đệ quy là:
 số đồng xu tối thiểu cần để tạo ra tổng $x$ là bao nhiêu?
-
-The idea in Quy hoạch động is to
-formulate the problem recursively so
-that the solution to the problem can be
-calculated from solutions to smaller
-subproblems.
-In the coin problem, a natural recursive
-problem is as follows:
-what is the smallest number of coins
-required to form a sum $x$?
 
 Đặt $\texttt{solve}(x)$ là số đồng xu tối thiểu cần để tạo ra tổng $x$.
 Giá trị của hàm này phụ thuộc vào mệnh giá các đồng xu.
 Ví dụ, nếu $\texttt{coins} = \{1,3,4\}$,
-các giá trị đầu tiên của hàm là như sau:
+các giá trị đầu tiên của hàm như sau:
 
 \[
 \begin{array}{lcl}
@@ -102,7 +92,8 @@ một cách đệ quy từ các giá trị nhỏ hơn.
 Ý tưởng là tập trung vào đồng xu \emph{đầu tiên}
 mà ta chọn để tạo ra tổng.
 Ví dụ, trong trường hợp trên, đồng xu đầu tiên có thể là 1, 3 hoặc 4.
-Nếu ta chọn đồng xu 1, việc còn lại là tạo ra tổng 9 bằng số đồng xu tối thiểu,
+Nếu ta chọn đồng xu 1, việc còn lại là tạo ra tổng 9 
+với số lượng xu ít nhất,
 đây là một bài toán con của bài toán gốc.
 Tương tự, đồng xu đầu tiên có thể là 3 hoặc 4.
 Do đó, ta có thể sử dụng công thức đệ quy sau
@@ -154,15 +145,16 @@ int solve(int x) {
 \end{lstlisting}
 
 Hàm này vẫn chưa hiệu quả,
-vì có thể số lượng cách tạo ra tổng $x$ tăng nhanh như hàm lũy thừa.
-Tuy nhiên, tiếp theo đây, ta sẽ xem cách khiến cho hàm này hiệu quả 
+vì vẫn có trường hợp số cách tạo nên tổng $x$ là một con số khổng lồ.
+% vì có thể số lượng cách tạo ra tổng $x$ tăng nhanh như hàm lũy thừa.
+Tuy nhiên, tiếp theo đây, ta sẽ khiến nó trở nên hiệu quả hơn
 bằng cách sử dụng một kỹ thuật gọi là \key{memoization - (bảng nhớ)}.
 
-Still, this function is not efficient,
-because there may be an exponential number of ways
-to construct the sum.
-However, next we will see how to make the
-function efficient using a technique called memoization.
+% Still, this function is not efficient,
+% because there may be an exponential number of ways
+% to construct the sum.
+% However, next we will see how to make the
+% function efficient using a technique called memoization.
 
 \subsubsection{Dùng bảng nhớ}
 
@@ -172,9 +164,9 @@ function efficient using a technique called memoization.
 \key{bảng nhớ} để tính toán các giá trị 
 của hàm đệ quy một cách hiệu quả.
 Điều này có nghĩa là các giá trị của hàm
-được lưu trong một mảng sau khi được tính toán.
-Với mỗi tham số, giá trị của hàm chỉ được tính đệ quy một lần,
-và sau đó, giá trị có thể được lấy trực tiếp từ mảng.
+được lưu trong một mảng sau khi tính xong.
+Với mỗi tham số, giá trị của hàm chỉ được tính bằng đệ quy một lần duy nhất,
+những lần sau đó, giá trị được lấy ra trực tiếp từ bảng.
 
 Trong bài này, ta sử dụng các mảng
 \begin{lstlisting}
@@ -240,7 +232,7 @@ for (int x = 1; x <= n; x++) {
 Thực tế, đa số lập trình viên thi đấu thích cách cài đặt này hơn,
 bởi vì nó ngắn và có hằng số thấp hơn.
 Từ bây giờ, chúng tôi cũng sử dụng cách cài đặt bằng vòng lặp trong các ví dụ.
-Tuy vậy, việc nghĩ ra các giải thuật Quy hoạch động thường vẫn dễ dàng hơn
+Tuy vậy, việc nghĩ ra các giải thuật quy hoạch động thường vẫn dễ dàng hơn
 nếu nghĩ theo kiểu hàm đệ quy.
 
 \subsubsection{Dựng ra một phương án}
@@ -350,13 +342,13 @@ sau dòng
         count[x] += count[x-c];
 \end{lstlisting}
 
-Bây giờ ta đã thảo luận toàn bộ 
-các ý tưởng cơ bản của Quy hoạch động.
-Vì Quy hoạch động có thể được sử dụng
+Đến giờ ta đã thảo luận toàn bộ 
+các ý tưởng cơ bản của quy hoạch động.
+Vì quy hoạch động có thể được sử dụng
 trong nhiều tình huống khác nhau,
 ta sẽ đi qua một tập các bài toán
 để thấy thêm các ví dụ về
-những khả năng của Quy hoạch động.
+những khả năng của quy hoạch động.
 
 \section{Dãy con tăng dài nhất}
 
@@ -429,7 +421,7 @@ dãy con tăng dài nhất chứa 4 phần tử:
 kết thúc tại vị trí $k$.
 Nếu ta tính được mọi giá trị của $\texttt{length}(k)$ mà $0 \le k \le n-1$,
 ta sẽ tìm được độ dài của dãy con tăng dài nhất.
-Ví dụ, các giá trị của hàm trên cho mảng trên là:
+Ví dụ, các giá trị của hàm cho mảng trên là:
 \[
 \begin{array}{lcl}
 \texttt{length}(0) & = & 1 \\
@@ -461,7 +453,7 @@ nghĩa là dãy con chỉ chứa $\texttt{array}[k]$.
 
 Bởi mọi giá trị của hàm đều có thể được tính 
 từ các giá trị nhỏ hơn của nó,
-ta có thể sử dụng Quy hoạch động.
+ta có thể sử dụng quy hoạch động.
 Trong đoạn mã sau, các giá trị của hàm sẽ được lưu trong một mảng
 $\texttt{length}$.
 
@@ -476,7 +468,7 @@ for (int k = 0; k < n; k++) {
 }
 \end{lstlisting}
 
-Đoạn code trên chạy trong độ phức tạp $O(n^2)$,
+Đoạn trên chạy trong độ phức tạp $O(n^2)$,
 bởi vì nó bao gồm hai vòng lặp lồng nhau.
 Tuy nhiên, ta cũng có thể tính quy hoạch động
 một cách hiệu quả hơn trong độ phức tạp $O(n \log n)$.
@@ -611,7 +603,7 @@ Ví dụ, nếu các số là $[1,3,3,5]$, ta có thể tạo được các tổ
 
 Trong trường hợp này, mọi tổng từ $0 \ldots 12$ đều có thể tạo được,
 ngoại trừ 2 và 10.
-Ví dụ, tổng 7 có thể tạo được bởi cách chọn các trọng lượng $[1,3,3]$.
+Ví dụ, tổng 7 có thể tạo được bằng cách chọn $[1,3,3]$.
 
 Để giải bài toán này, ta tập trung vào các bài toán con
 mà trong đó ta chỉ sử dụng $k$ trọng lượng đầu tiên
@@ -622,12 +614,12 @@ và ngược lại $\texttt{possible}(x,k)=\textrm{false}$.
 Giá trị của hàm này có thể được tính đệ quy như sau:
 \[ \texttt{possible}(x,k) = \texttt{possible}(x-w_k,k-1) \lor \texttt{possible}(x,k-1) \]
 Công thức này dựa trên sự thật rằng ta có thể dùng hoặc không 
-dùng trọng lượng $w_k$ vào trong tổng.
-Nếu ta dùng $w_k$, thì việc còn lại là tạo tổng $x-w_k$
-bằng cách sử dụng $k-1$ trọng lượng đầu tiên,
+dùng $w_k$ ở trong tổng.
+Nếu dùng $w_k$, thì việc còn lại là tạo tổng $x-w_k$
+bằng cách sử dụng $k-1$ số đầu tiên,
 và nếu ta không dùng $w_k$,
 thì việc còn lại là tạo tổng $x$
-bằng cách sử dụng $k-1$ trọng lượng đầu tiên.
+bằng cách sử dụng $k-1$ số đầu tiên.
 Trường hợp gốc
 \begin{equation*}
     \texttt{possible}(x,0) = \begin{cases}
@@ -639,7 +631,7 @@ bởi nếu không dùng trọng lượng nào,
 ta chỉ có thể tạo được tổng 0.
 
 Bảng sau cho thấy mọi giá trị của hàm
-với các trọng số $[1,3,3,5]$ (ký hiệu ''X'' cho biết chân trị):
+với các số $[1,3,3,5]$ (ký hiệu ''X'' cho biết chân trị):
 
 \begin{center}
 \begin{tabular}{r|rrrrrrrrrrrrr}
@@ -655,9 +647,9 @@ $k \backslash x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\
 
 Sau khi tính toán các giá trị đó, $\texttt{possible}(x,k)$
 cho ta biết liệu ta có thể tạo tổng $x$
-bằng cách sử dụng \emph{tất cả} các trọng lượng.
+bằng cách sử dụng \emph{tất cả} các số.
 
-Đặt $W$ là tổng của tất cả các trọng lượng.
+Đặt $W$ là tổng của tất cả các số.
 Lời giải quy hoạch động với độ phức tạp $O(nW)$ sau đây
 tương ứng với hàm đệ quy:
 \begin{lstlisting}
@@ -862,23 +854,24 @@ Ta có thể sử dụng một phép chỉnh sửa để loại bỏ kí tự \t
 Do đó, khoảng cách chỉnh sửa lớn hơn một so với 
 khoảng cách giữa \texttt{LOV} và \texttt{MOV}, v.v.
 
-\section{Counting tilings}
+% \section{Counting tilings}
+\section{Đếm cách lát nền}
 
 Đôi lúc các trạng thái của một giải thuật quy hoạch động
-phức tạp hơn là các tổ hợp cố định của các số.
+không chỉ đơn giản là tổ hợp các biến số.
 Ví dụ, xét bài toán tính số cách khác nhau để
-điền vào một lưới $n \times m$ bằng các ô gạch 
+phủ kín một lưới $n \times m$ bằng các viên gạch 
 kích thước $1 \times 2$ và $2 \times 1$.
-Ví dụ, một cách điền hợp lệ cho lưới $4 \times 7$ là
-Sometimes the states of a Quy hoạch động solution
-are more complex than fixed combinations of numbers.
-As an example,
-consider the problem of calculating
-the number of distinct ways to
-fill an $n \times m$ grid using
-$1 \times 2$ and $2 \times 1$ size tiles.
-For example, one valid solution
-for the $4 \times 7$ grid is
+Ví dụ, một cách lát nền hợp lệ cho lưới $4 \times 7$ là
+% Sometimes the states of a Quy hoạch động solution
+% are more complex than fixed combinations of numbers.
+% As an example,
+% consider the problem of calculating
+% the number of distinct ways to
+% fill an $n \times m$ grid using
+% $1 \times 2$ and $2 \times 1$ size tiles.
+% For example, one valid solution
+% for the $4 \times 7$ grid is
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \draw (0,0) grid (7,4);
@@ -952,8 +945,8 @@ hệ số $4^{2m}$ chiếm đa số độ phức tạp thời gian.
 
 Có thể cải thiện thuật toán bằng cách sử dụng
 một biểu diễn gọn hơn cho các dòng.
-Hóa ra ta chỉ cần biết những cột của dòng trước đó
-có chứa góc trên của một ô vuông dọc.
+Thực tế là, ta chỉ cần biết những cột nào của dòng trước đó
+có chứa ô nằm trên của một viên gạch dọc.
 Do đó, ta có thể biểu diễn một dòng chỉ bằng
 các kí tự $\sqcap$ và $\Box$, trong đó $\Box$ là
 một tổ hợp của các kí tự
@@ -961,8 +954,9 @@ $\sqcup$, $\sqsubset$ và $\sqsupset$.
 Dùng cách biểu diễn này, chỉ có $2^m$ dòng khác nhau
 nên độ phức tạp thời gian là $O(n 2^{2m})$.
 
-Một ghi chú cuối cùng, có một công thức trực tiếp
-khá bất ngờ để tính số cách điền\footnote{Trùng hợp là, công thức này
+Thêm một ghi chú cuối cùng, 
+khá bất ngờ là có một công thức trực tiếp
+để tính số cách điền\footnote{Trùng hợp thay, công thức này
 được phát hiện vào năm 1961 bởi hai nhóm nghiên cứu \cite{kas61,tem61} 
 hoạt động độc lập.}:
 \[ \prod_{a=1}^{\lceil n/2 \rceil} \prod_{b=1}^{\lceil m/2 \rceil} 4 \cdot (\cos^2 \frac{\pi a}{n + 1} + \cos^2 \frac{\pi b}{m+1})\]

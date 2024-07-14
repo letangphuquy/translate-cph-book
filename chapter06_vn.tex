@@ -38,12 +38,12 @@ $200+200+100+20$ có tổng bằng 520.
 Một thuật toán tham đơn giản cho bài trên là 
 luôn chọn ra đồng xu lớn nhất có thể,
 cho tới khi đạt được tổng lượng tiền yêu cầu.
-Thuật này đúng trong test mẫu,
+Thuật này đúng trong ví dụ trên,
 bởi đầu tiên ta sẽ dùng hai đồng 200 cent,
 sau đó là một đồng 100 cent và cuối cùng là một đồng 20 cent.
 Nhưng liệu thuật toán này có luôn đúng?
 
-Hóa ra, nếu các đồng xu là đồng euro,
+Nếu các đồng xu là đồng euro,
 thuật toán tham lam \emph{luôn} đúng, tức là,
 nó luôn cho ra phương án dùng ít đồng nhất có thể.
 Tính đúng đắn của thuật toán có thể chứng minh như sau:
@@ -70,7 +70,7 @@ không thể tạo ra tổng $x$ hoặc tổng bất kì lớn hơn bằng cách
 chỉ sử dụng những đồng xu nhỏ hơn $x$.
 Ví dụ, nếu $x=100$, tổng tối ưu lớn nhất từ những đồng nhỏ hơn là
 $50+20+20+5+2+2=99$.
-Vì thế, thuật tham: luôn chọn đồng xu lớn nhất cho ra phương án tối ưu.
+Vì thế, thuật tham luôn chọn đồng xu lớn nhất cho ra phương án tối ưu.
 
 Ví dụ này cho thấy việc chứng minh thuật tham đúng có thể khó,
 thậm chí khi bản thân thuật tham đó đơn giản.
@@ -235,7 +235,7 @@ Thuật này lựa chọn những sự kiện sau:
 \end{tikzpicture}
 \end{center}
 
-Hóa ra thuật này \emph{luôn luôn} cho ra lời giải tối ưu.
+Quả thực, thuật toán này \emph{luôn luôn} cho ra lời giải tối ưu.
 Lý do là, việc lựa chọn sự kiện kết thúc sớm nhất trước luôn tối ưu.
 Sau đó, chọn sự kiện tiếp theo với chiến thuật như trên cũng tối ưu, v.v.,
 Cứ như vậy cho tới khi không thể chọn thêm sự kiện nào khác.
@@ -304,7 +304,7 @@ do đó tổng điểm là $-10$.
 Ngạc nhiên thay, lời giải tối ưu cho bài toán 
 không hề phụ thuộc vào hạn chót. Một chiến thuật tham
 đúng đắn chỉ đơn giản là thực hiện các công việc theo thứ tự
-\emph{tăng dần về thời lượng}
+\emph{tăng dần về thời lượng}.
 Lý do cho việc này là nếu có lúc nào mà ta thực hiện hai việc 
 liên tiếp nhau, mà việc thứ nhất tốn nhiều thời gian hơn việc thứ hai,
 ta có thể có được phương án tốt hơn nếu đổi chỗ hai việc này.
@@ -445,7 +445,7 @@ trong đó, các từ khóa có thể có độ dài khác nhau.
 Do đó, ta có thể gán những từ khóa ngắn cho
 những kí tự xuất hiện thường xuyên và
 từ khóa dài cho những kí tự ít xuất hiện.
-Hóa ra, một bảng mã \key{tối ưu} cho xâu trên
+Một bảng mã \key{tối ưu} cho xâu trên
 trông như sau:
 \begin{center}
 \begin{tabular}{rr}
@@ -490,8 +490,8 @@ tương ứng với xâu \texttt{AB} hay xâu \texttt{C}.
 
 \key{Mã hóa Huffman}\footnote{D. A. Huffman phát hiện phương pháp này
 khi giải một bài tập trong giáo trình đại học
-và công bố thuật toán vào năm 1952 \cite{huf52}.} là một thuật toán tham lam
-, dựng nên một cách mã hóa tối ưu để nén một xâu cho trước.
+và công bố thuật toán vào năm 1952 \cite{huf52}.} là một thuật toán tham lam, 
+dựng nên một cách mã hóa tối ưu để nén một xâu cho trước.
 Thuật toán xây dựng một cây nhị phân dựa trên
 tần suất của các kí tự trong xâu,
 và từ khóa của mỗi kí tự có thể đọc được bằng cách

@@ -2,8 +2,8 @@
 
 \index{phân tích khấu trừ}
 
-Độ phức tạp về thời gian của một thuật toán
-thường dễ dàng phân tích
+Độ phức tạp thời gian của một thuật toán
+thường dễ dàng phân tích được
 chỉ bằng cách kiểm tra cấu trúc
 của thuật toán:
 thuật toán chứa những vòng lặp nào 
@@ -16,24 +16,24 @@ những thuật toán có chứa các thao tác có độ phức tạp không c�
 Ý tưởng là ước lượng tổng thời gian dùng để thực hiện 
 tất cả các phép tính như vậy trong 
 quá trình thực hiện thuật toán, thay vì tập trung 
-vào các phép tính riêng lẻ.
+vào từng phép tính riêng lẻ.
 
-\section{Phương pháp hai con trỏ}
+\section{Hai con trỏ}
 
-\index{phương pháp hai con trỏ}
+\index{kĩ thuật hai con trỏ}
 
-Trong \key{phương pháp hai con trỏ},
+Trong \key{kĩ thuật hai con trỏ},
 hai con trỏ được dùng để
 duyệt qua các phần tử của mảng.
 Cả hai con trỏ chỉ có thể di chuyển theo một hướng,
-điều này đảm bảo rằng thuật toán hoạt động hiệu quả.
-Tiếp theo ta sẽ thảo luận hai bài toán có thể giải được bằng cách 
-sử dụng phương pháp hai con trỏ.
+điều này đảm bảo thuật toán hiệu quả.
+Tiếp theo ta sẽ thảo luận hai bài toán 
+có thể giải được bằng kĩ thuật này.
 
 \subsubsection{Tổng mảng con}
 
 Ở ví dụ đầu tiên,
-xét một bài toán mà ta
+xét bài toán mà trong đó ta
 được cho một mảng gồm $n$ số nguyên dương
 và một tổng đích $x$,
 và ta muốn tìm một mảng con có tổng là $x$
@@ -72,14 +72,14 @@ chứa một mảng con có tổng là 8:
 \end{center}
 
 Bài toán này có thể được giải trong
-$O(n)$ bằng cách sử dụng phương pháp hai con trỏ.
-Ý tưởng là duy trì các con trỏ mà trỏ đến
-giá trị đầu vào cuối của một mảng con.
+$O(n)$ bằng cách sử dụng kĩ thuật hai con trỏ.
+Ý tưởng là duy trì các con trỏ trỏ đến
+vị trí đầu vào cuối của mảng con.
 Ở mỗi lượt, con trỏ đầu di chuyển một bước
-sang phải, và con trỏ cuối di chuyển sang phải
+sang phải, và con trỏ sau di chuyển sang phải
 chừng nào mà tổng mảng con vẫn không vượt quá $x$.
 Nếu tổng đúng bằng $x$
-thì mảng con được tìm thấy.
+thì ta đã tìm được một lời giải.
 
 Ví dụ, xét mảng sau
 và một tổng đích $x=8$:
@@ -119,8 +119,8 @@ Mảng con ban đầu chứa các giá trị 1, 3 và 2 có tổng là 6:
 \end{tikzpicture}
 \end{center}
 
-Sau đó, con trỏ đầu di chuyển một bước sang phải.
-Con trỏ cuối không di chuyển, bởi vì nếu ngược lại thì
+Sau đó, con trỏ đầu sang phải một bước.
+Con trỏ sau không di chuyển, bởi nếu không thì
 tổng mảng con sẽ vượt quá $x$ ($3+2+5>8$).
 
 \begin{center}
@@ -142,11 +142,10 @@ tổng mảng con sẽ vượt quá $x$ ($3+2+5>8$).
 \end{tikzpicture}
 \end{center}
 
-Lần nữa, con trỏ đầu di chuyển một bước sang phải
-và lần này con trỏ cuối di chuyển hai
-bước sang phải.
-Tổng mảng con là $2+5+1=8$, vì vậy một mảng con
-có tổng là $x$ đã được tìm thấy.
+Con trỏ đầu lại đi một bước sang phải
+nhưng lần này con trỏ sau sang phải hai bước.
+Tổng mảng con là $2+5+1=8$, vì vậy 
+lời giải -- một mảng con có tổng là $x$ đã được tìm thấy.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -168,7 +167,7 @@ có tổng là $x$ đã được tìm thấy.
 \end{center}
 
 Thời gian chạy của một thuật toán phụ thuộc vào
-số lượng bước mà con trỏ cuối di chuyển.
+số lượng bước mà con trỏ sau di chuyển.
 Mặc dù không có giới hạn trên về số lượng bước mà
 con trỏ có thể di chuyển trong một lượt \emph{duy nhất}.
 Nhưng ta biết rằng con trỏ di chuyển \emph{tổng cộng} 
@@ -194,10 +193,10 @@ hoặc thông báo rằng chúng không tồn tại.
 sắp xếp các phần tử của mảng theo thứ tự tăng dần.
 Sau đó, ta duyệt qua mảng bằng 
 hai con trỏ.
-Con trỏ đầu bắt đầu tại giá trị đầu tiên
+Con trỏ đầu bắt đầu tại vị trí đầu tiên
 và di chuyển một bước sang phải trong mỗi lượt.
-Con trỏ cuối bắt đầu tại giá trị cuối cùng
-và luôn luôn di chuyển sang trái cho đến khi tổng của
+Con trỏ cuối bắt đầu tại vị trí cuối cùng
+và luôn di chuyển sang trái cho đến khi tổng của
 hai giá trị không vượt quá $x$.
 Nếu tổng đúng bằng $x$ thì
 một lời giải đã được tìm thấy.
@@ -246,7 +245,7 @@ nhỏ hơn $x$.
 
 Sau đó con trỏ đầu di chuyển một bước sang phải.
 Con trỏ cuối di chuyển ba bước sang trái,
-và tổng trở thành $4+7=11$.
+và tổng lúc này là $4+7=11$.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.7]
@@ -298,9 +297,9 @@ mảng trong $O(n \log n)$
 và sau đó cả hai con trỏ di chuyển $O(n)$ bước.
 
 Lưu ý rằng có thể giải bài toán
-theo một cách khác trong $O(n \log n)$ thời gian bằng cách sử dụng tìm kiếm nhị phân.
+theo một cách khác trong $O(n \log n)$ bằng cách sử dụng tìm kiếm nhị phân.
 Trong cách giải này, ta duyệt qua mảng 
-và đối với mỗi phần tử của mảng, ta cố gắng tìm 
+và đối với mỗi phần tử của mảng, ta thử tìm 
 một phần tử khác mà tổng là $x$.
 Ta có thể thực hiện $n$ lần tìm kiếm nhị phân,
 mỗi lần mất $O(\log n)$.
@@ -314,7 +313,8 @@ Sử dụng ý tưởng của thuật toán trên,
 bài toán này có thể được giải trong $O(n^2)$ \footnote{Trong một thời gian dài,
 người ta cho rằng việc giải bài toán 3SUM nhanh hơn $O(n^2)$ 
 là không thể.
-Tuy nhiên, năm 2014, người ta phát hiện ra \cite{gro14} rằng điều này không còn đúng nữa.}. Bạn biết cách làm không?
+Tuy nhiên, năm 2014, người ta phát hiện ra \cite{gro14} rằng điều này không còn đúng nữa.}. 
+Bạn thử nghĩ xem!
 
 \section{Phần tử nhỏ hơn gần nhất}
 
@@ -323,10 +323,10 @@ Tuy nhiên, năm 2014, người ta phát hiện ra \cite{gro14} rằng điều n
 Phân tích khấu trừ thường được dùng để
 ước lượng số lượng thao tác
 trên một cấu trúc dữ liệu nào đó.
-Các phép tính có thể được phân phối không đồng đều vì vậy
-hầu hết các phép tính xuất hiện trong một 
-giai đoạn nhất định của thuật toán mà
-số lượng thao tác bị giới hạn.
+Các thao tác có thể phân bổ không đồng đều vì vậy
+hầu hết việc tính toán xảy ra trong một số 
+giai đoạn nhất định của thuật toán, 
+nhưng tổng số thao tác vẫn giới hạn.
 
 Ví dụ, xét bài toán
 tìm \key{phần tử nhỏ hơn gần nhất}
@@ -335,16 +335,15 @@ phần tử đầu tiên nhỏ hơn mà đứng trước phần tử đó
 trong mảng.
 Có thể không tồn tại phần tử nào như vậy,
 trong trường hợp đó thuật toán sẽ phải thông báo điều này.
-Tiếp theo ta sẽ xem cách mà bài toán có thể được
-giải hiệu quả bằng cấu trúc ngăn xếp.
+Hãy xem cách giải bài toán hiệu quả bằng cấu trúc ngăn xếp.
 
-Ta duyệt qua mảng từ trái qua phải
+Ta duyệt mảng từ trái qua phải
 và duy trì một ngăn xếp gồm các phần tử của mảng.
-Tại mỗi vị trí mảng, ta loại bỏ các phần tử khỏi đỉnh ngăn xếp 
-cho đến khi phần tử đỉnh nhỏ hơn phần tử hiện tại 
+Tại mỗi vị trí, ta loại bỏ các phần tử khỏi đỉnh ngăn xếp 
+cho đến khi phần tử trên cùng nhỏ hơn phần tử hiện tại 
 hoặc khi ngăn xếp đã rỗng.
-Sau đó, ta thông báo rằng phần tử ở đỉnh là
-phần tử nhỏ hơn gần nhất của phần tử hiện tại
+Sau đó, ta thông báo rằng phần tử trên cùng là
+phần tử nhỏ hơn gần nhất với phần tử hiện tại
 hoặc không có phần tử nào nếu ngăn xếp rỗng.
 Cuối cùng, ta thêm phần tử hiện tại vào ngăn xếp.
 
@@ -487,8 +486,8 @@ và các phần tử 3 và 4 được thêm vào ngăn xếp:
 \end{tikzpicture}
 \end{center}
 
-Cuối cùng, mọi phần tử trừ phần tử 1 bị loại bỏ
-khỏi ngăn xếp và phần tử cuối cùng phần tử 2
+Cuối cùng, mọi phần tử ngoại trừ 1 bị loại bỏ
+khỏi ngăn xếp và phần tử cuối cùng là 2
 được thêm vào ngăn xếp:
 
 \begin{center}
@@ -518,14 +517,14 @@ khỏi ngăn xếp và phần tử cuối cùng phần tử 2
 Độ hiệu quả của thuật toán phụ thuộc vào
 tổng số lượng thao tác trên ngăn xếp.
 Nếu phần tử hiện tại lớn hơn
-phần tử ở đỉnh trong ngăn xếp, nó được
-thêm trực tiếp vào ngăn xếp, điều này được cho là hiệu quả.
+phần tử trên cùng ngăn xếp, nó được
+thêm vào trực tiếp, điều này hiệu quả.
 Tuy nhiên, đôi khi ngăn xếp có thể chứa vài
 phần tử lớn hơn và phải mất thời gian để loại bỏ chúng.
-Tuy vậy, mỗi phần tử được thêm \emph{đúng một lần} vào ngăn xếp
-và bị loại bỏ \emph{không quá một lần} khỏi ngăn xếp.
+Tuy vậy, mỗi phần tử được thêm \emph{đúng một lần}
+và bị loại bỏ \emph{không quá một lần}.
 Vì vậy, mỗi phần tử tạo ra $O(1)$ thao tác trên ngăn xếp
-và thuật toán hoạt động trong $O(n)$.
+và do đó thuật toán có độ phức tạp $O(n)$.
 
 \section{Cực tiểu đoạn tịnh tiến}
 
@@ -533,7 +532,7 @@ và thuật toán hoạt động trong $O(n)$.
 \index{cực tiểu đoạn tịnh tiến}
 
 Một \key{đoạn tịnh tiến} là một mảng con có kích thước không đổi
-di chuyển từ trái sang phải trong mảng.
+di chuyển từ trái sang phải trong một mảng cho trước.
 Tại mỗi vị trí đoạn,
 ta muốn tính toán một số thông tin về các phần tử nằm trong đoạn.
 Trong phần này, ta tập trung vào bài toán
@@ -718,6 +717,6 @@ vẫn là 1.
 Bởi vì mỗi phần tử của mảng
 được thêm vào hàng đợi chính xác một lần và
 bị loại bỏ khỏi hàng đợi không quá một lần
-nên thuật toán hoạt động trong $O(n)$.
+nên đây là thuật toán $O(n)$.
 
 
