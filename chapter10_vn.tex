@@ -1,22 +1,25 @@
-\chapter{Xử lí bit}
+% Rule, terms
+% bit = binary digit
+% bit representation = binary representation = biểu diễn nhị phân
+\chapter{Tính toán trên bit}
 
-Tất cả dữ liệu trong các chương trình máy tính đều được lưu 
-lại dưới dạng các bit 0 và 1.
-Trong chương này, chúng ta sẽ được biết về biểu diễn bit
-của các số nguyên, và ví dụ về cách dùng các phép xử lí trên bit, 
-từ đó thấy được sự hữu dụng của xử lí bit trong việc lập trình thuật toán.
+Tất cả dữ liệu trong chương trình máy tính đều được 
+lưu trữ dưới dạng các bit (chữ số nhị phân) 0 và 1.
+Chương này trình bày về biểu diễn số nguyên, 
+và đưa ra ví dụ, hướng dẫn cách lập trình, sử dụng các phép toán trên bit. 
+Từ đó, ta sẽ thấy được sự hữu dụng của xử lí bit trong việc lập trình thuật toán.
 
-\section{Biểu diễn bit}
+\section{Biểu diễn nhị phân}
 
-\index{biểu diễn bit}
+\index{biểu diễn nhị phân}
 
-Trong lập trình, một số nguyên $n$ bit được lưu
+Trong lập trình, một số nguyên kích thước $n$ bit được lưu
 trong bộ nhớ dưới dạng một số nhị phân gồm $n$ bit.
 Ví dụ, kiểu dữ liệu \texttt{int} trong C++ là một 
 kiểu dữ liệu 32-bit, tức là mỗi biến \texttt{int} 
 sẽ sử dụng 32 bit để lưu dữ liệu.
 
-Sau đây là biểu diễn nhị phân của số 43 trong kiểu dữ liệu \texttt{int}: 
+Sau đây là biểu diễn nhị phân của biến \texttt{int} chứa giá trị 43: 
 \[00000000000000000000000000101011\]
 Các bit trong dãy được đánh số theo thứ tự phải sang trái.
 Để chuyển đổi từ một biểu diễn nhị phân $b_k \cdots b_2 b_1 b_0$ thành một số 
@@ -28,7 +31,7 @@ Ví dụ,
 Biểu diễn nhị phân của một số có thể là
 \key{biểu diễn có dấu} hoặc \key{biểu diễn không dấu}.
 Thông thường, ta sử dụng biểu diễn có dấu,
-tức là các số âm hoặc dương đều có thể được biểu diễn.
+cách này biểu diễn được cả số âm lẫn số dương.
 Một biến có dấu gồm $n$ bit có thể lưu bất kì 
 số nguyên nào trong phạm vi từ $-2^{n-1}$ đến $2^{n-1}-1$.
 Ví dụ, kiểu \texttt{int} trong C++ là một kiểu dữ liệu có dấu, 
@@ -42,8 +45,7 @@ còn lại thể hiện độ lớn của số.
 của một số được tính bằng cách đảo các bit trong số đó, rồi thêm 1 
 vào kết quả vừa đạt được.
 
-
-Ví dụ, biểu diễn bit của số $-43$ thuộc kiểu \texttt{int}
+Ví dụ, biểu diễn nhị phân của số $-43$ thuộc kiểu \texttt{int}
 là \[11111111111111111111111111010101.\]
 
 Biểu diễn không dấu chỉ có thể lưu được các số không âm,
@@ -53,9 +55,9 @@ phạm vi từ $0$ đến $2^n-1$.
 Ví dụ, trong C++, một biến \texttt{unsigned int} có thể lưu 
 các số nguyên trong phạm vi từ $0$ đến $2^{32}-1$.
 
-Hai cách biểu diễn trên có một sự liên quan đến nhau:
+Có một mối liên hệ giữa hai cách biểu diễn trên:
 một số $-x$ có dấu tương đương với một số $2^n-x$ không dấu.
-Ví dụ, đoạn code sau thể hiện một số $x=-43$ có dấu 
+Ví dụ, đoạn mã sau chỉ ra rằng một số $x=-43$ có dấu 
 tương đương với một số $y=2^{32}-43$ không dấu.
 
 \begin{lstlisting}
@@ -65,11 +67,11 @@ cout << x << "\n"; // -43
 cout << y << "\n"; // 4294967253
 \end{lstlisting}
 
-Nếu một số lớn hơn cận trên của biểu diễn nhị phân, 
+Nếu một số chứa giá trị lớn hơn cận trên của cách biểu diễn, 
 thì số đó sẽ bị tràn. Trong một biểu diễn có dấu, 
 số liền sau của $2^{n-1}-1$ là $-2^{n-1}$,
 và trong một biểu diễn không dấu, số liền sau của 
-$2^n-1$ là $0$. Ví dụ, xét đoạn code sau:
+$2^n-1$ là $0$. Ví dụ, xét đoạn mã sau:
 \begin{lstlisting}
 int x = 2147483647
 cout << x << "\n"; // 2147483647
@@ -79,7 +81,7 @@ cout << x << "\n"; // -2147483648
 
 Ban đầu, giá trị khởi tạo của $x$ là $2^{31}-1$.
 Đây là giá trị lớn nhất mà một biến \texttt{int} có thể 
-lưu được, do đó giá trị tiếp theo của $2^{31}-1$ là $-2^{31}$.
+lưu được, nên giá trị tiếp theo của $2^{31}-1$ là $-2^{31}$.
 
 \section{Các phép toán trên bit}
 
@@ -87,11 +89,11 @@ lưu được, do đó giá trị tiếp theo của $2^{31}-1$ là $-2^{31}$.
 
 \subsubsection{Toán tử and}
 
-\index{toán tử and}
+\index{and}
 
 Toán tử \key{and} $x$ \& $y$ trả về một số
-mà vị trí của các bit 1 tương ứng với các vị trí 
-mà cả $x$ và $y$ đều có bit 1.
+có bit 1 của nó nằm tại những vị trí 
+mà ở đó cả $x$ và $y$ đều có bit 1.
 Ví dụ, $22$ \& $26$ = 18, vì
 
 \begin{center}
@@ -112,11 +114,11 @@ và chỉ khi $x$ \& $(2^k-1)$ = 0.
 
 \subsubsection{Toán tử or}
 
-\index{toán tử or}
+\index{or}
 
 Toán tử \key{or} $x$ | $y$ trả về một số
-mà các vị trí bit 1 tương đương với các 
-vị trí mà $x$ hoặc $y$ có bit 1.
+có bit 1 tại những vị trí mà ít nhất một số  
+trong $x,y$ có bit 1.
 Ví dụ, $22$ | $26$ = 30, vì
 
 \begin{center}
@@ -130,11 +132,10 @@ Ví dụ, $22$ | $26$ = 30, vì
 
 \subsubsection{Toán tử xor}
 
-\index{toán tử xor}
+\index{xor}
 
 Toán tử \key{xor} $x$ $\XOR$ $y$ trả về một số
-mà các vị trí bit 1 tương đương với các vị trí
-mà chính xác một trong hai số $x$ và $y$ có bit 1.
+có bit 1 tại những hàng chỉ có đúng một bit 1 ở trong hai số $x$ và $y$.
 Ví dụ, $22$ $\XOR$ $26$ = 12, vì
 
 \begin{center}
@@ -151,14 +152,14 @@ $\XOR$ & 11010 & (26) \\
 \index{toán tử not}
 
 Toán tử \key{not} \textasciitilde$x$
-trả về một số mà tất cả bit của $x$ được đảo lại,
-cụ thể, theo công thức \textasciitilde$x = -x-1$.
+trả về giá trị nhận được nếu đảo ngược tất cả bit của $x$.
+Ta có công thức \textasciitilde$x = -x-1$.
 Ví dụ, \textasciitilde$29 = -30$.
 
-Kết quả của toán tử not ở cấp độ bit phụ thuộc vào
-độ dài của biểu diễn nhị phân, bởi vì toán tử sẽ 
-thao tác đảo tất cả các bit.
-Ví dụ, nếu số là một số \texttt{int} 32-bit, 
+Kết quả của toán tử not nếu xét trên mức độ từng bit 
+phụ thuộc vào độ dài của biểu diễn nhị phân, 
+bởi vì thao tác này đảo tất cả bit.
+Ví dụ, nếu là một số \texttt{int} 32-bit, 
 kết quả sẽ như sau:
 
 \begin{center}
@@ -176,21 +177,22 @@ Phép dịch trái bit $x < < k$ tịnh tiến các bit của $x$ sang trái $k$
 sẽ bị xóa sao cho số bit không vượt quá giới hạn của kiểu dữ liệu), và phép dịch phải bit
 $x > > k$ tịnh tiến các bit của $x$ sang phải $k$ bước (xóa $k$ bit cuối của số).
 
-Ví dụ, $14 < < 2 = 56$, bởi vì $14$ và $56$ 
-tương đương với 1110 và 111000.
+Ví dụ, $14 < < 2 = 56$, vì $14$ và $56$ 
+tương ứng với 1110 và 111000.
 Tương tự, $49 > > 3 = 6$,
 vì $49$ và $6$ tương đương với 110001 và 110.
 
 Để ý rằng $x < < k$ tương đương với việc
-nhân $x$ với $2^k$, và $x > > k$ tương đương với 
+nhân $x$ cho $2^k$, và $x > > k$ tương đương với 
 việc lấy phần nguyên của phép chia $x$ cho $2^k$.
 
-\subsubsection{Các ứng dụng}
+\subsubsection{Ứng dụng}
 
-Số $1 < < k$ có đúng một bit 1 tại vị trí $k$, vì thế ta có thể dùng 
-các số như vậy để lấy giá trị từng bit trong một số nào đó.
-Cụ thể, bit thứ $k$ của một số là 1 khi và chỉ khi 
-$x$ \& $(1 < < k)$ khác 0. Đoạn code sau in biểu diễn
+Số $1 < < k$ có duy nhất một bit 1 tại vị trí $k$, còn lại đều là bit 0.
+Vì thế ta có thể tận dụng những số đặc biệt này 
+để lấy ra từng bit của một số nguyên bất kỳ.
+Cụ thể, bit thứ $k$ của một số là 1 chỉ khi 
+$x$ \& $(1 < < k)$ khác 0. Đoạn mã sau in biểu diễn
 nhị phân của một biến $x$ thuộc kiểu \texttt{int}: 
 
 \begin{lstlisting}
@@ -202,25 +204,23 @@ for (int i = 31; i >= 0; i--) {
 
 Ta cũng có thể chỉnh sửa từng bit của một số 
 theo ý tưởng tương tự.
-Ví dụ, công thức $x$ | $(1 < < k)$ sẽ gán 
-bit thứ $k$ của $x$ thành 1, công thức 
+Chẳng hạn, dùng công thức $x$ | $(1 < < k)$ để gán 1 
+cho bit thứ $k$ của $x$, công thức 
 $x$ \& \textasciitilde $(1 < < k)$
-sẽ gán bit thứ $k$ của $x$ thành 0,
-và công thức $x$ $\XOR$ $(1 < < k)$
-sẽ đảo bit thứ $k$ của $x$.
+gán bit thứ $k$ của $x$ thành 0,
+và $x$ $\XOR$ $(1 < < k)$ là công thức giúp đảo bit thứ $k$ của $x$.
 
 Công thức $x$ \& $(x-1)$ gán bit 1 thấp nhất 
 của $x$ thành 0, và công thức $x$ \& $-x$
-gán tất cả bit 1 thành 0, trừ bit 1 cuối cùng.
+gán tất cả bit 1 thành 0, trừ bit 1 nhỏ nhất ở cuối.
 Công thức $x$ | $(x-1)$ đảo tất cả các bit 
-sau bit 1 cuối cùng.
-Lưu ý rằng một số dương $x$ là một lũy thừa của 2
+nằm sau bit 1 cuối cùng.
+Lưu ý rằng một số dương $x$ là lũy thừa của 2
 khi và chỉ khi $x$ \& $(x-1) = 0$.
 
 \subsubsection*{Các hàm bổ sung}
 
-Trình biên dịch g++ cung cấp một số hàm 
-sau đây:
+Trình biên dịch g++ cung cấp một số hàm sau đây:
 
 \begin{itemize}
 \item
@@ -238,7 +238,7 @@ tính chẵn lẻ của số lượng bit 1 trong biểu diễn
 \end{itemize}
 \begin{samepage}
 
-Các hàm có thể được gọi như sau:
+Các hàm sử dụng như sau:
 \begin{lstlisting}
 int x = 5328; // 00000000000000000001010011010000
 cout << __builtin_clz(x) << "\n"; // 19
@@ -249,7 +249,7 @@ cout << __builtin_parity(x) << "\n"; // 1
 \end{samepage}
 
 Các hàm trên chỉ hỗ trợ kiểu biến \texttt{int}. Tuy nhiên,
-ta có thể gọi phiên bản \texttt{long long} của hàm bằng cách thêm
+ta có thể sử dụng phiên bản \texttt{long long} của chúng bằng cách thêm
 hậu tố \texttt{ll} vào tên hàm.
 
 \section{Biểu diễn tập hợp}
