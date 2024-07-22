@@ -3,11 +3,11 @@
 % bit representation = binary representation = biểu diễn nhị phân
 \chapter{Tính toán trên bit}
 
-Tất cả dữ liệu trong chương trình máy tính đều được 
+Tất cả dữ liệu trong máy tính đều được 
 lưu trữ dưới dạng các bit (chữ số nhị phân) 0 và 1.
 Chương này trình bày về biểu diễn số nguyên, 
 và đưa ra ví dụ, hướng dẫn cách lập trình, sử dụng các phép toán trên bit. 
-Từ đó, ta sẽ thấy được sự hữu dụng của xử lí bit trong việc lập trình thuật toán.
+Từ đó, ta sẽ thấy được sự hữu dụng của xử lí bit trong lập trình thuật toán.
 
 \section{Biểu diễn nhị phân}
 
@@ -41,15 +41,18 @@ trong phạm vi từ $-2^{31}$ đến $2^{31}-1$.
 Bit đầu tiên trong một biểu diễn có dấu thể hiện 
 dấu của số đó (0 cho số không âm, 1 cho số âm), và $n-1$ bit 
 còn lại thể hiện độ lớn của số.
-\key{Phương pháp bù 2} (two's complement) được áp dụng, nghĩa là số bù 2 
-của một số được tính bằng cách đảo các bit trong số đó, rồi thêm 1 
+\key{Phần bù 2} (two's complement) là một kĩ thuật biểu diễn số tiêu chuẩn
+được áp dụng trong hầu hết các ngôn ngữ lập trình hiện đại.
+Trong cách làm này, số đối của một số
+được tính bằng cách đảo tất cả bit của nó rồi cộng thêm 1 
 vào kết quả vừa đạt được.
 
 Ví dụ, biểu diễn nhị phân của số $-43$ thuộc kiểu \texttt{int}
 là \[11111111111111111111111111010101.\]
 
 Biểu diễn không dấu chỉ có thể lưu được các số không âm,
-bù lại cận trên của các giá trị được tăng lên so với biểu diễn có dấu.
+bù lại cận trên của khoảng giá trị có thể lưu được 
+lớn hơn của biểu diễn có dấu.
 Một biến không dấu $n$ bit có thể lưu được các số nguyên trong 
 phạm vi từ $0$ đến $2^n-1$.
 Ví dụ, trong C++, một biến \texttt{unsigned int} có thể lưu 
@@ -57,8 +60,8 @@ các số nguyên trong phạm vi từ $0$ đến $2^{32}-1$.
 
 Có một mối liên hệ giữa hai cách biểu diễn trên:
 một số $-x$ có dấu tương đương với một số $2^n-x$ không dấu.
-Ví dụ, đoạn mã sau chỉ ra rằng một số $x=-43$ có dấu 
-tương đương với một số $y=2^{32}-43$ không dấu.
+Ví dụ, đoạn mã sau chứng minh rằng số có dấu $x=-43$ 
+tương đương với số không dấu $y=2^{32}-43$.
 
 \begin{lstlisting}
 int x = -43;
@@ -71,7 +74,7 @@ Nếu một số chứa giá trị lớn hơn cận trên của cách biểu di�
 thì số đó sẽ bị tràn. Trong một biểu diễn có dấu, 
 số liền sau của $2^{n-1}-1$ là $-2^{n-1}$,
 và trong một biểu diễn không dấu, số liền sau của 
-$2^n-1$ là $0$. Ví dụ, xét đoạn mã sau:
+$2^n-1$ là $0$. Xem ví dụ sau:
 \begin{lstlisting}
 int x = 2147483647
 cout << x << "\n"; // 2147483647
@@ -117,8 +120,8 @@ và chỉ khi $x$ \& $(2^k-1)$ = 0.
 \index{or}
 
 Toán tử \key{or} $x$ | $y$ trả về một số
-có bit 1 tại những vị trí mà ít nhất một số  
-trong $x,y$ có bit 1.
+có bit 1 tại những vị trí mà ở đó có 
+ít nhất một số trong $x,y$ chứa bit 1.
 Ví dụ, $22$ | $26$ = 30, vì
 
 \begin{center}
@@ -256,26 +259,27 @@ hậu tố \texttt{ll} vào tên hàm.
 
 Mỗi tập con của một tập hợp $\{0,1,2,\ldots,n-1\}$
 có thể được biểu diễn bằng một số nguyên $n$ bit 
-với mỗi bit 1 thể hiện phần tử có xuất hiện trong
-tập con hay không. Đây là một cách hiệu quả để 
-biểu diễn các tập hợp, do tất cả phần tử chỉ cần một 
-bit trong bộ nhớ và các thao tác trên tập hợp có thể 
-được đưa về cài đặt bằng các thao tác trên bit.
+trong đó mỗi bit nhận giá trị 1 nếu phần tử \textit{tương ứng}
+với nó thuộc vào tập con. 
+Đây là một cách biểu diễn tập hợp hiệu quả,
+vì mỗi phần tử chỉ cần một bit trong bộ nhớ
+và các phép toán trên tập hợp có thể 
+cài đặt bằng các toán tử bit.
 
-Ví dụ, kiểu \texttt{int} là một kiểu dữ liệu 32-bit,
-một số \texttt{int} có thể biểu diễn bất kì tập con nào 
-của tập hợp $\{0,1,2,\ldots,31\}$.
+Ví dụ như kiểu \texttt{int} là một kiểu dữ liệu 32-bit
+nên một biến \texttt{int} có thể biểu diễn các tập con
+của tập $\{0,1,2,\ldots,31\}$.
 Biểu diễn nhị phân của tập $\{1,3,4,8\}$ là
 \[00000000000000000000000100011010,\], tương đương
 với số $2^8+2^4+2^3+2^1=282$.
 
-\subsubsection{Cài đặt tập hợp}
+\subsubsection{Cài đặt}
 
-Đoạn code sau khai báo một biến \texttt{int}
-$x$ có thể biểu diễn một tập con của tập
+Đoạn chương trình sau khai báo một biến $x$ 
+kiểu \texttt{int} có khả năng chứa các tập con của
 $\{0,1,2,\ldots,31\}$.
-Sau đó, đoạn code thêm các phần tử 1, 3, 4, và 8
-vào tập hợp và in ra kích thước của tập hợp.
+Sau khi khai báo, ta thêm các phần tử 1, 3, 4, và 8
+vào tập hợp và in ra kích thước của tập.
 \begin{lstlisting}
 int x = 0;
 x |= (1<<1);
@@ -284,7 +288,7 @@ x |= (1<<4);
 x |= (1<<8);
 cout << __builtin_popcount(x) << "\n"; // 4
 \end{lstlisting}
-Sau đó, đoạn code sau in ra tất cả các phần tử 
+Kế đến, ta viết như sau để in ra tất cả các phần tử 
 thuộc tập hợp
 \begin{lstlisting}
 for (int i = 0; i < 32; i++) {
@@ -293,14 +297,14 @@ for (int i = 0; i < 32; i++) {
 // output: 1 3 4 8
 \end{lstlisting}
 
-\subsubsection{Thao tác trên tập hợp}
+\subsubsection{Phép toán trên tập hợp}
 
-Các thao tác trên tập hợp có thể được cài đặt 
-tương tự như các thao tác trên bit:
+Các toán tử tập hợp được cài đặt 
+dưới dạng các toán tử trên bit như sau:
 
 \begin{center}
 \begin{tabular}{lll}
-& cú pháp tập hợp & cú pháp bit \\
+& phép toán tập hợp & phép toán bit \\
 \hline
 giao & $a \cap b$ & $a$ \& $b$ \\
 hợp & $a \cup b$ & $a$ | $b$ \\
@@ -309,8 +313,8 @@ hiệu & $a \setminus b$ & $a$ \& (\textasciitilde$b$) \\
 \end{tabular}
 \end{center}
 
-Ví dụ, đoạn code sau ban đầu tạo các tập hợp $x=\{1,3,4,8\}$
-và $y=\{3,6,8,9\}$, sau đó tạo tập $z = x \cup y = \{1,3,4,6,8,9\}$:
+Đoạn mã ví dụ sau đây trước tiên dựng các tập hợp $x=\{1,3,4,8\}$
+và $y=\{3,6,8,9\}$, sau đó lấy $z = x \cup y = \{1,3,4,6,8,9\}$:
 
 \begin{lstlisting}
 int x = (1<<1)|(1<<3)|(1<<4)|(1<<8);
@@ -321,16 +325,13 @@ cout << __builtin_popcount(z) << "\n"; // 6
 
 \subsubsection{Duyệt các tập con}
 
-Đoạn code sau duyệt qua các tập con 
-của tập $\{0,1,\ldots,n-1\}$:
-
+Ta duyệt các tập con của tập $\{0,1,\ldots,n-1\}$ như sau:
 \begin{lstlisting}
 for (int b = 0; b < (1<<n); b++) {
     // process subset b
 }
 \end{lstlisting}
-Đoạn code sau duyệt qua các tập con 
-có đúng $k$ phần tử:
+Để duyệt qua các tập con có đúng $k$ phần tử, ta viết:
 \begin{lstlisting}
 for (int b = 0; b < (1<<n); b++) {
     if (__builtin_popcount(b) == k) {
@@ -338,8 +339,8 @@ for (int b = 0; b < (1<<n); b++) {
     }
 }
 \end{lstlisting}
-Đoạn code sau duyệt qua các tập con của một 
-tập $x$:
+Sử dụng đoạn mã sau nếu muốn duyệt qua 
+các tập con của $x$:
 \begin{lstlisting}
 int b = 0;
 do {
@@ -349,25 +350,23 @@ do {
 
 \section{Tối ưu bit}
 
-Đa số các thuật toán có thể được tối ưu bằng 
-xử lí bit.
-Những cách tối ưu này không làm thay đổi 
+Có nhiều thuật toán có thể được tối ưu bằng các kĩ thuật xử lý bit.
+Những phép tối ưu này không làm thay đổi 
 độ phức tạp thuật toán, tuy nhiên chúng
-có thể có tác động không nhỏ vào thời gian 
-chạy của chương trình.
-Trong phần này ta sẽ tìm hiểu về các ví dụ
-của cách tối ưu trên.
+có thể ảnh hưởng nhiều đến thời gian 
+chạy thực tế của chương trình.
+Trong phần này chúng ta sẽ lấy một số tối ưu làm ví dụ.
 
 \subsubsection{Khoảng cách Hamming}
 
 \index{khoảng cách Hamming}
 \key{Khoảng cách Hamming} giữa hai chuỗi 
 $a$ và $b$ cùng độ dài là số lượng 
-vị trí mà kí tự giữa hai chuỗi khác nhau.
+vị trí khác nhau của hai chuỗi.
 Ví dụ, 
 \[\texttt{hamming}(01101,11001)=2.\]
 
-Xét bài toán sau: cho một danh sách $n$ xâu nhị phân
+Xét bài toán sau: cho một danh sách gồm $n$ xâu nhị phân
 độ dài $k$, hãy tính khoảng cách Hamming nhỏ nhất giữa hai 
 xâu bất kì trong danh sách. 
 Ví dụ, đáp án cho danh sách $[00111,01101,11110]$
@@ -379,12 +378,11 @@ là 2, bởi vì
 \item $\texttt{hamming}(01101,11110)=3$.
 \end{itemize}
 
-Lời giải trực quan nhất cho bài toán chính là
+Lời giải trực tiếp nhất cho bài toán chính là
 duyệt qua tất cả các cặp xâu và tính khoảng cách
 Hamming giữa chúng,
 dẫn đến độ phức tạp thời gian $O(n^2 k)$.
-Hàm trong đoạn code sau đây có thể được
-dùng để tính khoảng cách:
+Hàm định nghĩa sau đây có thể dùng để tính khoảng cách:
 \begin{lstlisting}
 int hamming(string a, string b) {
     int d = 0;
@@ -395,9 +393,9 @@ int hamming(string a, string b) {
 }
 \end{lstlisting}
 
-Tuy nhiên, nếu $k$ nhỏ, ta có thể tối ưu đoạn code
-bằng cách lưu xâu nhị phân vào các số nguyên, rồi
-dùng các thao tác trên bit để tính khoảng cách Hamming. 
+Tuy nhiên, nếu $k$ nhỏ, ta có thể tối ưu đoạn chương trình trên
+bằng cách lưu trữ các chuỗi nhị phân thành các số nguyên, rồi
+dùng các phép tính bit để tính khoảng cách Hamming. 
 Cụ thể, nếu $k \le 32$, ta có thể lưu các xâu vào 
 các biến \texttt{int} rồi dùng hàm sau để tính 
 khoảng cách:
@@ -407,27 +405,26 @@ int hamming(int a, int b) {
 }
 \end{lstlisting}
 Trong hàm trên, toán tử xor trả về một xâu nhị phân 
-có các bit 1 ở vị trí mà $a$ và $b$ khác nhau.
-Sau đó, số bit 1 được tính thông qua hàm
+có bit 1 ở vị trí mà $a$ và $b$ khác nhau.
+Sau đó, ta đếm số bit 1 thông qua hàm
 \texttt{\_\_builtin\_popcount}.
 
-Để so sánh hai cách cài đặt, ta sinh một
+Để so sánh hai cách cài đặt, chúng ta sinh một
 danh sách ngẫu nhiên 10000 xâu nhị phân độ
-dài 30. Với đoạn code đầu tiên, chương trình mất 
-13.5 giây để tính, sau khi được tối ưu bằng bit,
-chương trình chỉ còn chạy trong 0.5 giây.
-Do đó, đoạn code sử dụng bit để tối ưu 
-chạy nhanh gấp khoảng 30 lần so với đoạn code trước đó.
+dài 30. Với cách làm thứ nhất, chương trình mất 
+13.5 giây để tìm được đáp án. Sau khi tối ưu bit,
+thời gian chạy chương trình chỉ còn 0.5 giây.
+Do đó, chương trình sử dụng tối ưu bit 
+chạy nhanh hơn khoảng 30 lần so với ban đầu.
 
-\subsubsection{Đếm hình chữ nhật con}
+\subsubsection{Bài toán đếm bảng}
 
-Một ví dụ khác, xét bài toán sau:
+Ta lấy bài toán sau làm ví dụ.
 Cho một lưới ô vuông kích thước 
 $n \times n$ trong đó mỗi ô 
 được tô màu đen (1) hoặc trắng (0),
 hãy tính số lượng hình chữ nhật con 
-trên lưới sao cho bốn góc hình chữ nhật 
-đều được tô đen.
+trên lưới có cả bốn góc đều tô màu đen.
 Ví dụ, lưới ô vuông sau 
 \begin{center}
 \begin{tikzpicture}[scale=0.5]
@@ -473,7 +470,7 @@ có hai hình chữ nhật con thỏa mãn:
 Ta có thể giải bài toán trong $O(n^3)$ như sau:
 Duyệt qua tất cả $O(n^2)$ cặp dòng, với mỗi cặp $(a, b)$
 đếm số lượng cột có ô đen ở cả hai dòng trong $O(n)$.
-Đoạn code sau giả sử $\texttt{color}[y][x]$ là màu của ô vuông
+Trong đoạn mã sau, ta quy ước $\texttt{color}[y][x]$ là màu của ô vuông
 ở dòng $y$ và cột $x$:
 \begin{lstlisting}
 int count = 0;
@@ -481,17 +478,18 @@ for (int i = 0; i < n; i++) {
     if (color[a][i] == 1 && color[b][i] == 1) count++;
 }
 \end{lstlisting}
-Sau đó, các cột tìm được sẽ cho ra $\texttt{count}(\texttt{count}-1)/2$
-hình chữ nhật với các góc màu đèn, do ta có thể chọn bất kì hai cột khác nhau 
+Những cột này tương ứng với $\texttt{count}(\texttt{count}-1)/2$
+hình chữ nhật với các góc màu đen, 
+do ta có thể chọn hai cột bất kì 
 trong số đó để tạo thành một hình chữ nhật thỏa mãn.
 
-Để cải tiến thuật toán, ta chia lưới ô vuông thành các 
-nhóm cột, mỗi nhóm gồm $N$ cột liên tiếp. Sau đó, lưu 
-mỗi dòng thành một danh sách các số nguyên $N$-bit 
-biễu diễn cho màu của các ô vuông. Giờ ta có thể 
-xử lí $N$ cột trong cùng một lúc bằng xử lí bit.
-Trong đoạn code sau, $\texttt{color}[y][k]$ biểu diễn
-màu của một nhóm $N$ màu dưới dạng bit.                                            
+Để tối ưu thuật toán, ta chia lưới ô vuông thành 
+các nhóm, mỗi nhóm gồm $N$ cột liên tiếp. Lúc này,  
+mỗi dòng được lưu trữ bằng một danh sách các số nguyên $N$-bit 
+mô tả màu của các ô vuông. Giờ ta có thể 
+xử lí $N$ cột trong cùng một lúc bằng các phép toán bit.
+Trong đoạn dưới đây, $\texttt{color}[y][k]$ biểu diễn
+màu của $N$ liên tiếp dưới dạng bit.                                            
 \begin{lstlisting}
 int count = 0;
 for (int i = 0; i <= n/N; i++) {
@@ -500,29 +498,29 @@ for (int i = 0; i <= n/N; i++) {
 \end{lstlisting}
 Độ phức tạp của thuật toán chỉ còn $O(n^3/N)$.
 
-Ta sinh một lưới ô vuông ngẫu nhiên kích thước 
+Chúng tôi đã sinh một lưới ô vuông ngẫu nhiên kích thước 
 $2500 \times 2500$ để so sánh hai cách cài đặt trên.
-Đoạn code đầu tiên chạy trong $29.6$ giây, 
-trong khi đó, đoạn code sử dụng cách tối ưu bit cho 
+Chương trình đầu tiên chạy trong $29.6$ giây, 
+trong khi đó, phiên bản được tối ưu bit có 
 thời gian chạy là $3.1$ giây với $N=32$ (kiểu \texttt{int})
 và $1.7$ giây với $N=64$ (kiểu \texttt{long long}). 
 
 \section{Quy hoạch động}
 
-Xử lí bit giúp ta dễ dàng cài đặt các thuật toán quy hoạch động
-có trạng thái là một tập con của tập các phần tử,
-vì các trạng thái này có thể được lưu vào các 
-số nguyên. Tiếp theo, ta sẽ tìm hiểu về cách
-ứng dụng xử lí bit vào quy hoạch động.
+Phép toán trên bit giúp ta dễ dàng cài đặt các thuật toán quy hoạch động
+có trạng thái là tập con của tập hợp các phần tử,
+vì những trạng thái như vậy có thể biểu diễn, lưu trữ bằng các 
+số nguyên. Trong mục này, ta sẽ tìm hiểu cách
+kết hợp xử lý bit vào quy hoạch động.
 
-\subsubsection{Lựa chọn tối ưu}
+\subsubsection{Bài toán chọn tối ưu}
 
 Xét bài toán sau:
-Cho danh sách giá tiền của $k$ món hàng qua $n$ ngày.
-Mỗi ngày bạn được phép mua tối đa một món.
-Hãy xác định chi phí tối thiểu để mua mỗi món hàng
+Cho biết giá tiền của $k$ mặt hàng trong $n$ ngày.
+Mỗi ngày bạn được phép mua tối đa một sản phẩm.
+Hãy xác định chi phí tối thiểu để mua mỗi mặt hàng
 đúng một lần.
-Xét test ví dụ sau ($k=3$ và $n=8$):
+Xét ví dụ sau ($k=3$ và $n=8$):
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \draw (0, 0) grid (8,3);
@@ -540,7 +538,7 @@ Xét test ví dụ sau ($k=3$ và $n=8$):
         {\node at (\x+0.5,0.5) {\v};}
 \end{tikzpicture}
 \end{center}
-Trong test ví dụ trên, chi phí tối thiểu là $5$:
+Trong ví dụ trên, chi phí tối thiểu là $5$:
 \begin{center}
 \begin{tikzpicture}[scale=.65]
     \fill [color=lightgray] (1, 1) rectangle (2, 2);
@@ -562,38 +560,39 @@ Trong test ví dụ trên, chi phí tối thiểu là $5$:
 \end{tikzpicture}
 \end{center}
 
-Gọi $\texttt{price}[x][d]$ là giá của món hàng $x$
-vào ngày $d$ (chẳng hạn, trong test ví dụ trên $\texttt{price}[2][3] = 7$).
-Sau đó, gọi $\texttt{total}(S,d)$ là chi phí tối thiểu 
-để mua một tập con $S$ của các món hàng sau $d$ ngày.
-Khi đó, đáp án cho bài toán là $\texttt{total}(\{0 \ldots k-1\},n-1)$.
+Gọi $\texttt{price}[x][d]$ là giá của mặt hàng $x$
+vào ngày $d$. Chẳng hạn, trong ví dụ trên $\texttt{price}[2][3] = 7$.
+Kế đến, gọi $\texttt{total}(S,d)$ là chi phí tối thiểu 
+để mua một tập con các món hàng $S$ trước ngày $d$.
+Theo cách kí hiệu này, 
+đáp án cho bài toán là $\texttt{total}(\{0 \ldots k-1\},n-1)$.
 
 Ban đầu, $\texttt{total}(\emptyset,d) = 0$,
-do một tập rỗng không mất chi phí nào, và 
+vì không mất chi phí để ''mua'' một tập rỗng, và 
 $\texttt{total}(\{x\},0) = \texttt{price}[x][0]$,
-do chỉ có một cách để mua một món hàng vào ngày đầu tiên.
-Khi đó, ta có công thức truy hồi sau:
+do chỉ có một cách để mua một sản phẩm vào ngày đầu tiên.
+Sau khi thiết lập trường hợp gốc, ta sử dụng công thức truy hồi sau:
 \begin{equation*}
 \begin{split}
 \texttt{total}(S,d) = \min( & \texttt{total}(S,d-1), \\
 & \min_{x \in S} (\texttt{total}(S \setminus x,d-1)+\texttt{price}[x][d]))
 \end{split}
 \end{equation*}
-Ở công thức trên, ta có thể lựa chọn không mua hàng 
+Trong công thức trên, ta có thể lựa chọn không mua hàng 
 vào ngày $d$, hoặc mua một món $x$ thuộc tập $S$.
-Trong trường hợp thứ hai, ta cần loại $x$ khỏi tập $S$
-và cộng thêm giá của món $x$ vào tổng chi phí.
+Ở trường hợp thứ hai, ta loại $x$ khỏi tập $S$
+và cộng thêm giá của $x$ vào tổng chi phí.
 
-Bước tiếp theo, ta đi tính giá trị của hàm bằng quy 
+Bước tiếp theo, ta đi tính giá trị của hàm quy 
 hoạch động. Ta lưu giá trị của hàm vào một mảng hai chiều
 \begin{lstlisting}
 int total[1<<K][N];
 \end{lstlisting}
-với $K$ và $N$ là các hằng số vừa đủ to.
+với $K$ và $N$ là các hằng số vừa đủ lớn.
 Chiều thứ nhất của mảng dùng để lưu biểu diễn nhị phân 
-của từng tập con.
+của tập con.
 
-Đầu tiên, trường hợp $d=0$, ta có thể xử lí như sau:
+Ta xử lý trường hợp $d=0$ như sau:
 \begin{lstlisting}
 for (int x = 0; x < k; x++) {
     total[1<<x][0] = price[x][0];
@@ -618,23 +617,25 @@ for (int d = 1; d < n; d++) {
 
 \subsubsection{Từ hoán vị đến tập con}
 
-Với quy hoạch động, ta thường có thể chuyển
-cách duyệt một hoán vị về duyệt các tập con
-\footnote{This technique was introduced in 1962
-by M. Held and R. M. Karp \cite{hel62}.}.
-Ưu điểm của việc này là số lượng hoán vị, $n!$,
-lớn hơn nhiều so với số lượng tập con, $2^n$.
+Với quy hoạch động, ta thường có thể chuyển cách làm
+từ duyệt hoán vị thành duyệt tập con
+\footnote{Kĩ thuật này được đề xuất năm 1962
+bởi M. Held và R. M. Karp \cite{hel62}.}.
+Ưu điểm của việc này là số lượng hoán vị ($n!$),
+lớn hơn nhiều so với số lượng tập con ($2^n$).
 Ví dụ, nếu $n=20$, thì $n! \approx 2.4 \cdot 10^{18}$ và $2^n \approx 10^6$.
-Vì vậy, việc duyệt qua các tập con luôn hiệu quả hơn duyệt các hoán vị.
+Với $n$ đủ lớn, 
+ta chỉ có thể duyệt qua tập con một cách hiệu quả,
+nhưng không thể làm điều đó trên hoán vị.
 
 Xét bài toán sau:
-Cho một chiếc thang máy với sức chịu tối đa là $x$,
-và $n$ người biết trước cân nặng muốn đi từ tầng 
+Có một chiếc thang máy với tải trọng tối đa là $x$,
+và $n$ người với cân nặng biết trước muốn đi từ tầng 
 trệt lên tầng cao nhất. Hãy xác định thứ tự lên thang 
-máy tối ưu sao cho số lượt lên thang máy là ít nhất.
+máy tối ưu sao cho số lượt đi thang máy là ít nhất.
 
 Ví dụ, giả sử $x=10$, $n=5$ và cân nặng của 
-mọi người là như sau:
+mọi người như sau:
 \begin{center}
 \begin{tabular}{ll}
 người & cân nặng \\
@@ -651,26 +652,26 @@ Một thứ tự tối ưu là $\{0,2,3,1,4\}$, với lượt thứ nhất gồm
 những người $\{0,2,3\}$ (tổng cân nặng là 10), và lượt hai 
 gồm $\{1,4\}$ (tổng cân nặng là 9).
 
-Bài toán có thể được giải một cách đơn giản trong
+Bài toán có thể giải được khá đơn giản trong
 $O(n! n)$ bằng cách duyệt qua tất cả các hoán vị 
 của $n$ người.
 Tuy nhiên, ta có thể dùng quy hoạch động để đạt 
 độ phức tạp tốt hơn là $O(2^n n)$.
-Ý tưởng đó là ta tính cho mỗi tập con hai giá trị:
-số lượt lên thang máy tối thiểu và 
-tổng cân nặng nhỏ nhất của nhóm cuối cùng lên thang máy.
+Ý tưởng là với mỗi tập con của $n$ người, ta tính hai giá trị:
+số lượt đi thang máy tối thiểu và 
+tổng trọng lượng nhỏ nhất của nhóm cuối cùng lên thang máy.
 
-Gọi $\texttt{weight}[p]$ là cân nặng của người $p$.
+Ký hiệu $\texttt{weight}[p]$ là cân nặng của người $p$.
 Ta định nghĩa hai hàm:
 $\texttt{rides}(S)$ là số lượt lên thang máy cho một tập con $S$,
 và $\texttt{last}(S)$ là tổng cân nặng tối thiểu của nhóm cuối cùng.
 Ví dụ, trong bộ dữ liệu phía trên
 \[ \texttt{rides}(\{1,3,4\})=2 \hspace{10px} \textrm{and}
 \hspace{10px} \texttt{last}(\{1,3,4\})=5,\]
-vì số lượt tối ưu là $\{1,4\}$ và $\{3\}$, và lượt cuối có 
+vì các lượt đi tối ưu là $\{1,4\}$ và $\{3\}$, lượt cuối có 
 tổng cân nặng là 5.
-Tất nhiên, mục tiêu cuối cùng của chúng ta là tính 
-giá trị của $\texttt{rides}(\{0 \ldots n-1\})$.
+Dĩ nhiên, mục tiêu cuối cùng của chúng ta là tính 
+giá trị $\texttt{rides}(\{0 \ldots n-1\})$.
 
 Ta đi xác định công thức truy hồi của hàm
 và cài đặt quy hoạch động.
@@ -688,13 +689,13 @@ Khi cài đặt quy hoạch động, ta khai báo một mảng
 \begin{lstlisting}
 pair<int,int> best[1<<N];
 \end{lstlisting}
-sao cho mỗi tập con $S$ lưu một pair
-$(\texttt{rides}(S),\texttt{last}(S))$.
+lưu một cặp
+$(\texttt{rides}(S),\texttt{last}(S))$ với mỗi tập con $S$.
 Ta khởi tạo giá trị cho tập rỗng như sau:
 \begin{lstlisting}
 best[0] = {1,0};
 \end{lstlisting}
-Sau đó, ta có thể điền phần còn lại của mảng như sau:
+Sau đó, để điền hết giá trị của bảng quy hoạch động ta làm như sau:
 
 \begin{lstlisting}
 for (int s = 1; s < (1<<n); s++) {
@@ -717,20 +718,20 @@ for (int s = 1; s < (1<<n); s++) {
 }
 \end{lstlisting}
 Lưu ý rằng vòng lặp ở trên đảm bảo 
-với mỗi cặp tập con $S_1$ và $S_2$ sao cho 
+với mỗi hai tập con $S_1$ và $S_2$ mà
 $S_1 \subset S_2$, ta xét $S_1$ trước khi xét $S_2$.
 Do đó, các giá trị quy hoạch động được tính theo đúng thứ tự.
 
 \subsubsection{Đếm tập con}
 
 Bài toán cuối cùng của chương này được phát biểu như sau:
-Gọi $X=\{0 \ldots n-1\}$, và mỗi tập con $S \subset X$ được 
-dán nhãn bằng một số nguyên $\texttt{value}[S]$.
+Cho $X=\{0 \ldots n-1\}$, và mỗi tập con $S \subset X$ được 
+gán một giá trị $\texttt{value}[S]$ nguyên.
 Với mỗi tập con $S$, hãy tính 
 \[\texttt{sum}(S) = \sum_{A \subset S} \texttt{value}[A],\], 
-tức tổng giá trị các nhãn của các tập con của $S$.
+tức tổng giá trị các tập con của $S$.
 
-Ví dụ, giả sử $n=3$ và các nhãn có giá trị như sau:
+Ví dụ, giả sử $n=3$ và giá trị được gán như sau:
 \begin{multicols}{2}
 \begin{itemize}
 \item $\texttt{value}[\emptyset] = 3$
@@ -751,27 +752,31 @@ Trong trường hợp trên, ta có
 \end{split}
 \end{equation*}
 
-Bởi vì có tổng cộng $2^n$ tập con, ta có thể giải 
+Bởi vì có tổng cộng $2^n$ tập con, ta có thể giải bài toán
 bằng cách duyệt qua tất cả các cặp tập con trong $O(2^{2n})$.
 Tuy nhiên, với quy hoạch động, ta có thể giải bài toán 
-trong $O(2^n n)$.
+trong $O(2^n n)$. 
+Ý tưởng là chia tập con của mỗi tập $S$ thành các nhóm,
+mỗi nhóm gồm những tập con $t$
+có chung ràng buộc về những phần tử nào của $S$ được phép loại bỏ khỏi $t$.
 
-Gọi $\texttt{partial}(S,k)$ là tổng giá trị của 
-các tập con $t$ của $S$, sao cho các phần tử $k + 1 \ldots n - 1$ phải cùng thuộc hoặc không thuộc $S$ và $t$,
-còn các phần tử $0 \ldots k$ có thể không thuộc $t$.
-
+Đặt $\texttt{partial}(S,k)$ là tổng giá trị của 
+các tập con $t$ của $S$, với ràng buộc rằng
+chỉ được phép loại các phần tử $0 \ldots k$ khỏi $t$.
+Như vậy các phần tử $k + 1 \ldots n - 1$ nếu thuộc $S$ thì cũng phải thuộc $t$.
 Ví dụ,
 \[\texttt{partial}(\{0,2\},1)=\texttt{value}[\{2\}]+\texttt{value}[\{0,2\}],\]
 
 Ta có thể tính giá trị của mảng \texttt{sum}
-thông qua giá trị của \texttt{partial}, do 
+thông qua mảng \texttt{partial}, do 
 \[\texttt{sum}(S) = \texttt{partial}(S,n-1).\]
 
-Trường hợp cơ bản của hàm là 
+Trường hợp cơ sở là 
 \[\texttt{partial}(S,-1)=\texttt{value}[S],\]
-vì tập con duy nhất thỏa mãn điều kiện trên là $t = S$.
+vì không được phép loại phần tử khỏi $S$, nên
+tập con duy nhất thỏa mãn điều kiện trên là $t = S$.
 
-Sau đó, trong trường hợp tổng quát, ta có công thức truy hồi sau:
+Trong trường hợp tổng quát, ta có công thức truy hồi sau:
 \begin{equation*}
     \texttt{partial}(S,k) = \begin{cases}
                \texttt{partial}(S,k-1) & k \notin S \\
@@ -780,7 +785,7 @@ Sau đó, trong trường hợp tổng quát, ta có công thức truy hồi sau
 \end{equation*}
 Ở đây, ta chú ý vào giá trị $k$.
 Nếu $k \in S$, ta có hai lựa chọn: giữ $k$ lại trong $S$ hoặc 
-bỏ $k$ ra khỏi $S$.
+loại $k$ ra khỏi $S$.
 
 Có một cách cài đặt rất hay để tính tổng các tập con.
 Đầu tiên, ta khai báo một mảng
@@ -802,7 +807,7 @@ for (int k = 0; k < n; k++) {
     }
 }
 \end{lstlisting}
-Đoạn code phía trên được dùng để tính giá trị của $\texttt{partial}(S,k)$
+Đoạn chương trình phía trên được dùng để tính giá trị $\texttt{partial}(S,k)$
 với $k=0 \ldots n-1$ vào mảng \texttt{sum}. 
 Do $\texttt{partial}(S,k)$ luôn được tính dựa vào
 $\texttt{partial}(S,k-1)$, nên ta có thể tái sử dụng mảng 
