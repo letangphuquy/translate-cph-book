@@ -60,12 +60,13 @@
     stringstyle=\color{strings}
 }
 
-\date{Draft \today}
+\date{\today}
 
 \usepackage[a4paper,vmargin=30mm,hmargin=33mm,footskip=15mm]{geometry}
 
-\title{\Huge Competitive Programmer's Handbook}
-\author{\Large Antti Laaksonen}
+% \title{\Huge Competitive Programmer's Handbook}
+\title{\Huge Sổ tay cho \\ dân Lập trình thi đấu}
+\author{\Large Antti Laaksonen \\ Được dịch bởi LQDOJ}
 
 \makeindex
 \usepackage[totoc]{idxlayout}
@@ -87,14 +88,15 @@
 \setcounter{tocdepth}{1}
 \tableofcontents
 
-\include{preface}
+\include{preface_vn}
+\include{foreword_vn}
 \mainmatter
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
 \newcommand{\key}[1] {\textbf{#1}}
 
-\part{Basic techniques}
+\part{Kĩ thuật cơ bản}
 \include{chapter01_vn}
 \include{chapter02_vn}
 \include{chapter03_vn}
@@ -131,7 +133,8 @@
 
 \cleardoublepage
 \phantomsection
-\addcontentsline{toc}{chapter}{Bibliography}
+\backmatter
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \include{list}
 
 \cleardoublepage
