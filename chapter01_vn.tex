@@ -30,11 +30,15 @@ Ví dụ, ở Google Code Jam 2017,
 trong số 3000 thí sinh tốt nhất,
 79 \% sử dụng C++,
 16 \% sử dụng Python và
-8 \% sử dụng Java\cite{goo17}
+8 \% sử dụng Java\cite{goo17}.
 Một số thí sinh sử dụng vài ngôn ngữ khác nhau cùng lúc.
 
+% hiệu quả -- efficient tuy gần nghĩa nhưng đã hợp lý?
+%
+
 Nhiều người nghĩ rằng C++ là lựa chọn tốt nhất cho lập trình thi đấu, C++ gần như luôn có sẵn trong các hệ thống thi đấu.
-Sử dụng C++ có hai lợi ích: đây là một ngôn ngữ cực kỳ hiệu quả, và thư viện chuẩn của C++ cung cấp sẵn rất nhiều cấu trúc dữ liệu và thuật toán.
+C++ có các ưu điểm: là một ngôn ngữ cực kỳ hiệu quả, tối ưu về thời gian chạy, 
+và thư viện chuẩn của C++ cung cấp một lượng lớn cấu trúc dữ liệu và giải thuật.
 
 Tuy nhiên, bạn cũng nên thành thạo một vài ngôn ngữ lập trình và hiểu rõ về điểm mạnh 
 của mỗi ngôn ngữ để có những lựa chọn phù hợp trong nhiều tình huống.
@@ -43,15 +47,16 @@ bởi vì ngôn ngữ này cung cấp sẵn các phép toán hỗ trợ tính to
 Dẫu vậy, đa số bài toán trong các cuộc thi lập trình đều được ban ra đề tính toán, 
 để tránh việc sử dụng một ngôn ngữ nào đó có lợi thế hơn hẳn các ngôn ngữ khác, tránh bất công.
 
-Tất cả các ví dụ mẫu trong sách này đều được viết bằng C++,
-và thường xuyên sử dụng các cấu trúc dữ liệu, thuật toán trong thư viện chuẩn STL C++.
+Tất cả các ví dụ, chương trình, mã nguồn mẫu trong sách này đều được viết bằng C++.
+Trong các ví dụ chúng tôi thường xuyên sử dụng thư viện chuẩn của C++ (C++ STL).
 Các chương trình được viết theo chuẩn C++11,
 đa phần các cuộc thi ngày nay đều hỗ trợ chuẩn này.
 Nếu bạn chưa thể lập trình bằng C++, hãy bắt đầu học ngay nhé.
 
 \subsubsection{Khung sườn chương trình C++}
 
-Một mẫu chương trình C++ dùng trong lập trình thi đấu trông như thế này:
+Một chương trình C++ dùng trong lập trình thi đấu 
+thường có khuôn mẫu như sau
 
 
 \begin{lstlisting}
@@ -64,17 +69,20 @@ int main() {
 }
 \end{lstlisting}
 
-Dòng \texttt{\#include} ở đầu chương trình là một tính năng của trình biên dịch \texttt{g++}
-cho phép ta sử dụng toàn bộ các thư viện chuẩn.
-Do đó, không cần phải khai báo từng thư viện như \texttt{iostream},
-\texttt{vector} và \texttt{algorithm}, mà các thư viện này đều được tự động khai báo đầy đủ thông qua câu lệnh trên.
+Dòng \texttt{\#include} ở đầu chương trình là một tính năng \textit{của riêng} 
+trình biên dịch \texttt{g++}
+giúp ta khai báo sử dụng toàn bộ thư viện chuẩn.
+Do đó, ta không cần phải khai báo từng thư viện như \texttt{iostream},
+\texttt{vector} hay \texttt{algorithm} nữa,
+chúng đã tự sẵn có nhờ cú pháp trên.
 
 Dòng \texttt{using} 
-giúp ta sử dụng trực tiếp
+khai báo rằng chúng ta sử dụng trực tiếp
 các lớp và hàm của thư viện chuẩn trong mã nguồn.
-Chẳng hạn, nếu không dùng \texttt{using} thì chúng ta phải viết \texttt{std::cout}, trong khi nếu dùng ta chỉ cần viết \texttt{cout}
+Chẳng hạn, nếu không dùng \texttt{using} thì chúng ta phải viết \texttt{std::cout}, 
+nhưng nếu có ta chỉ cần viết \texttt{cout}
  
-Lệnh dưới đây sẽ biên dịch mã nguồn:
+Lệnh dưới đây sẽ biên dịch mã nguồn (hãy thực thi lệnh trên Command Line):
 
 \begin{lstlisting}
 g++ -std=c++11 -O2 -Wall test.cpp -o test
@@ -82,20 +90,20 @@ g++ -std=c++11 -O2 -Wall test.cpp -o test
 
 Lệnh này sẽ sinh ra một chương trình \texttt{test}
 từ đoạn mã nguồn nguồn \texttt{test.cpp}.
-Trình biên dịch sẽ theo chuẩn C++11 (\texttt{-std=c++11}),
-tối ưu các lệnh (\texttt{-O2})
-và hiện các thông báo về các lỗi có thể có (\texttt{-Wall}).
+Trình biên dịch sẽ tuân theo chuẩn C++11 (\texttt{-std=c++11}),
+tối ưu mã nguồn (\texttt{-O2})
+và hiện cảnh báo về các lỗi tiềm tàng (\texttt{-Wall}).
 
 \section{Nhập và xuất}
 
-\index{input and output}
+\index{nhập và xuất}
 
 Trong hầu hết các kỳ thi, luồng nhập xuất chuẩn được dùng để đọc và ghi dữ liệu.
 Trong C++, luồng vào chuẩn là \texttt{cin} và luồng ra chuẩn là \texttt{cout}.
-Ngoài ra, ta cũng có thể sử dụng các hàm \texttt{scanf} và \texttt{printf} của C.
+Ngoài ra, ta cũng có thể sử dụng các hàm của C là \texttt{scanf} và \texttt{printf}.
 
 Đầu vào thường gồm dữ liệu số và xâu kí tự được phân cách bởi dấu cách hoặc dấu xuống dòng.
-Dữ liệu được đọc vào bằng lệnh \texttt{cin} như sau:
+Dữ liệu được đọc vào từ luồng \texttt{cin} như sau:
 
 \begin{lstlisting}
 int a, b;
@@ -105,7 +113,7 @@ cin >> a >> b >> x;
 
 Cách viết này luôn đúng khi có ít nhất một dấu cách hay dấu xuống dòng giữa mỗi
 phần tử nhập vào. 
-Lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đây:
+Đoạn mã phía trên có thể đọc dữ liệu ở cả hai dạng dưới đây:
 
 \begin{lstlisting}
 123 456 monkey
@@ -115,7 +123,7 @@ Lệnh phía trên có thể đọc dữ liệu ở cả hai dạng dưới đâ
 monkey
 \end{lstlisting}
 
-Luồng ra \texttt{cout} được dùng để in ra như sau:
+Ta sử dụng luồng \texttt{cout} để in ra như sau:
 
 \begin{lstlisting}
 int a = 123, b = 456;
@@ -123,8 +131,8 @@ string x = "monkey";
 cout << a << " " << b << " " << x << "\n";
 \end{lstlisting}
 
-Nhập và xuất đôi lúc là phần khiến chương trình chạy chậm.
-Ta thêm vào các dòng dưới đây ở đầu chương trình để việc nhập xuất được hiệu quả hơn:
+Nhập và xuất đôi lúc là phần chậm nhất, gây ''tắc nghẽn'' chương trình.
+Ta thêm vào các dòng sau vào đầu chương trình để việc nhập và xuất được hiệu quả hơn:
 
 \begin{lstlisting}
 ios::sync_with_stdio(0);
@@ -137,7 +145,7 @@ nhanh hơn \texttt{endl}, vì \texttt{endl} bao gồm thêm cả thao tác "flus
 
 Hàm \texttt{scanf}
 và \texttt{printf} của C tương tự như luồng \texttt{cin, cout} chuẩn của C++.
-Thường những lệnh này nhanh hơn một chút \texttt{cin, cout}, nhưng chúng khó sử dụng hơn.
+Thường những lệnh này nhanh hơn một chút, nhưng khó sử dụng hơn.
 Các lệnh dưới đây đọc vào 2 số nguyên:
 
 \begin{lstlisting}
@@ -145,14 +153,14 @@ int a, b;
 scanf("%d %d", &a, &b);
 \end{lstlisting}
 
-Đoạn mã dưới đây in ra hai số nguyên:
+Đoạn dưới đây in ra hai số nguyên:
 
 \begin{lstlisting}
 int a = 123, b = 456;
 printf("%d %d\n", a, b);
 \end{lstlisting}
 
-Đôi khi, chương trình yêu cầu đọc dữ liệu theo dòng, dữ liệu có thể chứa dấu cách.
+Đôi khi, chương trình yêu cầu đọc dữ liệu theo dòng, mỗi dòng có thể chứa dấu cách.
 Trường hợp này ta dùng hàm \texttt{getline}:
 
 \begin{lstlisting}
@@ -171,7 +179,7 @@ while (cin >> x) {
 Vòng lặp này đọc lần lượt từng phần tử cho tới khi không còn phần tử nào trong đầu vào.
 
 Một số hệ thống chấm yêu cầu nhập xuất bằng tệp.
-Một giải pháp dễ dàng là ta vẫn sử dụng các luồng nhập xuất chuẩn như thông thường,
+Cách làm đơn giản nhất là ta vẫn sử dụng các luồng nhập xuất chuẩn như thông thường,
 nhưng thêm những dòng sau vào đầu chương trình.
 
 \begin{lstlisting}
@@ -188,7 +196,7 @@ tệp ''input.txt'' và ghi ra tệp ''output.txt''
 
 \subsubsection{Số nguyên}
 
-Kiểu số nguyên thường được dùng trong lập trình thi đấu nhất là 
+Kiểu số nguyên thường được dùng nhất trong lập trình thi đấu là 
 \texttt{int}, đây là kiểu dữ liệu 32-bit với giá trị trong miền $-2^{31} \ldots 2^{31}-1$
 , xấp xỉ với $-2 \cdot 10^9 \ldots 2 \cdot 10^9$.
 Nếu kiểu dữ liệu \texttt{int} không đủ để lưu trữ,
@@ -196,7 +204,7 @@ ta có thể sử dụng kiểu số nguyên 64-bit \texttt{long long}.
 Kiểu dữ liệu này có miền giá trị là $-2^{63} \ldots 2^{63}-1$
 , tương đương $-9 \cdot 10^{18} \ldots 9 \cdot 10^{18}$.
 
-Đoạn chương trình dưới đây định nghĩa một biến \texttt{long long}:
+Đoạn dưới định nghĩa một biến \texttt{long long}:
 \begin{lstlisting}
 long long x = 123456789123456789LL;
 \end{lstlisting}
@@ -221,7 +229,7 @@ Ta có thể sửa lỗi này bằng cách thay đổi kiểu của \texttt{a} t
 bằng cách thay đổi biểu thức thành \texttt{(long long)a*a}.
 
 Thông thường, dùng kiểu \texttt{long long} là đủ để làm phần lớn các bài trong kỳ thi.
-Tuy nhiên, cũng nên biết thêm rằng trình biên dịch
+Dù vậy, cũng nên biết thêm rằng trình biên dịch
 \texttt{g++} còn cung cấp một kiểu dữ liệu 128-bit đó là 
 \texttt{\_\_int128\_t}
 với miền giá trị trong 
@@ -810,7 +818,8 @@ Một số nước tổ chức các cuộc thi trực tuyến
 dành các thí sinh IOI tương lai luyện tập,
 như Cuộc thi Tin học Mở Croatia -- Croatian Open Competition in Informatics (COCI)
 \cite{coci} và Olympic Tin học Mỹ -- USA Computing Olympiad \cite{usaco}.
-Hơn nữa, nhiều bài toán online từ cuộc thi của Ba Lan \cite{main}.
+Hơn nữa, bộ sưu tập gồm nhiều bài toán từ các cuộc thi của Ba Lan 
+cũng sẵn có trực tuyến tại \cite{main}.
 
 \subsubsection{ICPC}
 
@@ -847,17 +856,20 @@ Có nhiều cuộc thi trực tuyến rộng mở cho mọi người cùng tham 
 Hiện tại, trang tổ chức kỳ thi sôi nổi nhất là Codeforces,
 tại đây các cuộc thi được tổ chức hàng tuần.
 Ở Codeforces, các thí sinh được chia làm hai bảng thi (division):
-các thí sinh mới (Div2) và các thí sinh có nhiều kinh nghiệm hơn (Div1).
+các thí sinh mới (Div2) và các thí sinh có nhiều kinh nghiệm hơn (Div1)
+\footnote{Vào thời điểm dịch sách, nền tảng Codeforces có cả kỳ thi Div3 với độ khó thấp hơn
+cả Div2 dành cho những ai mới tiếp xúc với lập trình thi đấu}.
 Có những trang khác như AtCoder, CS Academy, HackerRank và Topcoder.
 
 Một số công ty cũng tổ chức các kỳ thi trực tuyến 
 với vòng chung kết là thi trực tiếp tại điểm thi.
 Ví dụ như Meta Hacker Cup \footnote{Trước đó, kì thi có tên Facebook Hacker Cup},
-Google Code Jam và Yandex.Algorithm.
+Google Code Jam \footnote{Từ năm 2023, kì thi không còn tiếp diễn nữa} và Yandex.Algorithm.
 Tất nhiên, các công ty cũng tận dụng các kỳ thi này để tuyển dụng:
-thể hiện tốt trong kì thi là một cách để chứng minh kĩ năng cá nhân tương đối chính xác.
+thể hiện tốt trong kì thi là một cách tương đối chính xác để 
+nhà tuyển dụng nhìn nhận, đánh giá kĩ năng cá nhân của ứng viên.
 
-\subsubsection{Sách}
+\subsubsection{Các tựa sách}
 
 Có một số sách (khác sách này)
 tập trung vào mảng lập trình thi đấu và giải bài tập thuật toán, như:
