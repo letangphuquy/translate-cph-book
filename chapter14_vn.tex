@@ -6,7 +6,7 @@
 gồm $n$ đỉnh và $n-1$ cạnh.
 Xóa bỏ một cạnh bất kỳ trên cây sẽ chia cây thành hai phần,
 và thêm một cạnh bất kỳ vào cây sẽ tạo ra một chu trình.
-Hơn nữa, luôn luôn tồn tại một đường đi duy nhất giữa hai đỉnh bất kỳ trên cây.
+Luôn tồn tại một đường đi duy nhất giữa hai đỉnh bất kỳ trên cây.
 
 Ví dụ, cây sau đây gồm 8 đỉnh và 7 cạnh:
 
@@ -32,16 +32,16 @@ Ví dụ, cây sau đây gồm 8 đỉnh và 7 cạnh:
 
 \index{lá}
 
-\key{Lá} của một cây là các đỉnh có bậc bằng 1,
-tức là chỉ có một đỉnh kề.
+\key{Lá} của một cây là các đỉnh có bậc 1,
+tức những đỉnh chỉ có một đỉnh kề.
 Ví dụ, lá của cây trên là các đỉnh 3, 5, 7 và 8.
 
 \index{gốc}
 \index{cây có gốc}
 
-Trong một cây \key{có gốc}, một đỉnh 
-được chỉ định là \key{gốc} của cây,
-và tất cả các đỉnh khác được đặt dưới gốc.
+Trong một cây \key{có gốc}, một nút 
+được chỉ định làm \key{gốc} của cây,
+tất cả đỉnh khác được đặt bên dưới gốc.
 Ví dụ, trong cây sau đây,
 đỉnh 1 là gốc của cây.
 
@@ -73,16 +73,17 @@ là các đỉnh kề thấp hơn,
 và \key{cha} của một đỉnh chính là đỉnh kề cao hơn nó.
 Mỗi đỉnh có đúng một cha, ngoại trừ nút gốc.
 Ví dụ, trong cây trên,
-con của đỉnh 2 là các đỉnh 5 và 6,
-và cha nó là đỉnh 1.
+con của nút 2 là các nút 5 và 6,
+và cha của nó là nút 1.
 
 
 \index{cây con}
 
-Cấu trúc của một cây có gốc có tính \emph{đệ quy}:
-mỗi đỉnh của cây đóng vai trò là gốc của một \key{cây con}
-chứa bản thân đỉnh đó và tất cả các đỉnh thuộc vào cây con của các con của nó.
-Ví dụ, trong cây trên, cây con của đỉnh 2
+Cấu trúc của cây có gốc mang tính \emph{đệ quy}:
+mỗi đỉnh $u$ trong cây đóng vai trò là gốc của một \key{cây con}
+chứa bản thân nó -- đỉnh $u$, và tất cả đỉnh thuộc vào những cây con 
+có gốc là con của $u$.
+Ví dụ, trong cây trên, cây con tại nút 2
 bao gồm các đỉnh 2, 5, 6 và 8:
 
 \begin{center}
@@ -99,14 +100,14 @@ bao gồm các đỉnh 2, 5, 6 và 8:
 
 \section{Duyệt cây}
 
-Các thuật toán duyệt đồ thị tổng quát
-có thể được sử dụng để duyệt qua các đỉnh của một cây.
-Tuy nhiên, duyệt cây dễ cài đặt hơn so với đồ thị tổng quát,
-bởi vì không có chu trình trong cây và không thể
+Có thể dùng các thuật toán duyệt đồ thị tổng quát
+để duyệt qua các đỉnh của cây.
+Tuy nhiên, duyệt cây dễ cài đặt hơn so với duyệt đồ thị tổng quát,
+bởi vì cây không có chu trình và không thể
 đi đến một đỉnh từ nhiều hướng khác nhau.
 
 Cách thông thường để duyệt cây là bắt đầu 
-tìm kiếm theo chiều sâu tại một đỉnh bất kỳ.
+duyệt theo chiều sâu tại một đỉnh bất kỳ.
 Có thể sử dụng hàm đệ quy sau:
 
 \begin{lstlisting}
@@ -121,17 +122,16 @@ void dfs(int s, int e) {
 Hàm này có hai tham số: $s$ là đỉnh hiện tại
 và $e$ là đỉnh trước đó.
 Mục đích của tham số $e$ là để đảm bảo
-rằng thuật tìm kiếm chỉ di chuyển đến các đỉnh
-chưa được thăm.
+ta chỉ duyệt những đỉnh chưa được thăm.
 
-Lời gọi hàm sau sẽ bắt đầu việc tìm kiếm từ đỉnh $x$:
+Để bắt đầu tìm kiếm từ đỉnh $x$, ta gọi hàm như sau:
 
 \begin{lstlisting}
 dfs(x, 0);
 \end{lstlisting}
 
-Trong lần gọi đầu tiên, $e=0$ vì không có đỉnh nào
-trước đó, và ta được phép đi đến bất kỳ hướng nào trong cây.
+Ở trên, $e=0$ vì chưa có đỉnh nào thăm trước đó
+nên ta được phép đi đến mọi hướng trên cây.
 
 \subsubsection{Quy hoạch động}
 
@@ -146,7 +146,7 @@ hoặc độ dài lớn nhất của đường đi từ một đỉnh tới lá.
 số lượng đỉnh trong cây con của nó.
 Cây con này chứa bản thân đỉnh $s$ và tất cả các đỉnh thuộc vào cây con của các con của nó,
 vì vậy ta có thể tính toán số lượng đỉnh
-một cách đệ quy bằng đoạn mã sau:
+một cách đệ quy như sau:
 
 \begin{lstlisting}
 void dfs(int s, int e) {
@@ -161,7 +161,7 @@ void dfs(int s, int e) {
 
 \section{Đường kính cây}
 
-\index{Đường kính}
+\index{đường kính}
 
 \key{Đường kính} của cây
 là độ dài lớn nhất của đường đi giữa hai đỉnh bất kỳ.
@@ -207,7 +207,7 @@ tương ứng với đường đi sau:
 \path[draw,thick,-,color=red,line width=2pt] (2) -- (5);
 \end{tikzpicture}
 \end{center}
-Lưu ý rằng có thể có nhiều đường đi có độ dài lớn nhất.
+Lưu ý rằng có thể có nhiều đường đi cùng có độ dài lớn nhất.
 Trong đường đi trên, ta có thể thay thế đỉnh 6 bằng đỉnh 5
 để thu được một đường đi khác có độ dài 4.
 
@@ -221,18 +221,16 @@ và thuật toán thứ hai sử dụng hai lần duyệt theo chiều sâu.
 Một hướng tổng quát để tiếp cận nhiều bài toán về cây
 là trước tiên, chọn một đỉnh bất kỳ làm gốc.
 Sau đó, ta có thể cố giải bài toán đó độc lập cho từng cây con.
-Thuật toán đầu tiên để tính đường kính
-dựa trên ý tưởng này.
+Thuật toán đầu tiên dựa trên ý tưởng này.
 
 Có một nhận xét quan trọng là mỗi đường đi trong cây có gốc
-có một \emph{điểm cao nhất}: đỉnh cao nhất thuộc đường đi.
+có một \emph{điểm cao nhất}, là đỉnh cao nhất thuộc đường đi.
 Do đó, với mỗi đỉnh, ta có thể tính độ dài của đường đi dài nhất
-nhận đỉnh đấy làm điểm cao nhất.
+mà nhận đỉnh đấy làm điểm cao nhất.
 Một trong những đường đi đó chính là đường kính của cây.
 
 Ví dụ, với cây sau,
-đỉnh 1 là điểm cao nhất trên đường đi
-, mà đường đó tương ứng với đường kính:
+đỉnh 1 là điểm cao nhất trên đường đi ứng với đường kính:
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,3) {$1$};
@@ -258,13 +256,13 @@ Ví dụ, với cây sau,
 
 Với mỗi đỉnh $x$, ta tính hai giá trị:
 \begin{itemize}
-    \item $\texttt{toLeaf}(x)$: độ dài đường đi dài nhất từ $x$ đến lá bất kỳ
-    \item $\texttt{maxLength}(x)$: độ dài đường đi dài nhất mà nhận $x$ làm điểm cao nhất
+    \item $\texttt{toLeaf}(x)$: độ dài lớn nhất của đường đi từ $x$ đến lá bất kỳ
+    \item $\texttt{maxLength}(x)$: độ dài lớn nhất của đường đi nhận $x$ làm điểm cao nhất
 \end{itemize}
 Ví dụ, với cây trên,
-$\texttt{toLeaf}(1)=2$, ứng với đường đi
+$\texttt{toLeaf}(1)=2$ ứng với đường đi
 $1 \rightarrow 2 \rightarrow 6$,
-và $\texttt{maxLength}(1)=4$,
+và $\texttt{maxLength}(1)=4$
 ứng với
 $6 \rightarrow 2 \rightarrow 1 \rightarrow 4 \rightarrow 7$.
 Trong trường hợp này, $\texttt{maxLength}(1)$ chính là đường kính.
@@ -320,8 +318,8 @@ Trong đồ thị sau, $a$, $b$ và $c$ có thể là:
 Đây là một cách làm tinh tế, nhưng vì sao nó đúng?
 
 Sẽ dễ hình dung hơn nếu ta vẽ cây theo cách khác
-sao cho đường đi (tương ứng với đường kính) nằm ngang,
-và mọi đỉnh khác "treo" vào nó.
+sao cho đường đi (ứng với đường kính) thành một đường thẳng ngang,
+và mọi đỉnh khác ''treo'' trên đường này.
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -350,17 +348,17 @@ và mọi đỉnh khác "treo" vào nó.
 \end{tikzpicture}
 \end{center}
 
-Đỉnh $x$ báo hiệu nơi mà đường đi từ đỉnh $a$
-nhập vào đường đi tương ứng với đường kính 
-Đỉnh xa $a$ nhất là $b$, $c$ hoặc một đỉnh khác
+Đỉnh $x$ là điểm giao nơi mà đường đi từ đỉnh $a$
+nhập vào đường ''ngang'' (đường đi ứng với đường kính).
+Đỉnh xa $a$ nhất phải là $b$, $c$ hoặc một đỉnh khác
 chí ít cũng phải cách $x$ một khoảng như vậy.
-Do đó, đỉnh $b$ này luôn là một lựa chọn hợp lý để làm
-đầu cuối của một đường đi tương ứng với đường kính.
+Do đó, ta có thể luôn chọn đỉnh $b$ 
+làm một trong hai đầu của đường kính.
 
-\section{Kĩ thuật đảo cây}
+\section{Đường đi dài nhất}
 
-Vấn đề tiếp theo của chúng ta là tính độ dài lớn nhất
-của đường đi bắt đầu từ một đỉnh bất kỳ trong cây, cho mọi đỉnh.
+Bài toán tiếp theo của chúng ta là với mỗi đỉnh trên cây,
+tính độ dài lớn nhất của đường đi bắt đầu từ đỉnh đó.
 Đây có thể được xem như là phiên bản tổng quát của bài toán
 tìm đường kính của cây, vì độ dài lớn nhất trong số những độ dài đó
 bằng chính đường kính của cây.
@@ -395,7 +393,7 @@ $\texttt{maxLength}(x)$ & 2 & 2 & 3 & 3 & 3 & 3 \\
 \end{tabular}
 \end{center}
 
-Trong bài này, việc đầu tiên cần làm
+Trong bài này, việc đầu tiên nên làm
 \textbf{cũng} 
 là chọn một đỉnh bất kì làm gốc của cây.
 \begin{center}
@@ -415,9 +413,9 @@ là chọn một đỉnh bất kì làm gốc của cây.
 \end{center}
 
 Phần đầu tiên của bài toán là với mỗi đỉnh $x$,
-tính độ dài lớn nhất của một đường đi xuống con của $x$.
-Ví dụ, độ dài lớn nhất của đường đi từ đỉnh 1
-xuống con 2 của nó là:
+tính độ dài lớn nhất của một đường đi xuống con cháu của nó.
+Ví dụ, đường đi dài nhất từ đỉnh 1
+qua xuống con 2 của nó là:
 
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
@@ -438,7 +436,7 @@ xuống con 2 của nó là:
 \end{tikzpicture}
 \end{center}
 
-Phần này dễ giải được trong $O(n)$, vì ta có thể sử dụng
+Phần này dễ dàng giải được trong $O(n)$, vì ta có thể sử dụng
 quy hoạch động như đã làm trước đó.
 
 Tiếp đến, phần thứ hai của bài toán là với mỗi đỉnh $x$ tính
@@ -508,7 +506,7 @@ với đường đi $1 \rightarrow 2 \rightarrow 5$,
 và $\texttt{maxLength}_2(1)=1$
 ứng với đường đi $1 \rightarrow 3$.
 
-Cuối cùng, nếu đường đi tương ứng với
+Như vậy, nếu đường đi tương ứng với
 $\texttt{maxLength}_1(p)$ đi qua $x$,
 ta kết luận rằng độ dài lớn nhất là
 $\texttt{maxLength}_2(p)+1$,
@@ -548,39 +546,38 @@ Ví dụ, cây sau đây là một cây nhị phân:
 \end{center}
 \end{samepage}
 
-\index{pre-order}
-\index{in-order}
-\index{post-order}
+\index{tiền thứ tự}
+\index{trung thứ tự}
+\index{hậu thứ tự}
 
-Các nút của cây nhị phân có ba thứ tự tự nhiên
-tương ứng với các cách khác nhau để duyệt cây bằng đệ quy:
+Trên cây nhị phân có ba thứ tự ứng với ba cách khác nhau để duyệt cây bằng đệ quy:
 
 \begin{itemize}
-\item \key{pre-order}: xử lý nút gốc trước,
-sau đó duyệt cây con trái, sau đó duyệt cây con phải
-\item \key{in-order}: duyệt cây con trái trước,
-sau đó xử lý nút gốc, sau đó duyệt cây con phải
-\item \key{post-order}: duyệt cây con trái trước,
-sau đó duyệt cây con phải, sau đó xử lý nút gốc
+\item \key{tiền thứ tự} (pre-order): trước tiên xử lý nút gốc,
+sau đó duyệt cây con trái, rồi duyệt cây con phải
+\item \key{trung thứ tự} (in-order): duyệt cây con trái trước tiên,
+sau đó xử lý nút gốc, rồi mới duyệt cây con phải
+\item \key{hậu thứ tự} (post-order): duyệt cây con trái trước,
+sau đó duyệt cây con phải, cuối cùng xử lý nút gốc
 \end{itemize}
 
-Với cây trên, các nút theo thứ tự pre-order là
+Với cây trên, các nút duyệt theo tiền thứ tự là
 $[1,2,4,5,6,3,7]$,
-theo thứ tự in-order là $[4,2,6,5,1,3,7]$
-và theo thứ tự post-order là $[4,6,5,2,7,3,1]$.
+theo trung thứ tự là $[4,2,6,5,1,3,7]$
+và theo hậu thứ tự là $[4,6,5,2,7,3,1]$.
 
-Nếu ta biết thứ tự pre-order và in-order của một cây,
+Nếu ta biết tiền thứ tự và trung thứ tự của một cây,
 ta có thể dựng lại chính xác cấu trúc của cây đó.
 Ví dụ, cây trên là cây duy nhất có thể có
-thứ tự pre-order là $[1,2,4,5,6,3,7]$ và
-thứ tự in-order là $[4,2,6,5,1,3,7]$.
-Tương tự, thứ tự post-order và in-order
+tiền thứ tự là $[1,2,4,5,6,3,7]$ và
+trung thứ tự là $[4,2,6,5,1,3,7]$.
+Tương tự, biết hậu thứ tự và trung thứ tự
 cũng xác định cấu trúc của cây.
 
-Tuy nhiên, nếu ta chỉ biết thứ tự pre-order và post-order 
+Tuy nhiên, nếu ta chỉ biết thứ tự tiền thứ tự và hậu thứ tự 
 thì khác. Trong trường hợp này, có thể có nhiều hơn một cây
-có các thứ tự khớp nhau.
-Ví dụ, trong cả hai cây sau đây
+có các thứ tự duyệt khớp nhau.
+Ví dụ, cả hai cây sau đây
 \begin{center}
 \begin{tikzpicture}[scale=0.9]
 \node[draw, circle] (1) at (0,0) {$1$};
@@ -592,6 +589,6 @@ Ví dụ, trong cả hai cây sau đây
 \path[draw,thick,-] (1b) -- (2b);
 \end{tikzpicture}
 \end{center}
-thứ tự pre-order là $[1,2]$ và thứ tự post-order là $[2,1]$,
-nhưng cấu trúc của các cây là khác nhau.
+đều có tiền thứ tự là $[1,2]$ và hậu thứ tự là $[2,1]$,
+nhưng cấu trúc của các cây khác nhau.
 
